@@ -1,0 +1,754 @@
+import fs from 'fs';
+import path from 'path';
+
+// Load tools data
+const toolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
+
+// HTML escape utility to prevent XSS
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Common layout partials
+const head = `
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/theme.js"></script>
+`;
+
+// Logo HTML with the animated vector gear
+const logoHtml = `
+<div class="logo-container">
+  <div class="logo-animated-icon" style="background: transparent; box-shadow: none; padding: 0; width: 2.75rem; height: 2.75rem;">
+    <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Tools -->
+      <path d="M 28 40 L 15 15 C 8 8 20 2 25 10 C 28 14 31 18 35 25 Z" fill="#0a2a5e"/>
+      <circle cx="19" cy="13" r="4" fill="var(--card-bg, white)"/>
+      <rect x="43" y="10" width="14" height="40" rx="2" fill="#06b6d4"/>
+      <rect x="46" y="-2" width="8" height="15" fill="#0a2a5e"/>
+      <path d="M 72 40 L 85 15 C 95 10 100 25 90 30 Z" fill="#0a2a5e"/>
+      <circle cx="88" cy="20" r="5" fill="var(--card-bg, white)"/>
+      
+      <!-- Crate Left Side -->
+      <polygon points="50,95 5,70 5,35 50,60" fill="#0a2a5e"/>
+      <!-- Crate Right Side -->
+      <polygon points="50,95 95,70 95,35 50,60" fill="#0a2a5e"/>
+      
+      <!-- Slats Cutouts Left -->
+      <polygon points="12,68 43,85 43,80 12,63" fill="var(--card-bg, white)"/>
+      <polygon points="12,55 43,72 43,67 12,50" fill="var(--card-bg, white)"/>
+      
+      <!-- Slats Cutouts Right -->
+      <polygon points="88,68 57,85 57,80 88,63" fill="var(--card-bg, white)"/>
+      <polygon points="88,55 57,72 57,67 88,50" fill="var(--card-bg, white)"/>
+      <!-- The teal stripe -->
+      <polygon points="57,72 88,55 88,63 57,80" fill="#06b6d4"/>
+      <polygon points="49,95 49,60 51,60 51,95" fill="var(--card-bg, white)"/>
+    </svg>
+  </div>
+  <span class="logo-text"><span class="logo-100">100</span><span class="logo-tc">ToolCrate</span></span>
+</div>
+`;
+
+// Added a category section to the header via a simple dropdown or just links
+const header = `
+<header class="header">
+  <div class="container navbar">
+    <a href="/" class="logo text-decoration-none">
+      ${logoHtml}
+    </a>
+    <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <div class="dropdown">
+        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+        <div class="dropdown-content">
+          <a href="/tools.html?cat=image">Image Tools</a>
+          <a href="/tools.html?cat=pdf">PDF Tools</a>
+          <a href="/tools.html?cat=text">Text Tools</a>
+          <a href="/tools.html?cat=seo">SEO Tools</a>
+          <a href="/tools.html?cat=qr">QR Tools</a>
+          <a href="/tools.html?cat=dev">Dev Tools</a>
+          <a href="/tools.html?cat=calc">Calculators</a>
+        </div>
+      </div>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
+        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+`;
+
+const footer = `
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-brand">
+       <h3>100ToolCrate</h3>
+       <p>100 Free Online Tools in One Place - 100ToolCrate</p>
+    </div>
+    <div class="footer-links">
+       <a href="/about.html">About</a>
+       <a href="/contact.html">Contact</a>
+       <a href="/privacy-policy.html">Privacy</a>
+       <a href="/terms.html">Terms</a>
+       <a href="/disclaimer.html">Disclaimer</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/main.js"></script>
+`;
+
+const vibrantColors = [
+  { bg: 'rgba(59, 130, 246, 0.15)', text: '#3b82f6', hoverBg: '#3b82f6', hoverText: '#ffffff' }, // blue
+  { bg: 'rgba(239, 68, 68, 0.15)', text: '#ef4444', hoverBg: '#ef4444', hoverText: '#ffffff' }, // red
+  { bg: 'rgba(16, 185, 129, 0.15)', text: '#10b981', hoverBg: '#10b981', hoverText: '#ffffff' }, // green
+  { bg: 'rgba(139, 92, 246, 0.15)', text: '#8b5cf6', hoverBg: '#8b5cf6', hoverText: '#ffffff' }, // purple
+  { bg: 'rgba(245, 158, 11, 0.15)', text: '#f59e0b', hoverBg: '#f59e0b', hoverText: '#ffffff' }, // amber
+  { bg: 'rgba(236, 72, 153, 0.15)', text: '#ec4899', hoverBg: '#ec4899', hoverText: '#ffffff' }, // pink
+  { bg: 'rgba(6, 182, 212, 0.15)', text: '#06b6d4', hoverBg: '#06b6d4', hoverText: '#ffffff' }, // cyan
+];
+
+function getIconForTool(title, cat) {
+  const t = title.toLowerCase();
+  
+  if (t.includes('compress') || t.includes('minify') || t.includes('reduce')) return 'M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0l-4 4m4-4v12'; 
+  if (t.includes('resize') || t.includes('crop')) return 'M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4';
+  if (t.includes('convert') || /\bto\b/.test(t)) return 'M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4';
+  if (t.includes('color') || t.includes('palette') || t.includes('gradient')) return 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01';
+  if (t.includes('qr') || t.includes('barcode')) return 'M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z';
+  if (t.includes('format') || t.includes('beautif') || t.includes('clean')) return 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4';
+  if (t.includes('calc') || t.includes('count') || t.includes('percent')) return 'M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z';
+  if (t.includes('password') || t.includes('lock') || t.includes('secure')) return 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z';
+  if (t.includes('link') || t.includes('url')) return 'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1';
+  
+  if (cat === 'Image') return 'M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z';
+  if (cat === 'PDF') return 'M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z';
+  if (cat === 'Text') return 'M4 6h16M4 12h16M4 18h7';
+  if (cat === 'SEO') return 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z';
+  if (cat === 'Dev') return 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4';
+  
+  return 'M13 10V3L4 14h7v7l9-11h-7z'; // default bolt
+}
+
+function getToolHtml(t, index) {
+  // Use index to pick a reliable colorful palette
+  const colorNode = vibrantColors[(parseInt(index) || 0) % vibrantColors.length];
+  const iconPath = getIconForTool(t.title, t.cat);
+
+  return `
+    <a href="/tools/${escapeHtml(t.id)}.html" class="tool-card group" data-category="${escapeHtml(t.cat.toLowerCase())}" data-tool-id="${escapeHtml(t.id)}">
+       <div class="icon-box" style="--icon-bg:${colorNode.bg}; --icon-text:${colorNode.text}; --icon-hover-bg:${colorNode.hoverBg}; --icon-hover-text:${colorNode.hoverText};">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${iconPath}"></path></svg>
+       </div>
+       <h3>${escapeHtml(t.title)}</h3>
+       <p>${escapeHtml(t.desc)}</p>
+    </a>
+  `;
+}
+
+// 1. Generate Tool Pages
+function getCdnScripts(cat) {
+  const scripts = [];
+  if (cat === 'PDF') {
+    scripts.push('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>');
+    scripts.push('<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>');
+  }
+  if (cat === 'QR') {
+    scripts.push('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>');
+  }
+  return scripts.join('\n  ');
+}
+
+const toolTemplate = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  ${head}
+  <title>{{seoTitle}}</title>
+  <meta name="description" content="{{seoDesc}}">
+  <meta property="og:title" content="{{seoTitle}}">
+  <meta property="og:description" content="{{seoDesc}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://100toolcrate.com/tools/{{id}}.html">
+  <meta property="og:site_name" content="100ToolCrate">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{seoTitle}}">
+  <meta name="twitter:description" content="{{seoDesc}}">
+  <link rel="canonical" href="https://100toolcrate.com/tools/{{id}}.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "{{title}}",
+    "description": "{{seoDesc}}",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "All",
+    "url": "https://100toolcrate.com/tools/{{id}}.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  {{cdnScripts}}
+</head>
+<body>
+  ${header}
+  <main class="container tool-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/" class="back-btn" onclick="event.preventDefault();history.length>1?history.back():location.href='/'">&larr; Back</a>
+      <span class="divider">|</span>
+      <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools.html?cat={{catLower}}">{{cat}}</a> &gt; <span>{{title}}</span>
+    </nav>
+    <article class="card">
+      <h1 class="tool-title">{{title}}</h1>
+      <p class="tool-desc">{{desc}}</p>
+      <div id="tool-app-container" data-tool-id="{{id}}" data-category="{{cat}}" data-title="{{title}}">
+         <p>Loading tool...</p>
+      </div>
+    </article>
+    <section class="tool-content-seo content-box">
+      {{content}}
+    </section>
+    <section class="tool-faqs content-box">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        {{faqs}}
+      </div>
+    </section>
+    {{relatedTools}}
+  </main>
+  ${footer}
+  <script src="/assets/js/tools-logic.js"></script>
+</body>
+</html>
+`;
+
+if (!fs.existsSync(path.join(process.cwd(), 'tools'))) {
+  fs.mkdirSync(path.join(process.cwd(), 'tools'));
+}
+
+// Generate unique SEO content per tool
+function generateToolContent(tool) {
+  const cat = tool.cat;
+  const title = tool.title;
+  const desc = tool.desc;
+  const id = tool.id;
+  const lower = title.toLowerCase();
+
+  const catDescriptions = {
+    'Image': 'This image tool runs entirely in your browser. Upload an image using the drag-and-drop area and process it instantly — nothing leaves your device. All image tools support JPG, PNG, WebP, and most common formats.',
+    'PDF': 'This PDF tool processes your document locally — no uploads to any server. Upload your PDF and get results immediately. All PDF tools respect your privacy and work completely offline.',
+    'Text': 'This text tool works instantly in your browser. Paste or type your content and see real-time results — no data is stored or transmitted.',
+    'SEO': 'This SEO tool analyzes content directly in your browser. Get instant diagnostics for meta tags, keywords, and social previews — perfect for content creators and marketers.',
+    'QR': 'This QR tool generates or scans codes entirely in your browser. Create QR codes for URLs, WiFi, contacts, labels, and more — no data leaves your device.',
+    'Dev': 'This developer tool processes code locally in your browser. Format, validate, convert, or minify — all processing happens client-side with zero data sent anywhere.',
+    'Calc': 'This calculator runs entirely in your browser. Instant results for financial, mathematical, and conversion calculations — fully private and accurate.'
+  };
+
+  const formatInstructions = {
+    'Image': {
+      input: 'Upload your image by dragging and dropping it into the upload area, or click to browse. Images up to 10 MB are accepted.',
+      step3: 'Use the on-screen controls to set your preferences (quality, dimensions, format, etc.).',
+      step4: 'Click the action button — the tool processes your image entirely in your browser.',
+      note: 'Maximum file size for images is 10 MB.'
+    },
+    'PDF': {
+      input: 'Upload your PDF by dragging and dropping it into the upload area, or click to browse. PDF files up to 20 MB are accepted.',
+      step3: 'Adjust any options like page ranges, rotation, or compression settings.',
+      step4: 'Click the action button — the tool processes your PDF entirely in your browser.',
+      note: 'Maximum file size for PDFs is 20 MB.'
+    },
+    'Text': {
+      input: 'Type or paste your text into the input field above.',
+      step3: 'Adjust any settings like case transformation, sorting, or formatting options.',
+      step4: 'Click the action button — the tool processes your text instantly.',
+      note: 'All text processing happens locally in your browser.'
+    },
+    'SEO': {
+      input: 'Enter your URL, text, or keyword into the input field above.',
+      step3: 'Review the analysis parameters or options if available.',
+      step4: 'Click the action button — the tool analyzes your content instantly.',
+      note: 'Analysis happens entirely in your browser.'
+    },
+    'QR': {
+      input: 'Enter your URL, text, or data into the input field above.',
+      step3: 'Customize size, colors, or data type if options are available.',
+      step4: 'Click the generate button — your QR code is created instantly.',
+      note: 'QR codes are generated locally. You can download or share them.'
+    },
+    'Dev': {
+      input: 'Paste your code or data into the input field above.',
+      step3: 'Choose formatting or conversion options if available.',
+      step4: 'Click the action button — your code is processed instantly.',
+      note: 'Code processing is entirely client-side. Your data stays private.'
+    },
+    'Calc': {
+      input: 'Enter your values into the input fields above.',
+      step3: 'Review the calculation parameters.',
+      step4: 'Click the calculate button — results appear instantly.',
+      note: 'All calculations happen in your browser. Results are private.'
+    }
+  };
+
+  const fi = formatInstructions[cat] || formatInstructions['Text'];
+
+
+  return `
+    <h2>About the ${title}</h2>
+    <p>${desc} ${catDescriptions[cat] || 'This tool works entirely in your browser — no data leaves your device.'}</p>
+    ${fi.note ? `<p style="margin-bottom:0.75rem;font-size:0.85rem;color:var(--text-muted);"><svg style="width:16px;height:16px;vertical-align:middle;margin-right:0.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>${fi.note}</p>` : ''}
+
+    <h3>How to Use the ${title}</h3>
+    <ol style="padding-left:1.25rem;margin-bottom:1rem;">
+      <li style="margin-bottom:0.5rem;"><strong>Open the tool</strong> — it loads instantly in your browser. No installation or registration needed.</li>
+      <li style="margin-bottom:0.5rem;"><strong>Provide your input</strong> — ${fi.input}</li>
+      <li style="margin-bottom:0.5rem;"><strong>Configure settings</strong> — ${fi.step3}</li>
+      <li style="margin-bottom:0.5rem;"><strong>Process</strong> — ${fi.step4}</li>
+      <li><strong>Get your result</strong> — view, copy, or download your output instantly.</li>
+    </ol>
+
+    <h3>Why Choose Our ${title}?</h3>
+    <ul style="padding-left:1.25rem;margin-bottom:1rem;">
+      <li style="margin-bottom:0.4rem;"><strong>100% Free</strong> — No hidden fees, no premium tiers, no registration required. All 100+ tools on this site are completely free.</li>
+      <li style="margin-bottom:0.4rem;"><strong>Private & Secure</strong> — Everything processes locally in your browser. Your files and data never leave your device. We never see, store, or transmit your content.</li>
+      <li style="margin-bottom:0.4rem;"><strong>No Installation</strong> — Works directly in your browser on any device. No plugins, no downloads, no setup.</li>
+      <li style="margin-bottom:0.4rem;"><strong>Fast Results</strong> — Instant client-side processing with no server latency. Get your output in seconds.</li>
+      <li><strong>Works Offline</strong> — Installable as a PWA. Use our tools even without an internet connection.</li>
+    </ul>
+    <p><em>Your privacy matters. Close the tab and your data is permanently gone — nothing is stored on our servers. For more details, read our <a href="/privacy-policy.html">Privacy Policy</a>.</em></p>
+  `;
+}
+
+// Generate related tools section for internal linking
+function generateRelatedTools(tool) {
+  const cat = tool.cat.toLowerCase();
+  const sameCategory = toolsData.filter(t => t.cat.toLowerCase() === cat && t.id !== tool.id);
+  if (sameCategory.length < 2) return '';
+
+  // Pick 4 related tools from same category + 2 across categories
+  const fromCat = sameCategory.sort(() => 0.5 - Math.random()).slice(0, 4);
+  const fromOther = toolsData.filter(t => t.cat.toLowerCase() !== cat).sort(() => 0.5 - Math.random()).slice(0, 2);
+
+  const all = [...fromCat, ...fromOther].sort(() => 0.5 - Math.random());
+
+  return `
+    <section class="content-box" style="margin-top:1.5rem;">
+      <h2 style="margin-bottom:1rem;">Related Tools You Might Like</h2>
+      <div class="tools-grid" style="margin-top:0;">
+        ${all.map(t => getToolHtml(t, toolsData.indexOf(t))).join('')}
+      </div>
+    </section>
+  `;
+}
+
+toolsData.forEach(tool => {
+  let html = toolTemplate;
+  html = html.replace(/{{title}}/g, escapeHtml(tool.title));
+  html = html.replace(/{{desc}}/g, escapeHtml(tool.desc));
+  html = html.replace(/{{id}}/g, escapeHtml(tool.id));
+  html = html.replace(/{{cat}}/g, escapeHtml(tool.cat));
+  html = html.replace(/{{catLower}}/g, escapeHtml(tool.cat.toLowerCase()));
+  html = html.replace(/{{seoTitle}}/g, escapeHtml(tool.seoTitle));
+  html = html.replace(/{{seoDesc}}/g, escapeHtml(tool.seoDesc));
+  html = html.replace(/{{cdnScripts}}/g, getCdnScripts(tool.cat));
+
+  // Auto-generate unique content for every tool
+  html = html.replace(/{{content}}/g, generateToolContent(tool));
+
+  // Generate related tools section
+  html = html.replace(/{{relatedTools}}/g, generateRelatedTools(tool));
+
+  let faqsHtml = '';
+  tool.faqs.forEach(f => {
+    faqsHtml += `<details class="faq-item"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`;
+  });
+  html = html.replace(/{{faqs}}/g, faqsHtml);
+
+  fs.writeFileSync(path.join(process.cwd(), 'tools', `${tool.id}.html`), html);
+});
+
+// 2. Generate Static Pages
+function writePage(filename, title, content) {
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  ${head}
+  <title>${escapeHtml(title)} - 100ToolCrate</title>
+  <meta property="og:title" content="${escapeHtml(title)} - 100ToolCrate">
+  <meta property="og:site_name" content="100ToolCrate">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://100toolcrate.com/${filename}">
+</head>
+<body>
+  ${header}
+  <main class="container py-4 content-box" style="margin-top: 1rem;">
+    <div style="margin-bottom: 1rem;">
+        <a href="/" class="back-btn" onclick="event.preventDefault();history.length>1?history.back():location.href='/'">&larr; Back</a>
+    </div>
+    <h1>${escapeHtml(title)}</h1>
+    ${content}
+  </main>
+  ${footer}
+</body>
+</html>`;
+  fs.writeFileSync(path.join(process.cwd(), filename), html);
+}
+
+writePage('privacy-policy.html', 'Privacy Policy', `<p><strong>Last Updated:</strong> ${new Date().toISOString().split('T')[0]}</p>
+
+<h2>1. Introduction</h2>
+<p>100ToolCrate ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we handle information when you visit <a href="https://100toolcrate.com">100toolcrate.com</a> and use our tools.</p>
+
+<h2>2. Information We Do NOT Collect</h2>
+<p>We do <strong>not</strong> collect, store, or transmit your files, documents, images, PDFs, text, code, or any content you process using our tools. All tool processing occurs <strong>entirely in your web browser</strong>. Your data never leaves your device. We have no access to it.</p>
+
+<h2>3. Information We Collect</h2>
+
+<h3>3.1 Automatically Collected Information</h3>
+<p>Like most websites, our server may log basic technical information when you visit, including: IP address, browser type, device type, referring URL, pages visited, and timestamp. This information is used for security monitoring and is not linked to any personal identity.</p>
+
+<h3>3.2 Tool Usage Statistics</h3>
+<p>We maintain anonymous counters of how many times each tool is opened. This tells us "Image Compressor was used 50 times today" — nothing more. No personal data, no file content, no user identity is associated with these counts.</p>
+
+<h3>3.3 Cookies</h3>
+<p>We use a single functional cookie to remember your theme preference (dark mode or light mode). This cookie contains no personal information and is stored locally in your browser. You can clear it at any time through your browser settings.</p>
+
+<h2>4. Third-Party Services</h2>
+
+<h3>4.1 Google Fonts</h3>
+<p>We use Google Fonts for typography. When you load our pages, your browser connects to Google's servers to download font files. Google may log this request. For details, see <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.</p>
+
+<h3>4.2 CDN Resources</h3>
+<p>Some tools (PDF and QR tools) load JavaScript libraries from Cloudflare CDN (cdnjs.cloudflare.com). These are served with Subresource Integrity (SRI) hashes for security. Cloudflare may log these requests per their privacy policy.</p>
+
+<h3>4.3 Google AdSense (Future)</h3>
+<p>We may display advertisements via Google AdSense. Google uses cookies to serve ads based on prior visits to our site and other sites. You can opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>. For details on how Google uses data, see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google Uses Information From Sites</a>.</p>
+
+<h2>5. Data Retention</h2>
+<p>Anonymous tool usage counters are retained indefinitely for trend analysis. Server logs may be retained for up to 30 days for security purposes. No user-uploaded content is ever stored — it exists only in your browser's memory and is deleted when you close the tab.</p>
+
+<h2>6. Your Rights</h2>
+
+<h3>6.1 GDPR Rights (EU/EEA Users)</h3>
+<p>If you are in the European Economic Area, you have the right to access, rectify, or request deletion of any personal data we may hold. Since we do not collect personal data beyond server logs, there is typically nothing to access or delete. Contact us for any GDPR inquiries.</p>
+
+<h3>6.2 CCPA Rights (California Users)</h3>
+<p>California residents have the right to know what personal information is collected, request deletion, and opt out of its sale. We do not sell personal information. We do not collect personal information beyond anonymous server logs. Contact us for any CCPA inquiries.</p>
+
+<h3>6.3 COPPA (Children's Privacy)</h3>
+<p>Our site is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information, please contact us so we can delete it.</p>
+
+<h2>7. Data Security</h2>
+<p>We implement technical measures including HTTPS encryption, Content Security Policy headers, and Subresource Integrity checks to protect data in transit. Since tools process data locally on your device, your content is inherently protected from server-side breaches — it never reaches our servers.</p>
+
+<h2>8. Contact Information</h2>
+<p>For privacy-related inquiries, contact us at <a href="mailto:contact@100toolcrate.com">contact@100toolcrate.com</a>.</p>
+<p><strong>Address:</strong> King Abdulaziz Street, Postal Code 32211, Dammam, Eastern Province, Saudi Arabia.</p>
+
+<h2>9. Changes to This Policy</h2>
+<p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated date. We encourage you to review this policy periodically.</p>`);
+
+writePage('contact.html', 'Contact Us', `<p>We'd love to hear from you. Whether you have a question, found a bug, or want to discuss a partnership — reach out and we'll get back to you as soon as possible.</p>
+
+<h2>Email</h2>
+<p><strong>General inquiries:</strong> <a href="mailto:contact@100toolcrate.com">contact@100toolcrate.com</a></p>
+<p>We typically respond within 24-48 hours on business days.</p>
+
+<h2>Our Location</h2>
+<p>King Abdulaziz Street<br>Postal Code 32211<br>Dammam, Eastern Province<br>Saudi Arabia</p>
+
+<h2>Important Note About Files</h2>
+<p>Because all 100+ tools on 100ToolCrate process files entirely in your browser, we cannot retrieve or recover any files you may have processed. Your data never reaches our servers — it exists only in your browser's temporary memory and is permanently deleted when you close the tab.</p>
+
+<h2>Report an Issue</h2>
+<p>Found a bug or a tool that's not working? Let us know which tool and what went wrong. Send us an email with as much detail as possible and we'll fix it promptly.</p>`);
+
+writePage('about.html', 'About 100ToolCrate', `<p><strong>100ToolCrate</strong> is a collection of 100+ free online utility tools built for speed, privacy, and simplicity. Every tool runs entirely in your browser — no uploads, no cloud processing, no data collection.</p>
+
+<h2>Our Mission</h2>
+<p>We believe that essential tools — image editors, PDF converters, text formatters, developer utilities, and calculators — should be free, private, and accessible to everyone. No subscriptions. No tracking. No accounts. Just tools that work.</p>
+
+<h2>What Makes Us Different</h2>
+<ul style="padding-left:1.25rem;">
+  <li style="margin-bottom:0.5rem;"><strong>100% Free Forever</strong> — All tools are completely free. No premium tiers, no credit card required, no hidden fees.</li>
+  <li style="margin-bottom:0.5rem;"><strong>Client-Side Processing</strong> — Every tool processes your files locally in your browser. Your images, PDFs, text, and code never leave your device.</li>
+  <li style="margin-bottom:0.5rem;"><strong>No Registration</strong> — Open a tool and start using it instantly. No accounts, no sign-ups, no emails.</li>
+  <li style="margin-bottom:0.5rem;"><strong>Works Offline</strong> — Installable as a Progressive Web App (PWA). Use tools even without an internet connection.</li>
+  <li style="margin-bottom:0.5rem;"><strong>Privacy By Design</strong> — Because nothing is uploaded, there's nothing for us to store, sell, or leak. Your privacy is built into the architecture.</li>
+</ul>
+
+<h2>Our Tools</h2>
+<p>We offer 106 tools across 7 categories: Image Tools (image editing, conversion, compression), PDF Tools (merge, split, compress, convert), Text Tools (counters, formatters, encoders), SEO Tools (meta tag checkers, OG previewers), QR Tools (generators, scanners), Developer Tools (JSON, SQL, CSS, HTML, JS formatters and minifiers), and Calculators (percentage, loan, date, unit).</p>
+
+<h2>Our Address</h2>
+<p>King Abdulaziz Street, Postal Code 32211, Dammam, Eastern Province, Saudi Arabia.</p>`);
+
+writePage('terms.html', 'Terms of Service', `<p><strong>Last Updated:</strong> ${new Date().toISOString().split('T')[0]}</p>
+
+<h2>1. Acceptance of Terms</h2>
+<p>By accessing or using 100ToolCrate.com, you agree to be bound by these Terms of Service. If you do not agree, please do not use our site.</p>
+
+<h2>2. Description of Service</h2>
+<p>100ToolCrate provides free browser-based utility tools for image editing, PDF processing, text formatting, code manipulation, QR code generation, and calculations. All tools process data locally in your web browser.</p>
+
+<h2>3. User Responsibilities</h2>
+<p>You agree to use our tools only for lawful purposes. You are solely responsible for any content you process using our tools. Do not use our tools to process illegal, infringing, or harmful content.</p>
+
+<h2>4. Intellectual Property</h2>
+<p>The 100ToolCrate website, including its code, design, logo, and content, is our intellectual property. You may use the tools and download your processed output freely. You may not copy, redistribute, or resell our tools or website code.</p>
+
+<h2>5. Disclaimer of Warranties</h2>
+<p>All tools are provided "as is" and "as available" without warranties of any kind, express or implied. We do not guarantee that tools will always be available, error-free, or produce specific results. Use the tools at your own discretion.</p>
+
+<h2>6. Limitation of Liability</h2>
+<p>To the fullest extent permitted by law, 100ToolCrate shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our tools. Since all processing is client-side, we have no control over, nor liability for, your input data or output results.</p>
+
+<h2>7. Privacy</h2>
+<p>Your use of 100ToolCrate is also governed by our <a href="/privacy-policy.html">Privacy Policy</a>, which explains how we handle information. Key point: we do not collect, store, or transmit your files or tool input data.</p>
+
+<h2>8. Third-Party Links and Services</h2>
+<p>Our site may include links to third-party websites, CDN resources (Cloudflare, unpkg), and fonts (Google Fonts). We are not responsible for the content or privacy practices of these third parties.</p>
+
+<h2>9. Changes to Terms</h2>
+<p>We may modify these terms at any time. Changes will be posted on this page. Continued use after changes constitutes acceptance.</p>
+
+<h2>10. Contact</h2>
+<p>For questions about these terms, contact <a href="mailto:contact@100toolcrate.com">contact@100toolcrate.com</a>.</p>
+<p>King Abdulaziz Street, Postal Code 32211, Dammam, Eastern Province, Saudi Arabia.</p>`);
+
+writePage('disclaimer.html', 'Disclaimer', `<p>All tools on 100ToolCrate are provided for general informational and utility purposes only.</p>
+<ul style="padding-left:1.25rem;">
+  <li style="margin-bottom:0.5rem;">We do not guarantee the accuracy, completeness, or fitness of any tool output for a specific purpose.</li>
+  <li style="margin-bottom:0.5rem;">Users are responsible for verifying results, especially for financial calculations, legal documents, or professional work.</li>
+  <li style="margin-bottom:0.5rem;">Since all processing is client-side, we cannot access or recover your files. You are responsible for managing your own data.</li>
+  <li>Use of these tools is at your own risk. By using this site, you accept these terms.</li>
+</ul>`);
+
+// 3. Generate All Tools Page
+let toolsGrid = '<div class="tools-grid">';
+toolsData.forEach((t, i) => {
+  toolsGrid += getToolHtml(t, i);
+});
+toolsGrid += '</div>';
+
+writePage('tools.html', 'All Tools Categories', `
+  <section class="category-tabs" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 1rem;">
+      <button class="cat-btn active" data-filter="all">All</button>
+      <button class="cat-btn" data-filter="image">Image</button>
+      <button class="cat-btn" data-filter="pdf">PDF</button>
+      <button class="cat-btn" data-filter="text">Text</button>
+      <button class="cat-btn" data-filter="seo">SEO</button>
+      <button class="cat-btn" data-filter="qr">QR</button>
+      <button class="cat-btn" data-filter="dev">Dev</button>
+      <button class="cat-btn" data-filter="calc">Calc</button>
+  </section>
+  <p>Browse our complete collection of 100 free browser-based tools.</p>
+  ${toolsGrid}
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const btns = document.querySelectorAll('.cat-btn');
+        const cards = document.querySelectorAll('.tool-card');
+        
+        function applyFilter(filter) {
+            btns.forEach(b => b.classList.remove('active'));
+            const activeBtn = document.querySelector(\`.cat-btn[data-filter="\${filter}"]\`);
+            if (activeBtn) activeBtn.classList.add('active');
+            
+            cards.forEach(card => {
+                if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Apply from URL param if present
+        const urlParams = new URLSearchParams(window.location.search);
+        const catParam = urlParams.get('cat');
+        if (catParam) {
+            applyFilter(catParam.toLowerCase());
+        }
+
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                applyFilter(btn.getAttribute('data-filter'));
+                // Update URL without reload
+                const url = new URL(window.location);
+                url.searchParams.set('cat', btn.getAttribute('data-filter'));
+                window.history.pushState({}, '', url);
+            });
+        });
+    });
+  </script>
+  <style>
+    .cat-btn { padding: 0.5rem 1rem; border-radius: 9999px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-muted); cursor: pointer; transition: 0.2s; }
+    .cat-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+  </style>
+`);
+
+// 4. Generate Homepage
+const homeHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  ${head}
+  <title>100ToolCrate - The Ultimate Free Online Tools App</title>
+  <meta name="description" content="100 Free Online Tools in One Place - 100ToolCrate. Image edits, PDFs, Generators, Minifiers, and Calculators working locally in your browser.">
+  <meta property="og:title" content="100ToolCrate - The Ultimate Free Online Tools App">
+  <meta property="og:description" content="100 Free Online Tools in One Place - 100ToolCrate. Image edits, PDFs, Generators, Minifiers, and Calculators working locally in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://100toolcrate.com/">
+  <meta property="og:site_name" content="100ToolCrate">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="100ToolCrate - The Ultimate Free Online Tools App">
+  <meta name="twitter:description" content="100 Free Online Tools in One Place - 100ToolCrate.">
+  <link rel="canonical" href="https://100toolcrate.com/">
+</head>
+<body>
+  ${header}
+  <main>
+    
+    
+    <section class="hero-banner">
+      <h1 class="hero-title">100 Free Tools. <span class="hero-title-accent">One Smart Crate.</span></h1>
+      <p class="hero-subtitle">Private, fast, browser-based utilities — no account needed.</p>
+      <div class="hero-controls">
+        <div class="hero-search-wrapper">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          <input type="text" id="global-search" placeholder="Search 100+ tools (e.g. PDF, Image, CSS)...">
+        </div>
+      </div>
+      <div class="hero-category-filters" id="home-categories">
+          <button class="filter-btn category-btn" data-filter="all">All Categories</button>
+          <button class="filter-btn category-btn" data-filter="image">Image Tools</button>
+          <button class="filter-btn category-btn" data-filter="pdf">PDF Tools</button>
+          <button class="filter-btn category-btn" data-filter="text">Text Tools</button>
+          <button class="filter-btn category-btn" data-filter="seo">SEO Tools</button>
+          <button class="filter-btn category-btn" data-filter="qr">QR Tools</button>
+          <button class="filter-btn category-btn" data-filter="dev">Dev Tools</button>
+          <button class="filter-btn category-btn" data-filter="calc">Calculators</button>
+      </div>
+      <div class="hero-actions">
+        <a href="#featured-tools" class="explore-btn">View All Tools <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:1.1em;height:1.1em;margin-left:0.4rem;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+        <button id="shuffle-btn" class="journal-link">SHUFFLE TOOLS</button>
+      </div>
+    </section>
+
+    <section class="container py-4" style="padding-top: 0;">
+      <div class="tools-grid" id="featured-tools">
+        ${toolsData.map((t, i) => {
+          let html = getToolHtml(t, i);
+          if (i >= 16) {
+             html = html.replace('class="tool-card group"', 'class="tool-card group hidden-initially" style="display:none;"');
+          }
+          return html;
+        }).join('')}
+      </div>
+      <div id="search-no-results" style="display:none; text-align:center; padding: 2rem; color: var(--text-muted);">
+          No tools found matching your search.
+      </div>
+      
+    </section>
+    
+    <section class="container">
+      <div class="mt-auto pt-4 pb-4 text-center text-muted max-w-3xl mx-auto border-t">
+        <p style="font-size: 0.75rem; color: var(--text-muted);">100ToolCrate provides 100% free online utility tools processed entirely in your web browser. We prioritize your privacy—your files are never uploaded to any server. Explore our collection of PDF converters, image editors, text formatters, and developer utilities designed for speed and simplicity.</p>
+      </div>
+    </section>
+  </main>
+  ${footer}
+  <script src="/assets/js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const popBtn = document.getElementById('most-popular-btn');
+        if (popBtn) {
+            popBtn.addEventListener('click', () => {
+                fetch('/api/top-tools')
+                    .then(r => r.json())
+                    .then(data => {
+                        const topIds = data.topTools || [];
+                        const container = document.getElementById('featured-tools');
+                        const cards = Array.from(container.querySelectorAll('.tool-card'));
+
+                        let foundAny = false;
+                        cards.forEach(card => card.style.display = 'none');
+
+                        topIds.forEach(id => {
+                            const matchingCard = cards.find(c => c.getAttribute('data-tool-id') === id);
+                            if (matchingCard) {
+                                matchingCard.style.display = 'flex';
+                                container.appendChild(matchingCard);
+                                foundAny = true;
+                            }
+                        });
+
+                        if (!foundAny && topIds.length === 0) {
+                            alert("Not enough usage data yet! Try opening some tools first.");
+                            cards.forEach((card, index) => {
+                                if (index < 16) card.style.display = 'flex';
+                            });
+                        } else {
+                           document.getElementById('featured-tools').scrollIntoView({behavior: 'smooth'});
+                        }
+                    })
+                    .catch(e => console.error(e));
+            });
+        }
+
+        const shuffleBtn = document.getElementById('shuffle-btn');
+        if (shuffleBtn) {
+            shuffleBtn.addEventListener('click', () => {
+                const container = document.getElementById('featured-tools');
+                const cards = Array.from(container.querySelectorAll('.tool-card'));
+                for (let i = cards.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    container.appendChild(cards[j]);
+                    [cards[i], cards[j]] = [cards[j], cards[i]];
+                }
+                cards.forEach(card => { card.style.display = 'flex'; });
+                container.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+    });
+  </script>
+</body>
+</html>`;
+fs.writeFileSync(path.join(process.cwd(), 'index.html'), homeHtml);
+
+// 5. Generate Sitemap and Robots.txt
+const today = new Date().toISOString().split('T')[0];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://100toolcrate.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority><lastmod>${today}</lastmod></url>
+  <url><loc>https://100toolcrate.com/tools.html</loc><changefreq>weekly</changefreq><priority>0.9</priority><lastmod>${today}</lastmod></url>
+  <url><loc>https://100toolcrate.com/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${today}</lastmod></url>
+  <url><loc>https://100toolcrate.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${today}</lastmod></url>
+  <url><loc>https://100toolcrate.com/privacy-policy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${today}</lastmod></url>
+  <url><loc>https://100toolcrate.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${today}</lastmod></url>
+  <url><loc>https://100toolcrate.com/disclaimer.html</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${today}</lastmod></url>
+  ${toolsData.map(t => `<url><loc>https://100toolcrate.com/tools/${t.id}.html</loc><changefreq>monthly</changefreq><priority>0.7</priority><lastmod>${today}</lastmod></url>`).join('\n  ')}
+</urlset>`;
+fs.writeFileSync(path.join(process.cwd(), 'sitemap.xml'), sitemap);
+
+const robots = `User-agent: *
+Allow: /
+Disallow: /scripts/
+Disallow: /node_modules/
+Disallow: /*.json$
+Sitemap: https://100toolcrate.com/sitemap.xml`;
+fs.writeFileSync(path.join(process.cwd(), 'robots.txt'), robots);
+
+console.log('Site generated successfully!');

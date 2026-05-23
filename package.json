@@ -1,0 +1,17 @@
+{
+  "name": "100toolcrate",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/fix-escapes.js && node generator.js && node server.js",
+    "build": "node scripts/fix-escapes.js && node generator.js",
+    "preview": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2"
+  }
+}
