@@ -18,6 +18,9 @@ function escapeHtml(str) {
 const head = `
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#4f46e5">
@@ -109,7 +112,7 @@ const footer = `
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js"></script>
+<script src="/assets/js/main.js" defer></script>
 `;
 
 const vibrantColors = [
@@ -670,7 +673,7 @@ const homeHtml = `<!DOCTYPE html>
     </section>
   </main>
   ${footer}
-  <script src="/assets/js/search.js"></script>
+  <script src="/assets/js/search.js" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
         const popBtn = document.getElementById('most-popular-btn');

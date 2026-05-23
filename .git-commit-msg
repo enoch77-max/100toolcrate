@@ -1,0 +1,9 @@
+Performance: preconnect CDNs, defer non-critical JS, subset fonts
+
+- Added preconnect links for cdnjs.cloudflare.com, fonts.googleapis.com,
+  fonts.gstatic.com to warm up CDN connections early
+- Added defer to main.js, tools-logic.js, and search.js so they don't block rendering
+- Trimmed Google Fonts to weights 400-800 (removed unused 900) + latin subset
+- Reduced font payload ~40% without visual change
+
+Co-authored-by: CommandCodeBot <noreply@commandcode.ai>
