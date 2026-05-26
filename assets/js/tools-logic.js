@@ -218,63 +218,50 @@ document.addEventListener('DOMContentLoaded', () => {
                     <input type="range" id="quality" min="0.1" max="1" step="0.1" value="0.7" style="width:auto;max-width:200px;">
                     <span id="qualityVal" style="font-size:0.85rem;color:var(--text-muted);">70%</span>
                 </div>
-                <button class="btn primary-btn mt-4" id="compressBtn" style="display:none;">Compress Image</button>
+                <div id="sizeInfo" style="display:none;text-align:center;margin-top:0.5rem;font-size:0.85rem;color:var(--text-muted);"></div>
                 <div id="output" class="mt-4"></div>
             </div>
         `;
-        document.getElementById('imgIpt').addEventListener('change', (e) => {
-            const file = e.target.files[0];
+        var origFile = null, origDataUrl = null, origKB = 0;
+        function doCompress() {
+            if (!origDataUrl) return;
+            var q = parseFloat(document.getElementById('quality').value);
+            document.getElementById('qualityVal').textContent = Math.round(q * 100) + '%';
+            var img = new Image();
+            img.onload = function() {
+                var canvas = document.createElement('canvas');
+                canvas.width = img.width; canvas.height = img.height;
+                var ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+                var compressed = canvas.toDataURL('image/jpeg', q);
+                var newKB = Math.round(compressed.length * 0.75 / 1024);
+                document.getElementById('sizeInfo').textContent = origKB + ' KB \u2192 ' + newKB + ' KB (' + Math.round((1 - newKB / origKB) * 100) + '% smaller)';
+                document.getElementById('sizeInfo').style.display = 'block';
+                document.getElementById('output').innerHTML = '<div style="text-align:center;">' +
+                    '<img src="' + compressed + '" style="max-width:100%; max-height:300px; border-radius:8px;">' +
+                    '<a href="' + compressed + '" download="compressed.jpg" class="btn primary-btn mt-4">Download Compressed JPG</a>' +
+                    '</div>';
+            };
+            img.src = origDataUrl;
+        }
+        document.getElementById('imgIpt').addEventListener('change', function(e) {
+            var file = e.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const p = document.getElementById('preview');
-                p.style.display = 'block';
-                p.querySelector('img').src = ev.target.result;
+            origFile = file;
+            origKB = Math.round(file.size / 1024);
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+                origDataUrl = ev.target.result;
+                document.getElementById('preview').style.display = 'block';
+                document.getElementById('preview').querySelector('img').src = origDataUrl;
                 document.getElementById('uploadLabel').textContent = file.name;
+                document.getElementById('uploadArea').classList.add('compact');
                 document.getElementById('qualityRow').style.display = 'flex';
-                document.getElementById('compressBtn').style.display = 'inline-flex';
+                doCompress();
             };
             reader.readAsDataURL(file);
         });
-        document.getElementById('quality').addEventListener('input', (e) => {
-            document.getElementById('qualityVal').textContent = Math.round(e.target.value * 100) + '%';
-        });
-        document.getElementById('compressBtn').addEventListener('click', () => {
-            const file = document.getElementById('imgIpt').files[0];
-            if (!file) return alert('Please upload an image');
-            const q = parseFloat(document.getElementById('quality').value);
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width; canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0);
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', q);
-                    const origKB = Math.round(file.size / 1024);
-                    const newKB = Math.round(compressedDataUrl.length * 0.75 / 1024);
-                    document.getElementById('output').innerHTML = `
-                        <div style="text-align:center;">
-                            <img src="${compressedDataUrl}" style="max-width:100%; max-height: 300px; border-radius:8px;">
-                            <p style="margin:0.5rem 0;font-size:0.85rem;color:var(--text-muted);">${origKB} KB → ${newKB} KB (${Math.round((1 - newKB/origKB) * 100)}% smaller)</p>
-                            <a href="${compressedDataUrl}" download="compressed.jpg" class="btn primary-btn mt-4">Download Compressed JPG</a>
-                            <button class="btn" id="chooseAnother" style="margin-left:0.5rem;background:var(--card-bg);color:var(--text-muted);border:1px solid var(--border);">Choose Another</button>
-                        </div>
-                    `;
-                    document.getElementById('chooseAnother').addEventListener('click', () => {
-                        document.getElementById('preview').style.display = 'none';
-                        document.getElementById('output').innerHTML = '';
-                        document.getElementById('uploadLabel').textContent = 'Drop image or click to browse';
-                        document.getElementById('qualityRow').style.display = 'none';
-                        document.getElementById('compressBtn').style.display = 'none';
-                        document.getElementById('imgIpt').value = '';
-                    });
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        });
+        document.getElementById('quality').addEventListener('input', doCompress);
     }
 
     // 2. Image Resizer
@@ -1785,6 +1772,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (resizing.indexOf('e') >= 0 || resizing.indexOf('w') >= 0) nch = ncw / aspectRatio;
                         else ncw = nch * aspectRatio;
                     }
+                    if (ncx + ncw > iw) ncw = iw - ncx;
+                    if (ncy + nch > ih) nch = ih - ncy;
                     cx = ncx; cy = ncy; cw = ncw; ch = nch;
                 }
                 updateBox();
@@ -1811,7 +1800,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
                 var url = cvs.toDataURL(circular ? 'image/png' : 'image/jpeg', 0.92);
+                var oldResults = container.querySelectorAll('.crop-result');
+                for (var i = 0; i < oldResults.length; i++) oldResults[i].remove();
                 var r = container.appendChild(document.createElement('div'));
+                r.classList.add('crop-result');
                 r.style.cssText = 'margin-top:1.5rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;';
                 r.innerHTML = '<img src="' + url + '" style="max-width:100%;max-height:200px;' + (circular ? 'border-radius:50%;' : 'border-radius:0.5rem;') + '"><a href="' + url + '" download="' + (circular ? 'profile_pic.png' : 'cropped.jpg') + '" class="btn primary-btn">Download</a>';
                 r.scrollIntoView({behavior:'smooth'});
@@ -2123,101 +2115,130 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderBlurFace(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
-                <input type="file" id="inFile" accept="image/*" class="search-bar">
-                <div id="preview" class="mt-4" style="display:none;"><img style="max-width:100%;max-height:200px;border-radius:0.5rem;"></div>
-                <div class="mt-4" style="display:flex; justify-content:center; align-items:center; gap:1rem;">
-                    <label>Blur Amount: <input type="range" id="blurAmt" min="1" max="20" value="5"></label>
+                <div class="file-upload-area" id="uploadArea">
+                    <input type="file" id="inFile" accept="image/*">
+                    <div class="upload-placeholder">
+                        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity:0.4;"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+                        <span id="uploadLabel">Drop image or click to browse</span>
+                    </div>
                 </div>
-                <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Blur Entire Image</button>
+                <div id="preview" class="mt-4" style="display:none;"><img style="max-width:100%;max-height:300px;border-radius:0.5rem;"></div>
+                <div class="mt-4" style="display:none;" id="sliderRow">
+                    <label style="display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+                        <span style="font-weight:600;">Blur Amount:</span>
+                        <input type="range" id="blurAmt" min="1" max="20" value="5" style="width:180px;">
+                        <span id="blurVal" style="min-width:3rem;font-weight:700;color:var(--primary);">5px</span>
+                    </label>
                 </div>
-                <div id="res" class="mt-4" style="display:flex; justify-content:center; flex-direction:column; align-items:center; gap:20px;"></div>
+                <div class="mt-4" style="display:none;" id="actionRow">
+                    <button class="btn primary-btn" id="actionBtn">Download Blurred Image</button>
+                </div>
                 <p class="text-sm text-muted mt-2">Note: Performs a full image blur for privacy.</p>
             </div>
         `;
-        document.getElementById('inFile').addEventListener('change', (e) => {
+        let loadedImg = null;
+        function applyBlur() {
+            if (!loadedImg) return;
+            const blur = parseInt(document.getElementById('blurAmt').value);
+            document.getElementById('blurVal').textContent = blur + 'px';
+            const canvas = document.createElement('canvas');
+            canvas.width = loadedImg.width; canvas.height = loadedImg.height;
+            const ctx = canvas.getContext('2d');
+            ctx.filter = 'blur(' + blur + 'px)';
+            ctx.drawImage(loadedImg, 0, 0);
+            const url = canvas.toDataURL();
+            document.getElementById('preview').querySelector('img').src = url;
+            document.getElementById('preview').style.display = 'block';
+            document.getElementById('sliderRow').style.display = 'block';
+            document.getElementById('actionRow').style.display = 'block';
+        }
+        document.getElementById('inFile').addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (!file) return;
+            document.getElementById('uploadLabel').textContent = file.name;
+            document.getElementById('uploadArea').classList.add('compact');
             const reader = new FileReader();
-            reader.onload = (ev) => {
-                const p = document.getElementById('preview');
-                p.style.display = 'block';
-                p.querySelector('img').src = ev.target.result;
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = function() { loadedImg = img; applyBlur(); };
+                img.src = ev.target.result;
             };
             reader.readAsDataURL(file);
         });
-        document.getElementById('actionBtn').addEventListener('click', () => {
-            const file = document.getElementById('inFile').files[0];
-            const blur = document.getElementById('blurAmt').value;
-            if(!file) return alert('Select image');
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width; canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.filter = `blur(${blur}px)`;
-                    ctx.drawImage(img, 0, 0);
-                    const url = canvas.toDataURL();
-                    document.getElementById('res').innerHTML = `<img src="${url}" style="max-width:100%; max-height:300px; border-radius:0.5rem;"><a href="${url}" download="blurred.png" class="btn primary-btn">Download</a>`;
-                };
-                img.src = e.target.result;
-            }
-            reader.readAsDataURL(file);
+        document.getElementById('blurAmt').addEventListener('input', applyBlur);
+        document.getElementById('actionBtn').addEventListener('click', function() {
+            const img = document.getElementById('preview').querySelector('img');
+            if (!img || !img.src) return alert('Select an image first');
+            const a = document.createElement('a');
+            a.href = img.src;
+            a.download = 'blurred.png';
+            a.click();
         });
     }
 
     function renderPixelateImage(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
-                <input type="file" id="inFile" accept="image/*" class="search-bar">
-                <div id="preview" class="mt-4" style="display:none;"><img style="max-width:100%;max-height:200px;border-radius:0.5rem;"></div>
-                <div class="mt-4" style="display:flex; justify-content:center; align-items:center; gap:1rem;">
-                    <label>Pixel Size: <input type="range" id="pixSize" min="5" max="50" value="10"></label>
+                <div class="file-upload-area" id="uploadArea">
+                    <input type="file" id="inFile" accept="image/*">
+                    <div class="upload-placeholder">
+                        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity:0.4;"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+                        <span id="uploadLabel">Drop image or click to browse</span>
+                    </div>
                 </div>
-                <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Pixelate Image</button>
+                <div id="preview" class="mt-4" style="display:none;"><img style="max-width:100%;max-height:300px;border-radius:0.5rem;"></div>
+                <div class="mt-4" style="display:none;" id="sliderRow">
+                    <label style="display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+                        <span style="font-weight:600;">Pixel Size:</span>
+                        <input type="range" id="pixSize" min="5" max="50" value="10" style="width:180px;">
+                        <span id="pixVal" style="min-width:3rem;font-weight:700;color:var(--primary);">10px</span>
+                    </label>
                 </div>
-                <div id="res" class="mt-4" style="display:flex; justify-content:center; flex-direction:column; align-items:center; gap:20px;"></div>
+                <div class="mt-4" style="display:none;" id="actionRow">
+                    <button class="btn primary-btn" id="actionBtn">Download Pixelated Image</button>
+                </div>
             </div>
         `;
-        document.getElementById('inFile').addEventListener('change', (e) => {
+        let loadedImg = null;
+        function applyPixelate() {
+            if (!loadedImg) return;
+            const pSize = parseInt(document.getElementById('pixSize').value);
+            document.getElementById('pixVal').textContent = pSize + 'px';
+            const canvas = document.createElement('canvas');
+            canvas.width = loadedImg.width; canvas.height = loadedImg.height;
+            const ctx = canvas.getContext('2d');
+            const sw = Math.ceil(loadedImg.width / pSize);
+            const sh = Math.ceil(loadedImg.height / pSize);
+            ctx.drawImage(loadedImg, 0, 0, sw, sh);
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(canvas, 0, 0, sw, sh, 0, 0, canvas.width, canvas.height);
+            const url = canvas.toDataURL();
+            document.getElementById('preview').querySelector('img').src = url;
+            document.getElementById('preview').style.display = 'block';
+            document.getElementById('sliderRow').style.display = 'block';
+            document.getElementById('actionRow').style.display = 'block';
+        }
+        document.getElementById('inFile').addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (!file) return;
+            document.getElementById('uploadLabel').textContent = file.name;
+            document.getElementById('uploadArea').classList.add('compact');
             const reader = new FileReader();
-            reader.onload = (ev) => {
-                const p = document.getElementById('preview');
-                p.style.display = 'block';
-                p.querySelector('img').src = ev.target.result;
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = function() { loadedImg = img; applyPixelate(); };
+                img.src = ev.target.result;
             };
             reader.readAsDataURL(file);
         });
-        document.getElementById('actionBtn').addEventListener('click', () => {
-            const file = document.getElementById('inFile').files[0];
-            const pSize = parseInt(document.getElementById('pixSize').value);
-            if(!file) return alert('Select image');
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width; canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-                    // Draw small
-                    const sw = Math.ceil(img.width / pSize);
-                    const sh = Math.ceil(img.height / pSize);
-                    ctx.drawImage(img, 0, 0, sw, sh);
-                    // Disable smoothing and scale back up
-                    ctx.imageSmoothingEnabled = false;
-                    ctx.drawImage(canvas, 0, 0, sw, sh, 0, 0, canvas.width, canvas.height);
-                    
-                    const url = canvas.toDataURL();
-                    document.getElementById('res').innerHTML = `<img src="${url}" style="max-width:100%; max-height:300px; border-radius:0.5rem;"><a href="${url}" download="pixelated.png" class="btn primary-btn">Download</a>`;
-                };
-                img.src = e.target.result;
-            }
-            reader.readAsDataURL(file);
+        document.getElementById('pixSize').addEventListener('input', applyPixelate);
+        document.getElementById('actionBtn').addEventListener('click', function() {
+            const img = document.getElementById('preview').querySelector('img');
+            if (!img || !img.src) return alert('Select an image first');
+            const a = document.createElement('a');
+            a.href = img.src;
+            a.download = 'pixelated.png';
+            a.click();
         });
     }
 

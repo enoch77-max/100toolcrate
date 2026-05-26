@@ -30,7 +30,7 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1y', immutable: true }));
+app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1h' }));
 app.use('/tools', express.static(path.join(__dirname, 'tools')));
 app.use('/app', express.static(path.join(__dirname, 'app')));
 

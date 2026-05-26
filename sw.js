@@ -1,4 +1,4 @@
-const CACHE_NAME = '100toolcrate-v3';
+const CACHE_NAME = '100toolcrate-v4';
 const MAX_CACHE_ITEMS = 60;
 
 const PRECACHE = [

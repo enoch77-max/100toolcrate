@@ -233,7 +233,7 @@ const toolTemplate = `
     {{relatedTools}}
   </main>
   ${footer}
-  <script src="/assets/js/tools-logic.js"></script>
+  <script src="/assets/js/tools-logic.js?v=2"></script>
 </body>
 </html>
 `;
@@ -631,7 +631,8 @@ const homeHtml = `<!DOCTYPE html>
       <div class="hero-controls">
         <div class="hero-search-wrapper">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-          <input type="text" id="global-search" placeholder="Search 100+ tools (e.g. PDF, Image, CSS)...">
+          <input type="text" id="global-search" placeholder="Search 100+ tools (e.g. PDF, Image, CSS)..." autocomplete="off">
+          <div class="search-dropdown" id="search-dropdown"></div>
         </div>
       </div>
       <div class="hero-category-filters" id="home-categories">
@@ -673,7 +674,7 @@ const homeHtml = `<!DOCTYPE html>
     </section>
   </main>
   ${footer}
-  <script src="/assets/js/search.js" defer></script>
+  <script src="/assets/js/search.js?v=2" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
         const popBtn = document.getElementById('most-popular-btn');
