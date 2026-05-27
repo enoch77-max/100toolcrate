@@ -233,7 +233,7 @@ const toolTemplate = `
     {{relatedTools}}
   </main>
   ${footer}
-  <script src="/assets/js/tools-logic.js?v=2"></script>
+  <script src="/assets/js/tools-logic.js?v=3"></script>
 </body>
 </html>
 `;

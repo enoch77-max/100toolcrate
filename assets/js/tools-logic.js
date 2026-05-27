@@ -237,9 +237,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 var newKB = Math.round(compressed.length * 0.75 / 1024);
                 document.getElementById('sizeInfo').textContent = origKB + ' KB \u2192 ' + newKB + ' KB (' + Math.round((1 - newKB / origKB) * 100) + '% smaller)';
                 document.getElementById('sizeInfo').style.display = 'block';
-                document.getElementById('output').innerHTML = '<div style="text-align:center;">' +
-                    '<img src="' + compressed + '" style="max-width:100%; max-height:300px; border-radius:8px;">' +
-                    '<a href="' + compressed + '" download="compressed.jpg" class="btn primary-btn mt-4">Download Compressed JPG</a>' +
+                document.getElementById('output').innerHTML = '<div class="image-compressor-result" style="display:flex;width:100%;flex-direction:column;align-items:center;gap:1rem;">' +
+                    '<img src="' + compressed + '" alt="Compressed image preview" style="display:block;width:min(100%,640px);max-height:360px;object-fit:contain;border-radius:0.75rem;">' +
+                    '<a href="' + compressed + '" download="compressed.jpg" class="btn primary-btn" style="align-self:center;margin-top:0;text-align:center;white-space:normal;">Download Compressed JPG</a>' +
                     '</div>';
             };
             img.src = origDataUrl;
