@@ -51,7 +51,7 @@ pages.forEach(p => {
     });
 });
 
-// Track tool usage stats (anonymous, client-side only — no user data tracked)
+// Track anonymous tool usage counts. The client sends only a tool id; no tool input or file content is tracked.
 const statsFile = path.join(__dirname, 'tool-stats.json');
 let stats = {};
 if (fs.existsSync(statsFile)) {

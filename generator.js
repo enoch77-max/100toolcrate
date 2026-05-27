@@ -160,7 +160,7 @@ function getToolHtml(t, index) {
        <h3>${escapeHtml(t.title)}</h3>
        <p>${escapeHtml(t.desc)}</p>
     </a>
-  `;
+  `.trim();
 }
 
 // 1. Generate Tool Pages
@@ -253,10 +253,10 @@ function generateToolContent(tool) {
   const catDescriptions = {
     'Image': 'This image tool runs entirely in your browser. Upload an image using the drag-and-drop area and process it instantly — nothing leaves your device. All image tools support JPG, PNG, WebP, and most common formats.',
     'PDF': 'This PDF tool processes your document locally — no uploads to any server. Upload your PDF and get results immediately. All PDF tools respect your privacy and work completely offline.',
-    'Text': 'This text tool works instantly in your browser. Paste or type your content and see real-time results — no data is stored or transmitted.',
+    'Text': 'This text tool works instantly in your browser. Paste or type your content and see real-time results — your input is not stored or transmitted.',
     'SEO': 'This SEO tool analyzes content directly in your browser. Get instant diagnostics for meta tags, keywords, and social previews — perfect for content creators and marketers.',
-    'QR': 'This QR tool generates or scans codes entirely in your browser. Create QR codes for URLs, WiFi, contacts, labels, and more — no data leaves your device.',
-    'Dev': 'This developer tool processes code locally in your browser. Format, validate, convert, or minify — all processing happens client-side with zero data sent anywhere.',
+    'QR': 'This QR tool generates or scans codes entirely in your browser. Create QR codes for URLs, WiFi, contacts, labels, and more — your input stays on your device.',
+    'Dev': 'This developer tool processes code locally in your browser. Format, validate, convert, or minify — your code stays on your device.',
     'Calc': 'This calculator runs entirely in your browser. Instant results for financial, mathematical, and conversion calculations — fully private and accurate.'
   };
 
@@ -295,7 +295,7 @@ function generateToolContent(tool) {
       input: 'Paste your code or data into the input field above.',
       step3: 'Choose formatting or conversion options if available.',
       step4: 'Click the action button — your code is processed instantly.',
-      note: 'Code processing is entirely client-side. Your data stays private.'
+      note: 'Code processing is entirely client-side. Your input stays private.'
     },
     'Calc': {
       input: 'Enter your values into the input fields above.',
@@ -310,7 +310,7 @@ function generateToolContent(tool) {
 
   return `
     <h2>About the ${title}</h2>
-    <p>${desc} ${catDescriptions[cat] || 'This tool works entirely in your browser — no data leaves your device.'}</p>
+    <p>${desc} ${catDescriptions[cat] || 'This tool works entirely in your browser — your input stays on your device.'}</p>
     ${fi.note ? `<p style="margin-bottom:0.75rem;font-size:0.85rem;color:var(--text-muted);"><svg style="width:16px;height:16px;vertical-align:middle;margin-right:0.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>${fi.note}</p>` : ''}
 
     <h3>How to Use the ${title}</h3>
@@ -325,12 +325,12 @@ function generateToolContent(tool) {
     <h3>Why Choose Our ${title}?</h3>
     <ul style="padding-left:1.25rem;margin-bottom:1rem;">
       <li style="margin-bottom:0.4rem;"><strong>100% Free</strong> — No hidden fees, no premium tiers, no registration required. All 100+ tools on this site are completely free.</li>
-      <li style="margin-bottom:0.4rem;"><strong>Private & Secure</strong> — Everything processes locally in your browser. Your files and data never leave your device. We never see, store, or transmit your content.</li>
+      <li style="margin-bottom:0.4rem;"><strong>Private & Secure</strong> — Everything processes locally in your browser. Your files and tool input never leave your device. We never see, store, or transmit your content.</li>
       <li style="margin-bottom:0.4rem;"><strong>No Installation</strong> — Works directly in your browser on any device. No plugins, no downloads, no setup.</li>
       <li style="margin-bottom:0.4rem;"><strong>Fast Results</strong> — Instant client-side processing with no server latency. Get your output in seconds.</li>
       <li><strong>Works Offline</strong> — Installable as a PWA. Use our tools even without an internet connection.</li>
     </ul>
-    <p><em>Your privacy matters. Close the tab and your data is permanently gone — nothing is stored on our servers. For more details, read our <a href="/privacy-policy.html">Privacy Policy</a>.</em></p>
+    <p><em>Your privacy matters. Tool inputs and outputs stay in your browser; we only record anonymous tool-open counts. For more details, read our <a href="/privacy-policy.html">Privacy Policy</a>.</em></p>
   `;
 }
 
@@ -415,7 +415,7 @@ writePage('privacy-policy.html', 'Privacy Policy', `<p><strong>Last Updated:</st
 <p>100ToolCrate ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we handle information when you visit <a href="https://100toolcrate.com">100toolcrate.com</a> and use our tools.</p>
 
 <h2>2. Information We Do NOT Collect</h2>
-<p>We do <strong>not</strong> collect, store, or transmit your files, documents, images, PDFs, text, code, or any content you process using our tools. All tool processing occurs <strong>entirely in your web browser</strong>. Your data never leaves your device. We have no access to it.</p>
+<p>We do <strong>not</strong> collect, store, or transmit your files, documents, images, PDFs, text, code, or any content you process using our tools. All tool processing occurs <strong>entirely in your web browser</strong>. Your tool content never leaves your device. We have no access to it.</p>
 
 <h2>3. Information We Collect</h2>
 
@@ -425,8 +425,8 @@ writePage('privacy-policy.html', 'Privacy Policy', `<p><strong>Last Updated:</st
 <h3>3.2 Tool Usage Statistics</h3>
 <p>We maintain anonymous counters of how many times each tool is opened. This tells us "Image Compressor was used 50 times today" — nothing more. No personal data, no file content, no user identity is associated with these counts.</p>
 
-<h3>3.3 Cookies</h3>
-<p>We use a single functional cookie to remember your theme preference (dark mode or light mode). This cookie contains no personal information and is stored locally in your browser. You can clear it at any time through your browser settings.</p>
+<h3>3.3 Local Storage</h3>
+<p>We store your theme preference (dark mode or light mode) in your browser's local storage. It contains no personal information and is not sent to our server. You can clear it at any time through your browser settings.</p>
 
 <h2>4. Third-Party Services</h2>
 
@@ -445,16 +445,16 @@ writePage('privacy-policy.html', 'Privacy Policy', `<p><strong>Last Updated:</st
 <h2>6. Your Rights</h2>
 
 <h3>6.1 GDPR Rights (EU/EEA Users)</h3>
-<p>If you are in the European Economic Area, you have the right to access, rectify, or request deletion of any personal data we may hold. Since we do not collect personal data beyond server logs, there is typically nothing to access or delete. Contact us for any GDPR inquiries.</p>
+<p>If you are in the European Economic Area, you have the right to access, rectify, or request deletion of any personal data we may hold. Since we only keep limited server logs and anonymous tool usage counters, there is typically little or nothing user-specific to access or delete. Contact us for any GDPR inquiries.</p>
 
 <h3>6.2 CCPA Rights (California Users)</h3>
-<p>California residents have the right to know what personal information is collected, request deletion, and opt out of its sale. We do not sell personal information. We do not collect personal information beyond anonymous server logs. Contact us for any CCPA inquiries.</p>
+<p>California residents have the right to know what personal information is collected, request deletion, and opt out of its sale. We do not sell personal information. We keep limited server logs and anonymous tool usage counters only. Contact us for any CCPA inquiries.</p>
 
 <h3>6.3 COPPA (Children's Privacy)</h3>
 <p>Our site is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information, please contact us so we can delete it.</p>
 
 <h2>7. Data Security</h2>
-<p>We implement technical measures including HTTPS encryption, Content Security Policy headers, and Subresource Integrity checks to protect data in transit. Since tools process data locally on your device, your content is inherently protected from server-side breaches — it never reaches our servers.</p>
+<p>We implement technical measures including HTTPS encryption, Content Security Policy headers, and Subresource Integrity checks to protect data in transit. Since tools process input locally on your device, your content is inherently protected from server-side breaches — the tracking request only sends the tool identifier needed for anonymous usage counts.</p>
 
 <h2>8. Contact Information</h2>
 <p>For privacy-related inquiries, contact us at <a href="mailto:contact@100toolcrate.com">contact@100toolcrate.com</a>.</p>
@@ -473,15 +473,15 @@ writePage('contact.html', 'Contact Us', `<p>We'd love to hear from you. Whether 
 <p>King Abdulaziz Street<br>Postal Code 32211<br>Dammam, Eastern Province<br>Saudi Arabia</p>
 
 <h2>Important Note About Files</h2>
-<p>Because all 100+ tools on 100ToolCrate process files entirely in your browser, we cannot retrieve or recover any files you may have processed. Your data never reaches our servers — it exists only in your browser's temporary memory and is permanently deleted when you close the tab.</p>
+<p>Because all 100+ tools on 100ToolCrate process files entirely in your browser, we cannot retrieve or recover any files you may have processed. Your files and tool input stay in your browser's temporary memory and are deleted when you close the tab; only an anonymous tool-open counter is recorded.</p>
 
 <h2>Report an Issue</h2>
 <p>Found a bug or a tool that's not working? Let us know which tool and what went wrong. Send us an email with as much detail as possible and we'll fix it promptly.</p>`);
 
-writePage('about.html', 'About 100ToolCrate', `<p><strong>100ToolCrate</strong> is a collection of 100+ free online utility tools built for speed, privacy, and simplicity. Every tool runs entirely in your browser — no uploads, no cloud processing, no data collection.</p>
+writePage('about.html', 'About 100ToolCrate', `<p><strong>100ToolCrate</strong> is a collection of 100+ free online utility tools built for speed, privacy, and simplicity. Every tool runs entirely in your browser — no uploads, no cloud processing of your content, and only anonymous tool-open counts.</p>
 
 <h2>Our Mission</h2>
-<p>We believe that essential tools — image editors, PDF converters, text formatters, developer utilities, and calculators — should be free, private, and accessible to everyone. No subscriptions. No tracking. No accounts. Just tools that work.</p>
+<p>We believe that essential tools — image editors, PDF converters, text formatters, developer utilities, and calculators — should be free, private, and accessible to everyone. No subscriptions. No accounts. Anonymous usage counts only. Just tools that work.</p>
 
 <h2>What Makes Us Different</h2>
 <ul style="padding-left:1.25rem;">
@@ -519,7 +519,7 @@ writePage('terms.html', 'Terms of Service', `<p><strong>Last Updated:</strong> $
 <p>To the fullest extent permitted by law, 100ToolCrate shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our tools. Since all processing is client-side, we have no control over, nor liability for, your input data or output results.</p>
 
 <h2>7. Privacy</h2>
-<p>Your use of 100ToolCrate is also governed by our <a href="/privacy-policy.html">Privacy Policy</a>, which explains how we handle information. Key point: we do not collect, store, or transmit your files or tool input data.</p>
+<p>Your use of 100ToolCrate is also governed by our <a href="/privacy-policy.html">Privacy Policy</a>, which explains how we handle information. Key point: we do not collect, store, or transmit your files or tool input data; we only record anonymous tool-open counts.</p>
 
 <h2>8. Third-Party Links and Services</h2>
 <p>Our site may include links to third-party websites, CDN resources (Cloudflare, unpkg), and fonts (Google Fonts). We are not responsible for the content or privacy practices of these third parties.</p>
