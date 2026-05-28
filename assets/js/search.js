@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const noResults = document.getElementById('search-no-results');
     const catBtns = document.querySelectorAll('.filter-btn');
     const searchPreview = document.getElementById('search-preview');
+    const viewAllToolsBtn = document.querySelector('.explore-btn[href="#featured-tools"]');
     const mobileSearchQuery = window.matchMedia('(max-width: 1024px)');
 
     if (searchInput && toolsGrid) {
@@ -11,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let currentFilter = 'all';
         let currentQuery = '';
+        let showAllTools = false;
         let debounceTimer;
 
         function cleanText(text) {
@@ -100,8 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (shouldShow) {
                     if (!isSearching && currentFilter === 'all') {
-                         // Default state: show only first 16 to save space
-                         card.style.display = index < 16 ? 'flex' : 'none';
+                         // Default state: show only first 16 to save space until View All Tools is clicked.
+                         card.style.display = showAllTools || index < 16 ? 'flex' : 'none';
                     } else {
                          card.style.display = 'flex';
                     }
@@ -139,6 +141,25 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             debounceTimer = setTimeout(updateGrid, 250);
         });
+
+        if (viewAllToolsBtn) {
+            viewAllToolsBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                hidePreview();
+                showAllTools = true;
+                currentFilter = 'all';
+                currentQuery = '';
+                searchInput.value = '';
+                catBtns.forEach(b => {
+                    const isAll = b.getAttribute('data-filter') === 'all';
+                    b.style.background = isAll ? 'var(--primary)' : 'var(--card-bg)';
+                    b.style.color = isAll ? 'white' : 'var(--text-muted)';
+                    b.style.borderColor = isAll ? 'var(--primary)' : 'var(--border)';
+                });
+                updateGrid();
+                toolsGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
 
         searchInput.addEventListener('focus', () => {
             if (isPreviewMode() && searchInput.value.trim()) {
@@ -180,6 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.style.borderColor = 'var(--primary)';
 
                 currentFilter = btn.getAttribute('data-filter');
+                showAllTools = currentFilter === 'all';
                 updateGrid();
             });
         });
