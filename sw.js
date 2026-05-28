@@ -1,5 +1,5 @@
 const CACHE_NAME = '100toolcrate-v4';
-const ASSET_VERSION = '2026-05-28-ui20';
+const ASSET_VERSION = '2026-05-28-ui22';
 const MAX_CACHE_ITEMS = 60;
 
 const PRECACHE = [
@@ -43,17 +43,18 @@ self.addEventListener('fetch', (event) => {
     fetch(event.request).then((response) => {
       if (response.ok && response.type === 'basic') {
         const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => {
+        const cacheWork = caches.open(CACHE_NAME).then((cache) => {
           cache.put(event.request, clone);
           cache.keys().then((keys) => {
             if (keys.length > MAX_CACHE_ITEMS) {
-              const oldest = keys.sort((a, b) =>
-                (a.headers?.get?.('date') || '') > (b.headers?.get?.('date') || '') ? 1 : -1
+              return Promise.all(
+                keys.slice(0, keys.length - MAX_CACHE_ITEMS).map((request) => cache.delete(request))
               );
-              oldest.slice(0, keys.length - MAX_CACHE_ITEMS).forEach((k) => cache.delete(k));
             }
+            return Promise.resolve();
           });
         });
+        event.waitUntil(cacheWork);
       }
       return response;
     }).catch(() => caches.match(event.request) || new Response('Offline', { status: 503 }))

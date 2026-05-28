@@ -4,8 +4,12 @@ import path from 'path';
 // Load tools data
 const toolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
 const SITE_LAST_UPDATED = '2026-05-23';
-const ASSET_VERSION = '2026-05-28-ui20';
+const ASSET_VERSION = '2026-05-28-ui22';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
+const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
+const adsenseScript = ADSENSE_CLIENT_ID
+  ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escapeHtml(ADSENSE_CLIENT_ID)}" crossorigin="anonymous"></script>`
+  : '';
 
 // Canonical future-tool UI contract:
 // - Every generated tool page must use this shared shell.
@@ -30,7 +34,7 @@ const head = `
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#4f46e5">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5986395187107423" crossorigin="anonymous"></script>
+${adsenseScript}
 <link rel="stylesheet" href="/assets/css/style.css?v=${ASSET_VERSION}">
 <script src="/assets/js/theme.js?v=${ASSET_VERSION}"></script>
 `;
@@ -218,7 +222,7 @@ const toolTemplate = `
   ${header}
   <main class="container tool-page">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/" class="back-btn" onclick="event.preventDefault();history.length>1?history.back():location.href='/'">&larr; Back</a>
+      <a href="/" class="back-btn">&larr; Back</a>
       <span class="divider">|</span>
       <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools.html?cat={{catLower}}">{{cat}}</a> &gt; <span>{{title}}</span>
     </nav>
@@ -412,7 +416,7 @@ function writePage(filename, title, content) {
   ${header}
   <main class="container py-4 content-box" style="margin-top: 1rem;">
     <div style="margin-bottom: 1rem;">
-        <a href="/" class="back-btn" onclick="event.preventDefault();history.length>1?history.back():location.href='/'">&larr; Back</a>
+        <a href="/" class="back-btn">&larr; Back</a>
     </div>
     <h1>${escapeHtml(title)}</h1>
     ${content}
@@ -768,4 +772,4 @@ Disallow: /*.json$
 Sitemap: https://100toolcrate.com/sitemap.xml`;
 fs.writeFileSync(path.join(process.cwd(), 'robots.txt'), robots);
 
-console.log('Site generated successfully!');
+process.stdout.write('Site generated successfully!\n');

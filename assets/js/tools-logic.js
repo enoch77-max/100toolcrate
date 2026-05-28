@@ -5,6 +5,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const toolId = container.getAttribute('data-tool-id');
 
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, function(ch) {
+            return {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch];
+        });
+    }
+
+    function loadExternalScript(src) {
+        const existing = document.querySelector(`script[src="${src}"]`);
+        if (existing) {
+            return existing.dataset.loaded === '1'
+                ? Promise.resolve()
+                : new Promise((resolve, reject) => {
+                    existing.addEventListener('load', resolve, { once: true });
+                    existing.addEventListener('error', reject, { once: true });
+                });
+        }
+        return new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = src;
+            script.onload = () => {
+                script.dataset.loaded = '1';
+                resolve();
+            };
+            script.onerror = reject;
+            document.head.appendChild(script);
+        });
+    }
+
     // Central tool logic dispatcher
     const ToolHandlers = {
         'image-compressor': renderImageCompressor,
@@ -1433,11 +1467,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderMarkdownPreviewer(el) {
-         if (typeof marked === 'undefined') {
-              const script = document.createElement('script');
-              script.src = "https://cdn.jsdelivr.net/npm/marked/marked.min.js";
-              document.head.appendChild(script);
-         }
+         const markedReady = typeof marked === 'undefined'
+              ? loadExternalScript('https://cdn.jsdelivr.net/npm/marked/marked.min.js')
+              : Promise.resolve();
+         const domPurifyReady = typeof DOMPurify === 'undefined'
+              ? loadExternalScript('https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js')
+              : Promise.resolve();
          el.innerHTML = `
             <div class="tool-ui">
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
@@ -1446,11 +1481,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
         `;
-        document.getElementById('mdIn').addEventListener('input', (e) => {
-             if (typeof marked !== 'undefined') {
-                  document.getElementById('mdOut').innerHTML = marked.parse(e.target.value);
+        const input = document.getElementById('mdIn');
+        const output = document.getElementById('mdOut');
+        const renderMarkdown = () => {
+             if (typeof marked === 'undefined') {
+                  output.textContent = input.value;
+                  return;
              }
-        });
+             const html = marked.parse(input.value);
+             output.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(html) : escapeHtml(html);
+        };
+        Promise.allSettled([markedReady, domPurifyReady]).then(renderMarkdown);
+        input.addEventListener('input', renderMarkdown);
     }
 
     function renderProfitMargin(el) {
@@ -3148,9 +3190,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h3 id="lTitle" style="margin-bottom:10px; font-weight:bold; font-size:1.2rem;">Title</h3>
                     <div id="qrArea"></div>
                 </div>
-                <button class="btn mt-4" onclick="window.print()">Print Page</button>
+                <button class="btn mt-4" id="printLabelBtn">Print Page</button>
             </div>
         `;
+        document.getElementById('printLabelBtn').addEventListener('click', () => window.print());
         document.getElementById('actionBtn').addEventListener('click', () => {
             if(typeof QRCode === 'undefined') return alert('QRCode library not loaded.');
             const val = document.getElementById('tIn').value;
@@ -3996,16 +4039,42 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div id="ogResults" class="mt-4"></div>
             </div>
         `;
+        function isBlockedOgHost(hostname) {
+            const host = hostname.toLowerCase();
+            if (host === 'localhost' || host.endsWith('.localhost')) return true;
+            if (host === '0.0.0.0') return true;
+            if (/^127\./.test(host) || /^10\./.test(host) || /^192\.168\./.test(host)) return true;
+            if (/^172\.(1[6-9]|2\d|3[0-1])\./.test(host)) return true;
+            if (/^169\.254\./.test(host)) return true;
+            if (host === '::1' || host.startsWith('fc') || host.startsWith('fd') || host.startsWith('fe80')) return true;
+            return false;
+        }
+        function parsePublicOgUrl(rawUrl) {
+            let parsed;
+            try {
+                parsed = new URL(rawUrl);
+            } catch (err) {
+                throw new Error('Enter a valid absolute URL.');
+            }
+            if (!['https:', 'http:'].includes(parsed.protocol)) {
+                throw new Error('Only HTTP and HTTPS URLs are supported.');
+            }
+            if (isBlockedOgHost(parsed.hostname)) {
+                throw new Error('Local and private network URLs are blocked.');
+            }
+            return parsed;
+        }
         function buildCard(title, desc, img, url, platform) {
             const colors = { facebook: '#1877F2', twitter: '#1DA1F2', linkedin: '#0A66C2', discord: '#5865F2' };
             const c = colors[platform] || '#666';
+            const safeImage = img && /^https?:\/\//i.test(img) ? img : '';
             return `<div style="margin-bottom:1.5rem; border:1px solid var(--border); border-radius:0.75rem; overflow:hidden;">
                 <div style="background:${c}; color:white; padding:0.5rem 1rem; font-weight:600; font-size:0.85rem; text-transform:uppercase;letter-spacing:0.05em;">${platform}</div>
                 <div style="padding:1rem;">
-                    ${img ? `<div style="margin-bottom:0.75rem; border-radius:0.5rem; overflow:hidden; background:var(--bg-color);"><img src="${img}" style="max-width:100%;max-height:200px;display:block;margin:0 auto;" onerror="this.style.display='none'"></div>` : ''}
-                    <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:0.25rem;">${url}</div>
-                    <div style="font-weight:700;font-size:1rem;margin-bottom:0.25rem;color:var(--text-color);">${title || 'No title found'}</div>
-                    <div style="font-size:0.875rem;color:var(--text-muted);line-height:1.4;">${desc || 'No description found'}</div>
+                    ${safeImage ? `<div style="margin-bottom:0.75rem; border-radius:0.5rem; overflow:hidden; background:var(--bg-color);"><img src="${escapeHtml(safeImage)}" style="max-width:100%;max-height:200px;display:block;margin:0 auto;"></div>` : ''}
+                    <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:0.25rem;">${escapeHtml(url)}</div>
+                    <div style="font-weight:700;font-size:1rem;margin-bottom:0.25rem;color:var(--text-color);">${escapeHtml(title || 'No title found')}</div>
+                    <div style="font-size:0.875rem;color:var(--text-muted);line-height:1.4;">${escapeHtml(desc || 'No description found')}</div>
                 </div>
             </div>`;
         }
@@ -4015,15 +4084,17 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('ogLoading').style.display = 'block';
             document.getElementById('ogResults').innerHTML = '';
             try {
-                const resp = await fetch(url);
+                const parsedUrl = parsePublicOgUrl(url);
+                const resp = await fetch(parsedUrl.href);
                 const html = await resp.text();
                 const doc = new DOMParser().parseFromString(html, 'text/html');
                 const ogTitle = doc.querySelector('meta[property="og:title"]')?.content || doc.querySelector('meta[name="og:title"]')?.content || doc.querySelector('title')?.textContent || '';
                 const ogDesc = doc.querySelector('meta[property="og:description"]')?.content || doc.querySelector('meta[name="og:description"]')?.content || doc.querySelector('meta[name="description"]')?.content || '';
-                const ogImage = doc.querySelector('meta[property="og:image"]')?.content || doc.querySelector('meta[name="og:image"]')?.content || '';
-                const host = new URL(url).hostname.replace('www.', '');
+                const rawImage = doc.querySelector('meta[property="og:image"]')?.content || doc.querySelector('meta[name="og:image"]')?.content || '';
+                const ogImage = rawImage ? new URL(rawImage, parsedUrl.href).href : '';
+                const host = parsedUrl.hostname.replace('www.', '');
                 document.getElementById('ogResults').innerHTML = buildCard(ogTitle, ogDesc, ogImage, host, 'facebook') + buildCard(ogTitle, ogDesc, ogImage, host, 'twitter') + buildCard(ogTitle, ogDesc, ogImage, host, 'linkedin') + buildCard(ogTitle || ogDesc, ogDesc, ogImage, host, 'discord');
-            } catch(e) { document.getElementById('ogResults').innerHTML = '<div style="color:#ef4444;padding:1rem;text-align:center;">Could not fetch URL. The site may block cross-origin requests.</div>'; }
+            } catch(e) { document.getElementById('ogResults').innerHTML = `<div style="color:#ef4444;padding:1rem;text-align:center;">${escapeHtml(e.message || 'Could not fetch URL. The site may block cross-origin requests.')}</div>`; }
             document.getElementById('ogLoading').style.display = 'none';
         });
     }
@@ -4089,19 +4160,30 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div style="margin-bottom:0.75rem;">
                             <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">HTML img tag</div>
                             <div style="display:flex; gap:0.5rem;">
-                                <input type="text" readonly value="${htmlTag.replace(/"/g, '&quot;')}" style="flex:1;font-family:monospace;font-size:0.75rem;padding:0.5rem;" onclick="this.select()">
-                                <button class="btn" style="background:var(--bg-color);border:1px solid var(--border);color:var(--text-muted);white-space:nowrap;" onclick="navigator.clipboard.writeText(this.previousElementSibling.value);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+                                <input type="text" readonly value="${htmlTag.replace(/"/g, '&quot;')}" class="base64-copy-input" style="flex:1;font-family:monospace;font-size:0.75rem;padding:0.5rem;">
+                                <button class="btn base64-copy-btn" style="background:var(--bg-color);border:1px solid var(--border);color:var(--text-muted);white-space:nowrap;">Copy</button>
                             </div>
                         </div>
                         <div>
                             <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">CSS background</div>
                             <div style="display:flex; gap:0.5rem;">
-                                <input type="text" readonly value="${cssBg}" style="flex:1;font-family:monospace;font-size:0.75rem;padding:0.5rem;" onclick="this.select()">
-                                <button class="btn" style="background:var(--bg-color);border:1px solid var(--border);color:var(--text-muted);white-space:nowrap;" onclick="navigator.clipboard.writeText(this.previousElementSibling.value);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+                                <input type="text" readonly value="${cssBg}" class="base64-copy-input" style="flex:1;font-family:monospace;font-size:0.75rem;padding:0.5rem;">
+                                <button class="btn base64-copy-btn" style="background:var(--bg-color);border:1px solid var(--border);color:var(--text-muted);white-space:nowrap;">Copy</button>
                             </div>
                         </div>
                     </div>
                 `;
+                document.querySelectorAll('.base64-copy-input').forEach((input) => {
+                    input.addEventListener('click', () => input.select());
+                });
+                document.querySelectorAll('.base64-copy-btn').forEach((button) => {
+                    button.addEventListener('click', () => {
+                        const input = button.previousElementSibling;
+                        navigator.clipboard.writeText(input.value).catch(() => {});
+                        button.textContent = 'Copied!';
+                        setTimeout(() => button.textContent = 'Copy', 1500);
+                    });
+                });
             };
             reader.readAsDataURL(file);
         });
@@ -4123,6 +4205,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const fileName = file.name.toLowerCase();
         const fileType = file.type.toLowerCase();
+        const acceptRules = inputElement ? (inputElement.getAttribute('accept') || '').split(',').map(rule => rule.trim().toLowerCase()).filter(Boolean) : [];
+
+        function matchesAcceptRule(rule) {
+            if (!rule) return true;
+            if (rule.startsWith('.')) return fileName.endsWith(rule);
+            if (rule === 'image/*') return fileType.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif|bmp|svg|avif|heic|heif)$/i.test(fileName);
+            if (rule.endsWith('/*')) return fileType.startsWith(rule.slice(0, -1));
+            if (rule === 'application/pdf') return fileType === rule || /\.pdf$/i.test(fileName);
+            return fileType === rule || fileName.endsWith('.' + rule.split('/').pop());
+        }
+
+        if (acceptRules.length && !acceptRules.some(matchesAcceptRule)) {
+            const msg = `Only ${acceptRules.join(', ')} files are allowed here.`;
+            showSizeError(msg);
+            try { alert(msg); } catch (e) {}
+            if (inputElement) inputElement.value = '';
+            return false;
+        }
 
         if (fileType.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif|bmp|svg)$/i.test(fileName)) {
             limit = IMAGE_LIMIT;
@@ -4163,14 +4263,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 <svg class="error-alert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
                 </svg>
-                <span class="error-alert-text">${message}</span>
+                <span class="error-alert-text">${escapeHtml(message)}</span>
             </div>
-            <button class="error-alert-close" aria-label="Close message" onclick="this.parentElement.remove()">&times;</button>
+            <button class="error-alert-close" aria-label="Close message">&times;</button>
         `;
 
         const container = document.querySelector('.tool-ui') || document.getElementById('tool-app-container');
         if (container) {
             container.insertBefore(errBox, container.firstChild);
+            errBox.querySelector('.error-alert-close')?.addEventListener('click', () => errBox.remove());
             errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
     }
