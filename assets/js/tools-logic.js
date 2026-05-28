@@ -591,26 +591,48 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
         let naturalW = 0, naturalH = 0;
+        let sourceImage = null;
+        let resizedUrl = '';
         const widthInput = document.getElementById('width');
         const heightInput = document.getElementById('height');
         const lockRatio = document.getElementById('lockRatio');
+        const renderResizedPreview = (showDownload) => {
+            const output = document.getElementById('output');
+            if (!sourceImage) return;
+            const w = parseInt(widthInput.value);
+            const h = parseInt(heightInput.value);
+            if (!w || !h) return;
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(sourceImage, 0, 0, w, h);
+            resizedUrl = canvas.toDataURL(sourceImage.dataset.type || 'image/png');
+            const preview = document.getElementById('preview');
+            preview.style.display = 'block';
+            preview.querySelector('img').src = resizedUrl;
+            output.innerHTML = showDownload ? `<a href="${resizedUrl}" download="resized.png" class="btn primary-btn mt-4">Download Resized Image</a>` : '';
+        };
 
         document.getElementById('imgIpt').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
+            document.getElementById('output').innerHTML = '';
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const p = document.getElementById('preview');
                 p.style.display = 'block';
                 p.querySelector('img').src = ev.target.result;
-                const img = new Image();
-                img.onload = () => {
-                    naturalW = img.width;
-                    naturalH = img.height;
+                sourceImage = new Image();
+                sourceImage.dataset.type = file.type || 'image/png';
+                sourceImage.onload = () => {
+                    naturalW = sourceImage.width;
+                    naturalH = sourceImage.height;
                     widthInput.value = naturalW;
                     heightInput.value = naturalH;
+                    renderResizedPreview(false);
                 };
-                img.src = ev.target.result;
+                sourceImage.src = ev.target.result;
             };
             reader.readAsDataURL(file);
         });
@@ -619,36 +641,21 @@ document.addEventListener('DOMContentLoaded', () => {
             if (lockRatio.checked && naturalW && naturalH) {
                 heightInput.value = Math.round(parseInt(widthInput.value) * naturalH / naturalW) || '';
             }
+            renderResizedPreview(false);
         });
         heightInput.addEventListener('input', () => {
             if (lockRatio.checked && naturalW && naturalH) {
                 widthInput.value = Math.round(parseInt(heightInput.value) * naturalW / naturalH) || '';
             }
+            renderResizedPreview(false);
         });
 
         document.getElementById('resizeBtn').addEventListener('click', () => {
-            const file = document.getElementById('imgIpt').files[0];
-            if (!file) return alert('Please upload an image');
+            if (!sourceImage) return alert('Please upload an image');
             const w = parseInt(widthInput.value);
             const h = parseInt(heightInput.value);
             if (!w || !h) return alert('Enter valid width and height');
-
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w; canvas.height = h;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, w, h);
-                    const url = canvas.toDataURL(file.type);
-                    document.getElementById('output').innerHTML = `
-                        <a href="${url}" download="resized.png" class="btn primary-btn mt-4">Download Resized Image</a>
-                    `;
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
+            renderResizedPreview(true);
         });
     }
 
@@ -2305,42 +2312,53 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div id="res" class="mt-4" style="display:flex; justify-content:center; flex-direction:column; align-items:center; gap:20px;"></div>
             </div>
         `;
+        let sourceImage = null;
+        let sourceUrl = '';
+        let watermarkedUrl = '';
+        const renderWatermark = (showDownload) => {
+            const preview = document.getElementById('preview');
+            const result = document.getElementById('res');
+            const text = document.getElementById('wTxt').value.trim();
+            if (!sourceImage) return;
+            if (!text) {
+                watermarkedUrl = sourceUrl;
+                preview.style.display = 'block';
+                preview.querySelector('img').src = sourceUrl;
+                if (showDownload) result.innerHTML = '<span style="color:var(--text-muted);">Enter watermark text to preview and download.</span>';
+                return;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = sourceImage.width;
+            canvas.height = sourceImage.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(sourceImage, 0, 0);
+            ctx.font = `${Math.max(20, sourceImage.width / 15)}px sans-serif`;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(text, sourceImage.width - 20, sourceImage.height - 20);
+            watermarkedUrl = canvas.toDataURL('image/jpeg', 0.9);
+            preview.style.display = 'block';
+            preview.querySelector('img').src = watermarkedUrl;
+            result.innerHTML = showDownload ? `<a href="${watermarkedUrl}" download="watermarked.jpg" class="btn primary-btn">Download</a>` : '';
+        };
         document.getElementById('inFile').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
+            document.getElementById('res').innerHTML = '';
             const reader = new FileReader();
             reader.onload = (ev) => {
-                const p = document.getElementById('preview');
-                p.style.display = 'block';
-                p.querySelector('img').src = ev.target.result;
+                sourceUrl = ev.target.result;
+                sourceImage = new Image();
+                sourceImage.onload = () => renderWatermark(false);
+                sourceImage.src = sourceUrl;
             };
             reader.readAsDataURL(file);
         });
+        document.getElementById('wTxt').addEventListener('input', () => renderWatermark(false));
         document.getElementById('convertBtn').addEventListener('click', () => {
-            const file = document.getElementById('inFile').files[0];
-            const text = document.getElementById('wTxt').value;
-            if (!file) return alert('Select an image');
-            if (!text) return alert('Enter watermark text');
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width;
-                    canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0);
-                    ctx.font = `${Math.max(20, img.width / 15)}px sans-serif`;
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
-                    ctx.textAlign = 'right';
-                    ctx.textBaseline = 'bottom';
-                    ctx.fillText(text, img.width - 20, img.height - 20);
-                    const url = canvas.toDataURL('image/jpeg', 0.9);
-                    document.getElementById('res').innerHTML = `<img src="${url}" style="max-width:100%;max-height:200px; border-radius:0.5rem;"><a href="${url}" download="watermarked.jpg" class="btn primary-btn">Download</a>`;
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
+            if (!sourceImage) return alert('Select an image');
+            renderWatermark(true);
         });
     }
 
@@ -2435,36 +2453,40 @@ document.addEventListener('DOMContentLoaded', () => {
                 <p class="text-sm text-muted mt-2">Note: Performs a full image blur for privacy.</p>
             </div>
         `;
+        let sourceImage = null;
+        let blurredUrl = '';
+        const renderBlurredImage = (showDownload) => {
+            const result = document.getElementById('res');
+            if (!sourceImage) return;
+            const blur = document.getElementById('blurAmt').value;
+            const canvas = document.createElement('canvas');
+            canvas.width = sourceImage.width;
+            canvas.height = sourceImage.height;
+            const ctx = canvas.getContext('2d');
+            ctx.filter = `blur(${blur}px)`;
+            ctx.drawImage(sourceImage, 0, 0);
+            blurredUrl = canvas.toDataURL();
+            const preview = document.getElementById('preview');
+            preview.style.display = 'block';
+            preview.querySelector('img').src = blurredUrl;
+            result.innerHTML = showDownload ? `<a href="${blurredUrl}" download="blurred.png" class="btn primary-btn">Download</a>` : '';
+        };
         document.getElementById('inFile').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
+            document.getElementById('res').innerHTML = '';
             const reader = new FileReader();
             reader.onload = (ev) => {
-                const p = document.getElementById('preview');
-                p.style.display = 'block';
-                p.querySelector('img').src = ev.target.result;
+                sourceImage = new Image();
+                sourceImage.onload = () => renderBlurredImage(false);
+                sourceImage.src = ev.target.result;
             };
             reader.readAsDataURL(file);
         });
+        document.getElementById('blurAmt').addEventListener('input', () => renderBlurredImage(false));
         document.getElementById('actionBtn').addEventListener('click', () => {
-            const file = document.getElementById('inFile').files[0];
-            const blur = document.getElementById('blurAmt').value;
-            if(!file) return alert('Select image');
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width; canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.filter = `blur(${blur}px)`;
-                    ctx.drawImage(img, 0, 0);
-                    const url = canvas.toDataURL();
-                    document.getElementById('res').innerHTML = `<img src="${url}" style="max-width:100%; max-height:300px; border-radius:0.5rem;"><a href="${url}" download="blurred.png" class="btn primary-btn">Download</a>`;
-                };
-                img.src = e.target.result;
-            }
-            reader.readAsDataURL(file);
+            if(!sourceImage) return alert('Select image');
+            renderBlurredImage(true);
         });
     }
 
@@ -2482,42 +2504,43 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div id="res" class="mt-4" style="display:flex; justify-content:center; flex-direction:column; align-items:center; gap:20px;"></div>
             </div>
         `;
+        let sourceImage = null;
+        let pixelatedUrl = '';
+        const renderPixelatedImage = (showDownload) => {
+            const result = document.getElementById('res');
+            if (!sourceImage) return;
+            const pSize = parseInt(document.getElementById('pixSize').value);
+            const canvas = document.createElement('canvas');
+            canvas.width = sourceImage.width;
+            canvas.height = sourceImage.height;
+            const ctx = canvas.getContext('2d');
+            const sw = Math.ceil(sourceImage.width / pSize);
+            const sh = Math.ceil(sourceImage.height / pSize);
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(sourceImage, 0, 0, sw, sh);
+            ctx.drawImage(canvas, 0, 0, sw, sh, 0, 0, canvas.width, canvas.height);
+            pixelatedUrl = canvas.toDataURL();
+            const preview = document.getElementById('preview');
+            preview.style.display = 'block';
+            preview.querySelector('img').src = pixelatedUrl;
+            result.innerHTML = showDownload ? `<a href="${pixelatedUrl}" download="pixelated.png" class="btn primary-btn">Download</a>` : '';
+        };
         document.getElementById('inFile').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
+            document.getElementById('res').innerHTML = '';
             const reader = new FileReader();
             reader.onload = (ev) => {
-                const p = document.getElementById('preview');
-                p.style.display = 'block';
-                p.querySelector('img').src = ev.target.result;
+                sourceImage = new Image();
+                sourceImage.onload = () => renderPixelatedImage(false);
+                sourceImage.src = ev.target.result;
             };
             reader.readAsDataURL(file);
         });
+        document.getElementById('pixSize').addEventListener('input', () => renderPixelatedImage(false));
         document.getElementById('actionBtn').addEventListener('click', () => {
-            const file = document.getElementById('inFile').files[0];
-            const pSize = parseInt(document.getElementById('pixSize').value);
-            if(!file) return alert('Select image');
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width; canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-                    // Draw small
-                    const sw = Math.ceil(img.width / pSize);
-                    const sh = Math.ceil(img.height / pSize);
-                    ctx.drawImage(img, 0, 0, sw, sh);
-                    // Disable smoothing and scale back up
-                    ctx.imageSmoothingEnabled = false;
-                    ctx.drawImage(canvas, 0, 0, sw, sh, 0, 0, canvas.width, canvas.height);
-
-                    const url = canvas.toDataURL();
-                    document.getElementById('res').innerHTML = `<img src="${url}" style="max-width:100%; max-height:300px; border-radius:0.5rem;"><a href="${url}" download="pixelated.png" class="btn primary-btn">Download</a>`;
-                };
-                img.src = e.target.result;
-            }
-            reader.readAsDataURL(file);
+            if(!sourceImage) return alert('Select image');
+            renderPixelatedImage(true);
         });
     }
 
@@ -2585,35 +2608,38 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div id="res" class="mt-4" style="display:flex; justify-content:center; flex-direction:column; align-items:center; gap:20px;"></div>
             </div>
         `;
+        let sourceImage = null;
+        let grayscaleUrl = '';
+        const renderGrayscalePreview = (showDownload) => {
+            const result = document.getElementById('res');
+            if (!sourceImage) return;
+            const canvas = document.createElement('canvas');
+            canvas.width = sourceImage.width;
+            canvas.height = sourceImage.height;
+            const ctx = canvas.getContext('2d');
+            ctx.filter = 'grayscale(100%)';
+            ctx.drawImage(sourceImage, 0, 0);
+            grayscaleUrl = canvas.toDataURL();
+            const preview = document.getElementById('preview');
+            preview.style.display = 'block';
+            preview.querySelector('img').src = grayscaleUrl;
+            result.innerHTML = showDownload ? `<a href="${grayscaleUrl}" download="grayscale.png" class="btn primary-btn">Download</a>` : '';
+        };
         document.getElementById('inFile').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
+            document.getElementById('res').innerHTML = '';
             const reader = new FileReader();
             reader.onload = (ev) => {
-                const p = document.getElementById('preview');
-                p.style.display = 'block';
-                p.querySelector('img').src = ev.target.result;
+                sourceImage = new Image();
+                sourceImage.onload = () => renderGrayscalePreview(false);
+                sourceImage.src = ev.target.result;
             };
             reader.readAsDataURL(file);
         });
         document.getElementById('actionBtn').addEventListener('click', () => {
-            const file = document.getElementById('inFile').files[0];
-            if(!file) return alert('Select image');
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width; canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.filter = 'grayscale(100%)';
-                    ctx.drawImage(img, 0, 0);
-                    const url = canvas.toDataURL();
-                    document.getElementById('res').innerHTML = `<img src="${url}" style="max-width:100%; max-height:300px; border-radius:0.5rem;"><a href="${url}" download="grayscale.png" class="btn primary-btn">Download</a>`;
-                };
-                img.src = e.target.result;
-            }
-            reader.readAsDataURL(file);
+            if(!sourceImage) return alert('Select image');
+            renderGrayscalePreview(true);
         });
     }
 
@@ -2632,37 +2658,41 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div id="res" class="mt-4" style="display:flex; justify-content:center; flex-direction:column; align-items:center; gap:20px;"></div>
             </div>
         `;
+        let sourceImage = null;
+        let bgChangedUrl = '';
+        const renderBackgroundPreview = (showDownload) => {
+            const result = document.getElementById('res');
+            if (!sourceImage) return;
+            const color = document.getElementById('bgColor').value;
+            const canvas = document.createElement('canvas');
+            canvas.width = sourceImage.width;
+            canvas.height = sourceImage.height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = color;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(sourceImage, 0, 0);
+            bgChangedUrl = canvas.toDataURL('image/jpeg', 0.9);
+            const preview = document.getElementById('preview');
+            preview.style.display = 'block';
+            preview.querySelector('img').src = bgChangedUrl;
+            result.innerHTML = showDownload ? `<a href="${bgChangedUrl}" download="bg-changed.jpg" class="btn primary-btn">Download JPG</a>` : '';
+        };
         document.getElementById('inFile').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
+            document.getElementById('res').innerHTML = '';
             const reader = new FileReader();
             reader.onload = (ev) => {
-                const p = document.getElementById('preview');
-                p.style.display = 'block';
-                p.querySelector('img').src = ev.target.result;
+                sourceImage = new Image();
+                sourceImage.onload = () => renderBackgroundPreview(false);
+                sourceImage.src = ev.target.result;
             };
             reader.readAsDataURL(file);
         });
+        document.getElementById('bgColor').addEventListener('input', () => renderBackgroundPreview(false));
         document.getElementById('actionBtn').addEventListener('click', () => {
-            const file = document.getElementById('inFile').files[0];
-            const color = document.getElementById('bgColor').value;
-            if(!file) return alert('Select image');
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width; canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.fillStyle = color;
-                    ctx.fillRect(0,0,canvas.width,canvas.height);
-                    ctx.drawImage(img, 0, 0);
-                    const url = canvas.toDataURL('image/jpeg', 0.9);
-                    document.getElementById('res').innerHTML = `<img src="${url}" style="max-width:100%; max-height:300px; border-radius:0.5rem;"><a href="${url}" download="bg-changed.jpg" class="btn primary-btn">Download JPG</a>`;
-                };
-                img.src = e.target.result;
-            }
-            reader.readAsDataURL(file);
+            if(!sourceImage) return alert('Select image');
+            renderBackgroundPreview(true);
         });
     }
 

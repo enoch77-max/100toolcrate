@@ -4,7 +4,7 @@ import path from 'path';
 // Load tools data
 const toolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
 const SITE_LAST_UPDATED = '2026-05-23';
-const ASSET_VERSION = '2026-05-28-ui19';
+const ASSET_VERSION = '2026-05-28-ui20';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
 
 // Canonical future-tool UI contract:
