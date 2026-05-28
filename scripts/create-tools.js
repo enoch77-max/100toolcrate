@@ -1,6 +1,10 @@
 import fs from 'fs';
 import path from 'path';
 
+// Tool metadata only. The current UI template is owned by generator.js,
+// assets/css/style.css, and assets/js/tools-logic.js. Future tools added here
+// should rely on that shared template instead of adding per-tool page markup.
+
 const tools = [
   // Image Tools
   { id: 'image-compressor', title: 'Image Compressor', cat: 'Image', desc: 'Compress JPG, PNG, and WebP images locally in your browser.' },
@@ -128,12 +132,12 @@ const fullyPopulatedTools = tools.map((t, index) => {
       <h3>What is the ${t.title}?</h3>
       <p>The ${t.title} is a free, fast, and secure local tool designed to help you with your daily tasks. Simply open it in your browser and it works instantly.</p>
       <h3>How to use ${t.title}</h3>
-      <p>Using this tool is extremely simple. Follow the on-screen inputs to get your result immediately. Tool input is processed locally, keeping your information private.</p>
+      <p>Using this tool is extremely simple. Follow the on-screen inputs to get your result immediately. No data is sent to our servers, keeping your information private.</p>
       <h3>Why use this tool?</h3>
       <p>Our ${t.title} offers excellent performance and accurate results directly in the browser. You don't need any technical skills to use it.</p>
     `,
     faqs: [
-      { q: `Is the ${t.title} safe to use?`, a: 'Yes. Tool input is processed locally in your browser and is not uploaded; we only record anonymous tool-open counts.' },
+      { q: `Is the ${t.title} safe to use?`, a: 'Yes! All processing happens locally in your browser. Your data is not uploaded anywhere.' },
       { q: `Do I need to pay to use it?`, a: 'No, all tools on 100ToolCrate are 100% free with no hidden fees.' },
       { q: `Does it work on mobile devices?`, a: 'Yes, our platform is fully responsive and works perfectly on smartphones and tablets.' }
     ]

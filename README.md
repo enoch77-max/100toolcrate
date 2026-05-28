@@ -6,9 +6,14 @@
 This project is built using a custom vanilla JavaScript static site generator. We avoided bloated frameworks per the requirements.
 
 ### How it works:
-1. `tools.json` contains the metadata for all 100 tools.
-2. `generator.js` builds the entire website statically by injecting components into `tool-template.html` and outputting it into `tools/`.
+1. `tools.json` contains the metadata for all tools.
+2. `generator.js` is the canonical page template for all generated tool pages and outputs them into `tools/`.
 3. Auto-generates `sitemap.xml` and `robots.txt`.
+
+### Tool UI Template Contract
+The current shared UI is the template for future tool generation. New tools should be added as metadata in `tools.json` or `scripts/create-tools.js`, then implemented in `assets/js/tools-logic.js` and styled through `assets/css/style.css`.
+
+Do not create one-off page wrappers, upload panels, or old-style per-tool layouts in generated HTML. Future generated tools should use the shared `tool-page`, `card`, `tool-ui`, `drag-drop-zone`, file validation, PDF page-count, and action-row patterns already provided by the current assets.
 
 ### Build Instructions:
 1. Ensure Node.js is installed.
@@ -20,7 +25,7 @@ This project is built using a custom vanilla JavaScript static site generator. W
 Run `npm run dev` to start a local static server on `localhost:3000`.
 
 ## Features
-- **100 Individual Tool Pages** generated automatically with SEO-friendly meta tags.
+- **Individual Tool Pages** generated automatically with SEO-friendly meta tags.
 - **Vanilla JavaScript**: All processing runs securely in the browser. 
 - **Dark Mode**: Persisted local state via `localStorage`.
 - **Search Functionality**: Instant tool discovery.

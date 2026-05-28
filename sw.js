@@ -1,4 +1,5 @@
 const CACHE_NAME = '100toolcrate-v4';
+const ASSET_VERSION = '2026-05-28-ui18';
 const MAX_CACHE_ITEMS = 60;
 
 const PRECACHE = [
@@ -11,11 +12,11 @@ const PRECACHE = [
   '/terms.html',
   '/manifest.json',
   '/sitemap.xml',
-  '/assets/css/style.css',
-  '/assets/js/main.js',
-  '/assets/js/search.js',
-  '/assets/js/theme.js',
-  '/assets/js/tools-logic.js'
+  `/assets/css/style.css?v=${ASSET_VERSION}`,
+  `/assets/js/main.js?v=${ASSET_VERSION}`,
+  `/assets/js/search.js?v=${ASSET_VERSION}`,
+  `/assets/js/theme.js?v=${ASSET_VERSION}`,
+  `/assets/js/tools-logic.js?v=${ASSET_VERSION}`
 ];
 
 self.addEventListener('install', (event) => {

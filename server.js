@@ -12,8 +12,9 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
-const port = parseInt(process.env.PORT, 10) || 3000;
-if (isNaN(port) || port < 1 || port > 65535) {
+const requestedPort = Number.parseInt(process.env.PORT, 10);
+const port = Number.isInteger(requestedPort) && requestedPort >= 1 && requestedPort <= 65535 ? requestedPort : 3000;
+if (process.env.PORT && port === 3000 && process.env.PORT !== '3000') {
     console.error(`Invalid PORT: ${process.env.PORT}. Using default 3000.`);
 }
 
@@ -26,11 +27,11 @@ app.use((req, res, next) => {
     res.setHeader('X-XSS-Protection', '1; mode=block');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' cdnjs.cloudflare.com unpkg.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https:");
+    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' cdnjs.cloudflare.com cdn.jsdelivr.net unpkg.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com;");
     next();
 });
 
-app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1h' }));
+app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1y', immutable: true }));
 app.use('/tools', express.static(path.join(__dirname, 'tools')));
 app.use('/app', express.static(path.join(__dirname, 'app')));
 
@@ -51,7 +52,7 @@ pages.forEach(p => {
     });
 });
 
-// Track anonymous tool usage counts. The client sends only a tool id; no tool input or file content is tracked.
+// Track tool usage stats (anonymous, client-side only — no user data tracked)
 const statsFile = path.join(__dirname, 'tool-stats.json');
 let stats = {};
 if (fs.existsSync(statsFile)) {
@@ -87,8 +88,9 @@ app.get('*', (req, res) => {
         res.status(404).send(`<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>404 - Page Not Found | 100ToolCrate</title>
-<link rel="stylesheet" href="/assets/css/style.css">
-<script src="/assets/js/theme.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5986395187107423" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-05-28-ui18">
+<script src="/assets/js/theme.js?v=2026-05-28-ui18"></script>
 </head><body>
 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center;padding:2rem;">
 <h1 style="font-size:4rem;font-weight:900;color:var(--primary);margin-bottom:0.5rem;">404</h1>

@@ -119,37 +119,279 @@ document.addEventListener('DOMContentLoaded', () => {
     function enableDragDrop(root) {
         root.querySelectorAll('input[type="file"]').forEach(function(input) {
             if (input.dataset.dropEnabled) return;
-            // Skip inputs already inside a custom file-upload-area wrapper
-            if (input.closest('.file-upload-area')) return;
             input.dataset.dropEnabled = '1';
-            var wrap = document.createElement('div');
-            wrap.className = 'drag-drop-zone';
-            wrap.style.cssText = 'border:2px dashed var(--border);border-radius:0.75rem;padding:2rem 1rem;text-align:center;cursor:pointer;transition:border-color 0.2s,background 0.2s;margin-bottom:0.5rem;position:relative;';
-            var label = document.createElement('div');
-            label.style.cssText = 'color:var(--text-muted);font-size:0.9rem;pointer-events:none;';
             var accept = input.getAttribute('accept') || '';
             var isImage = accept.includes('image');
-            label.innerHTML = '<svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 0.5rem;display:block;opacity:0.5;"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>' +
-                (isImage ? 'Drag & drop an image here, or click to browse' : 'Drag & drop a file here, or click to browse');
-            input.parentNode.insertBefore(wrap, input);
-            wrap.appendChild(label);
-            wrap.appendChild(input);
-            input.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;';
+            var acceptRules = accept.split(',').map(function(rule) {
+                return rule.trim().toLowerCase();
+            }).filter(Boolean);
+            var zone = input.closest('.file-upload-area');
+            var selectedLabel;
+            var titleLabel;
 
-            wrap.addEventListener('dragover', function(e) { e.preventDefault(); wrap.style.borderColor = 'var(--primary)'; wrap.style.background = 'rgba(99,102,241,0.05)'; });
-            wrap.addEventListener('dragleave', function() { wrap.style.borderColor = 'var(--border)'; wrap.style.background = 'transparent'; });
-            wrap.addEventListener('drop', function(e) {
-                e.preventDefault();
-                wrap.style.borderColor = 'var(--border)';
-                wrap.style.background = 'transparent';
-                if (e.dataTransfer.files.length) {
-                    input.files = e.dataTransfer.files;
-                    input.dispatchEvent(new Event('change', {bubbles:true}));
-                    label.textContent = e.dataTransfer.files[0].name;
+            if (!zone) {
+                zone = document.createElement('div');
+                zone.className = 'drag-drop-zone';
+                selectedLabel = document.createElement('span');
+                selectedLabel.className = 'drag-drop-selected';
+                zone.innerHTML = `
+                    <span class="drag-drop-icon" aria-hidden="true">
+                        <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V3.75m0 0L7.5 8.25M12 3.75l4.5 4.5M4.5 16.5v2.25A2.25 2.25 0 006.75 21h10.5a2.25 2.25 0 002.25-2.25V16.5"/>
+                        </svg>
+                    </span>
+                    <span class="drag-drop-title">${isImage ? 'Choose an image' : 'Choose a file'}</span>
+                    <span class="drag-drop-hint">Drop it here or browse from your device</span>
+                `;
+                zone.appendChild(selectedLabel);
+                input.parentNode.insertBefore(zone, input);
+                zone.appendChild(input);
+            } else {
+                selectedLabel = zone.querySelector('.drag-drop-selected');
+                const existingUploadLabel = zone.querySelector('#uploadLabel');
+                if (!selectedLabel && existingUploadLabel) {
+                    selectedLabel = existingUploadLabel;
+                } else if (!selectedLabel) {
+                    selectedLabel = document.createElement('span');
+                    selectedLabel.className = 'drag-drop-selected';
+                    zone.querySelector('.upload-placeholder')?.appendChild(selectedLabel);
                 }
+            }
+            titleLabel = zone.querySelector('.drag-drop-title');
+            input.classList.add('tool-file-input');
+
+            function acceptedLabel() {
+                if (!acceptRules.length) return 'supported files';
+                if (acceptRules.includes('application/pdf') || acceptRules.includes('.pdf')) return 'PDF files';
+                if (acceptRules.includes('image/*')) return 'image files';
+                return acceptRules.map(function(rule) {
+                    if (rule.startsWith('.')) return rule.toUpperCase();
+                    if (rule.includes('/')) return rule.split('/').pop().toUpperCase();
+                    return rule.toUpperCase();
+                }).join(', ');
+            }
+
+            function fileMatchesAccept(file) {
+                if (!acceptRules.length) return true;
+                const name = (file.name || '').toLowerCase();
+                const type = (file.type || '').toLowerCase();
+                const extensionMap = {
+                    'image/jpeg': ['.jpg', '.jpeg', '.jpe'],
+                    'image/png': ['.png'],
+                    'image/webp': ['.webp'],
+                    'application/pdf': ['.pdf']
+                };
+                const wildcardExtensions = {
+                    'image/': ['.jpg', '.jpeg', '.jpe', '.png', '.webp', '.gif', '.bmp', '.svg', '.avif', '.heic', '.heif']
+                };
+                return acceptRules.some(function(rule) {
+                    if (rule.startsWith('.')) return name.endsWith(rule);
+                    if (rule.endsWith('/*')) {
+                        const prefix = rule.slice(0, -1);
+                        return type.startsWith(prefix) || (wildcardExtensions[prefix] || []).some(function(ext) { return name.endsWith(ext); });
+                    }
+                    return type === rule || (extensionMap[rule] || ['.' + rule.split('/').pop()]).some(function(ext) { return name.endsWith(ext); });
+                });
+            }
+
+            function buildFileList(files) {
+                const dt = new DataTransfer();
+                files.forEach(function(file) { dt.items.add(file); });
+                return dt.files;
+            }
+
+            function normalizeFiles(files) {
+                const all = Array.from(files || []);
+                const valid = all.filter(fileMatchesAccept);
+                const accepted = input.multiple ? valid : valid.slice(0, 1);
+                return {
+                    files: accepted,
+                    rejected: all.length - valid.length,
+                    trimmed: valid.length - accepted.length
+                };
+            }
+
+            function reportRejected(count) {
+                if (!count) return;
+                alert('Only ' + acceptedLabel() + ' can be uploaded here.');
+            }
+
+            function selectedText(files) {
+                if (!files || !files.length) return '';
+                return files.length === 1 ? files[0].name : files.length + ' files selected';
+            }
+
+            function updateSelected(files) {
+                const name = selectedText(files || input.files);
+                const hasFile = Boolean(name);
+                zone.classList.toggle('has-file', hasFile);
+                if (titleLabel) titleLabel.textContent = hasFile ? (isImage ? 'Replace image' : 'Replace file') : (isImage ? 'Choose an image' : 'Choose a file');
+                if (selectedLabel) selectedLabel.textContent = name;
+            }
+
+            function applyDroppedFiles(files) {
+                if (!files || !files.length) return;
+                const normalized = normalizeFiles(files);
+                reportRejected(normalized.rejected + normalized.trimmed);
+                if (!normalized.files.length) {
+                    input.value = '';
+                    updateSelected([]);
+                    return;
+                }
+                input.files = buildFileList(normalized.files);
+                updateSelected(input.files);
+                input.dispatchEvent(new Event('change', {bubbles:true}));
+            }
+
+            function bindDropTarget(target) {
+                if (!target || target.dataset.dropProxyEnabled) return;
+                target.dataset.dropProxyEnabled = '1';
+                target.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    target.classList.add('is-dragging');
+                });
+                target.addEventListener('dragleave', function() {
+                    target.classList.remove('is-dragging');
+                });
+                target.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    target.classList.remove('is-dragging');
+                    applyDroppedFiles(e.dataTransfer.files);
+                });
+            }
+
+            const toolUi = input.closest('.tool-ui');
+            const extraDropSelector = input.dataset.dropTarget || '.upload-drop-target, #cropArea, #preview, #qrPreview';
+            if (toolUi) {
+                toolUi.querySelectorAll(extraDropSelector).forEach(bindDropTarget);
+            }
+
+            zone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                zone.classList.add('is-dragging');
             });
-            input.addEventListener('change', function() {
-                if (input.files.length) label.textContent = input.files[0].name;
+            zone.addEventListener('dragleave', function() {
+                zone.classList.remove('is-dragging');
+            });
+            zone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                zone.classList.remove('is-dragging');
+                applyDroppedFiles(e.dataTransfer.files);
+            });
+            input.addEventListener('change', function(e) {
+                const normalized = normalizeFiles(input.files);
+                if (normalized.rejected || normalized.trimmed) {
+                    reportRejected(normalized.rejected + normalized.trimmed);
+                    if (!normalized.files.length) {
+                        input.value = '';
+                        updateSelected([]);
+                        e.stopImmediatePropagation();
+                        return;
+                    }
+                    input.files = buildFileList(normalized.files);
+                }
+                updateSelected(input.files);
+            }, true);
+            input.addEventListener('change', function() { updateSelected(input.files); });
+        });
+    }
+
+    function setupPdfPageCounters(root) {
+        root.querySelectorAll('input[type="file"]').forEach(function(input) {
+            const accept = (input.getAttribute('accept') || '').toLowerCase();
+            if (!accept.includes('pdf') || input.dataset.pdfPageCountEnabled) return;
+            input.dataset.pdfPageCountEnabled = '1';
+
+            const panel = document.createElement('div');
+            panel.className = 'pdf-page-count';
+            panel.setAttribute('aria-live', 'polite');
+            panel.style.display = 'none';
+
+            const toolUi = input.closest('.tool-ui') || root;
+            const actionButton = toolUi.querySelector('#actionBtn, #countBtn, #generatePdfBtn, #convertBtn') || toolUi.querySelector('.primary-btn');
+            if (actionButton) {
+                let actionRow = actionButton.closest('.pdf-action-row');
+                if (!actionRow) {
+                    actionRow = document.createElement('div');
+                    actionRow.className = 'pdf-action-row';
+                    actionButton.insertAdjacentElement('beforebegin', actionRow);
+                    actionRow.appendChild(actionButton);
+                }
+                actionRow.insertBefore(panel, actionButton);
+            } else {
+                const anchor = input.closest('.drag-drop-zone, .file-upload-area') || input;
+                anchor.insertAdjacentElement('afterend', panel);
+            }
+
+            let readToken = 0;
+
+            function setStatus(message, state) {
+                panel.style.display = 'block';
+                panel.classList.toggle('is-loading', state === 'loading');
+                panel.classList.toggle('is-error', state === 'error');
+                panel.textContent = message;
+            }
+
+            function renderCounts(results) {
+                panel.style.display = 'block';
+                panel.classList.remove('is-loading', 'is-error');
+                panel.replaceChildren();
+
+                const readable = results.filter(item => Number.isFinite(item.pages));
+                const totalPages = readable.reduce((sum, item) => sum + item.pages, 0);
+                const total = document.createElement('div');
+                total.className = 'pdf-page-count-total';
+                total.textContent = results.length > 1 ? `Pages: ${totalPages} total` : `Pages: ${totalPages}`;
+                panel.appendChild(total);
+
+                if (results.length > 1) {
+                    panel.title = results.map(item => {
+                        const pages = Number.isFinite(item.pages) ? `${item.pages} pages` : 'Unable to read';
+                        return `${item.name}: ${pages}`;
+                    }).join('\n');
+                } else {
+                    panel.removeAttribute('title');
+                }
+
+                if (!readable.length) {
+                    panel.classList.add('is-error');
+                    total.textContent = 'Page count unavailable for the selected PDF.';
+                }
+            }
+
+            input.addEventListener('change', async function() {
+                const token = ++readToken;
+                const sourceFiles = typeof input.getPdfPageCountFiles === 'function' ? input.getPdfPageCountFiles() : input.files;
+                const files = Array.from(sourceFiles || []).filter(file => {
+                    return file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name));
+                });
+
+                if (!files.length) {
+                    panel.style.display = 'none';
+                    panel.replaceChildren();
+                    return;
+                }
+
+                if (typeof PDFLib === 'undefined' || !PDFLib.PDFDocument) {
+                    setStatus('Page count unavailable: PDF library is not loaded.', 'error');
+                    return;
+                }
+
+                setStatus(files.length > 1 ? 'Reading page counts...' : 'Reading page count...', 'loading');
+
+                const results = await Promise.all(files.map(async file => {
+                    try {
+                        const buf = await file.arrayBuffer();
+                        const pdf = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+                        return { name: file.name, pages: pdf.getPageCount() };
+                    } catch (err) {
+                        console.error('PDF page count error:', err);
+                        return { name: file.name, pages: null };
+                    }
+                }));
+
+                if (token !== readToken) return;
+                renderCounts(results);
             });
         });
     }
@@ -159,6 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             ToolHandlers[toolId](container);
             enableDragDrop(container);
+            setupPdfPageCounters(container);
             fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: toolId }) }).catch(() => {});
         } catch (err) {
             console.error('Tool error:', err);
@@ -169,25 +412,27 @@ document.addEventListener('DOMContentLoaded', () => {
         const title = container.getAttribute('data-title') || 'Tool';
         container.innerHTML = ''; // clear loading
         renderGenericTool(container, toolId, title, cat);
+        enableDragDrop(container);
+        setupPdfPageCounters(container);
         fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: toolId }) }).catch(() => {});
     }
-    
+
     function renderGenericTool(el, id, title, cat) {
         let defaultPrompt = 'Upload a file or enter text to process...';
         let actionTxt = 'Process ' + cat;
         if (cat === 'Image') { defaultPrompt = 'Select an image file to begin.'; }
         if (cat === 'PDF') { defaultPrompt = 'Select a PDF document...'; }
         if (cat === 'Text' || cat === 'Dev') { defaultPrompt = 'Enter or paste your text/code here...'; }
-        
+
         el.innerHTML = `
             <div class="tool-ui">
                 <p style="color:var(--text-muted); font-size:0.875rem;">${defaultPrompt}</p>
-                ${cat === 'Image' || cat === 'PDF' ? '<input type="file" class="search-bar" id="genFile">' : '<textarea id="genText" class="search-bar" rows="6" style="width:100%; border-radius:0.5rem;" placeholder="Input..."></textarea>'}
+                ${cat === 'Image' || cat === 'PDF' ? `<input type="file" class="search-bar" id="genFile" ${cat === 'PDF' ? 'accept="application/pdf"' : 'accept="image/*"'}>` : '<textarea id="genText" class="search-bar" rows="6" style="width:100%; border-radius:0.5rem;" placeholder="Input..."></textarea>'}
                 <button class="btn primary-btn mt-4" id="genBtn">${actionTxt}</button>
                 <div id="genOutput" class="mt-4 p-4" style="display:none; background:var(--card-bg); border:1px dashed var(--border); border-radius:0.5rem; color:var(--text-color);"></div>
             </div>
         `;
-        
+
         document.getElementById('genBtn').addEventListener('click', () => {
             const out = document.getElementById('genOutput');
             out.style.display = 'block';
@@ -213,55 +458,122 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
                 <div id="preview" class="mt-4" style="display:none;text-align:center;"><img style="max-width:100%;max-height:200px;border-radius:0.5rem;"></div>
+                <div id="fileStats" style="display:none;gap:0.5rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:0.25rem;font-size:0.85rem;color:var(--text-muted);">
+                    <span id="originalSize">Original: -</span>
+                    <span aria-hidden="true">|</span>
+                    <span id="estimatedSize">Estimated compressed: -</span>
+                </div>
                 <div id="qualityRow" style="display:none;justify-content:center;align-items:center;gap:10px;margin-top:1rem;">
                     <label>Quality:</label>
                     <input type="range" id="quality" min="0.1" max="1" step="0.1" value="0.7" style="width:auto;max-width:200px;">
                     <span id="qualityVal" style="font-size:0.85rem;color:var(--text-muted);">70%</span>
                 </div>
-                <div id="sizeInfo" style="display:none;text-align:center;margin-top:0.5rem;font-size:0.85rem;color:var(--text-muted);"></div>
+                <button class="btn primary-btn mt-4" id="compressBtn" style="display:none;">Compress Image</button>
                 <div id="output" class="mt-4"></div>
             </div>
         `;
-        var origFile = null, origDataUrl = null, origKB = 0;
-        function doCompress() {
-            if (!origDataUrl) return;
-            var q = parseFloat(document.getElementById('quality').value);
-            document.getElementById('qualityVal').textContent = Math.round(q * 100) + '%';
-            var img = new Image();
-            img.onload = function() {
-                var canvas = document.createElement('canvas');
-                canvas.width = img.width; canvas.height = img.height;
-                var ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0);
-                var compressed = canvas.toDataURL('image/jpeg', q);
-                var newKB = Math.round(compressed.length * 0.75 / 1024);
-                document.getElementById('sizeInfo').textContent = origKB + ' KB \u2192 ' + newKB + ' KB (' + Math.round((1 - newKB / origKB) * 100) + '% smaller)';
-                document.getElementById('sizeInfo').style.display = 'block';
-                document.getElementById('output').innerHTML = '<div class="image-compressor-result" style="display:flex;width:100%;flex-direction:column;align-items:center;gap:1rem;">' +
-                    '<img src="' + compressed + '" alt="Compressed image preview" style="display:block;width:min(100%,640px);max-height:360px;object-fit:contain;border-radius:0.75rem;">' +
-                    '<a href="' + compressed + '" download="compressed.jpg" class="btn primary-btn" style="align-self:center;margin-top:0;text-align:center;white-space:normal;">Download Compressed JPG</a>' +
-                    '</div>';
-            };
-            img.src = origDataUrl;
+        let compressorFile = null;
+        let compressorImage = null;
+        function formatBytes(bytes) {
+            if (!Number.isFinite(bytes) || bytes < 0) return '-';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(bytes < 100 * 1024 ? 1 : 0) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
         }
-        document.getElementById('imgIpt').addEventListener('change', function(e) {
-            var file = e.target.files[0];
+        function updateCompressionStats() {
+            const stats = document.getElementById('fileStats');
+            const originalSize = document.getElementById('originalSize');
+            const estimatedSize = document.getElementById('estimatedSize');
+            if (!compressorFile) {
+                stats.style.display = 'none';
+                return;
+            }
+            stats.style.display = 'flex';
+            originalSize.textContent = 'Original: ' + formatBytes(compressorFile.size);
+            if (!compressorImage) {
+                estimatedSize.textContent = 'Estimated compressed: calculating...';
+                return;
+            }
+            const quality = parseFloat(document.getElementById('quality').value);
+            const canvas = document.createElement('canvas');
+            canvas.width = compressorImage.naturalWidth || compressorImage.width;
+            canvas.height = compressorImage.naturalHeight || compressorImage.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(compressorImage, 0, 0);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            estimatedSize.textContent = 'Estimated compressed: ' + formatBytes(Math.round(dataUrl.length * 0.75));
+        }
+        document.getElementById('imgIpt').addEventListener('change', (e) => {
+            const file = e.target.files[0];
             if (!file) return;
-            origFile = file;
-            origKB = Math.round(file.size / 1024);
-            var reader = new FileReader();
-            reader.onload = function(ev) {
-                origDataUrl = ev.target.result;
-                document.getElementById('preview').style.display = 'block';
-                document.getElementById('preview').querySelector('img').src = origDataUrl;
+            compressorFile = file;
+            compressorImage = null;
+            updateCompressionStats();
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const p = document.getElementById('preview');
+                p.style.display = 'block';
+                p.querySelector('img').src = ev.target.result;
                 document.getElementById('uploadLabel').textContent = file.name;
-                document.getElementById('uploadArea').classList.add('compact');
                 document.getElementById('qualityRow').style.display = 'flex';
-                doCompress();
+                document.getElementById('compressBtn').style.display = 'inline-flex';
+                const img = new Image();
+                img.onload = () => {
+                    compressorImage = img;
+                    updateCompressionStats();
+                };
+                img.src = ev.target.result;
             };
             reader.readAsDataURL(file);
         });
-        document.getElementById('quality').addEventListener('input', doCompress);
+        document.getElementById('quality').addEventListener('input', (e) => {
+            document.getElementById('qualityVal').textContent = Math.round(e.target.value * 100) + '%';
+            updateCompressionStats();
+        });
+        document.getElementById('compressBtn').addEventListener('click', () => {
+            const file = document.getElementById('imgIpt').files[0];
+            if (!file) return alert('Please upload an image');
+            const q = parseFloat(document.getElementById('quality').value);
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width; canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', q);
+                    const origKB = Math.round(file.size / 1024);
+                    const newKB = Math.round(compressedDataUrl.length * 0.75 / 1024);
+                    const preview = document.getElementById('preview');
+                    preview.style.display = 'block';
+                    preview.querySelector('img').src = compressedDataUrl;
+                    document.getElementById('estimatedSize').textContent = 'Compressed: ' + formatBytes(Math.round(compressedDataUrl.length * 0.75));
+                    document.getElementById('output').innerHTML = `
+                        <div class="image-compressor-result">
+                            <p style="margin:0.25rem 0;font-size:0.85rem;color:var(--text-muted);">${origKB} KB -> ${newKB} KB (${Math.round((1 - newKB/origKB) * 100)}% smaller)</p>
+                            <div class="image-compressor-actions">
+                                <a href="${compressedDataUrl}" download="compressed.jpg" class="btn primary-btn">Download Compressed JPG</a>
+                                <button class="btn" id="chooseAnother" style="background:var(--card-bg);color:var(--text-muted);border:1px solid var(--border);">Choose Another</button>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('chooseAnother').addEventListener('click', () => {
+                        document.getElementById('preview').style.display = 'none';
+                        document.getElementById('output').innerHTML = '';
+                        document.getElementById('uploadLabel').textContent = 'Drop image or click to browse';
+                        document.getElementById('qualityRow').style.display = 'none';
+                        document.getElementById('compressBtn').style.display = 'none';
+                        document.getElementById('imgIpt').value = '';
+                        compressorFile = null;
+                        compressorImage = null;
+                        updateCompressionStats();
+                    });
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
     }
 
     // 2. Image Resizer
@@ -588,7 +900,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('generatePdfBtn').addEventListener('click', async () => {
             const text = document.getElementById('pdfTextInput').value;
             if (!text) return alert('Please enter some text');
-            
+
             try {
                 const { PDFDocument, StandardFonts, rgb } = PDFLib;
                 const pdfDoc = await PDFDocument.create();
@@ -596,7 +908,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const fontSize = 12;
                 const margin = 50;
                 const lineHeight = 16;
-                
+
                 let page = pdfDoc.addPage();
                 const { width, height } = page.getSize();
                 let cursorY = height - margin;
@@ -632,12 +944,13 @@ document.addEventListener('DOMContentLoaded', () => {
                          }
                      }
                 }
-                
+
                 const pdfBytes = await pdfDoc.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
-                
+
                 document.getElementById('pdfDownloadLink').innerHTML = `
+                    <div class="pdf-page-count" style="display:block;margin-bottom:0.75rem;"><div class="pdf-page-count-total">Pages: ${pdfDoc.getPageCount()}</div></div>
                     <a href="${url}" download="document.pdf" class="btn primary-btn" style="background:#10b981; border-color:#10b981;">Download PDF</a>
                 `;
             } catch (err) {
@@ -884,7 +1197,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function sha256(message) {
-        const msgBuffer = new TextEncoder().encode(message);                    
+        const msgBuffer = new TextEncoder().encode(message);
         const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
         const hashArray = Array.from(new Uint8Array(hashBuffer));
         const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
@@ -892,7 +1205,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function sha1(message) {
-        const msgBuffer = new TextEncoder().encode(message);                    
+        const msgBuffer = new TextEncoder().encode(message);
         const hashBuffer = await crypto.subtle.digest('SHA-1', msgBuffer);
         const hashArray = Array.from(new Uint8Array(hashBuffer));
         const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
@@ -1029,7 +1342,7 @@ document.addEventListener('DOMContentLoaded', () => {
              const d2 = new Date(document.getElementById('d2').value);
              if(isNaN(d1) || isNaN(d2)) return alert("Select dates");
              const diffTime = Math.abs(d2 - d1);
-             const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+             const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
              document.getElementById('res').innerText = diffDays + " Days";
         });
     }
@@ -1049,7 +1362,7 @@ document.addEventListener('DOMContentLoaded', () => {
              const dob = new Date(document.getElementById('dob').value);
              if(isNaN(dob)) return alert("Select birth date");
              const diff_ms = Date.now() - dob.getTime();
-             const age_dt = new Date(diff_ms); 
+             const age_dt = new Date(diff_ms);
              const years = Math.abs(age_dt.getUTCFullYear() - 1970);
              const months = age_dt.getUTCMonth();
              const days = age_dt.getUTCDate() - 1;
@@ -1256,7 +1569,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 let c = v;
                 if(inU === 'f') c = (v - 32) * 5/9;
                 else if(inU === 'k') c = v - 273.15;
-                
+
                 let res = c;
                 if(outU === 'f') res = (c * 9/5) + 32;
                 else if(outU === 'k') res = c + 273.15;
@@ -1462,7 +1775,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if(!fn) return alert("Name is required");
 
             const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${fn}\nORG:${org}\nTEL:${tel}\nEMAIL:${em}\nURL:${url}\nEND:VCARD`;
-            
+
             const qrContainer = document.getElementById('qr');
             qrContainer.innerHTML = '';
             qrContainer.style.display = 'flex';
@@ -1772,8 +2085,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (resizing.indexOf('e') >= 0 || resizing.indexOf('w') >= 0) nch = ncw / aspectRatio;
                         else ncw = nch * aspectRatio;
                     }
-                    if (ncx + ncw > iw) ncw = iw - ncx;
-                    if (ncy + nch > ih) nch = ih - ncy;
                     cx = ncx; cy = ncy; cw = ncw; ch = nch;
                 }
                 updateBox();
@@ -1800,10 +2111,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
                 var url = cvs.toDataURL(circular ? 'image/png' : 'image/jpeg', 0.92);
-                var oldResults = container.querySelectorAll('.crop-result');
-                for (var i = 0; i < oldResults.length; i++) oldResults[i].remove();
-                var r = container.appendChild(document.createElement('div'));
-                r.classList.add('crop-result');
+                var r = container.querySelector('.crop-result');
+                if (!r) {
+                    r = container.appendChild(document.createElement('div'));
+                    r.className = 'crop-result';
+                }
                 r.style.cssText = 'margin-top:1.5rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;';
                 r.innerHTML = '<img src="' + url + '" style="max-width:100%;max-height:200px;' + (circular ? 'border-radius:50%;' : 'border-radius:0.5rem;') + '"><a href="' + url + '" download="' + (circular ? 'profile_pic.png' : 'cropped.jpg') + '" class="btn primary-btn">Download</a>';
                 r.scrollIntoView({behavior:'smooth'});
@@ -1885,7 +2197,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 img.onload = () => {
                     const canvas = document.createElement('canvas');
                     canvas.width = 600; // 2 inches at 300 DPI
-                    canvas.height = 600; 
+                    canvas.height = 600;
                     const ctx = canvas.getContext('2d');
                     const size = Math.min(img.width, img.height);
                     const sx = (img.width - size) / 2;
@@ -2115,130 +2427,101 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderBlurFace(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
-                <div class="file-upload-area" id="uploadArea">
-                    <input type="file" id="inFile" accept="image/*">
-                    <div class="upload-placeholder">
-                        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity:0.4;"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-                        <span id="uploadLabel">Drop image or click to browse</span>
-                    </div>
+                <input type="file" id="inFile" accept="image/*" class="search-bar">
+                <div id="preview" class="mt-4" style="display:none;"><img style="max-width:100%;max-height:200px;border-radius:0.5rem;"></div>
+                <div class="mt-4" style="display:flex; justify-content:center; align-items:center; gap:1rem;">
+                    <label>Blur Amount: <input type="range" id="blurAmt" min="1" max="20" value="5"></label>
                 </div>
-                <div id="preview" class="mt-4" style="display:none;"><img style="max-width:100%;max-height:300px;border-radius:0.5rem;"></div>
-                <div class="mt-4" style="display:none;" id="sliderRow">
-                    <label style="display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
-                        <span style="font-weight:600;">Blur Amount:</span>
-                        <input type="range" id="blurAmt" min="1" max="20" value="5" style="width:180px;">
-                        <span id="blurVal" style="min-width:3rem;font-weight:700;color:var(--primary);">5px</span>
-                    </label>
+                <div class="mt-4">
+                    <button class="btn primary-btn" id="actionBtn">Blur Entire Image</button>
                 </div>
-                <div class="mt-4" style="display:none;" id="actionRow">
-                    <button class="btn primary-btn" id="actionBtn">Download Blurred Image</button>
-                </div>
+                <div id="res" class="mt-4" style="display:flex; justify-content:center; flex-direction:column; align-items:center; gap:20px;"></div>
                 <p class="text-sm text-muted mt-2">Note: Performs a full image blur for privacy.</p>
             </div>
         `;
-        let loadedImg = null;
-        function applyBlur() {
-            if (!loadedImg) return;
-            const blur = parseInt(document.getElementById('blurAmt').value);
-            document.getElementById('blurVal').textContent = blur + 'px';
-            const canvas = document.createElement('canvas');
-            canvas.width = loadedImg.width; canvas.height = loadedImg.height;
-            const ctx = canvas.getContext('2d');
-            ctx.filter = 'blur(' + blur + 'px)';
-            ctx.drawImage(loadedImg, 0, 0);
-            const url = canvas.toDataURL();
-            document.getElementById('preview').querySelector('img').src = url;
-            document.getElementById('preview').style.display = 'block';
-            document.getElementById('sliderRow').style.display = 'block';
-            document.getElementById('actionRow').style.display = 'block';
-        }
-        document.getElementById('inFile').addEventListener('change', function(e) {
+        document.getElementById('inFile').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
-            document.getElementById('uploadLabel').textContent = file.name;
-            document.getElementById('uploadArea').classList.add('compact');
             const reader = new FileReader();
-            reader.onload = function(ev) {
-                const img = new Image();
-                img.onload = function() { loadedImg = img; applyBlur(); };
-                img.src = ev.target.result;
+            reader.onload = (ev) => {
+                const p = document.getElementById('preview');
+                p.style.display = 'block';
+                p.querySelector('img').src = ev.target.result;
             };
             reader.readAsDataURL(file);
         });
-        document.getElementById('blurAmt').addEventListener('input', applyBlur);
-        document.getElementById('actionBtn').addEventListener('click', function() {
-            const img = document.getElementById('preview').querySelector('img');
-            if (!img || !img.src) return alert('Select an image first');
-            const a = document.createElement('a');
-            a.href = img.src;
-            a.download = 'blurred.png';
-            a.click();
+        document.getElementById('actionBtn').addEventListener('click', () => {
+            const file = document.getElementById('inFile').files[0];
+            const blur = document.getElementById('blurAmt').value;
+            if(!file) return alert('Select image');
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width; canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.filter = `blur(${blur}px)`;
+                    ctx.drawImage(img, 0, 0);
+                    const url = canvas.toDataURL();
+                    document.getElementById('res').innerHTML = `<img src="${url}" style="max-width:100%; max-height:300px; border-radius:0.5rem;"><a href="${url}" download="blurred.png" class="btn primary-btn">Download</a>`;
+                };
+                img.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
         });
     }
 
     function renderPixelateImage(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
-                <div class="file-upload-area" id="uploadArea">
-                    <input type="file" id="inFile" accept="image/*">
-                    <div class="upload-placeholder">
-                        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity:0.4;"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-                        <span id="uploadLabel">Drop image or click to browse</span>
-                    </div>
+                <input type="file" id="inFile" accept="image/*" class="search-bar">
+                <div id="preview" class="mt-4" style="display:none;"><img style="max-width:100%;max-height:200px;border-radius:0.5rem;"></div>
+                <div class="mt-4" style="display:flex; justify-content:center; align-items:center; gap:1rem;">
+                    <label>Pixel Size: <input type="range" id="pixSize" min="5" max="50" value="10"></label>
                 </div>
-                <div id="preview" class="mt-4" style="display:none;"><img style="max-width:100%;max-height:300px;border-radius:0.5rem;"></div>
-                <div class="mt-4" style="display:none;" id="sliderRow">
-                    <label style="display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
-                        <span style="font-weight:600;">Pixel Size:</span>
-                        <input type="range" id="pixSize" min="5" max="50" value="10" style="width:180px;">
-                        <span id="pixVal" style="min-width:3rem;font-weight:700;color:var(--primary);">10px</span>
-                    </label>
+                <div class="mt-4">
+                    <button class="btn primary-btn" id="actionBtn">Pixelate Image</button>
                 </div>
-                <div class="mt-4" style="display:none;" id="actionRow">
-                    <button class="btn primary-btn" id="actionBtn">Download Pixelated Image</button>
-                </div>
+                <div id="res" class="mt-4" style="display:flex; justify-content:center; flex-direction:column; align-items:center; gap:20px;"></div>
             </div>
         `;
-        let loadedImg = null;
-        function applyPixelate() {
-            if (!loadedImg) return;
-            const pSize = parseInt(document.getElementById('pixSize').value);
-            document.getElementById('pixVal').textContent = pSize + 'px';
-            const canvas = document.createElement('canvas');
-            canvas.width = loadedImg.width; canvas.height = loadedImg.height;
-            const ctx = canvas.getContext('2d');
-            const sw = Math.ceil(loadedImg.width / pSize);
-            const sh = Math.ceil(loadedImg.height / pSize);
-            ctx.drawImage(loadedImg, 0, 0, sw, sh);
-            ctx.imageSmoothingEnabled = false;
-            ctx.drawImage(canvas, 0, 0, sw, sh, 0, 0, canvas.width, canvas.height);
-            const url = canvas.toDataURL();
-            document.getElementById('preview').querySelector('img').src = url;
-            document.getElementById('preview').style.display = 'block';
-            document.getElementById('sliderRow').style.display = 'block';
-            document.getElementById('actionRow').style.display = 'block';
-        }
-        document.getElementById('inFile').addEventListener('change', function(e) {
+        document.getElementById('inFile').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
-            document.getElementById('uploadLabel').textContent = file.name;
-            document.getElementById('uploadArea').classList.add('compact');
             const reader = new FileReader();
-            reader.onload = function(ev) {
-                const img = new Image();
-                img.onload = function() { loadedImg = img; applyPixelate(); };
-                img.src = ev.target.result;
+            reader.onload = (ev) => {
+                const p = document.getElementById('preview');
+                p.style.display = 'block';
+                p.querySelector('img').src = ev.target.result;
             };
             reader.readAsDataURL(file);
         });
-        document.getElementById('pixSize').addEventListener('input', applyPixelate);
-        document.getElementById('actionBtn').addEventListener('click', function() {
-            const img = document.getElementById('preview').querySelector('img');
-            if (!img || !img.src) return alert('Select an image first');
-            const a = document.createElement('a');
-            a.href = img.src;
-            a.download = 'pixelated.png';
-            a.click();
+        document.getElementById('actionBtn').addEventListener('click', () => {
+            const file = document.getElementById('inFile').files[0];
+            const pSize = parseInt(document.getElementById('pixSize').value);
+            if(!file) return alert('Select image');
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width; canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    // Draw small
+                    const sw = Math.ceil(img.width / pSize);
+                    const sh = Math.ceil(img.height / pSize);
+                    ctx.drawImage(img, 0, 0, sw, sh);
+                    // Disable smoothing and scale back up
+                    ctx.imageSmoothingEnabled = false;
+                    ctx.drawImage(canvas, 0, 0, sw, sh, 0, 0, canvas.width, canvas.height);
+
+                    const url = canvas.toDataURL();
+                    document.getElementById('res').innerHTML = `<img src="${url}" style="max-width:100%; max-height:300px; border-radius:0.5rem;"><a href="${url}" download="pixelated.png" class="btn primary-btn">Download</a>`;
+                };
+                img.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
         });
     }
 
@@ -2277,7 +2560,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     ctx.drawImage(img, 0, 0);
                     const data = ctx.getImageData(0,0,canvas.width,canvas.height).data;
                     const colors = new Set();
-                    const st = Math.floor((data.length / 4) / 50) * 4; 
+                    const st = Math.floor((data.length / 4) / 50) * 4;
                     for(let i=0; i<data.length; i+=st) {
                         if(colors.size >= 8) break;
                         const hex = "#" + ((1 << 24) + (data[i] << 16) + (data[i+1] << 8) + data[i+2]).toString(16).slice(1);
@@ -2665,11 +2948,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const maxW = parseFloat(document.getElementById('maxW').value);
             const minF = parseFloat(document.getElementById('minF').value);
             const maxF = parseFloat(document.getElementById('maxF').value);
-            
+
             const slope = (maxF - minF) / (maxW - minW);
             const yAxisIntersection = -minW * slope + minF;
             const vw = slope * 100 * 16; // internal rem to px assumptions
-            
+
             document.getElementById('out').value = `font-size: clamp(${minF}rem, ${yAxisIntersection.toFixed(4)}rem + ${vw.toFixed(4)}vw, ${maxF}rem);`;
         });
     }
@@ -2727,17 +3010,46 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="tool-ui text-center">
                 <p>Upload a QR code image to decode it locally using <a href="https://github.com/cozmo/jsQR" target="_blank">jsQR</a> library natively without server.</p>
                 <input type="file" id="inFile" accept="image/*" class="search-bar mt-4">
+                <div id="qrPreview" class="mt-4" style="display:none;text-align:center;">
+                    <img alt="Selected QR code preview" style="max-width:100%;max-height:260px;">
+                    <p id="qrPreviewName" style="margin-top:0.5rem;font-size:0.85rem;color:var(--text-muted);word-break:break-all;"></p>
+                </div>
                 <div class="mt-4">
                     <button class="btn primary-btn" id="actionBtn">Decode QR</button>
                 </div>
                 <textarea id="res" class="search-bar mt-4" style="width:100%" rows="3" readonly placeholder="Decoded text will appear here..."></textarea>
             </div>
         `;
-        
+
+        const fileInput = document.getElementById('inFile');
+        const preview = document.getElementById('qrPreview');
+        const previewImg = preview.querySelector('img');
+        const previewName = document.getElementById('qrPreviewName');
+        let previewUrl = '';
+
+        fileInput.addEventListener('change', () => {
+            const file = fileInput.files[0];
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = '';
+            }
+            document.getElementById('res').value = '';
+            if (!file) {
+                preview.style.display = 'none';
+                previewImg.removeAttribute('src');
+                previewName.textContent = '';
+                return;
+            }
+            previewUrl = URL.createObjectURL(file);
+            previewImg.src = previewUrl;
+            previewName.textContent = file.name;
+            preview.style.display = 'block';
+        });
+
         // Ensure jsQR logic is invoked when clicked
         document.getElementById('actionBtn').addEventListener('click', () => {
             const run = () => {
-                const file = document.getElementById('inFile').files[0];
+                const file = fileInput.files[0];
                 if(!file) return alert('Select QR Image');
                 const reader = new FileReader();
                 reader.onload = (e) => {
@@ -2759,7 +3071,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 reader.readAsDataURL(file);
             };
-            
+
             if (typeof jsQR !== 'function') {
                 const s = document.createElement('script');
                 s.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";
@@ -2895,7 +3207,7 @@ document.addEventListener('DOMContentLoaded', () => {
             out.style.display = 'block';
             document.getElementById('oName').innerText = document.getElementById('cName').value || 'Company Name';
             document.getElementById('oTo').innerText = document.getElementById('cTo').value || 'Client Name';
-            
+
             const lines = document.getElementById('items').value.split('\n');
             let tbody = '';
             let total = 0;
@@ -2921,16 +3233,97 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" multiple class="search-bar">
-                <p class="text-sm mt-2 text-muted">Select multiple PDFs. They will be merged in the order they were selected.</p>
+                <p class="text-sm mt-2 text-muted">Add PDFs one selection at a time. They will be merged in the order shown below.</p>
+                <div id="mergeQueue" class="pdf-merge-list" style="display:none;"></div>
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Merge PDFs</button>
+                    <button class="btn primary-btn" id="actionBtn" disabled>Merge PDFs</button>
                 </div>
             </div>
         `;
+        const input = document.getElementById('inFile');
+        const actionBtn = document.getElementById('actionBtn');
+        const queueEl = document.getElementById('mergeQueue');
+        const selectedFiles = [];
+
+        input.getPdfPageCountFiles = () => selectedFiles.slice();
+
+        function fileKey(file) {
+            return [file.name, file.size, file.lastModified].join('|');
+        }
+
+        function updateUploadLabel() {
+            const zone = input.closest('.drag-drop-zone');
+            if (!zone) return;
+            const title = zone.querySelector('.drag-drop-title');
+            const selected = zone.querySelector('.drag-drop-selected');
+            const count = selectedFiles.length;
+            zone.classList.toggle('has-file', count > 0);
+            if (title) title.textContent = count ? 'Add another PDF' : 'Choose a file';
+            if (selected) selected.textContent = count ? `${count} PDF${count === 1 ? '' : 's'} queued` : '';
+        }
+
+        function renderQueue() {
+            actionBtn.disabled = selectedFiles.length < 2;
+            if (!selectedFiles.length) {
+                queueEl.style.display = 'none';
+                queueEl.replaceChildren();
+                updateUploadLabel();
+                return;
+            }
+
+            queueEl.style.display = 'grid';
+            queueEl.replaceChildren();
+            selectedFiles.forEach((file, index) => {
+                const row = document.createElement('div');
+                row.className = 'pdf-merge-list-row';
+
+                const name = document.createElement('span');
+                name.textContent = `${index + 1}. ${file.name}`;
+
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'pdf-merge-remove';
+                remove.dataset.index = String(index);
+                remove.textContent = 'Remove';
+
+                row.append(name, remove);
+                queueEl.appendChild(row);
+            });
+            updateUploadLabel();
+        }
+
+        function notifyPageCounter() {
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        input.addEventListener('change', () => {
+            const additions = Array.from(input.files || []).filter(file => {
+                return file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name));
+            });
+            additions.forEach(file => {
+                if (!selectedFiles.some(existing => fileKey(existing) === fileKey(file))) {
+                    selectedFiles.push(file);
+                }
+            });
+            renderQueue();
+            setTimeout(() => {
+                input.value = '';
+                updateUploadLabel();
+            }, 0);
+        });
+
+        queueEl.addEventListener('click', (event) => {
+            const removeBtn = event.target.closest('.pdf-merge-remove');
+            if (!removeBtn) return;
+            selectedFiles.splice(Number(removeBtn.dataset.index), 1);
+            renderQueue();
+            notifyPageCounter();
+        });
+
         document.getElementById('actionBtn').addEventListener('click', async () => {
-            const files = Array.from(document.getElementById('inFile').files);
+            const files = selectedFiles.slice();
             if(files.length < 2) return alert('Select at least 2 PDF files to merge.');
-            
+
             if(typeof PDFLib === 'undefined') return alert('PDFLib is not loaded.');
             try {
                 const mergedPdf = await PDFLib.PDFDocument.create();
@@ -2954,44 +3347,78 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
-                <input type="text" id="tRange" class="search-bar mt-4" placeholder="Pages (e.g. 1-3, 5)">
+                <div class="pdf-range-help">Type page numbers or ranges with commas, for example: <strong>1-3, 5</strong></div>
+                <input type="text" id="tRange" class="search-bar" placeholder="Example: 1-3, 5">
                 <div class="mt-4">
                     <button class="btn primary-btn" id="actionBtn">Split PDF</button>
                 </div>
+                <div id="splitRes" class="pdf-result-panel" style="display:none;"></div>
             </div>
         `;
+
+        function parsePageRange(rangeStr, pageCount) {
+            const parts = rangeStr.split(',').map(part => part.trim()).filter(Boolean);
+            if (!parts.length) throw new Error('Enter pages like 1-3, 5.');
+
+            const indices = [];
+            const seen = new Set();
+            for (const part of parts) {
+                const match = part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+                if (!match) throw new Error(`Invalid range "${part}". Use numbers like 1-3, 5.`);
+
+                const start = Number(match[1]);
+                const end = match[2] ? Number(match[2]) : start;
+                if (start < 1 || end < 1) throw new Error('Page numbers start at 1.');
+                if (start > end) throw new Error(`Invalid range "${part}". Start page must be before end page.`);
+                if (end > pageCount) throw new Error(`This PDF has ${pageCount} page${pageCount === 1 ? '' : 's'}. Page ${end} is out of range.`);
+
+                for (let page = start; page <= end; page++) {
+                    const index = page - 1;
+                    if (!seen.has(index)) {
+                        seen.add(index);
+                        indices.push(index);
+                    }
+                }
+            }
+
+            if (!indices.length) throw new Error('No valid pages selected.');
+            return indices;
+        }
+
+        function showSplitResult(html, isError) {
+            const res = document.getElementById('splitRes');
+            res.style.display = 'block';
+            res.classList.toggle('is-error', Boolean(isError));
+            res.innerHTML = html;
+        }
+
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
-            const rangeStr = document.getElementById('tRange').value;
-            if(!file || !rangeStr) return alert('Select file and enter range.');
-            
+            const rangeStr = document.getElementById('tRange').value.trim();
+            if(!file || !rangeStr) {
+                showSplitResult('Select a PDF and enter pages like <strong>1-3, 5</strong>.', true);
+                return;
+            }
+
             if(typeof PDFLib === 'undefined') return alert('PDFLib is not loaded.');
             try {
+                showSplitResult('Splitting PDF...', false);
                 const buf = await file.arrayBuffer();
-                const pdf = await PDFLib.PDFDocument.load(buf);
-                const indices = new Set();
-                rangeStr.split(',').forEach(p => {
-                    if (p.includes('-')) {
-                        const [s, e] = p.split('-').map(Number);
-                        for(let i=s; i<=e; i++) if(i>0) indices.add(i-1);
-                    } else {
-                        const i = Number(p);
-                        if(i>0) indices.add(i-1);
-                    }
-                });
-                
+                const pdf = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+                const toCopy = parsePageRange(rangeStr, pdf.getPageCount());
+
                 const newPdf = await PDFLib.PDFDocument.create();
-                const toCopy = Array.from(indices).filter(i => i < pdf.getPageCount());
                 const pages = await newPdf.copyPages(pdf, toCopy);
                 pages.forEach(p => newPdf.addPage(p));
-                
+
                 const pdfBytes = await newPdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url; a.download = 'split.pdf';
-                a.click();
-            } catch(e) { console.error(e); alert("Error splitting PDF. The file may be corrupt or invalid."); }
+                showSplitResult(`<strong>Ready:</strong> ${toCopy.length} page${toCopy.length === 1 ? '' : 's'} selected. <a href="${url}" download="split.pdf" class="btn primary-btn">Download Split PDF</a>`, false);
+            } catch(e) {
+                console.error(e);
+                showSplitResult(e.message || 'Error splitting PDF. The file may be corrupt or invalid.', true);
+            }
         });
     }
 
@@ -3030,6 +3457,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="mt-4">
                     <button class="btn primary-btn" id="actionBtn">Convert to PDF</button>
                 </div>
+                <div id="pdfOutputPageCount" class="pdf-page-count" style="display:none;"></div>
             </div>
         `;
         document.getElementById('actionBtn').addEventListener('click', async () => {
@@ -3044,13 +3472,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     if(fl.type === 'image/jpeg') imgPdf = await doc.embedJpg(buf);
                     else if(fl.type === 'image/png') imgPdf = await doc.embedPng(buf);
                     else continue;
-                    
+
                     const page = doc.addPage([imgPdf.width, imgPdf.height]);
                     page.drawImage(imgPdf, { x: 0, y: 0, width: imgPdf.width, height: imgPdf.height });
                 }
                 const pdfBytes = await doc.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
+                const pageCount = doc.getPageCount();
+                document.getElementById('pdfOutputPageCount').style.display = 'block';
+                document.getElementById('pdfOutputPageCount').innerHTML = `<div class="pdf-page-count-total">Pages: ${pageCount}</div>`;
                 const a = document.createElement('a');
                 a.href = url; a.download = 'images.pdf';
                 a.click();
@@ -3097,7 +3528,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
                 <div class="mt-4">
-                    <label>Degrees: <select id="deg" class="search-bar"><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+                    <label>Degrees: <select id="deg" class="search-bar"><option value="90">90Â°</option><option value="180">180Â°</option><option value="270">270Â°</option></select></label>
                 </div>
                 <div class="mt-4">
                     <button class="btn primary-btn" id="actionBtn">Rotate Entire PDF</button>
@@ -3254,7 +3685,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderPdfLock(el) {
-        el.innerHTML = `<div class="tool-ui text-center"><p>Notice: PDF encryption (Locking) is natively unavailable in pure browser PDF-lib. Please use desktop software or a backend service.</p></div>`;
+        el.innerHTML = `
+            <div class="tool-ui text-center">
+                <input type="file" id="inFile" accept="application/pdf" class="search-bar">
+                <p>Notice: PDF encryption (Locking) is natively unavailable in pure browser PDF-lib. You can still select a PDF here to view its page count.</p>
+            </div>
+        `;
     }
 
     function renderPdfUnlock(el) {
@@ -3367,7 +3803,7 @@ document.addEventListener('DOMContentLoaded', () => {
         c.onmousemove = (e) => { if(drawing) { ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); } };
         c.onmouseup = () => drawing = false;
         c.onmouseleave = () => drawing = false;
-        
+
         c.addEventListener('touchstart', e => { e.preventDefault(); const t = e.touches[0]; const b=c.getBoundingClientRect(); drawing=true; ctx.beginPath(); ctx.moveTo(t.clientX-b.left, t.clientY-b.top); });
         c.addEventListener('touchmove', e => { e.preventDefault(); if(drawing){ const t = e.touches[0]; const b=c.getBoundingClientRect(); ctx.lineTo(t.clientX-b.left, t.clientY-b.top); ctx.stroke(); } });
         c.addEventListener('touchend', e => { e.preventDefault(); drawing=false; });
@@ -3436,7 +3872,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderPdfToZip(el) {
-        el.innerHTML = `<div class="tool-ui text-center"><p>PDF to ZIP is disabled in strict ad-free offline mode due to massive memory requirements. Please extract specific pages individually instead.</p></div>`;
+        el.innerHTML = `
+            <div class="tool-ui text-center">
+                <input type="file" id="inFile" accept="application/pdf" class="search-bar">
+                <p>PDF to ZIP is disabled in strict ad-free offline mode due to massive memory requirements. You can still select a PDF here to view its page count.</p>
+            </div>
+        `;
     }
 
     // --- Global File Size Validation Safety Guard ---
@@ -3617,7 +4058,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('output').innerHTML = `
                     <div style="text-align:left; background:var(--card-bg); border-radius:0.5rem; padding:1rem; margin-top:1rem;">
                         <div style="display:flex; gap:10px; margin-bottom:0.75rem; justify-content:center; flex-wrap:wrap;">
-                            <strong style="color:var(--text-muted);">${format.toUpperCase()} — ${sizeKB} KB</strong>
+                            <strong style="color:var(--text-muted);">${format.toUpperCase()} â€” ${sizeKB} KB</strong>
                         </div>
                         <div style="margin-bottom:0.75rem;">
                             <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">HTML img tag</div>
@@ -3674,7 +4115,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (e) {
                 console.warn("Alert prompt blocked by browser/iframe environment:", e);
             }
-            
+
             if (inputElement) {
                 inputElement.value = ''; // Reset the input
             }
