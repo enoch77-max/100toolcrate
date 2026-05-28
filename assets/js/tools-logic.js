@@ -146,7 +146,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'lorem-ipsum': renderLoremIpsum,
         'og-previewer': renderOgPreviewer,
         'json-to-csv': renderJsonToCsv,
-        'image-to-base64': renderImageToBase64
+        'image-to-base64': renderImageToBase64,
+        'image-to-url': renderImageToUrl
     };
 
     // Drag-and-drop enhancer for file inputs
@@ -4186,6 +4187,211 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             };
             reader.readAsDataURL(file);
+        });
+    }
+
+    function renderImageToUrl(el) {
+        let blobUrl = '';
+        const MAX_OUTPUT_BYTES = 2 * 1024 * 1024;
+
+        el.innerHTML = `
+            <div class="tool-ui">
+                <div class="file-upload-area" id="uploadArea">
+                    <input type="file" id="imgUrlInput" accept="image/*">
+                    <div class="upload-placeholder">
+                        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity:0.4;"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+                        <span id="uploadLabel">Drop image or click to browse</span>
+                    </div>
+                </div>
+                <div id="urlPreview" class="mt-4" style="display:none;text-align:center;">
+                    <img style="max-width:100%;max-height:240px;border-radius:0.5rem;border:1px solid var(--border);">
+                </div>
+                <div id="urlOutput" class="mt-4"></div>
+            </div>
+        `;
+
+        const input = document.getElementById('imgUrlInput');
+        const label = document.getElementById('uploadLabel');
+        const preview = document.getElementById('urlPreview');
+        const previewImg = preview.querySelector('img');
+        const output = document.getElementById('urlOutput');
+
+        function copyValue(button) {
+            const field = button.previousElementSibling;
+            if (!field || !field.value) return;
+            navigator.clipboard.writeText(field.value).catch(() => {});
+            button.textContent = 'Copied!';
+            setTimeout(() => button.textContent = 'Copy', 1500);
+        }
+
+        function renderUrlField(title, value, className) {
+            return `
+                <div style="margin-bottom:0.85rem;">
+                    <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">${escapeHtml(title)}</div>
+                    <div style="display:flex; gap:0.5rem;">
+                        <input type="text" readonly value="${escapeHtml(value)}" class="${className}" style="flex:1;font-family:monospace;font-size:0.75rem;padding:0.5rem;min-width:0;">
+                        <button class="btn image-url-copy-btn" style="background:var(--bg-color);border:1px solid var(--border);color:var(--text-muted);white-space:nowrap;">Copy</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function formatBytes(bytes) {
+            return bytes >= 1024 * 1024
+                ? `${(bytes / (1024 * 1024)).toFixed(2)} MB`
+                : `${(bytes / 1024).toFixed(1)} KB`;
+        }
+
+        function blobToDataUrl(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => resolve(ev.target.result);
+                reader.onerror = () => reject(reader.error || new Error('Could not read image.'));
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        function canvasToBlob(canvas, type, quality) {
+            return new Promise((resolve) => {
+                canvas.toBlob(resolve, type, quality);
+            });
+        }
+
+        function loadImage(file) {
+            return new Promise((resolve, reject) => {
+                const image = new Image();
+                const sourceUrl = URL.createObjectURL(file);
+                image.onload = () => {
+                    URL.revokeObjectURL(sourceUrl);
+                    resolve(image);
+                };
+                image.onerror = () => {
+                    URL.revokeObjectURL(sourceUrl);
+                    reject(new Error('This image type cannot be compressed in the browser.'));
+                };
+                image.src = sourceUrl;
+            });
+        }
+
+        async function compressImageToLimit(file) {
+            if (file.size <= MAX_OUTPUT_BYTES) {
+                return {
+                    blob: file,
+                    name: file.name,
+                    type: file.type || 'image',
+                    compressed: false,
+                    originalSize: file.size
+                };
+            }
+
+            const image = await loadImage(file);
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            let width = image.naturalWidth || image.width;
+            let height = image.naturalHeight || image.height;
+            let quality = 0.88;
+            let lastBlob = null;
+
+            for (let attempt = 0; attempt < 18; attempt += 1) {
+                canvas.width = Math.max(1, Math.round(width));
+                canvas.height = Math.max(1, Math.round(height));
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+                lastBlob = await canvasToBlob(canvas, 'image/webp', quality);
+                if (!lastBlob) {
+                    throw new Error('Could not compress this image.');
+                }
+
+                if (lastBlob.size <= MAX_OUTPUT_BYTES) {
+                    return {
+                        blob: lastBlob,
+                        name: file.name.replace(/\.[^.]+$/, '') + '-compressed.webp',
+                        type: 'image/webp',
+                        compressed: true,
+                        originalSize: file.size
+                    };
+                }
+
+                if (quality > 0.46) {
+                    quality = Math.max(0.46, quality - 0.08);
+                } else {
+                    const ratio = Math.sqrt(MAX_OUTPUT_BYTES / lastBlob.size) * 0.9;
+                    width = Math.max(1, width * ratio);
+                    height = Math.max(1, height * ratio);
+                    quality = 0.82;
+                }
+            }
+
+            throw new Error(`Could not compress the image below ${formatBytes(MAX_OUTPUT_BYTES)}.`);
+        }
+
+        input.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (!validateFile(file, input)) return;
+            const looksLikeImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif|bmp|svg|avif|heic|heif)$/i.test(file.name);
+            if (!looksLikeImage) {
+                alert('Choose an image file.');
+                input.value = '';
+                return;
+            }
+
+            if (blobUrl) {
+                URL.revokeObjectURL(blobUrl);
+            }
+
+            label.textContent = file.name;
+            output.innerHTML = `
+                <div style="text-align:center;color:var(--text-muted);background:var(--card-bg);border-radius:0.5rem;padding:1rem;">
+                    ${file.size > MAX_OUTPUT_BYTES ? 'Compressing image to the 2 MB limit...' : 'Generating image URLs...'}
+                </div>
+            `;
+
+            try {
+                const result = await compressImageToLimit(file);
+                blobUrl = URL.createObjectURL(result.blob);
+                preview.style.display = 'block';
+                previewImg.src = blobUrl;
+
+                const dataUrl = await blobToDataUrl(result.blob);
+                const htmlTag = `<img src="${dataUrl}" alt="${result.name}">`;
+                const statusText = result.compressed
+                    ? `Compressed from ${formatBytes(result.originalSize)} to ${formatBytes(result.blob.size)}`
+                    : `${formatBytes(result.blob.size)} - already under 2 MB`;
+
+                output.innerHTML = `
+                    <div style="text-align:left; background:var(--card-bg); border-radius:0.5rem; padding:1rem; margin-top:1rem;">
+                        <div style="display:flex; gap:10px; margin-bottom:0.85rem; justify-content:center; flex-wrap:wrap;">
+                            <strong style="color:var(--text-muted);">${escapeHtml(result.type || 'image')} - ${escapeHtml(statusText)}</strong>
+                        </div>
+                        <p style="margin:0 0 0.85rem;color:var(--text-muted);font-size:0.9rem;line-height:1.5;text-align:center;">
+                            Images larger than 2 MB are automatically compressed before the URL is generated. The local URL works in this browser session.
+                        </p>
+                        ${renderUrlField('Local browser URL', blobUrl, 'image-url-input')}
+                        <div style="margin-top:-0.35rem;margin-bottom:0.85rem;text-align:center;">
+                            <a class="btn" href="${escapeHtml(blobUrl)}" target="_blank" rel="noopener" style="display:inline-flex;background:var(--bg-color);border:1px solid var(--border);color:var(--text-muted);">Open local URL</a>
+                        </div>
+                        ${renderUrlField('Data URL', dataUrl, 'image-url-input')}
+                        ${renderUrlField('HTML img tag', htmlTag, 'image-url-input')}
+                    </div>
+                `;
+
+                output.querySelectorAll('.image-url-input').forEach((field) => {
+                    field.addEventListener('click', () => field.select());
+                });
+                output.querySelectorAll('.image-url-copy-btn').forEach((button) => {
+                    button.addEventListener('click', () => copyValue(button));
+                });
+            } catch (err) {
+                output.innerHTML = `
+                    <div class="error-alert-banner" style="position:static;margin-top:1rem;">
+                        <div class="error-alert-content">
+                            <span class="error-alert-text">${escapeHtml(err.message || 'Could not prepare this image.')}</span>
+                        </div>
+                    </div>
+                `;
+            }
         });
     }
 

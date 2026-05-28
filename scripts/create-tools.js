@@ -27,6 +27,7 @@ const tools = [
   { id: 'image-palette', title: 'Image Palette Generator', cat: 'Image', desc: 'Generate a color palette automatically from a photo.' },
   { id: 'grayscale-image', title: 'Grayscale Image', cat: 'Image', desc: 'Convert colored images into black and white.' },
   { id: 'bg-color-changer', title: 'Image BG Color Changer', cat: 'Image', desc: 'Change the background color of images.' },
+  { id: 'image-to-url', title: 'Image to URL', cat: 'Image', desc: 'Create temporary browser image URLs and data URLs with automatic 2 MB compression.' },
 
   // PDF Tools
   { id: 'pdf-merger', title: 'PDF Merger', cat: 'PDF', desc: 'Combine multiple PDF files into one.' },

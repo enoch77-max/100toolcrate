@@ -2648,5 +2648,34 @@
         "a": "No, conversion happens entirely in your browser."
       }
     ]
+  },
+  {
+    "id": "image-to-url",
+    "title": "Image to URL",
+    "cat": "Image",
+    "desc": "Create temporary browser image URLs and data URLs with automatic 2 MB compression.",
+    "slug": "image-to-url",
+    "url": "/tools/image-to-url.html",
+    "seoTitle": "Image to URL Generator - Free Online | 100ToolCrate",
+    "seoDesc": "Create temporary blob URLs and data URLs for images locally in your browser. Images over 2 MB are compressed automatically. No upload or hosting required.",
+    "content": "<h3>Create Image URLs Locally</h3><p>Upload an image and generate a local browser URL, a self-contained Data URL, and an HTML img tag. Images larger than 2 MB are compressed automatically before the URL is created, keeping the output practical for previews, snippets, and embeds.</p><h3>Local, not public hosting</h3><p>The browser URL works only in your current browser session. Use the Data URL when you need a portable URL string, or upload the image to your own hosting if you need a public link.</p>",
+    "faqs": [
+      {
+        "q": "Is this a public image URL?",
+        "a": "No. The local browser URL only works in your browser session. The Data URL is portable as text, but it is not hosted online."
+      },
+      {
+        "q": "Is my image uploaded?",
+        "a": "No. The image stays in your browser and is not uploaded to our server."
+      },
+      {
+        "q": "What happens if my image is larger than 2 MB?",
+        "a": "It is automatically compressed in your browser before the local URL and Data URL are generated."
+      },
+      {
+        "q": "When should I use a Data URL?",
+        "a": "Use a Data URL for small images, icons, previews, and code snippets where a self-contained string is more useful than a separate file."
+      }
+    ]
   }
 ]
