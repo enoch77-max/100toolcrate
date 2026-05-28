@@ -89,8 +89,8 @@ app.get('*', (req, res) => {
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>404 - Page Not Found | 100ToolCrate</title>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5986395187107423" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-05-28-ui18">
-<script src="/assets/js/theme.js?v=2026-05-28-ui18"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-05-28-ui19">
+<script src="/assets/js/theme.js?v=2026-05-28-ui19"></script>
 </head><body>
 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center;padding:2rem;">
 <h1 style="font-size:4rem;font-weight:900;color:var(--primary);margin-bottom:0.5rem;">404</h1>

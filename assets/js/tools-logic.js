@@ -474,18 +474,22 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         let compressorFile = null;
         let compressorImage = null;
+        let compressedImageDataUrl = null;
         function formatBytes(bytes) {
             if (!Number.isFinite(bytes) || bytes < 0) return '-';
             if (bytes < 1024) return bytes + ' B';
             if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(bytes < 100 * 1024 ? 1 : 0) + ' KB';
             return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
         }
-        function updateCompressionStats() {
+        function renderCompressedPreview(showResult) {
             const stats = document.getElementById('fileStats');
             const originalSize = document.getElementById('originalSize');
             const estimatedSize = document.getElementById('estimatedSize');
+            const preview = document.getElementById('preview');
+            const output = document.getElementById('output');
             if (!compressorFile) {
                 stats.style.display = 'none';
+                compressedImageDataUrl = null;
                 return;
             }
             stats.style.display = 'flex';
@@ -500,15 +504,46 @@ document.addEventListener('DOMContentLoaded', () => {
             canvas.height = compressorImage.naturalHeight || compressorImage.height;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(compressorImage, 0, 0);
-            const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            estimatedSize.textContent = 'Estimated compressed: ' + formatBytes(Math.round(dataUrl.length * 0.75));
+            compressedImageDataUrl = canvas.toDataURL('image/jpeg', quality);
+            const compressedBytes = Math.round(compressedImageDataUrl.length * 0.75);
+            const origKB = Math.max(1, Math.round(compressorFile.size / 1024));
+            const newKB = Math.round(compressedBytes / 1024);
+            preview.style.display = 'block';
+            preview.querySelector('img').src = compressedImageDataUrl;
+            estimatedSize.textContent = 'Compressed: ' + formatBytes(compressedBytes);
+            if (showResult) {
+                output.innerHTML = `
+                    <div class="image-compressor-result">
+                        <p style="margin:0.25rem 0;font-size:0.85rem;color:var(--text-muted);">${origKB} KB -> ${newKB} KB (${Math.round((1 - newKB/origKB) * 100)}% smaller)</p>
+                        <div class="image-compressor-actions">
+                            <a href="${compressedImageDataUrl}" download="compressed.jpg" class="btn primary-btn">Download Compressed JPG</a>
+                            <button class="btn" id="chooseAnother" style="background:var(--card-bg);color:var(--text-muted);border:1px solid var(--border);">Choose Another</button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('chooseAnother').addEventListener('click', resetImageCompressor);
+            }
+        }
+        function resetImageCompressor() {
+            document.getElementById('preview').style.display = 'none';
+            document.getElementById('preview').querySelector('img').removeAttribute('src');
+            document.getElementById('output').innerHTML = '';
+            document.getElementById('uploadLabel').textContent = 'Drop image or click to browse';
+            document.getElementById('qualityRow').style.display = 'none';
+            document.getElementById('compressBtn').style.display = 'none';
+            document.getElementById('imgIpt').value = '';
+            compressorFile = null;
+            compressorImage = null;
+            compressedImageDataUrl = null;
+            renderCompressedPreview(false);
         }
         document.getElementById('imgIpt').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
             compressorFile = file;
             compressorImage = null;
-            updateCompressionStats();
+            compressedImageDataUrl = null;
+            renderCompressedPreview(false);
             const reader = new FileReader();
             reader.onload = (ev) => {
                 const p = document.getElementById('preview');
@@ -520,7 +555,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const img = new Image();
                 img.onload = () => {
                     compressorImage = img;
-                    updateCompressionStats();
+                    renderCompressedPreview(false);
                 };
                 img.src = ev.target.result;
             };
@@ -528,51 +563,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('quality').addEventListener('input', (e) => {
             document.getElementById('qualityVal').textContent = Math.round(e.target.value * 100) + '%';
-            updateCompressionStats();
+            document.getElementById('output').innerHTML = '';
+            renderCompressedPreview(false);
         });
         document.getElementById('compressBtn').addEventListener('click', () => {
-            const file = document.getElementById('imgIpt').files[0];
-            if (!file) return alert('Please upload an image');
-            const q = parseFloat(document.getElementById('quality').value);
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.width; canvas.height = img.height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0);
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', q);
-                    const origKB = Math.round(file.size / 1024);
-                    const newKB = Math.round(compressedDataUrl.length * 0.75 / 1024);
-                    const preview = document.getElementById('preview');
-                    preview.style.display = 'block';
-                    preview.querySelector('img').src = compressedDataUrl;
-                    document.getElementById('estimatedSize').textContent = 'Compressed: ' + formatBytes(Math.round(compressedDataUrl.length * 0.75));
-                    document.getElementById('output').innerHTML = `
-                        <div class="image-compressor-result">
-                            <p style="margin:0.25rem 0;font-size:0.85rem;color:var(--text-muted);">${origKB} KB -> ${newKB} KB (${Math.round((1 - newKB/origKB) * 100)}% smaller)</p>
-                            <div class="image-compressor-actions">
-                                <a href="${compressedDataUrl}" download="compressed.jpg" class="btn primary-btn">Download Compressed JPG</a>
-                                <button class="btn" id="chooseAnother" style="background:var(--card-bg);color:var(--text-muted);border:1px solid var(--border);">Choose Another</button>
-                            </div>
-                        </div>
-                    `;
-                    document.getElementById('chooseAnother').addEventListener('click', () => {
-                        document.getElementById('preview').style.display = 'none';
-                        document.getElementById('output').innerHTML = '';
-                        document.getElementById('uploadLabel').textContent = 'Drop image or click to browse';
-                        document.getElementById('qualityRow').style.display = 'none';
-                        document.getElementById('compressBtn').style.display = 'none';
-                        document.getElementById('imgIpt').value = '';
-                        compressorFile = null;
-                        compressorImage = null;
-                        updateCompressionStats();
-                    });
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
+            if (!compressorFile) return alert('Please upload an image');
+            renderCompressedPreview(true);
         });
     }
 
