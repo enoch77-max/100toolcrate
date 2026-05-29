@@ -99,8 +99,13 @@ function sendHtmlContent(res, html, status = 200) {
 }
 
 function sendHtmlFile(res, filePath, status = 200) {
-    const html = fs.readFileSync(filePath, 'utf8');
-    sendHtmlContent(res, html, status);
+    fs.readFile(filePath, 'utf8', (err, html) => {
+        if (err) {
+            res.status(500).json({ error: 'Internal server error' });
+            return;
+        }
+        sendHtmlContent(res, html, status);
+    });
 }
 
 app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1y', immutable: true }));

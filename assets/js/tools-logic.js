@@ -796,7 +796,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const pass = document.getElementById('wifiPass').value;
             const enc = document.getElementById('wifiEnc').value;
             if(!ssid) return alert("SSID is required");
-            const format = `WIFI:T:${enc};S:${ssid};P:${pass};;`;
+            const escWifi = s => s.replace(/([\\;,:"'])/g, '\\$1');
+            const format = `WIFI:T:${enc};S:${escWifi(ssid)};P:${escWifi(pass)};;`;
             const qrContainer = document.getElementById('qrcode-wifi');
             qrContainer.innerHTML = '';
             new QRCode(qrContainer, { text: format, width: 256, height: 256 });
@@ -1177,8 +1178,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('encBtn').addEventListener('click', () => {
             try {
                 const bytes = new TextEncoder().encode(document.getElementById('txtIn').value);
-                document.getElementById('txtOut').value = btoa(String.fromCharCode(...bytes));
-            } catch(e) { document.getElementById('txtOut').value = btoa(document.getElementById('txtIn').value); }
+                const binary = Array.from(bytes, b => String.fromCharCode(b)).join('');
+                document.getElementById('txtOut').value = btoa(binary);
+            } catch(e) { document.getElementById('txtOut').value = 'Encoding error'; }
         });
         document.getElementById('decBtn').addEventListener('click', () => {
             try {
@@ -1460,8 +1462,7 @@ document.addEventListener('DOMContentLoaded', () => {
              const repl = document.getElementById('replTxt').value;
              if(!find) return;
              const flags = document.getElementById('matchCase').checked ? 'g' : 'gi';
-             // Escape regex
-             const escapedFind = find.replace(/[.*+?^${}()|[\\]\\\\]/g, '$&');
+             const escapedFind = find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
              const regex = new RegExp(escapedFind, flags);
              document.getElementById('txtOut').value = text.replace(regex, repl);
         });
@@ -2468,8 +2469,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 img.onload = () => {
                     const res = document.getElementById('res');
                     res.innerHTML = `
-                        <p><strong>Name:</strong> ${file.name}</p>
-                        <p><strong>Type:</strong> ${file.type}</p>
+                        <p><strong>Name:</strong> ${escapeHtml(file.name)}</p>
+                        <p><strong>Type:</strong> ${escapeHtml(file.type)}</p>
                         <p><strong>Size:</strong> ${(file.size / 1024).toFixed(2)} KB</p>
                         <p><strong>Last Modified:</strong> ${new Date(file.lastModified).toLocaleString()}</p>
                         <p><strong>Dimensions:</strong> ${img.width} x ${img.height} px</p>
@@ -3020,7 +3021,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const slope = (maxF - minF) / (maxW - minW);
             const yAxisIntersection = -minW * slope + minF;
-            const vw = slope * 100 * 16; // internal rem to px assumptions
+            const vw = slope * 100;
 
             document.getElementById('out').value = `font-size: clamp(${minF}rem, ${yAxisIntersection.toFixed(4)}rem + ${vw.toFixed(4)}vw, ${maxF}rem);`;
         });
@@ -3291,7 +3292,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     price = parseFloat(pst) || 0;
                 }
                 total += price;
-                tbody += `<tr><td style="padding:10px; border-bottom:1px solid #ccc;">${name}</td><td style="padding:10px; text-align:right; border-bottom:1px solid #ccc; white-space:nowrap;">$${price.toFixed(2)}</td></tr>`;
+                tbody += `<tr><td style="padding:10px; border-bottom:1px solid #ccc;">${escapeHtml(name)}</td><td style="padding:10px; text-align:right; border-bottom:1px solid #ccc; white-space:nowrap;">$${price.toFixed(2)}</td></tr>`;
             });
             document.getElementById('oBody').innerHTML = tbody;
             document.getElementById('oTotal').innerText = '$' + total.toFixed(2);

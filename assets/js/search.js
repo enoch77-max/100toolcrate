@@ -91,11 +91,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const isSearching = queryWords.length > 0;
 
             cards.forEach((card, index) => {
-                const title = cleanText(card.querySelector('h3').textContent.toLowerCase());
-                const desc = cleanText(card.querySelector('p').textContent.toLowerCase());
-                const cat = card.getAttribute('data-category');
+                const title = cleanText(card.querySelector('h3').textContent);
+                const desc = cleanText(card.querySelector('p').textContent);
+                const cat = card.getAttribute('data-category') || '';
 
-                const matchesSearch = isSearching ? queryWords.every(word => title.includes(word) || desc.includes(word)) : true;
+                const matchesSearch = isSearching ? queryWords.every(word => title.includes(word) || desc.includes(word) || cat.includes(word)) : true;
                 const matchesCat = currentFilter === 'all' || cat === currentFilter;
 
                 const shouldShow = matchesSearch && matchesCat;
