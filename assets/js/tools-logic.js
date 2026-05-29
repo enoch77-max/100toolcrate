@@ -2351,6 +2351,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     <input type="file" id="inFile" accept="image/*" class="search-bar">
                     <div id="preview" style="display:none;"><img style="max-width:100%;max-height:200px;border-radius:0.5rem;"></div>
                     <input type="text" id="wTxt" placeholder="Watermark Text" class="search-bar">
+                    <div style="display:flex; align-items:center; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+                        <label style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Color:</label>
+                        <div id="colorOptions" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                            <button type="button" class="wm-color-btn active" data-color="rgba(255,255,255,0.5)" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--primary);background:#ffffff;cursor:pointer;" title="White"></button>
+                            <button type="button" class="wm-color-btn" data-color="rgba(0,0,0,0.5)" style="width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:#000000;cursor:pointer;" title="Black"></button>
+                            <button type="button" class="wm-color-btn" data-color="rgba(239,68,68,0.5)" style="width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:#ef4444;cursor:pointer;" title="Red"></button>
+                            <button type="button" class="wm-color-btn" data-color="rgba(59,130,246,0.5)" style="width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:#3b82f6;cursor:pointer;" title="Blue"></button>
+                            <button type="button" class="wm-color-btn" data-color="rgba(16,185,129,0.5)" style="width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:#10b981;cursor:pointer;" title="Green"></button>
+                            <button type="button" class="wm-color-btn" data-color="rgba(245,158,11,0.5)" style="width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:#f59e0b;cursor:pointer;" title="Yellow"></button>
+                        </div>
+                        <input type="color" id="wCustomColor" value="#ffffff" style="width:28px;height:28px;border:2px solid var(--border);border-radius:50%;cursor:pointer;padding:0;overflow:hidden;" title="Custom color">
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.75rem; justify-content:center;">
+                        <label style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Opacity:</label>
+                        <input type="range" id="wOpacity" min="0.1" max="1" step="0.1" value="0.5" style="flex:1;max-width:160px;">
+                        <span id="wOpacityVal" style="font-size:0.8rem;color:var(--text-muted);min-width:2.5rem;">50%</span>
+                    </div>
                     <button class="btn primary-btn" id="convertBtn">Add Watermark</button>
                 </div>
                 <div id="res" class="mt-4" style="display:flex; justify-content:center; flex-direction:column; align-items:center; gap:20px;"></div>
@@ -2359,6 +2376,42 @@ document.addEventListener('DOMContentLoaded', () => {
         let sourceImage = null;
         let sourceUrl = '';
         let watermarkedUrl = '';
+        let selectedColor = 'rgba(255,255,255,0.5)';
+
+        function getWatermarkColor() {
+            const opacity = parseFloat(document.getElementById('wOpacity').value);
+            const match = selectedColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+            if (match) return `rgba(${match[1]},${match[2]},${match[3]},${opacity})`;
+            return `rgba(255,255,255,${opacity})`;
+        }
+
+        const colorBtns = el.querySelectorAll('.wm-color-btn');
+        colorBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                colorBtns.forEach(b => b.style.borderColor = 'transparent');
+                btn.style.borderColor = 'var(--primary)';
+                btn.classList.add('active');
+                selectedColor = btn.getAttribute('data-color');
+                renderWatermark(false);
+            });
+        });
+
+        document.getElementById('wCustomColor').addEventListener('input', (e) => {
+            const hex = e.target.value;
+            const r = parseInt(hex.slice(1,3), 16);
+            const g = parseInt(hex.slice(3,5), 16);
+            const b = parseInt(hex.slice(5,7), 16);
+            selectedColor = `rgba(${r},${g},${b},0.5)`;
+            colorBtns.forEach(btn => btn.style.borderColor = 'transparent');
+            e.target.style.borderColor = 'var(--primary)';
+            renderWatermark(false);
+        });
+
+        document.getElementById('wOpacity').addEventListener('input', (e) => {
+            document.getElementById('wOpacityVal').textContent = Math.round(e.target.value * 100) + '%';
+            renderWatermark(false);
+        });
+
         const renderWatermark = (showDownload) => {
             const preview = document.getElementById('preview');
             const result = document.getElementById('res');
@@ -2377,7 +2430,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const ctx = canvas.getContext('2d');
             ctx.drawImage(sourceImage, 0, 0);
             ctx.font = `${Math.max(20, sourceImage.width / 15)}px sans-serif`;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.fillStyle = getWatermarkColor();
             ctx.textAlign = 'right';
             ctx.textBaseline = 'bottom';
             ctx.fillText(text, sourceImage.width - 20, sourceImage.height - 20);
