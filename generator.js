@@ -34,6 +34,13 @@ const head = `
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#4f46e5">
+<link rel="dns-prefetch" href="https://fonts.googleapis.com">
+<link rel="dns-prefetch" href="https://fonts.gstatic.com">
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"></noscript>
 ${adsenseScript}
 <link rel="stylesheet" href="/assets/css/style.css?v=${ASSET_VERSION}">
 <script src="/assets/js/theme.js?v=${ASSET_VERSION}"></script>
@@ -123,7 +130,7 @@ const footer = `
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=${ASSET_VERSION}"></script>
+<script src="/assets/js/main.js?v=${ASSET_VERSION}" defer></script>
 `;
 
 const vibrantColors = [
@@ -245,7 +252,7 @@ const toolTemplate = `
     {{relatedTools}}
   </main>
   ${footer}
-  <script src="/assets/js/tools-logic.js?v=${ASSET_VERSION}"></script>
+  <script src="/assets/js/tools-logic.js?v=${ASSET_VERSION}" defer></script>
 </body>
 </html>
 `;
@@ -692,7 +699,7 @@ const homeHtml = `<!DOCTYPE html>
     </section>
   </main>
   ${footer}
-  <script src="/assets/js/search.js?v=${ASSET_VERSION}"></script>
+  <script src="/assets/js/search.js?v=${ASSET_VERSION}" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
         const popBtn = document.getElementById('most-popular-btn');

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
 /* Clean Minimalism Theme */
 :root {
   --bg-color: #f8fafc; /* slate-50 */
@@ -40,7 +39,6 @@ body {
   background-color: var(--bg-color);
   color: var(--text-color);
   line-height: 1.6;
-  transition: background-color 0.3s, color 0.3s;
 }
 
 a { color: var(--primary); text-decoration: none; transition: color 0.2s; }
@@ -388,16 +386,19 @@ a:hover { color: var(--accent); }
   border: 1px solid var(--border-light);
   padding: 0.85rem;
   border-radius: 0.75rem;
-  transition: all 0.3s;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 140px;
 }
-.tool-card:hover { 
-  transform: translateY(-4px); 
-  box-shadow: var(--shadow-xl); 
+.tool-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
   border-color: var(--primary);
-  text-decoration: none; 
+  text-decoration: none;
+  will-change: transform;
 }
 .tool-card:hover .icon-box {
   background-color: var(--icon-hover-bg) !important;

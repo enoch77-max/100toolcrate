@@ -95,20 +95,30 @@ function setCsp(res, html = '') {
 
 function sendHtmlContent(res, html, status = 200) {
     setCsp(res, html);
+    res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
     res.status(status).type('html').send(html);
 }
 
+const htmlCache = new Map();
+const HTML_CACHE_TTL = 60 * 1000;
+
 function sendHtmlFile(res, filePath, status = 200) {
+    const cached = htmlCache.get(filePath);
+    if (cached && Date.now() - cached.time < HTML_CACHE_TTL) {
+        sendHtmlContent(res, cached.html, status);
+        return;
+    }
     fs.readFile(filePath, 'utf8', (err, html) => {
         if (err) {
             res.status(500).json({ error: 'Internal server error' });
             return;
         }
+        htmlCache.set(filePath, { html, time: Date.now() });
         sendHtmlContent(res, html, status);
     });
 }
 
-app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1y', immutable: true }));
+app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1y', immutable: true, etag: true }));
 app.get('/tools/:page.html', (req, res, next) => {
     const page = req.params.page;
     if (!/^[a-z0-9-]+$/.test(page)) return next();
