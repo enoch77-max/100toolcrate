@@ -30,7 +30,7 @@ const tools = [
   { id: 'image-to-url', title: 'Image to URL', cat: 'Image', desc: 'Create temporary browser image URLs and data URLs with automatic 2 MB compression.' },
 
   // PDF Tools
-  { id: 'pdf-merger', title: 'PDF Merger', cat: 'PDF', desc: 'Combine multiple PDF files into one.' },
+  { id: 'pdf-merger', title: 'PDF Merger', cat: 'PDF', desc: 'Combine multiple PDF files into one A4-sized PDF.' },
   { id: 'pdf-splitter', title: 'PDF Splitter', cat: 'PDF', desc: 'Extract pages from a PDF to create a new one.' },
   { id: 'pdf-compressor', title: 'PDF Compressor', cat: 'PDF', desc: 'Reduce the file size of your PDF documents.' },
   { id: 'images-to-pdf', title: 'Images to PDF', cat: 'PDF', desc: 'Convert multiple images into a single PDF document.' },

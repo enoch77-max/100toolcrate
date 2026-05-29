@@ -3303,7 +3303,7 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" multiple class="search-bar">
-                <p class="text-sm mt-2 text-muted">Add PDFs one selection at a time. They will be merged in the order shown below.</p>
+                <p class="text-sm mt-2 text-muted">Add PDFs one selection at a time. Output pages are normalized to A4 and scaled to fit.</p>
                 <div id="mergeQueue" class="pdf-merge-list" style="display:none;"></div>
                 <div class="mt-4">
                     <button class="btn primary-btn" id="actionBtn" disabled>Merge PDFs</button>
@@ -3397,11 +3397,26 @@ document.addEventListener('DOMContentLoaded', () => {
             if(typeof PDFLib === 'undefined') return alert('PDFLib is not loaded.');
             try {
                 const mergedPdf = await PDFLib.PDFDocument.create();
+                const A4_WIDTH = 595.28;
+                const A4_HEIGHT = 841.89;
                 for (const file of files) {
                     const buf = await file.arrayBuffer();
                     const pdf = await PDFLib.PDFDocument.load(buf);
-                    const pages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
-                    pages.forEach(p => mergedPdf.addPage(p));
+                    const pages = pdf.getPages();
+                    for (const page of pages) {
+                        const { width, height } = page.getSize();
+                        const scale = Math.min(A4_WIDTH / width, A4_HEIGHT / height);
+                        const scaledWidth = width * scale;
+                        const scaledHeight = height * scale;
+                        const a4Page = mergedPdf.addPage([A4_WIDTH, A4_HEIGHT]);
+                        const embeddedPage = await mergedPdf.embedPage(page);
+                        a4Page.drawPage(embeddedPage, {
+                            x: (A4_WIDTH - scaledWidth) / 2,
+                            y: (A4_HEIGHT - scaledHeight) / 2,
+                            width: scaledWidth,
+                            height: scaledHeight
+                        });
+                    }
                 }
                 const pdfBytes = await mergedPdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });

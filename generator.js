@@ -4,7 +4,7 @@ import path from 'path';
 // Load tools data
 const toolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
 const SITE_LAST_UPDATED = '2026-05-23';
-const ASSET_VERSION = '2026-05-28-ui26';
+const ASSET_VERSION = '2026-05-29-ui31';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
 const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
 const adsenseScript = ADSENSE_CLIENT_ID
@@ -644,7 +644,7 @@ const homeHtml = `<!DOCTYPE html>
     
     
     <section class="hero-banner">
-      <h1 class="hero-title">100 Free Tools. <span class="hero-title-accent">One Smart Crate.</span></h1>
+      <h1 class="hero-title"><span class="hero-title-main">100+ Tools</span> <span class="hero-title-accent">in One Crate</span></h1>
       <p class="hero-subtitle">Private, fast, browser-based utilities — no account needed.</p>
       <div class="hero-controls">
         <div class="hero-search-wrapper">
