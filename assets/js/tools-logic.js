@@ -3401,22 +3401,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 const A4_HEIGHT = 841.89;
                 for (const file of files) {
                     const buf = await file.arrayBuffer();
-                    const pdf = await PDFLib.PDFDocument.load(buf);
-                    const pages = pdf.getPages();
-                    for (const page of pages) {
+                    const pdf = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+                    const pages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+                    pages.forEach((page) => {
                         const { width, height } = page.getSize();
                         const scale = Math.min(A4_WIDTH / width, A4_HEIGHT / height);
-                        const scaledWidth = width * scale;
-                        const scaledHeight = height * scale;
-                        const a4Page = mergedPdf.addPage([A4_WIDTH, A4_HEIGHT]);
-                        const embeddedPage = await mergedPdf.embedPage(page);
-                        a4Page.drawPage(embeddedPage, {
-                            x: (A4_WIDTH - scaledWidth) / 2,
-                            y: (A4_HEIGHT - scaledHeight) / 2,
-                            width: scaledWidth,
-                            height: scaledHeight
-                        });
-                    }
+                        const x = (A4_WIDTH - width * scale) / 2;
+                        const y = (A4_HEIGHT - height * scale) / 2;
+                        page.scaleContent(scale, scale);
+                        if (typeof page.scaleAnnotations === 'function') {
+                            page.scaleAnnotations(scale, scale);
+                        }
+                        page.setSize(A4_WIDTH, A4_HEIGHT);
+                        page.translateContent(x, y);
+                        if (typeof page.translateAnnotations === 'function') {
+                            page.translateAnnotations(x, y);
+                        }
+                        mergedPdf.addPage(page);
+                    });
                 }
                 const pdfBytes = await mergedPdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
