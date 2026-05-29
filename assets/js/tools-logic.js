@@ -2351,22 +2351,22 @@ document.addEventListener('DOMContentLoaded', () => {
                     <input type="file" id="inFile" accept="image/*" class="search-bar">
                     <div id="preview" style="display:none;"><img style="max-width:100%;max-height:200px;border-radius:0.5rem;"></div>
                     <input type="text" id="wTxt" placeholder="Watermark Text" class="search-bar">
-                    <div style="display:flex; align-items:center; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
-                        <label style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Color:</label>
-                        <div id="colorOptions" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                            <button type="button" class="wm-color-btn active" data-color="rgba(255,255,255,0.5)" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--primary);background:#ffffff;cursor:pointer;" title="White"></button>
-                            <button type="button" class="wm-color-btn" data-color="rgba(0,0,0,0.5)" style="width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:#000000;cursor:pointer;" title="Black"></button>
-                            <button type="button" class="wm-color-btn" data-color="rgba(239,68,68,0.5)" style="width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:#ef4444;cursor:pointer;" title="Red"></button>
-                            <button type="button" class="wm-color-btn" data-color="rgba(59,130,246,0.5)" style="width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:#3b82f6;cursor:pointer;" title="Blue"></button>
-                            <button type="button" class="wm-color-btn" data-color="rgba(16,185,129,0.5)" style="width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:#10b981;cursor:pointer;" title="Green"></button>
-                            <button type="button" class="wm-color-btn" data-color="rgba(245,158,11,0.5)" style="width:28px;height:28px;border-radius:50%;border:2px solid transparent;background:#f59e0b;cursor:pointer;" title="Yellow"></button>
+                    <div style="display:flex; align-items:center; gap:0.75rem; justify-content:center; flex-wrap:wrap; padding:0.75rem; background:var(--bg-color); border-radius:0.5rem; border:1px solid var(--border);">
+                        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Color</span>
+                        <div id="colorOptions" style="display:flex; gap:0.4rem; align-items:center;">
+                            <button type="button" class="wm-color-btn active" data-color="rgba(255,255,255,0.5)" style="width:30px;height:30px;border-radius:50%;border:3px solid var(--primary);background:#ffffff;cursor:pointer;box-shadow:0 0 0 1px var(--border);" title="White"></button>
+                            <button type="button" class="wm-color-btn" data-color="rgba(0,0,0,0.5)" style="width:30px;height:30px;border-radius:50%;border:3px solid transparent;background:#000000;cursor:pointer;box-shadow:0 0 0 1px var(--border);" title="Black"></button>
+                            <button type="button" class="wm-color-btn" data-color="rgba(239,68,68,0.5)" style="width:30px;height:30px;border-radius:50%;border:3px solid transparent;background:#ef4444;cursor:pointer;" title="Red"></button>
+                            <button type="button" class="wm-color-btn" data-color="rgba(59,130,246,0.5)" style="width:30px;height:30px;border-radius:50%;border:3px solid transparent;background:#3b82f6;cursor:pointer;" title="Blue"></button>
+                            <button type="button" class="wm-color-btn" data-color="rgba(16,185,129,0.5)" style="width:30px;height:30px;border-radius:50%;border:3px solid transparent;background:#10b981;cursor:pointer;" title="Green"></button>
+                            <button type="button" class="wm-color-btn" data-color="rgba(245,158,11,0.5)" style="width:30px;height:30px;border-radius:50%;border:3px solid transparent;background:#f59e0b;cursor:pointer;" title="Yellow"></button>
                         </div>
-                        <input type="color" id="wCustomColor" value="#ffffff" style="width:28px;height:28px;border:2px solid var(--border);border-radius:50%;cursor:pointer;padding:0;overflow:hidden;" title="Custom color">
+                        <input type="color" id="wCustomColor" value="#ffffff" style="width:30px;height:30px;border:2px solid var(--border);border-radius:50%;cursor:pointer;padding:0;overflow:hidden;" title="Custom color">
                     </div>
-                    <div style="display:flex; align-items:center; gap:0.75rem; justify-content:center;">
-                        <label style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Opacity:</label>
-                        <input type="range" id="wOpacity" min="0.1" max="1" step="0.1" value="0.5" style="flex:1;max-width:160px;">
-                        <span id="wOpacityVal" style="font-size:0.8rem;color:var(--text-muted);min-width:2.5rem;">50%</span>
+                    <div style="display:flex; align-items:center; gap:0.75rem; justify-content:center; padding:0.5rem 0.75rem; background:var(--bg-color); border-radius:0.5rem; border:1px solid var(--border);">
+                        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Opacity</span>
+                        <input type="range" id="wOpacity" min="0.1" max="1" step="0.1" value="0.5" style="flex:1;max-width:180px;">
+                        <span id="wOpacityVal" style="font-size:0.85rem;color:var(--text-color);font-weight:600;min-width:2.5rem;">50%</span>
                     </div>
                     <button class="btn primary-btn" id="convertBtn">Add Watermark</button>
                 </div>
