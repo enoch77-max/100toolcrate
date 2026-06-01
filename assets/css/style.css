@@ -128,10 +128,9 @@ a:hover { color: var(--accent); }
 }
 .logo-image {
   display: block;
-  max-height: 3.25rem;
+  max-height: 4rem;
   width: auto;
-  transform: scale(2.5);
-  transform-origin: left center;
+  height: auto;
 }
 .logo-100 { color: #06b6d4; }
 .logo-tc { color: var(--text-color); }
