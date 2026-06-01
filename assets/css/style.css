@@ -128,7 +128,8 @@ a:hover { color: var(--accent); }
 }
 .logo-image {
   display: block;
-  max-height: 4rem;
+  max-height: 3.5rem;
+  max-width: 18rem;
   width: auto;
   height: auto;
 }
