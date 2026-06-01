@@ -796,7 +796,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const pass = document.getElementById('wifiPass').value;
             const enc = document.getElementById('wifiEnc').value;
             if(!ssid) return alert("SSID is required");
-            const escWifi = s => s.replace(/([\\;,:"'])/g, '\\$1');
+            const escWifi = s => s.replace(/([\\;,:"'])/g, '$1');
             const format = `WIFI:T:${enc};S:${escWifi(ssid)};P:${escWifi(pass)};;`;
             const qrContainer = document.getElementById('qrcode-wifi');
             qrContainer.innerHTML = '';
@@ -1462,7 +1462,7 @@ document.addEventListener('DOMContentLoaded', () => {
              const repl = document.getElementById('replTxt').value;
              if(!find) return;
              const flags = document.getElementById('matchCase').checked ? 'g' : 'gi';
-             const escapedFind = find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+             const escapedFind = find.replace(/[.*+?^${}()|[\]\\]/g, '$&');
              const regex = new RegExp(escapedFind, flags);
              document.getElementById('txtOut').value = text.replace(regex, repl);
         });

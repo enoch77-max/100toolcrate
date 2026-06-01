@@ -126,6 +126,13 @@ a:hover { color: var(--accent); }
   align-items: center;
   margin: 0;
 }
+.logo-image {
+  display: block;
+  max-height: 3.25rem;
+  width: auto;
+  transform: scale(2.5);
+  transform-origin: left center;
+}
 .logo-100 { color: #06b6d4; }
 .logo-tc { color: var(--text-color); }
 
