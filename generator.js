@@ -184,16 +184,7 @@ const toolTemplate = `
   <meta name="twitter:description" content="{{seoDesc}}">
   <link rel="canonical" href="https://100toolcrate.com/tools/{{id}}">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "{{title}}",
-    "description": "{{seoDesc}}",
-    "applicationCategory": "UtilityApplication",
-    "operatingSystem": "All",
-    "url": "https://100toolcrate.com/tools/{{id}}",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-  }
+  {{schemas}}
   </script>
   {{cdnScripts}}
 </head>
@@ -365,16 +356,60 @@ toolsData.forEach(tool => {
   html = html.replace(/{{cdnScripts}}/g, getCdnScripts(tool.cat));
 
   // Auto-generate unique content for every tool
-  html = html.replace(/{{content}}/g, generateToolContent(tool));
+  html = html.replace(/{{content}}/g, tool.content || generateToolContent(tool));
 
   // Generate related tools section
   html = html.replace(/{{relatedTools}}/g, generateRelatedTools(tool));
 
   let faqsHtml = '';
-  tool.faqs.forEach(f => {
-    faqsHtml += `<details class="faq-item"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`;
-  });
+  let faqMainEntity = [];
+  if (tool.faqs) {
+    tool.faqs.forEach(f => {
+      faqsHtml += `<details class="faq-item"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`;
+      faqMainEntity.push({
+        "@type": "Question",
+        "name": escapeHtml(f.q),
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": escapeHtml(f.a)
+        }
+      });
+    });
+  }
   html = html.replace(/{{faqs}}/g, faqsHtml);
+
+  // Generate Schemas
+  const schemas = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": tool.title,
+      "description": tool.seoDesc,
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "url": `https://100toolcrate.com/tools/${tool.id}`,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://100toolcrate.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://100toolcrate.com/tools" },
+        { "@type": "ListItem", "position": 3, "name": tool.cat, "item": `https://100toolcrate.com/tools?cat=${tool.cat.toLowerCase()}` },
+        { "@type": "ListItem", "position": 4, "name": tool.title, "item": `https://100toolcrate.com/tools/${tool.id}` }
+      ]
+    }
+  ];
+  if (faqMainEntity.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqMainEntity
+    });
+  }
+  html = html.replace(/{{schemas}}/g, JSON.stringify(schemas, null, 2));
+
 
   fs.writeFileSync(path.join(process.cwd(), 'tools', `${tool.id}.html`), html);
 });

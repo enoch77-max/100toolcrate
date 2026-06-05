@@ -132,10 +132,24 @@ app.get('/tools/:page.html', (req, res, next) => {
     res.redirect(301, `/tools/${page}`);
 });
 app.use('/tools', express.static(path.join(__dirname, 'tools')));
+
+app.get('/alternatives/:page', (req, res, next) => {
+    const page = req.params.page;
+    if (!/^[a-z0-9-]+$/.test(page)) return next();
+    const filePath = path.join(__dirname, 'alternatives', `${page}.html`);
+    if (!filePath.startsWith(path.join(__dirname, 'alternatives')) || !fs.existsSync(filePath)) return next();
+    sendHtmlFile(res, filePath);
+});
+app.get('/alternatives/:page.html', (req, res, next) => {
+    const page = req.params.page;
+    if (!/^[a-z0-9-]+$/.test(page)) return next();
+    res.redirect(301, `/alternatives/${page}`);
+});
+app.use('/alternatives', express.static(path.join(__dirname, 'alternatives')));
 app.use('/app', express.static(path.join(__dirname, 'app')));
 
 // Serve root-level static files
-const rootFiles = ['robots.txt', 'sitemap.xml', 'manifest.json', 'sw.js', 'ads.txt'];
+const rootFiles = ['robots.txt', 'sitemap.xml', 'manifest.json', 'sw.js', 'ads.txt', 'llms.txt'];
 rootFiles.forEach(f => {
     app.get(`/${f}`, (req, res) => {
         res.sendFile(path.join(__dirname, f));
