@@ -119,12 +119,17 @@ function sendHtmlFile(res, filePath, status = 200) {
 }
 
 app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1y', immutable: true, etag: true }));
-app.get('/tools/:page.html', (req, res, next) => {
+app.get('/tools/:page', (req, res, next) => {
     const page = req.params.page;
     if (!/^[a-z0-9-]+$/.test(page)) return next();
     const filePath = path.join(__dirname, 'tools', `${page}.html`);
     if (!filePath.startsWith(path.join(__dirname, 'tools')) || !fs.existsSync(filePath)) return next();
     sendHtmlFile(res, filePath);
+});
+app.get('/tools/:page.html', (req, res, next) => {
+    const page = req.params.page;
+    if (!/^[a-z0-9-]+$/.test(page)) return next();
+    res.redirect(301, `/tools/${page}`);
 });
 app.use('/tools', express.static(path.join(__dirname, 'tools')));
 app.use('/app', express.static(path.join(__dirname, 'app')));
@@ -137,13 +142,26 @@ rootFiles.forEach(f => {
     });
 });
 
-// Serve root-level HTML pages
-const pages = ['index.html', 'tools.html', 'about.html', 'contact.html', 'disclaimer.html', 'privacy-policy.html', 'terms.html'];
-pages.forEach(p => {
-    const route = p === 'index.html' ? '/' : `/${p}`;
+// Serve root-level HTML pages with clean URLs and 301 redirects
+const pagesMap = {
+    '/': 'index.html',
+    '/tools': 'tools.html',
+    '/about': 'about.html',
+    '/contact': 'contact.html',
+    '/disclaimer': 'disclaimer.html',
+    '/privacy-policy': 'privacy-policy.html',
+    '/terms': 'terms.html'
+};
+
+Object.entries(pagesMap).forEach(([route, file]) => {
     app.get(route, (req, res) => {
-        sendHtmlFile(res, path.join(__dirname, p));
+        sendHtmlFile(res, path.join(__dirname, file));
     });
+    if (route !== '/') {
+        app.get(`${route}.html`, (req, res) => {
+            res.redirect(301, route);
+        });
+    }
 });
 
 // Track tool usage stats (anonymous, client-side only — no user data tracked)

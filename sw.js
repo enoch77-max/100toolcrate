@@ -4,12 +4,12 @@ const MAX_CACHE_ITEMS = 60;
 
 const PRECACHE = [
   '/',
-  '/tools.html',
-  '/about.html',
-  '/contact.html',
-  '/disclaimer.html',
-  '/privacy-policy.html',
-  '/terms.html',
+  '/tools',
+  '/about',
+  '/contact',
+  '/disclaimer',
+  '/privacy-policy',
+  '/terms',
   '/manifest.json',
   '/sitemap.xml',
   `/assets/css/style.css?v=${ASSET_VERSION}`,

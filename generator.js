@@ -63,19 +63,19 @@ const header = `
     <nav class="nav-links">
       <a href="/">Home</a>
       <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+        <a href="/tools" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
         <div class="dropdown-content">
-          <a href="/tools.html?cat=image">Image Tools</a>
-          <a href="/tools.html?cat=pdf">PDF Tools</a>
-          <a href="/tools.html?cat=text">Text Tools</a>
-          <a href="/tools.html?cat=seo">SEO Tools</a>
-          <a href="/tools.html?cat=qr">QR Tools</a>
-          <a href="/tools.html?cat=dev">Dev Tools</a>
-          <a href="/tools.html?cat=calc">Calculators</a>
+          <a href="/tools?cat=image">Image Tools</a>
+          <a href="/tools?cat=pdf">PDF Tools</a>
+          <a href="/tools?cat=text">Text Tools</a>
+          <a href="/tools?cat=seo">SEO Tools</a>
+          <a href="/tools?cat=qr">QR Tools</a>
+          <a href="/tools?cat=dev">Dev Tools</a>
+          <a href="/tools?cat=calc">Calculators</a>
         </div>
       </div>
-      <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
       <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
         <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
       </button>
@@ -94,11 +94,11 @@ const footer = `
        <p>100 Free Online Tools in One Place - 100ToolCrate</p>
     </div>
     <div class="footer-links">
-       <a href="/about.html">About</a>
-       <a href="/contact.html">Contact</a>
-       <a href="/privacy-policy.html">Privacy</a>
-       <a href="/terms.html">Terms</a>
-       <a href="/disclaimer.html">Disclaimer</a>
+       <a href="/about">About</a>
+       <a href="/contact">Contact</a>
+       <a href="/privacy-policy">Privacy</a>
+       <a href="/terms">Terms</a>
+       <a href="/disclaimer">Disclaimer</a>
     </div>
   </div>
 </footer>
@@ -143,13 +143,13 @@ function getToolHtml(t, index) {
   const iconPath = getIconForTool(t.title, t.cat);
 
   return `
-    <a href="/tools/${escapeHtml(t.id)}.html" class="tool-card group" data-category="${escapeHtml(t.cat.toLowerCase())}" data-tool-id="${escapeHtml(t.id)}">
+    <a href="/tools/${escapeHtml(t.id)}" class="tool-card group" data-category="${escapeHtml(t.cat.toLowerCase())}" data-tool-id="${escapeHtml(t.id)}">
        <div class="icon-box" style="--icon-bg:${colorNode.bg}; --icon-text:${colorNode.text}; --icon-hover-bg:${colorNode.hoverBg}; --icon-hover-text:${colorNode.hoverText};">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${iconPath}"></path></svg>
        </div>
        <h3>${escapeHtml(t.title)}</h3>
        <p>${escapeHtml(t.desc)}</p>
-    </a>
+     </a>
   `.trim();
 }
 
@@ -177,12 +177,12 @@ const toolTemplate = `
   <meta property="og:title" content="{{seoTitle}}">
   <meta property="og:description" content="{{seoDesc}}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://100toolcrate.com/tools/{{id}}.html">
+  <meta property="og:url" content="https://100toolcrate.com/tools/{{id}}">
   <meta property="og:site_name" content="100ToolCrate">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{seoTitle}}">
   <meta name="twitter:description" content="{{seoDesc}}">
-  <link rel="canonical" href="https://100toolcrate.com/tools/{{id}}.html">
+  <link rel="canonical" href="https://100toolcrate.com/tools/{{id}}">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -191,7 +191,7 @@ const toolTemplate = `
     "description": "{{seoDesc}}",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
-    "url": "https://100toolcrate.com/tools/{{id}}.html",
+    "url": "https://100toolcrate.com/tools/{{id}}",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
@@ -203,7 +203,7 @@ const toolTemplate = `
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="/" class="back-btn">&larr; Back</a>
       <span class="divider">|</span>
-      <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools.html?cat={{catLower}}">{{cat}}</a> &gt; <span>{{title}}</span>
+      <a href="/">Home</a> &gt; <a href="/tools">Tools</a> &gt; <a href="/tools?cat={{catLower}}">{{cat}}</a> &gt; <span>{{title}}</span>
     </nav>
     <article class="card">
       <h1 class="tool-title">{{title}}</h1>
@@ -321,7 +321,7 @@ function generateToolContent(tool) {
       <li style="margin-bottom:0.4rem;"><strong>Fast Results</strong> — Instant client-side processing with no server latency. Get your output in seconds.</li>
       <li><strong>Works Offline</strong> — Installable as a PWA. Use our tools even without an internet connection.</li>
     </ul>
-    <p><em>Your privacy matters. Close the tab and your data is permanently gone — nothing is stored on our servers. For more details, read our <a href="/privacy-policy.html">Privacy Policy</a>.</em></p>
+    <p><em>Your privacy matters. Close the tab and your data is permanently gone — nothing is stored on our servers. For more details, read our <a href="/privacy-policy">Privacy Policy</a>.</em></p>
   `;
 }
 
@@ -381,6 +381,7 @@ toolsData.forEach(tool => {
 
 // 2. Generate Static Pages
 function writePage(filename, title, content) {
+  const cleanPath = filename.replace('.html', '');
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -389,7 +390,7 @@ function writePage(filename, title, content) {
   <meta property="og:title" content="${escapeHtml(title)} - 100ToolCrate">
   <meta property="og:site_name" content="100ToolCrate">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://100toolcrate.com/${filename}">
+  <link rel="canonical" href="https://100toolcrate.com/${cleanPath}">
 </head>
 <body>
   ${header}
@@ -516,7 +517,7 @@ writePage('terms.html', 'Terms of Service', `<p><strong>Last Updated:</strong> $
 <p>To the fullest extent permitted by law, 100ToolCrate shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our tools. Since all processing is client-side, we have no control over, nor liability for, your input data or output results.</p>
 
 <h2>7. Privacy</h2>
-<p>Your use of 100ToolCrate is also governed by our <a href="/privacy-policy.html">Privacy Policy</a>, which explains how we handle information. Key point: we do not collect, store, or transmit your files or tool input data.</p>
+<p>Your use of 100ToolCrate is also governed by our <a href="/privacy-policy">Privacy Policy</a>, which explains how we handle information. Key point: we do not collect, store, or transmit your files or tool input data.</p>
 
 <h2>8. Third-Party Links and Services</h2>
 <p>Our site may include links to third-party websites, CDN resources (Cloudflare, unpkg), and fonts (Google Fonts). We are not responsible for the content or privacy practices of these third parties.</p>
@@ -733,13 +734,13 @@ fs.writeFileSync(path.join(process.cwd(), 'index.html'), homeHtml);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://100toolcrate.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
-  <url><loc>https://100toolcrate.com/tools.html</loc><changefreq>weekly</changefreq><priority>0.9</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
-  <url><loc>https://100toolcrate.com/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
-  <url><loc>https://100toolcrate.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
-  <url><loc>https://100toolcrate.com/privacy-policy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
-  <url><loc>https://100toolcrate.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
-  <url><loc>https://100toolcrate.com/disclaimer.html</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
-  ${toolsData.map(t => `<url><loc>https://100toolcrate.com/tools/${t.id}.html</loc><changefreq>monthly</changefreq><priority>0.7</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>`).join('\n  ')}
+  <url><loc>https://100toolcrate.com/tools</loc><changefreq>weekly</changefreq><priority>0.9</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
+  <url><loc>https://100toolcrate.com/about</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
+  <url><loc>https://100toolcrate.com/contact</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
+  <url><loc>https://100toolcrate.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
+  <url><loc>https://100toolcrate.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
+  <url><loc>https://100toolcrate.com/disclaimer</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
+  ${toolsData.map(t => `<url><loc>https://100toolcrate.com/tools/${t.id}</loc><changefreq>monthly</changefreq><priority>0.7</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>`).join('\n  ')}
 </urlset>`;
 fs.writeFileSync(path.join(process.cwd(), 'sitemap.xml'), sitemap);
 
