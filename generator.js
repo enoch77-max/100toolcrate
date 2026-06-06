@@ -785,6 +785,11 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>https://100toolcrate.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
   <url><loc>https://100toolcrate.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
   <url><loc>https://100toolcrate.com/disclaimer</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
+  <url><loc>https://100toolcrate.com/alternatives/smallseotools-alternative</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
+  <url><loc>https://100toolcrate.com/alternatives/ilovepdf-alternative</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
+  <url><loc>https://100toolcrate.com/alternatives/10015-io-alternative</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
+  <url><loc>https://100toolcrate.com/alternatives/tinywow-alternative</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
+  <url><loc>https://100toolcrate.com/alternatives/duplichecker-alternative</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>
   ${toolsData.map(t => `<url><loc>https://100toolcrate.com/tools/${t.id}</loc><changefreq>monthly</changefreq><priority>0.7</priority><lastmod>${SITE_LAST_UPDATED}</lastmod></url>`).join('\n  ')}
 </urlset>`;
 fs.writeFileSync(path.join(process.cwd(), 'sitemap.xml'), sitemap);
