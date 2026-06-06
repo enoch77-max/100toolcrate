@@ -1,5 +1,5 @@
-const CACHE_NAME = '100toolcrate-v5';
-const ASSET_VERSION = '2026-05-29-ui33';
+const CACHE_NAME = '100toolcrate-v6';
+const ASSET_VERSION = '2026-06-06-footer-fix';
 const MAX_CACHE_ITEMS = 60;
 
 const PRECACHE = [
