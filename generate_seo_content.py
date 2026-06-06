@@ -5,13 +5,24 @@ import os
 import sys
 
 # Configure Gemini
-api_key = "AQ.Ab8RN6IijR72jfjRpS0p4tODU0_dowNqdihhLrlzJglHBMETow"
-genai.configure(api_key=api_key)
+API_KEYS = [
+    "AQ.Ab8RN6JWhZKhDYVN5NWm3HyGd-tymjEO1LN8mVfRi-0g_b-mAQ"
+]
+current_key_idx = 0
+genai.configure(api_key=API_KEYS[current_key_idx])
 
 # We use the pro model or flash model for text generation
 model = genai.GenerativeModel('gemini-2.5-flash')
 
+def rotate_key():
+    global current_key_idx, model
+    current_key_idx = (current_key_idx + 1) % len(API_KEYS)
+    print(f"Switching to API key index {current_key_idx}...")
+    genai.configure(api_key=API_KEYS[current_key_idx])
+    model = genai.GenerativeModel('gemini-2.5-flash')
+
 def generate_tool_content(tool):
+    global model
     prompt = f"""
     You are an expert SEO content writer. I have a free online web tool named "{tool['title']}".
     Description: {tool['desc']}
@@ -46,7 +57,10 @@ def generate_tool_content(tool):
         data = json.loads(text)
         return data
     except Exception as e:
+        err_msg = str(e).lower()
         print(f"Error generating content for {tool['id']}: {e}")
+        if "429" in err_msg or "quota" in err_msg or "exhausted" in err_msg:
+            rotate_key()
         return None
 
 def main():
