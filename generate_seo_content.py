@@ -5,11 +5,11 @@ import os
 import sys
 
 # Configure Gemini
-api_key = "AIzaSyD1kYMaUH3o6nnmcXOvDEfXGmW8y0IGfu4"
+api_key = "AQ.Ab8RN6IijR72jfjRpS0p4tODU0_dowNqdihhLrlzJglHBMETow"
 genai.configure(api_key=api_key)
 
 # We use the pro model or flash model for text generation
-model = genai.GenerativeModel('gemini-1.5-flash')
+model = genai.GenerativeModel('gemini-2.5-flash')
 
 def generate_tool_content(tool):
     prompt = f"""
@@ -77,25 +77,30 @@ def main():
             
         print(f"[{idx+1}/{len(tools)}] Processing {tool['title']}...")
         
-        generated_data = generate_tool_content(tool)
-        if generated_data:
-            # Merge
-            updated_tool = tool.copy()
-            updated_tool['seoTitle'] = generated_data.get('seoTitle', tool['seoTitle'])
-            updated_tool['seoDesc'] = generated_data.get('seoDesc', tool['seoDesc'])
-            updated_tool['content'] = generated_data.get('content', tool['content'])
-            updated_tool['faqs'] = generated_data.get('faqs', tool.get('faqs', []))
-            
-            optimized_tools.append(updated_tool)
-            
-            # Save incrementally
-            with open(output_file, 'w', encoding='utf-8') as f:
-                json.dump(optimized_tools, f, indent=2)
+        while True:
+            generated_data = generate_tool_content(tool)
+            if generated_data:
+                # Merge
+                updated_tool = tool.copy()
+                updated_tool['seoTitle'] = generated_data.get('seoTitle', tool['seoTitle'])
+                updated_tool['seoDesc'] = generated_data.get('seoDesc', tool['seoDesc'])
+                updated_tool['content'] = generated_data.get('content', tool['content'])
+                updated_tool['faqs'] = generated_data.get('faqs', tool.get('faqs', []))
                 
-            print(f"Successfully processed {tool['id']}.")
+                optimized_tools.append(updated_tool)
+                
+                # Save incrementally
+                with open(output_file, 'w', encoding='utf-8') as f:
+                    json.dump(optimized_tools, f, indent=2)
+                    
+                print(f"Successfully processed {tool['id']}.")
+                break
+            else:
+                print(f"Failed to process {tool['id']}. Retrying in 60 seconds due to possible rate limit...")
+                time.sleep(60)
         
-        # Sleep to respect rate limits (Gemini free tier has 15 RPM)
-        time.sleep(4)
+        # Sleep to respect rate limits (Gemini free tier has 15 RPM, so sleep 5s to be safe)
+        time.sleep(5)
         
     print("Optimization complete!")
 
