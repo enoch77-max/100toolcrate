@@ -4391,7 +4391,7 @@ document.addEventListener('DOMContentLoaded', () => {
         input.addEventListener('change', async (e) => {
             const file = e.target.files[0];
             if (!file) return;
-            if (!validateFile(file, input)) return;
+            if (!validateFiles(e.target.files, input)) return;
             const looksLikeImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif|bmp|svg|avif|heic|heif)$/i.test(file.name);
             if (!looksLikeImage) {
                 alert('Choose an image file.');
@@ -4457,25 +4457,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function validateFile(file, inputElement) {
+    function validateFiles(files, inputElement) {
         // Clear any old error banners first
         const existingErr = document.getElementById('tool-size-error');
         if (existingErr) existingErr.remove();
 
-        if (!file) return true;
+        if (!files || files.length === 0) return true;
 
         const IMAGE_LIMIT = 10 * 1024 * 1024; // 10MB
         const PDF_LIMIT = 20 * 1024 * 1024;   // 20MB
         const DEFAULT_LIMIT = 20 * 1024 * 1024; // 20MB
 
-        let limit = DEFAULT_LIMIT;
-        let typeLabel = "File";
-
-        const fileName = file.name.toLowerCase();
-        const fileType = file.type.toLowerCase();
         const acceptRules = inputElement ? (inputElement.getAttribute('accept') || '').split(',').map(rule => rule.trim().toLowerCase()).filter(Boolean) : [];
 
-        function matchesAcceptRule(rule) {
+        function matchesAcceptRule(fileName, fileType, rule) {
             if (!rule) return true;
             if (rule.startsWith('.')) return fileName.endsWith(rule);
             if (rule === 'image/*') return fileType.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif|bmp|svg|avif|heic|heif)$/i.test(fileName);
@@ -4484,37 +4479,49 @@ document.addEventListener('DOMContentLoaded', () => {
             return fileType === rule || fileName.endsWith('.' + rule.split('/').pop());
         }
 
-        if (acceptRules.length && !acceptRules.some(matchesAcceptRule)) {
-            const msg = `Only ${acceptRules.join(', ')} files are allowed here.`;
+        let totalSize = 0;
+        let isImageTool = false;
+        let isPdfTool = false;
+
+        if (acceptRules.some(r => r.includes('image'))) isImageTool = true;
+        if (acceptRules.some(r => r.includes('pdf'))) isPdfTool = true;
+
+        if (!isImageTool && !isPdfTool) {
+            const firstFile = files[0];
+            const type = firstFile.type.toLowerCase();
+            const name = firstFile.name.toLowerCase();
+            if (type.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif|bmp|svg)$/i.test(name)) isImageTool = true;
+            else if (type === 'application/pdf' || /\.pdf$/i.test(name)) isPdfTool = true;
+        }
+
+        const limit = isImageTool ? IMAGE_LIMIT : (isPdfTool ? PDF_LIMIT : DEFAULT_LIMIT);
+        const limitMB = limit / (1024 * 1024);
+
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            const fileName = file.name.toLowerCase();
+            const fileType = file.type.toLowerCase();
+
+            if (acceptRules.length && !acceptRules.some(rule => matchesAcceptRule(fileName, fileType, rule))) {
+                const msg = `Only ${acceptRules.join(', ')} files are allowed here.`;
+                showSizeError(msg);
+                try { alert(msg); } catch (e) {}
+                if (inputElement) inputElement.value = '';
+                return false;
+            }
+            totalSize += file.size;
+        }
+
+        if (totalSize > limit) {
+            const msg = files.length > 1 
+                ? `Total size of all selected files must not exceed ${limitMB}MB.`
+                : `File size must not exceed ${limitMB}MB.`;
             showSizeError(msg);
-            try { alert(msg); } catch (e) {}
+            try { alert(msg); } catch (e) { console.warn(e); }
             if (inputElement) inputElement.value = '';
             return false;
         }
 
-        if (fileType.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif|bmp|svg)$/i.test(fileName)) {
-            limit = IMAGE_LIMIT;
-            typeLabel = "Image";
-        } else if (fileType === 'application/pdf' || /\.pdf$/i.test(fileName)) {
-            limit = PDF_LIMIT;
-            typeLabel = "PDF";
-        }
-
-        if (file.size > limit) {
-            const limitMB = limit / (1024 * 1024);
-            const msg = `File size must not exceed ${limitMB}MB`;
-            showSizeError(msg);
-            try {
-                alert(msg);
-            } catch (e) {
-                console.warn("Alert prompt blocked by browser/iframe environment:", e);
-            }
-
-            if (inputElement) {
-                inputElement.value = ''; // Reset the input
-            }
-            return false;
-        }
         return true;
     }
 
@@ -4547,10 +4554,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Attach global safety guard to check any file uploads inside the wrapper container
     document.addEventListener('change', (e) => {
         if (e.target && e.target.type === 'file') {
-            const file = e.target.files[0];
-            if (file) {
-                validateFile(file, e.target);
+            const files = e.target.files;
+            if (files && files.length > 0) {
+                if (!validateFiles(files, e.target)) {
+                    e.stopImmediatePropagation();
+                    e.preventDefault();
+                }
             }
         }
-    });
+    }, true);
 });
