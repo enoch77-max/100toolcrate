@@ -169,14 +169,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 zone.className = 'drag-drop-zone';
                 selectedLabel = document.createElement('span');
                 selectedLabel.className = 'drag-drop-selected';
+                let formatText = '';
+                if (acceptRules.includes('image/*')) formatText = 'Supports JPG, PNG, WebP up to 50MB';
+                else if (acceptRules.includes('application/pdf') || acceptRules.includes('.pdf')) formatText = 'Supports PDF up to 50MB';
+                else if (acceptRules.length) formatText = 'Supports ' + acceptRules.join(', ').toUpperCase() + ' up to 50MB';
+                else formatText = 'Supports all files up to 50MB';
+
                 zone.innerHTML = `
-                    <span class="drag-drop-icon" aria-hidden="true">
-                        <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V3.75m0 0L7.5 8.25M12 3.75l4.5 4.5M4.5 16.5v2.25A2.25 2.25 0 006.75 21h10.5a2.25 2.25 0 002.25-2.25V16.5"/>
-                        </svg>
-                    </span>
-                    <span class="drag-drop-title">${isImage ? 'Choose an image' : 'Choose a file'}</span>
-                    <span class="drag-drop-hint">Drop it here or browse from your device</span>
+                    <div class="drag-drop-icon-wrapper">
+                        <span class="drag-drop-icon" aria-hidden="true">
+                            <svg fill="currentColor" viewBox="0 0 24 24" stroke="none">
+                                <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.36 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <span class="drag-drop-title">Drag & Drop ${isImage ? 'Images' : 'Files'}</span>
+                    <span class="drag-drop-hint">or click to browse from your device</span>
+                    <span class="drag-drop-support-text">${formatText}</span>
                 `;
                 zone.appendChild(selectedLabel);
                 input.parentNode.insertBefore(zone, input);
@@ -485,13 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderImageCompressor(el) {
         el.innerHTML = `
             <div class="tool-ui">
-                <div class="file-upload-area" id="uploadArea">
-                    <input type="file" id="imgIpt" accept="image/*">
-                    <div class="upload-placeholder">
-                        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity:0.4;"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-                        <span id="uploadLabel">Drop image or click to browse</span>
-                    </div>
-                </div>
+                <input type="file" id="imgIpt" accept="image/*" class="search-bar">
                 <div id="preview" class="mt-4" style="display:none;text-align:center;"><img style="max-width:100%;max-height:200px;border-radius:0.5rem;"></div>
                 <div id="fileStats" style="display:none;gap:0.5rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:0.25rem;font-size:0.85rem;color:var(--text-muted);">
                     <span id="originalSize">Original: -</span>
@@ -563,7 +566,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('preview').style.display = 'none';
             document.getElementById('preview').querySelector('img').removeAttribute('src');
             document.getElementById('output').innerHTML = '';
-            document.getElementById('uploadLabel').textContent = 'Drop image or click to browse';
+            // uploadLabel removed
             document.getElementById('qualityRow').style.display = 'none';
             document.getElementById('compressBtn').style.display = 'none';
             document.getElementById('imgIpt').value = '';
@@ -584,7 +587,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const p = document.getElementById('preview');
                 p.style.display = 'block';
                 p.querySelector('img').src = ev.target.result;
-                document.getElementById('uploadLabel').textContent = file.name;
+                // uploadLabel removed
                 document.getElementById('qualityRow').style.display = 'flex';
                 document.getElementById('compressBtn').style.display = 'inline-flex';
                 const img = new Image();
@@ -4200,13 +4203,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderImageToBase64(el) {
         el.innerHTML = `
             <div class="tool-ui">
-                <div class="file-upload-area" id="uploadArea">
-                    <input type="file" id="imgIpt" accept="image/*">
-                    <div class="upload-placeholder">
-                        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity:0.4;"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-                        <span id="uploadLabel">Drop image or click to browse</span>
-                    </div>
-                </div>
+                <input type="file" id="imgIpt" accept="image/*" class="search-bar">
                 <div id="preview" class="mt-4" style="display:none;text-align:center;"><img style="max-width:100%;max-height:200px;border-radius:0.5rem;"></div>
                 <div id="output" class="mt-4"></div>
             </div>
@@ -4218,7 +4215,7 @@ document.addEventListener('DOMContentLoaded', () => {
             reader.onload = (ev) => {
                 document.getElementById('preview').style.display = 'block';
                 document.getElementById('preview').querySelector('img').src = ev.target.result;
-                document.getElementById('uploadLabel').textContent = file.name;
+                // uploadLabel removed
                 const base64 = ev.target.result;
                 const sizeKB = Math.round(base64.length * 0.75 / 1024);
                 const format = base64.split(';')[0].split('/')[1] || 'png';
@@ -4267,13 +4264,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         el.innerHTML = `
             <div class="tool-ui">
-                <div class="file-upload-area" id="uploadArea">
-                    <input type="file" id="imgUrlInput" accept="image/*">
-                    <div class="upload-placeholder">
-                        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="opacity:0.4;"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-                        <span id="uploadLabel">Drop image or click to browse</span>
-                    </div>
-                </div>
+                <input type="file" id="imgUrlInput" accept="image/*" class="search-bar">
                 <div id="urlPreview" class="mt-4" style="display:none;text-align:center;">
                     <img style="max-width:100%;max-height:240px;border-radius:0.5rem;border:1px solid var(--border);">
                 </div>
@@ -4282,7 +4273,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
 
         const input = document.getElementById('imgUrlInput');
-        const label = document.getElementById('uploadLabel');
+        // label removed
         const preview = document.getElementById('urlPreview');
         const previewImg = preview.querySelector('img');
         const output = document.getElementById('urlOutput');
@@ -4412,7 +4403,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 URL.revokeObjectURL(blobUrl);
             }
 
-            label.textContent = file.name;
+            // label text content removed
             output.innerHTML = `
                 <div style="text-align:center;color:var(--text-muted);background:var(--card-bg);border-radius:0.5rem;padding:1rem;">
                     ${file.size > MAX_OUTPUT_BYTES ? 'Compressing image to the 2 MB limit...' : 'Generating image URLs...'}
