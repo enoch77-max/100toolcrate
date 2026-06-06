@@ -170,10 +170,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 selectedLabel = document.createElement('span');
                 selectedLabel.className = 'drag-drop-selected';
                 let formatText = '';
-                if (acceptRules.includes('image/*')) formatText = 'Supports JPG, PNG, WebP up to 50MB';
-                else if (acceptRules.includes('application/pdf') || acceptRules.includes('.pdf')) formatText = 'Supports PDF up to 50MB';
-                else if (acceptRules.length) formatText = 'Supports ' + acceptRules.join(', ').toUpperCase() + ' up to 50MB';
-                else formatText = 'Supports all files up to 50MB';
+                if (acceptRules.includes('image/*')) formatText = 'Supports JPG, PNG, WebP up to 10MB';
+                else if (acceptRules.includes('application/pdf') || acceptRules.includes('.pdf')) formatText = 'Supports PDF up to 20MB';
+                else if (acceptRules.length) formatText = 'Supports ' + acceptRules.join(', ').toUpperCase() + ' up to 20MB';
+                else formatText = 'Supports all files up to 20MB';
 
                 zone.innerHTML = `
                     <div class="drag-drop-icon-wrapper">
