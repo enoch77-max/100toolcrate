@@ -128,10 +128,12 @@ a:hover { color: var(--accent); }
 }
 .logo-image {
   display: block;
-  max-height: 3.5rem;
-  max-width: 18rem;
+  height: 2.85rem;
   width: auto;
-  height: auto;
+  transition: transform 0.2s ease;
+}
+.logo-image:hover {
+  transform: scale(1.02);
 }
 .logo-100 { color: #06b6d4; }
 .logo-tc { color: var(--text-color); }
@@ -1030,6 +1032,7 @@ p { margin-bottom: 0.5rem; }
     padding: 0.25rem !important;
   }
   .logo-text { font-size: 1rem !important; }
+  .logo-image { height: 2.25rem; }
   .btn.category-btn {
     padding: 0.25rem 0.6rem !important;
     font-size: 0.75rem !important;
