@@ -278,11 +278,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const normalized = normalizeFiles(files);
                 reportRejected(normalized.rejected + normalized.trimmed);
                 if (!normalized.files.length) {
-                    input.value = '';
-                    updateSelected([]);
+                    // Invalid file dropped. Keep previous file if any.
                     return;
                 }
                 input.files = buildFileList(normalized.files);
+                input._filesBeforeDialog = buildFileList(input.files);
                 updateSelected(input.files);
                 input.dispatchEvent(new Event('change', {bubbles:true}));
             }
@@ -322,20 +322,37 @@ document.addEventListener('DOMContentLoaded', () => {
                 zone.classList.remove('is-dragging');
                 applyDroppedFiles(e.dataTransfer.files);
             });
+            
+            input.addEventListener('click', function() {
+                input._filesBeforeDialog = (input.files && input.files.length > 0) ? buildFileList(input.files) : null;
+            });
+
             input.addEventListener('change', function(e) {
+                if (input.files.length === 0 && input._filesBeforeDialog && e.isTrusted) {
+                    input.files = input._filesBeforeDialog;
+                    e.stopImmediatePropagation();
+                    return;
+                }
+                
                 const normalized = normalizeFiles(input.files);
                 if (normalized.rejected || normalized.trimmed) {
                     reportRejected(normalized.rejected + normalized.trimmed);
                     if (!normalized.files.length) {
-                        input.value = '';
-                        updateSelected([]);
+                        if (input._filesBeforeDialog) {
+                            input.files = input._filesBeforeDialog;
+                        } else {
+                            input.value = '';
+                        }
+                        updateSelected(input.files);
                         e.stopImmediatePropagation();
                         return;
                     }
                     input.files = buildFileList(normalized.files);
                 }
+                input._filesBeforeDialog = (input.files && input.files.length > 0) ? buildFileList(input.files) : null;
                 updateSelected(input.files);
             }, true);
+            
             input.addEventListener('change', function() { updateSelected(input.files); });
         });
     }
