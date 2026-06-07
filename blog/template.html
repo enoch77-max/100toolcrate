@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2026-06-06">
+  <script src="/assets/js/theme.js"></script>
+
+  <title>{{TITLE}} - 100ToolCrate Blog</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{URL}}">
+  <meta property="og:site_name" content="100ToolCrate">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <link rel="canonical" href="{{URL}}">
+  <style>
+    .blog-post-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 4rem 1rem;
+    }
+    .blog-post-header {
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+    .blog-post-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text-color);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .blog-post-meta {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .blog-post-content {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-color);
+    }
+    .blog-post-content h2 {
+      font-size: 1.75rem;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-color);
+    }
+    .blog-post-content h3 {
+      font-size: 1.4rem;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-color);
+    }
+    .blog-post-content p {
+      margin-bottom: 1.5rem;
+    }
+    .blog-post-content a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .blog-post-content a:hover {
+      text-decoration: underline;
+    }
+    .blog-post-content ul, .blog-post-content ol {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+    }
+    .blog-post-content li {
+      margin-bottom: 0.5rem;
+    }
+    .blog-post-content blockquote {
+      border-left: 4px solid var(--primary-color);
+      padding-left: 1rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin: 1.5rem 0;
+      background: var(--card-bg);
+      padding: 1rem;
+      border-radius: 4px;
+    }
+    .blog-post-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 2rem 0;
+    }
+    .back-to-blog {
+      display: inline-block;
+      margin-top: 3rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--card-bg);
+      color: var(--text-color);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      transition: all 0.2s;
+    }
+    .back-to-blog:hover {
+      background: var(--hover-bg);
+    }
+  </style>
+</head>
+<body>
+  
+<header class="header">
+  <div class="container navbar">
+    <a href="/" class="logo text-decoration-none">
+      <img src="/assets/logo.png" alt="100ToolCrate" class="logo-image" />
+    </a>
+    <nav class="nav-links">
+      <a href="/">Home</a>
+      <a href="/tools">All Tools</a>
+      <a href="/blog">Blog</a>
+      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
+        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="blog-post-container">
+  <article>
+    <header class="blog-post-header">
+      <h1 class="blog-post-title">{{TITLE}}</h1>
+      <div class="blog-post-meta">
+        <span>By {{AUTHOR}}</span>
+        <span>•</span>
+        <span>{{DATE}}</span>
+      </div>
+    </header>
+    
+    <div class="blog-post-content">
+      {{CONTENT}}
+    </div>
+  </article>
+  
+  <div style="text-align: center;">
+    <a href="/blog" class="back-to-blog">&larr; Back to all articles</a>
+  </div>
+</main>
+
+<footer style="margin-top: 4rem; padding: 2rem 0; text-align: center; color: var(--text-muted); border-top: 1px solid var(--border-color);">
+  <p>&copy; 2026 100ToolCrate. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
