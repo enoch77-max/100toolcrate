@@ -42,7 +42,7 @@ fs.readdirSync(postsDir).forEach(file => {
       .replace(/{{AUTHOR}}/g, parsed.attributes.author || 'Max')
       .replace(/{{DATE}}/g, date)
       .replace(/{{CONTENT}}/g, htmlContent)
-      .replace(/{{URL}}/g, `https://100toolcrate.com/blog/${slug}`);
+      .replace(/{{URL}}/g, `https://100toolcrate.com/blog/${slug}.html`);
       
     fs.writeFileSync(outPath, finalHtml);
     console.log(`Generated: blog/${slug}.html`);
@@ -67,11 +67,11 @@ posts.forEach(post => {
     <article class="blog-card">
       <div class="blog-card-content">
         <span class="blog-category">${post.category}</span>
-        <h2 class="blog-title"><a href="/blog/${post.slug}">${post.title}</a></h2>
+        <h2 class="blog-title"><a href="/blog/${post.slug}.html">${post.title}</a></h2>
         <p class="blog-excerpt">${post.description}</p>
         <div class="blog-meta">
           <span class="blog-date">${post.date}</span>
-          <a href="/blog/${post.slug}" class="read-more">Read Article &rarr;</a>
+          <a href="/blog/${post.slug}.html" class="read-more">Read Article &rarr;</a>
         </div>
       </div>
     </article>
@@ -89,7 +89,7 @@ if (fs.existsSync(sitemapPath)) {
   let blogSitemapEntries = `  <url>\n    <loc>https://100toolcrate.com/blog</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
   
   posts.forEach(post => {
-    blogSitemapEntries += `  <url>\n    <loc>https://100toolcrate.com/blog/${post.slug}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
+    blogSitemapEntries += `  <url>\n    <loc>https://100toolcrate.com/blog/${post.slug}.html</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
   });
   
   // Insert before closing </urlset> tag
