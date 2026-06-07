@@ -1,5 +1,5 @@
 const CACHE_NAME = '100toolcrate-v8';
-const ASSET_VERSION = '2026-06-07-search-icon';
+const ASSET_VERSION = '2026-06-07-search-icon-2';
 const MAX_CACHE_ITEMS = 60;
 
 const PRECACHE = [
