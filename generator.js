@@ -50,7 +50,7 @@ ${adsenseScript}
 
 // Logo HTML using the uploaded banner image
 const logoHtml = `
-<img src="/assets/logo.png?v=${ASSET_VERSION}" alt="100ToolCrate" class="logo-image" />
+<div class="logo-image-mask" role="img" aria-label="100ToolCrate"></div>
 `;
 
 // Added a category section to the header via a simple dropdown or just links
