@@ -1,5 +1,5 @@
 const CACHE_NAME = '100toolcrate-v8';
-const ASSET_VERSION = '2026-06-06-logo-fit';
+const ASSET_VERSION = '2026-06-07-no-cursor';
 const MAX_CACHE_ITEMS = 60;
 
 const PRECACHE = [

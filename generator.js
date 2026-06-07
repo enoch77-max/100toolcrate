@@ -5,7 +5,7 @@ import path from 'path';
 // Load tools data
 const toolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
 const SITE_LAST_UPDATED = '2026-06-06';
-const ASSET_VERSION = '2026-06-06-logo-fit';
+const ASSET_VERSION = '2026-06-07-no-cursor';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
 const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
 const adsenseScript = ADSENSE_CLIENT_ID
@@ -700,9 +700,9 @@ const homeHtml = `<!DOCTYPE html>
           <button class="filter-btn category-btn" data-filter="dev">Dev Tools</button>
           <button class="filter-btn category-btn" data-filter="calc">Calculators</button>
       </div>
-      <div class="hero-actions">
+      <div class="hero-actions" style="gap: 1rem!important;">
         <a href="#featured-tools" class="explore-btn">View All Tools <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:1.1em;height:1.1em;margin-left:0.4rem;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
-        <button id="shuffle-btn" class="journal-link">SHUFFLE TOOLS</button>
+        <button id="shuffle-btn" class="secondary-hero-btn">Shuffle Tools</button>
       </div>
     </section>
 

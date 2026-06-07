@@ -323,13 +323,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 applyDroppedFiles(e.dataTransfer.files);
             });
             
-            input.addEventListener('click', function() {
-                input._filesBeforeDialog = (input.files && input.files.length > 0) ? buildFileList(input.files) : null;
-            });
+            let lastValidArray = null;
 
             input.addEventListener('change', function(e) {
-                if (input.files.length === 0 && input._filesBeforeDialog && e.isTrusted) {
-                    input.files = input._filesBeforeDialog;
+                if (input.files.length === 0 && lastValidArray && lastValidArray.length > 0 && e.isTrusted) {
+                    try { input.files = buildFileList(lastValidArray); } catch(err) {}
+                    updateSelected(input.files);
                     e.stopImmediatePropagation();
                     return;
                 }
@@ -338,8 +337,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (normalized.rejected || normalized.trimmed) {
                     reportRejected(normalized.rejected + normalized.trimmed);
                     if (!normalized.files.length) {
-                        if (input._filesBeforeDialog) {
-                            input.files = input._filesBeforeDialog;
+                        if (lastValidArray && lastValidArray.length > 0) {
+                            try { input.files = buildFileList(lastValidArray); } catch(err) {}
                         } else {
                             input.value = '';
                         }
@@ -347,10 +346,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         e.stopImmediatePropagation();
                         return;
                     }
-                    input.files = buildFileList(normalized.files);
+                    try { input.files = buildFileList(normalized.files); } catch(err) {}
                 }
-                input._filesBeforeDialog = (input.files && input.files.length > 0) ? buildFileList(input.files) : null;
-                updateSelected(input.files);
+                lastValidArray = (input.files && input.files.length > 0) ? Array.from(input.files) : null;
             }, true);
             
             input.addEventListener('change', function() { updateSelected(input.files); });
@@ -3587,9 +3585,25 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
-                <p class="text-sm text-muted mt-2">Removes unreferenced objects and serializes structure.</p>
+                
+                <div class="compression-options mt-4" style="text-align: left; max-width: 320px; margin: 1.5rem auto; background: var(--card-bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
+                    <p style="font-weight: 600; margin-bottom: 0.75rem; color: var(--text-color);">Compression Level</p>
+                    <label style="display: block; margin-bottom: 0.5rem; cursor: pointer; color: var(--text-color);">
+                        <input type="radio" name="compressLevel" value="low"> 
+                        <span style="margin-left: 5px;"><strong>Low</strong> (Basic compression, fast)</span>
+                    </label>
+                    <label style="display: block; margin-bottom: 0.5rem; cursor: pointer; color: var(--text-color);">
+                        <input type="radio" name="compressLevel" value="recommended" checked> 
+                        <span style="margin-left: 5px;"><strong>Recommended</strong> (Good balance, default)</span>
+                    </label>
+                    <label style="display: block; cursor: pointer; color: var(--text-color);">
+                        <input type="radio" name="compressLevel" value="extreme"> 
+                        <span style="margin-left: 5px;"><strong>Extreme</strong> (Strips metadata, smallest size)</span>
+                    </label>
+                </div>
+
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Light Compress PDF</button>
+                    <button class="btn primary-btn" id="actionBtn" style="width: 100%; max-width: 320px;">Compress PDF</button>
                 </div>
             </div>
         `;
@@ -3597,17 +3611,45 @@ document.addEventListener('DOMContentLoaded', () => {
             const file = document.getElementById('inFile').files[0];
             if(!file) return alert('Select PDF file.');
             if(typeof PDFLib === 'undefined') return alert('PDFLib is not loaded.');
+            
+            const btn = document.getElementById('actionBtn');
+            const originalText = btn.textContent;
+            btn.textContent = 'Compressing...';
+            btn.disabled = true;
+
+            const level = document.querySelector('input[name="compressLevel"]:checked').value;
+
             try {
                 const buf = await file.arrayBuffer();
                 const pdf = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
-                // Saving with useObjectStreams often shrinks the file
-                const pdfBytes = await pdf.save({ useObjectStreams: true });
+                
+                let useObjStreams = true;
+                
+                if (level === 'low') {
+                    useObjStreams = false;
+                } else if (level === 'extreme') {
+                    pdf.setTitle('');
+                    pdf.setAuthor('');
+                    pdf.setSubject('');
+                    pdf.setKeywords([]);
+                    pdf.setProducer('100toolcrate');
+                    pdf.setCreator('100toolcrate');
+                    useObjStreams = true;
+                }
+
+                const pdfBytes = await pdf.save({ useObjectStreams: useObjStreams });
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url; a.download = 'compressed.pdf';
+                a.href = url; a.download = `compressed_${level}.pdf`;
                 a.click();
-            } catch(e) { console.error(e); alert("Error compressing PDF. The file may be corrupt or invalid."); }
+            } catch(e) { 
+                console.error(e); 
+                alert("Error compressing PDF. The file may be corrupt or invalid."); 
+            } finally {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
         });
     }
 
