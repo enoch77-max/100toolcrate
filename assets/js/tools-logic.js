@@ -3586,19 +3586,39 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
                 
-                <div class="compression-options mt-4" style="text-align: left; max-width: 320px; margin: 1.5rem auto; background: var(--card-bg); padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
-                    <p style="font-weight: 600; margin-bottom: 0.75rem; color: var(--text-color);">Compression Level</p>
-                    <label style="display: block; margin-bottom: 0.5rem; cursor: pointer; color: var(--text-color);">
-                        <input type="radio" name="compressLevel" value="low"> 
-                        <span style="margin-left: 5px;"><strong>Low</strong> (Basic compression, fast)</span>
+                <style>
+                    .compression-cards { display: flex; flex-direction: column; gap: 0.75rem; max-width: 350px; margin: 1.5rem auto; }
+                    .compression-cards p { font-weight: 700; font-size: 1.1rem; color: var(--text-color); text-align: left; margin-bottom: 0.25rem; }
+                    .compression-cards label { cursor: pointer; position: relative; display: block; }
+                    .compression-cards input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+                    .compression-card { display: flex; flex-direction: column; padding: 1rem; background: var(--card-bg); border: 2px solid var(--border); border-radius: 12px; transition: all 0.2s ease; text-align: left; }
+                    .compression-cards input[type="radio"]:checked + .compression-card { border-color: var(--primary); background: rgba(6,182,212,0.05); box-shadow: 0 4px 15px rgba(0,0,0,0.1); transform: translateY(-2px); }
+                    .compression-card-title { font-weight: 700; font-size: 1.05rem; color: var(--text-color); margin-bottom: 0.25rem; transition: color 0.2s ease; }
+                    .compression-card-desc { font-size: 0.85rem; color: var(--text-muted); }
+                    .compression-cards input[type="radio"]:checked + .compression-card .compression-card-title { color: var(--primary); }
+                </style>
+                <div class="compression-cards">
+                    <p>Compression Level</p>
+                    <label>
+                        <input type="radio" name="compressLevel" value="low">
+                        <div class="compression-card">
+                            <span class="compression-card-title">Low</span>
+                            <span class="compression-card-desc">Basic compression, fastest processing</span>
+                        </div>
                     </label>
-                    <label style="display: block; margin-bottom: 0.5rem; cursor: pointer; color: var(--text-color);">
-                        <input type="radio" name="compressLevel" value="recommended" checked> 
-                        <span style="margin-left: 5px;"><strong>Recommended</strong> (Good balance, default)</span>
+                    <label>
+                        <input type="radio" name="compressLevel" value="recommended" checked>
+                        <div class="compression-card">
+                            <span class="compression-card-title">Recommended</span>
+                            <span class="compression-card-desc">Good balance of quality and size, default</span>
+                        </div>
                     </label>
-                    <label style="display: block; cursor: pointer; color: var(--text-color);">
-                        <input type="radio" name="compressLevel" value="extreme"> 
-                        <span style="margin-left: 5px;"><strong>Extreme</strong> (Strips metadata, smallest size)</span>
+                    <label>
+                        <input type="radio" name="compressLevel" value="extreme">
+                        <div class="compression-card">
+                            <span class="compression-card-title">Extreme</span>
+                            <span class="compression-card-desc">Strips metadata, outputs the smallest possible size</span>
+                        </div>
                     </label>
                 </div>
 
