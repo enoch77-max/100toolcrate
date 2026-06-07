@@ -81,3 +81,19 @@ posts.forEach(post => {
 const finalIndexHtml = indexTemplate.replace(/{{POSTS_LIST}}/g, postsHtml || '<p>No posts published yet.</p>');
 fs.writeFileSync(path.join(outDir, 'index.html'), finalIndexHtml);
 console.log('Generated: blog/index.html');
+
+// Append to sitemap.xml
+const sitemapPath = path.resolve(__dirname, '../sitemap.xml');
+if (fs.existsSync(sitemapPath)) {
+  let sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
+  let blogSitemapEntries = `  <url>\n    <loc>https://100toolcrate.com/blog</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
+  
+  posts.forEach(post => {
+    blogSitemapEntries += `  <url>\n    <loc>https://100toolcrate.com/blog/${post.slug}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
+  });
+  
+  // Insert before closing </urlset> tag
+  sitemapContent = sitemapContent.replace('</urlset>', blogSitemapEntries + '</urlset>');
+  fs.writeFileSync(sitemapPath, sitemapContent);
+  console.log('Appended Blog URLs to sitemap.xml');
+}

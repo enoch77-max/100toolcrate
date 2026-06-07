@@ -75,6 +75,7 @@ const header = `
           <a href="/tools?cat=calc">Calculators</a>
         </div>
       </div>
+      <a href="/blog">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
