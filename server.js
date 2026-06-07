@@ -146,6 +146,26 @@ app.get('/alternatives/:page.html', (req, res, next) => {
     res.redirect(301, `/alternatives/${page}`);
 });
 app.use('/alternatives', express.static(path.join(__dirname, 'alternatives')));
+
+app.get('/blog/:slug', (req, res, next) => {
+    const slug = req.params.slug;
+    if (!/^[a-z0-9-]+$/.test(slug)) return next();
+    if (slug === 'index') return next();
+    const filePath = path.join(__dirname, 'blog', `${slug}.html`);
+    if (!filePath.startsWith(path.join(__dirname, 'blog')) || !fs.existsSync(filePath)) return next();
+    sendHtmlFile(res, filePath);
+});
+app.get('/blog/:slug.html', (req, res, next) => {
+    const slug = req.params.slug;
+    if (!/^[a-z0-9-]+$/.test(slug)) return next();
+    if (slug === 'index') {
+        res.redirect(301, `/blog`);
+    } else {
+        res.redirect(301, `/blog/${slug}`);
+    }
+});
+app.use('/blog', express.static(path.join(__dirname, 'blog')));
+
 app.use('/app', express.static(path.join(__dirname, 'app')));
 
 // Serve root-level static files
@@ -164,7 +184,8 @@ const pagesMap = {
     '/contact': 'contact.html',
     '/disclaimer': 'disclaimer.html',
     '/privacy-policy': 'privacy-policy.html',
-    '/terms': 'terms.html'
+    '/terms': 'terms.html',
+    '/blog': 'blog/index.html'
 };
 
 Object.entries(pagesMap).forEach(([route, file]) => {
