@@ -5,7 +5,7 @@ import path from 'path';
 // Load tools data
 const toolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
 const SITE_LAST_UPDATED = '2026-06-06';
-const ASSET_VERSION = '2026-06-07-blog-links';
+const ASSET_VERSION = '2026-06-07-nav-links';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
 const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
 const adsenseScript = ADSENSE_CLIENT_ID
@@ -75,7 +75,7 @@ const header = `
     <nav class="nav-links">
       <a href="/">Home</a>
       <div class="dropdown">
-        <a href="/tools" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
+        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
         <div class="dropdown-content">
           <a href="/tools?cat=image">Image Tools</a>
           <a href="/tools?cat=pdf">PDF Tools</a>
@@ -86,7 +86,7 @@ const header = `
           <a href="/tools?cat=calc">Calculators</a>
         </div>
       </div>
-      <a href="/blog">Blog</a>
+      <a href="/blog/index.html">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
@@ -216,7 +216,7 @@ const toolTemplate = `
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="/" class="back-btn">&larr; Back</a>
       <span class="divider">|</span>
-      <a href="/">Home</a> &gt; <a href="/tools">Tools</a> &gt; <a href="/tools?cat={{catLower}}">{{cat}}</a> &gt; <span>{{title}}</span>
+      <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools?cat={{catLower}}">{{cat}}</a> &gt; <span>{{title}}</span>
     </nav>
     <article class="card">
       <h1 class="tool-title">{{title}}</h1>

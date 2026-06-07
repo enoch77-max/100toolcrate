@@ -1,5 +1,5 @@
 const CACHE_NAME = '100toolcrate-v8';
-const ASSET_VERSION = '2026-06-07-blog-links';
+const ASSET_VERSION = '2026-06-07-nav-links';
 const MAX_CACHE_ITEMS = 60;
 
 const PRECACHE = [
