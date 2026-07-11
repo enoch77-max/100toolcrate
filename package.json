@@ -7,7 +7,8 @@
     "dev": "node scripts/fix-escapes.js && node generator.js && node scripts/blog_generator.js && node server.js",
     "build": "node scripts/fix-escapes.js && node generator.js && node scripts/blog_generator.js",
     "preview": "node server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "admin": "node scripts/admin/server.js"
   },
   "dependencies": {
     "compression": "^1.8.1",

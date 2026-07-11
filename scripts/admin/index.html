@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Admin Dashboard | 100ToolCrate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f9fafb;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --surface: #ffffff;
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        input[type="text"], 
+        textarea, 
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            background: var(--bg-color);
+            transition: border-color 0.15s ease;
+        }
+
+        input[type="text"]:focus, 
+        textarea:focus, 
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--surface);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 300px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: var(--radius);
+            display: none;
+            font-weight: 500;
+        }
+
+        .status.success {
+            display: block;
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .status.error {
+            display: block;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .help-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Write a New Post</h1>
+            <a href="https://100toolcrate.com" target="_blank" style="color: var(--text-muted); text-decoration: none; font-size: 0.875rem;">View Live Site</a>
+        </header>
+
+        <div class="card">
+            <form id="postForm">
+                <div class="form-group">
+                    <label for="title">Post Title</label>
+                    <input type="text" id="title" required placeholder="e.g., How to Compress PDFs in 2026">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Short Description (SEO Meta)</label>
+                    <input type="text" id="description" required placeholder="A 1-2 sentence summary of this post for Google search results.">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category">
+                        <option value="SEO">SEO</option>
+                        <option value="Tutorials">Tutorials</option>
+                        <option value="Web Performance">Web Performance</option>
+                        <option value="Guides">Guides</option>
+                        <option value="News">News</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Markdown Content</label>
+                    <textarea id="content" required placeholder="# Main Heading&#10;&#10;Write your post content here using Markdown formatting.&#10;&#10;- Bullet points&#10;- Work great&#10;&#10;**Bold text** and *italic text*.&#10;&#10;![Alt text](/assets/blog/image.jpg)"></textarea>
+                    <div class="help-text">Use Markdown syntax. If you have images, place them in the /assets/blog/ folder and link them as /assets/blog/filename.jpg</div>
+                </div>
+
+                <button type="submit" class="button" id="publishBtn">Publish Post</button>
+            </form>
+
+            <div id="statusMessage" class="status"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('postForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = document.getElementById('publishBtn');
+            const status = document.getElementById('statusMessage');
+            
+            btn.disabled = true;
+            btn.innerText = 'Publishing...';
+            status.className = 'status';
+            
+            const payload = {
+                title: document.getElementById('title').value,
+                description: document.getElementById('description').value,
+                category: document.getElementById('category').value,
+                content: document.getElementById('content').value
+            };
+
+            try {
+                const response = await fetch('/api/publish', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    status.className = 'status success';
+                    status.innerText = 'Success! Post generated. You can now commit and push to GitHub to deploy to Cloudflare.';
+                    document.getElementById('postForm').reset();
+                } else {
+                    status.className = 'status error';
+                    status.innerText = 'Error: ' + result.error;
+                }
+            } catch (err) {
+                status.className = 'status error';
+                status.innerText = 'Network error. Make sure the local server is running.';
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Publish Post';
+            }
+        });
+    </script>
+</body>
+</html>
