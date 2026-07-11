@@ -23,8 +23,8 @@ const header = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8').s
 const footer = '<footer class="footer">' + fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8').split('<footer class="footer">')[1].split('</body>')[0];
 
 competitors.forEach(comp => {
-  const seoTitle = `Best ${comp.name} Alternative (100% Free & Private) - 100ToolCrate`;
-  const seoDesc = `Looking for a free alternative to ${comp.name}? 100ToolCrate offers 100+ local browser tools. No server uploads, no premium limits, 100% privacy.`;
+  const seoTitle = `Best ${comp.name} Alternative (Free Browser Tools) - 100ToolCrate`;
+  const seoDesc = `Looking for a free alternative to ${comp.name}? 100ToolCrate offers 100+ browser-based tools with local tool-content processing and no premium limits.`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -54,14 +54,14 @@ competitors.forEach(comp => {
     
     <article>
         <h1>100ToolCrate vs ${comp.name}: The Best Free Alternative</h1>
-        <p class="tool-desc" style="font-size: 1.2rem; margin-bottom: 2rem;">If you're tired of hidden fees, premium limits, and uploading your private files to cloud servers, 100ToolCrate is the superior alternative to ${comp.name} for ${comp.category}.</p>
+        <p class="tool-desc" style="font-size: 1.2rem; margin-bottom: 2rem;">If you want free utility tools with browser-side processing for files, text, code, and calculations, 100ToolCrate is a practical alternative to ${comp.name} for ${comp.category}.</p>
         
         <section style="margin-bottom: 3rem;">
             <h2>Why Choose 100ToolCrate over ${comp.name}?</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
                 <div class="card" style="padding: 1.5rem; background: var(--bg-card); border-radius: 8px;">
                     <h3 style="color: var(--primary);">1. 100% Client-Side Processing</h3>
-                    <p>Unlike ${comp.name} which often requires you to upload your files to their servers, 100ToolCrate runs <strong>entirely in your web browser</strong>. Your PDFs, images, and data never leave your device.</p>
+                    <p>100ToolCrate tools process selected files, pasted text, code, and calculator inputs in your browser. Tool content is not uploaded to our server.</p>
                 </div>
                 <div class="card" style="padding: 1.5rem; background: var(--bg-card); border-radius: 8px;">
                     <h3 style="color: var(--primary);">2. Absolutely No Limits</h3>
@@ -69,7 +69,7 @@ competitors.forEach(comp => {
                 </div>
                 <div class="card" style="padding: 1.5rem; background: var(--bg-card); border-radius: 8px;">
                     <h3 style="color: var(--primary);">3. Lightning Fast Speed</h3>
-                    <p>Because there is no upload or download process to a remote server, our tools are instantaneous. As soon as you select your file, it is processed locally in milliseconds.</p>
+                    <p>Because tool content is handled in the browser, many tools respond immediately after you select a file or enter text.</p>
                 </div>
             </div>
         </section>
@@ -93,8 +93,8 @@ competitors.forEach(comp => {
                         </tr>
                         <tr style="border-bottom: 1px solid var(--border-color);">
                             <td style="padding: 1rem;"><strong>Privacy</strong></td>
-                            <td style="padding: 1rem; font-weight: bold; color: #10b981;">Local Browser Only (Zero Uploads)</td>
-                            <td style="padding: 1rem;">Uploads to Server</td>
+                            <td style="padding: 1rem; font-weight: bold; color: #10b981;">Tool content processed in browser</td>
+                            <td style="padding: 1rem;">Varies by tool and plan</td>
                         </tr>
                         <tr style="border-bottom: 1px solid var(--border-color);">
                             <td style="padding: 1rem;"><strong>Account Required</strong></td>

@@ -35,4 +35,4 @@ If your photo is simply too large (e.g., a 4K image that is 10MB in size), use t
 ### 3. Creating the Perfect Profile Picture
 Profile pictures are almost always displayed as circles now. Use our specialized [Profile Picture Maker](/tools/profile-picture-maker) to preview exactly how your photo will look when cropped into a circle. It guarantees your face will be perfectly centered without any guesswork!
 
-All of these tools run 100% locally in your browser. Your images are never uploaded to our servers, ensuring your personal photos remain completely private.
+These tools process selected images in your browser. Your image content is not uploaded to our server, which keeps personal photos under your control while you resize or convert them.

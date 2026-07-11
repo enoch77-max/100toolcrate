@@ -36,8 +36,8 @@ You don't need to download expensive software like Adobe Acrobat to fix your fil
 
 ### Why Browser-Based Compression is Better
 
-Unlike other online PDF compressors that force you to upload your highly sensitive tax documents or personal resumes to their remote servers, **100ToolCrate processes everything locally inside your browser**. 
+Unlike PDF compressors that rely on remote processing, **100ToolCrate processes selected PDF content inside your browser**.
 
-Your files never leave your computer, ensuring 100% privacy and zero risk of your data being stolen or leaked.
+Selected PDF content is handled in your browser, so the compressor does not upload your document content to our server.
 
 [Try the PDF Compressor for free today &rarr;](/tools/pdf-compressor)

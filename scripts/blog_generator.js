@@ -86,6 +86,7 @@ console.log('Generated: blog/index.html');
 const sitemapPath = path.resolve(__dirname, '../sitemap.xml');
 if (fs.existsSync(sitemapPath)) {
   let sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
+  sitemapContent = sitemapContent.replace(/\s*<url>\s*<loc>https:\/\/100toolcrate\.com\/blog(?:\/[^<]+)?<\/loc>[\s\S]*?<\/url>\s*/g, '\n');
   let blogSitemapEntries = `  <url>\n    <loc>https://100toolcrate.com/blog</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
   
   posts.forEach(post => {

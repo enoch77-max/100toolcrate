@@ -614,6 +614,21 @@ writePage('tools.html', 'All Tools Categories', `
   </section>
   <p>Browse our complete collection of 100 free browser-based tools.</p>
   ${toolsGrid}
+  
+  <section class="content-box" style="margin-top: 3rem; margin-bottom: 2rem;">
+    <h2>100ToolCrate Tool Categories</h2>
+    <p>We've designed our platform to be your one-stop shop for digital utilities. All tools execute locally in your browser, ensuring maximum privacy and speed without relying on external servers to process your files.</p>
+    <ul style="padding-left:1.5rem; margin-top: 1rem;">
+      <li style="margin-bottom:0.5rem;"><strong>Image Tools:</strong> Optimize your visual media with our image compressors, resizers, croppers, format converters (including modern WebP), and metadata strippers. Our image processing happens entirely client-side.</li>
+      <li style="margin-bottom:0.5rem;"><strong>PDF Tools:</strong> Manage your documents securely. Merge multiple PDFs, split large documents, compress files for email, and lock/unlock PDFs without ever uploading sensitive documents to a server.</li>
+      <li style="margin-bottom:0.5rem;"><strong>Text Tools:</strong> Perfect for writers and editors. Perform real-time word counting, change text cases, remove line breaks, and convert between various string encodings instantly.</li>
+      <li style="margin-bottom:0.5rem;"><strong>SEO Tools:</strong> Build better websites. Generate Open Graph tags, check your SERP preview, extract meta data, and create robust robots.txt files.</li>
+      <li style="margin-bottom:0.5rem;"><strong>Developer Tools:</strong> Streamline your coding workflow. Format JSON, minify CSS and JavaScript, convert JSON to CSV, generate UUIDs, and more.</li>
+      <li style="margin-bottom:0.5rem;"><strong>Calculators:</strong> Solve everyday math. From percentage calculators and loan estimators to margin calculators and random number generators, get precise results instantly.</li>
+    </ul>
+    <p style="margin-top:1rem;">Select a category above to filter the tools and find exactly what you need.</p>
+  </section>
+
   <script>
     document.addEventListener('DOMContentLoaded', () => {
         const btns = document.querySelectorAll('.cat-btn');
@@ -719,13 +734,34 @@ const homeHtml = `<!DOCTYPE html>
       <div id="search-no-results" style="display:none; text-align:center; padding: 2rem; color: var(--text-muted);">
           No tools found matching your search.
       </div>
+
       
     </section>
     
-    <section class="container">
-      <div class="mt-auto pt-4 pb-4 text-center text-muted max-w-3xl mx-auto border-t">
-        <p style="font-size: 0.75rem; color: var(--text-muted);">100ToolCrate provides 100% free online utility tools processed entirely in your web browser. We prioritize your privacy—your files are never uploaded to any server. Explore our collection of PDF converters, image editors, text formatters, and developer utilities designed for speed and simplicity.</p>
-      </div>
+    <section class="container content-box" style="margin-top: 3rem; margin-bottom: 3rem;">
+      <h2>Your All-in-One Collection of Free Online Tools</h2>
+      <p>Welcome to <strong>100ToolCrate</strong>, the ultimate suite of free online utilities designed to make your digital life easier. Whether you're a developer, designer, student, or professional, our extensive collection of over 100 tools has everything you need to get the job done quickly and efficiently. Best of all, our tools run directly in your browser, ensuring maximum privacy and blazing-fast performance.</p>
+
+      <h3>Why Choose 100ToolCrate?</h3>
+      <ul style="padding-left:1.5rem; margin-bottom: 1rem;">
+        <li style="margin-bottom:0.5rem;"><strong>100% Free Forever:</strong> Say goodbye to paywalls, subscriptions, and hidden fees. Every tool on our site is completely free to use without any restrictions.</li>
+        <li style="margin-bottom:0.5rem;"><strong>Privacy First (Client-Side Processing):</strong> Your security is our top priority. Unlike other platforms that upload your files to external servers, our tools process your images, PDFs, text, and code locally on your device. Your sensitive data never leaves your browser.</li>
+        <li style="margin-bottom:0.5rem;"><strong>No Registration Required:</strong> Skip the tedious sign-up process. You don't need an account or an email address to use our services. Just open a tool and start instantly.</li>
+        <li style="margin-bottom:0.5rem;"><strong>Lightning Fast:</strong> Because processing happens locally, you don't have to wait for files to upload or download from distant servers. Enjoy near-instant results for image compression, PDF merging, code minification, and more.</li>
+      </ul>
+
+      <h3>Explore Our Tool Categories</h3>
+      <p>We've organized our 100+ utilities into intuitive categories so you can find exactly what you're looking for:</p>
+      <ul style="padding-left:1.5rem; margin-bottom: 1rem;">
+        <li style="margin-bottom:0.5rem;"><strong><a href="/tools?cat=image">Image Tools:</a></strong> Compress, resize, crop, convert (JPG, PNG, WebP), and edit images effortlessly.</li>
+        <li style="margin-bottom:0.5rem;"><strong><a href="/tools?cat=pdf">PDF Tools:</a></strong> Merge, split, compress, and secure your PDF documents with ease.</li>
+        <li style="margin-bottom:0.5rem;"><strong><a href="/tools?cat=text">Text Tools:</a></strong> Count words, format text, change cases, and encode/decode strings instantly.</li>
+        <li style="margin-bottom:0.5rem;"><strong><a href="/tools?cat=seo">SEO Tools:</a></strong> Optimize your web presence with meta tag generators and keyword analyzers.</li>
+        <li style="margin-bottom:0.5rem;"><strong><a href="/tools?cat=dev">Developer Tools:</a></strong> Format JSON, minify CSS/JS, format HTML, and utilize specialized developer utilities.</li>
+        <li style="margin-bottom:0.5rem;"><strong><a href="/tools?cat=calc">Calculators:</a></strong> Solve percentage problems, calculate loans, and perform complex math in seconds.</li>
+      </ul>
+      
+      <p>Start exploring our comprehensive tool crate today and discover how easy it is to handle everyday digital tasks without downloading heavy software or compromising your privacy.</p>
     </section>
   </main>
   ${footer}

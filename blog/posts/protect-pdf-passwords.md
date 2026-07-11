@@ -30,6 +30,6 @@ You can use our free browser-based [PDF Lock Tool](/tools/pdf-lock) to secure yo
 
 ### Critical Security Warning
 
-**Never use an online PDF locker that uploads your file to their servers.** If you upload an unencrypted bank statement to a random cloud tool, that server now has a copy of your bank statement!
+Be careful with any online PDF locker that requires server-side uploads for sensitive documents. If you upload an unencrypted bank statement to a remote processing service, that service may temporarily handle a copy of the file.
 
-Our [PDF Lock Tool](/tools/pdf-lock) runs 100% locally in your browser. The encryption happens directly on your computer's memory. Your file is never uploaded, never saved, and never transmitted across the internet, guaranteeing absolute security.
+Our [PDF Lock Tool](/tools/pdf-lock) applies the password protection in your browser. The selected file content is not uploaded to our server, and the output is generated locally for you to download.
