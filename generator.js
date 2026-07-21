@@ -52,6 +52,7 @@ ${adsenseScript}
 <link rel="stylesheet" href="/assets/css/style.css?v=${ASSET_VERSION}">
 <script src="/assets/js/theme.js?v=${ASSET_VERSION}"></script>
 <script src="/assets/js/webmcp.js?v=${ASSET_VERSION}" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 `;
 
 // Logo HTML using the uploaded banner image

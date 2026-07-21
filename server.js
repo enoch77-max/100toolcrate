@@ -79,7 +79,8 @@ function setCsp(res, html = '') {
         'cdn.jsdelivr.net',
         'unpkg.com',
         'https://pagead2.googlesyndication.com',
-        'https://googleads.g.doubleclick.net'
+        'https://googleads.g.doubleclick.net',
+        'static.cloudflareinsights.com'
     ];
     res.setHeader('Content-Security-Policy', [
         "default-src 'self'",
