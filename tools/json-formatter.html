@@ -129,15 +129,17 @@
   
 <header class="header">
   <div class="container navbar">
-    <a href="/" class="logo text-decoration-none">
-      <div style="display: flex; align-items: center; gap: 0.75rem;">
-  <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-  <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-    100ToolCrate
-  </span>
-</div>
-    </a>
-    <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <div class="nav-left">
+      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <a href="/" class="logo text-decoration-none">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            100ToolCrate
+          </span>
+        </div>
+      </a>
+    </div>
     <nav class="nav-links">
       <a href="/">Home</a>
       <div class="dropdown">
@@ -155,13 +157,14 @@
       <a href="/blog/index.html">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
+    </nav>
+    <div class="nav-right">
       <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
         <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
       </button>
-    </nav>
+    </div>
   </div>
 </header>
-
 
   <main class="container tool-page">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
