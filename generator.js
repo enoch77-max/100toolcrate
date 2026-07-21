@@ -5,7 +5,7 @@ import path from 'path';
 // Load tools data
 const toolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
 const SITE_LAST_UPDATED = '2026-06-06';
-const ASSET_VERSION = '2026-07-21-v10-stitch';
+const ASSET_VERSION = '2026-07-21-stitch-final';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
 const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
 const adsenseScript = ADSENSE_CLIENT_ID
@@ -705,17 +705,20 @@ const homeHtml = `<!DOCTYPE html>
     
     
     <section class="hero-banner">
-      <h1 class="hero-title"><span class="hero-title-main">100+ Tools</span> <span class="hero-title-accent">in One Crate</span></h1>
-      <p class="hero-subtitle">Private, fast, browser-based utilities — no account needed.</p>
+      <h1 class="hero-title"><span class="hero-title-main">The Utility Crate</span> <span class="hero-title-accent">for Modern Creators</span></h1>
+      <p class="hero-subtitle">100+ free online tools for developers, designers, and creators. Private, fast, browser-based — no account needed.</p>
       <div class="hero-controls">
-        <div class="hero-search-wrapper">
+        <div class="hero-search-wrapper" style="position: relative;">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-          <input type="text" id="global-search" placeholder="Search 100+ tools (e.g. PDF, Image, CSS)..." autocomplete="off" aria-expanded="false" aria-controls="search-preview">
+          <input type="text" id="global-search" placeholder="Search 100+ tools... (e.g. 'JSON Format', 'Compress JPG', 'PDF Merge')" autocomplete="off" aria-expanded="false" aria-controls="search-preview">
+          <div style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); pointer-events: none;" class="hidden-mobile">
+            <kbd style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 0.35rem; padding: 0.15rem 0.45rem; font-size: 0.75rem; color: var(--text-muted); font-family: monospace;">⌘K</kbd>
+          </div>
           <div id="search-preview" class="search-preview" role="listbox" aria-label="Search suggestions"></div>
         </div>
       </div>
       <div class="hero-category-filters" id="home-categories">
-          <button class="filter-btn category-btn" data-filter="all">All Categories</button>
+          <button class="filter-btn category-btn active" data-filter="all">All Categories</button>
           <button class="filter-btn category-btn" data-filter="image">Image Tools</button>
           <button class="filter-btn category-btn" data-filter="pdf">PDF Tools</button>
           <button class="filter-btn category-btn" data-filter="text">Text Tools</button>
@@ -725,8 +728,8 @@ const homeHtml = `<!DOCTYPE html>
           <button class="filter-btn category-btn" data-filter="calc">Calculators</button>
       </div>
       <div class="hero-actions" style="gap: 1rem!important;">
-        <a href="#featured-tools" class="explore-btn">View All Tools <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:1.1em;height:1.1em;margin-left:0.4rem;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
-        <button id="shuffle-btn" class="secondary-hero-btn">Shuffle Tools</button>
+        <a href="#featured-tools" class="explore-btn">Explore Tools <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:1.1em;height:1.1em;margin-left:0.4rem;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></a>
+        <button id="shuffle-btn" class="secondary-hero-btn">Shuffle Tool</button>
       </div>
     </section>
 
