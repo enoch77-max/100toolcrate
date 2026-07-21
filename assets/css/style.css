@@ -1086,7 +1086,7 @@ p { margin-bottom: 0.5rem; }
   .footer-column { align-items: center; }
   .menu-toggle { display: block; }
   .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--header-bg); border-bottom: 1px solid var(--border); padding: 1rem; }
-  .nav-links.active { display: flex; gap: 0.5rem; align-items: flex-start; }
+  .nav-links.active { display: flex !important; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; bottom: 0; background: var(--bg-color); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 1.5rem; gap: 1rem; z-index: 100; overflow-y: auto; border-bottom: 1px solid var(--border); }
   .nav-links a, .nav-links button { margin: 0.5rem 0; width: 100%; text-align: left; }
   .nav-links .theme-btn {
     justify-content: flex-start;

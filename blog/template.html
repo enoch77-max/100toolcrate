@@ -1,17 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/assets/favicon.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#0B0E14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2026-06-06">
-  <script src="/assets/js/theme.js"></script>
-  <script src="/assets/js/main.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+      try {
+          tailwind.config = {
+              darkMode: "class",
+              theme: {
+                  extend: {
+                      "colors": {
+                          "surface-dim": "#0B0E14",
+                          "on-secondary": "#c3c6d1",
+                          "surface-variant": "#1A1C1E",
+                          "on-surface-variant": "#94A3B8",
+                          "primary": "#F8FAFC",
+                          "glass-bg": "rgba(15, 23, 42, 0.75)",
+                          "electric-violet": "#8B5CF6",
+                          "cyber-cyan": "#06B6D4",
+                          "soft-rose": "#FB7185",
+                          "surface-container": "#0B0E14",
+                          "surface-container-high": "#1E293B",
+                          "background": "#0B0E14",
+                          "on-background": "#F8FAFC",
+                          "on-surface": "#F8FAFC"
+                      },
+                      "spacing": {
+                          "margin-desktop": "40px",
+                          "margin-mobile": "16px",
+                          "gutter": "24px",
+                          "container-max": "1280px"
+                      }
+                  }
+              }
+          };
+      } catch (_e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-csp-eval">
+  <script src="/assets/js/theme.js?v=2026-07-21-stitch-csp-eval"></script>
 
   <title>{{TITLE}} - 100ToolCrate Blog</title>
   <meta name="description" content="{{DESCRIPTION}}">
@@ -28,7 +62,7 @@
     .blog-post-container {
       max-width: 800px;
       margin: 0 auto;
-      padding: 4rem 1rem;
+      padding: 6rem 1.5rem 4rem;
     }
     .blog-post-header {
       margin-bottom: 3rem;
@@ -70,7 +104,7 @@
       margin-bottom: 1.5rem;
     }
     .blog-post-content a {
-      color: var(--primary);
+      color: var(--cyber-cyan);
       text-decoration: none;
       font-weight: 600;
     }
@@ -85,19 +119,19 @@
       margin-bottom: 0.5rem;
     }
     .blog-post-content blockquote {
-      border-left: 4px solid var(--primary);
+      border-left: 4px solid var(--electric-violet);
       padding-left: 1rem;
       color: var(--text-muted);
       font-style: italic;
       margin: 1.5rem 0;
       background: var(--card-bg);
       padding: 1rem;
-      border-radius: 4px;
+      border-radius: 8px;
     }
     .blog-post-content img {
       max-width: 100%;
       height: auto;
-      border-radius: 8px;
+      border-radius: 12px;
       margin: 2rem 0;
     }
     .back-to-blog {
@@ -107,58 +141,67 @@
       background: var(--card-bg);
       color: var(--text-color);
       text-decoration: none;
-      border-radius: 8px;
+      border-radius: 9999px;
       font-weight: 600;
       border: 1px solid var(--border);
       transition: all 0.2s;
     }
     .back-to-blog:hover {
-      background: var(--border-light);
+      border-color: var(--cyber-cyan);
+      color: var(--cyber-cyan);
     }
   </style>
 </head>
-<body>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-electric-violet/30 selection:text-white min-h-screen flex flex-col">
   
-<header class="header">
-  <div class="container navbar">
-    <div class="nav-left">
-      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      <a href="/" class="logo text-decoration-none">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            100ToolCrate
-          </span>
-        </div>
+<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
+  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Far Left: Hamburger Menu Toggle + Logo -->
+    <div class="flex items-center gap-3">
+      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-[24px]">menu</span>
+      </button>
+      <a href="/" class="flex items-center text-decoration-none">
+        <span class="text-headline-md font-headline-md font-bold text-white tracking-tighter text-xl md:text-2xl">
+          100ToolCrate
+        </span>
       </a>
     </div>
-    <nav class="nav-links">
-      <a href="/">Home</a>
-      <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
-        <div class="dropdown-content">
-          <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
-          <a href="/tools?cat=dev">Dev Tools</a>
-          <a href="/tools?cat=calc">Calculators</a>
+
+    <!-- Navigation Links -->
+    <div class="nav-links hidden md:flex items-center gap-6">
+      <div class="flex gap-6 items-center">
+        <a href="/" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Home</a>
+        <div class="dropdown relative group">
+          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
+            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </a>
+          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
+            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
+            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
+            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
+            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
+            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
+            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
+            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
+          </div>
         </div>
+        <a href="/blog/index.html" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Blog</a>
+        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
+        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-      <a href="/blog/index.html">Blog</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
-        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-      </button>
+
+      <!-- Far Right Actions: Theme Toggle Icon -->
+      <div class="flex items-center gap-4 text-white">
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
     </div>
   </div>
-</header>
+</nav>
 
-<main class="blog-post-container">
+<main class="blog-post-container flex-grow">
   <article>
     <header class="blog-post-header">
       <h1 class="blog-post-title">{{TITLE}}</h1>
@@ -179,9 +222,40 @@
   </div>
 </main>
 
-<footer style="margin-top: 4rem; padding: 2rem 0; text-align: center; color: var(--text-muted); border-top: 1px solid var(--border);">
-  <p>&copy; 2026 100ToolCrate. All rights reserved.</p>
+<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop mt-auto">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+    <!-- Brand / Copyright -->
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-xl font-bold text-white mb-4">
+        100ToolCrate
+      </div>
+      <p class="text-on-surface-variant max-w-xs text-sm">
+        Precision built utilities for the modern web. Always free, always private.
+      </p>
+      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+        © 2026 100ToolCrate.
+      </div>
+    </div>
+    <!-- Links -->
+    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
+      </div>
+    </div>
+  </div>
 </footer>
-
+<script src="/assets/js/main.js?v=2026-07-21-stitch-csp-eval" defer></script>
 </body>
 </html>
