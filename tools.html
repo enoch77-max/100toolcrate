@@ -65,16 +65,29 @@
 </script>
 <style>
     .bento-card {
-        background: rgba(30, 41, 59, 0.3);
+        background: var(--card-bg);
         backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-light);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
+    :root:not([data-theme="light"]) .bento-card, html.dark .bento-card {
+        background: rgba(30, 41, 59, 0.4);
+        border-color: rgba(255, 255, 255, 0.05);
+    }
+    [data-theme="light"] .bento-card, html:not(.dark) .bento-card {
+        background: #FFFFFF !important;
+        border-color: #E2E8F0 !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+    }
     .bento-card:hover {
-        border-color: rgba(139, 92, 246, 0.3);
-        background: rgba(30, 41, 59, 0.5);
+        border-color: var(--accent);
         transform: translateY(-2px);
-        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        box-shadow: var(--shadow-md);
+    }
+    [data-theme="light"] .bento-card:hover, html:not(.dark) .bento-card:hover {
+        background: #FFFFFF !important;
+        border-color: #4F46E5 !important;
+        box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.15) !important;
     }
     .glow-text {
         text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
@@ -93,9 +106,9 @@
     ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
 </style>
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-native-css">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-native-css"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-native-css" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-theme-fix">
+<script src="/assets/js/theme.js?v=2026-07-21-stitch-theme-fix"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-theme-fix" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>All Tools - 100ToolCrate</title>
@@ -161,750 +174,750 @@
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">compress</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Image Compressor</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Compress JPG, PNG, and WebP images locally in your browser.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Image Compressor</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Compress JPG, PNG, and WebP images locally in your browser.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-resizer" data-category="image" data-tool-id="image-resizer">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">aspect_ratio</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Image Resizer</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Resize dimensions of your images quickly online.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Image Resizer</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Resize dimensions of your images quickly online.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/jpg-to-png" data-category="image" data-tool-id="jpg-to-png">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">JPG to PNG Converter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert JPG files to PNG format with transparency support.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">JPG to PNG Converter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert JPG files to PNG format with transparency support.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/png-to-jpg" data-category="image" data-tool-id="png-to-jpg">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PNG to JPG Converter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert PNG images to JPG for smaller file sizes.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PNG to JPG Converter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert PNG images to JPG for smaller file sizes.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-to-webp" data-category="image" data-tool-id="image-to-webp">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">JPG/PNG to WebP</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert images to WebP format for fast web delivery.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">JPG/PNG to WebP</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert images to WebP format for fast web delivery.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/webp-to-jpg" data-category="image" data-tool-id="webp-to-jpg">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">WebP to JPG</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert WebP images back to compatible JPG format.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">WebP to JPG</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert WebP images back to compatible JPG format.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-cropper" data-category="image" data-tool-id="image-cropper">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">crop</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Image Cropper</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Crop your images easily in the browser.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Image Cropper</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Crop your images easily in the browser.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/profile-picture-maker" data-category="image" data-tool-id="profile-picture-maker">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">crop</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Profile Picture Cropper</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Create perfect circular profile pictures for social media.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Profile Picture Cropper</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Create perfect circular profile pictures for social media.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/passport-photo-maker" data-category="image" data-tool-id="passport-photo-maker">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">image</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Passport Photo Size Maker</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Resize images to standard passport photo sizes.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Passport Photo Size Maker</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Resize images to standard passport photo sizes.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/gradient-generator-img" data-category="image" data-tool-id="gradient-generator-img">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">image</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Gradient Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Create beautiful gradient backgrounds and save them.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Gradient Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Create beautiful gradient backgrounds and save them.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-flip" data-category="image" data-tool-id="image-flip">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">image</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Image Flip/Mirror</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Flip or mirror your images horizontally and vertically.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Image Flip/Mirror</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Flip or mirror your images horizontally and vertically.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-watermark" data-category="image" data-tool-id="image-watermark">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">image</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Image Watermark Tool</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Add text watermarks to your images locally.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Image Watermark Tool</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Add text watermarks to your images locally.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/remove-image-metadata" data-category="image" data-tool-id="remove-image-metadata">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">image</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Remove Image Metadata</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Strip EXIF data from images for privacy.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Remove Image Metadata</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Strip EXIF data from images for privacy.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-metadata-viewer" data-category="image" data-tool-id="image-metadata-viewer">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">image</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Image Metadata Viewer</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">View EXIF and metadata information of an image.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Image Metadata Viewer</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">View EXIF and metadata information of an image.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/blur-face" data-category="image" data-tool-id="blur-face">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">image</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Blur Face / Blur Area</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Blur parts of an image to hide sensitive information.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Blur Face / Blur Area</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Blur parts of an image to hide sensitive information.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pixelate-image" data-category="image" data-tool-id="pixelate-image">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">image</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Pixelate Image</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Apply a pixelation effect to any image.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Pixelate Image</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Apply a pixelation effect to any image.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/color-picker-image" data-category="image" data-tool-id="color-picker-image">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">palette</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Color Picker from Image</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Extract exact colors from any part of an selected image.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Color Picker from Image</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Extract exact colors from any part of an selected image.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-palette" data-category="image" data-tool-id="image-palette">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">palette</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Image Palette Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Generate a color palette automatically from a photo.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Image Palette Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Generate a color palette automatically from a photo.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/grayscale-image" data-category="image" data-tool-id="grayscale-image">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">image</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Grayscale Image</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert colored images into black and white.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Grayscale Image</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert colored images into black and white.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/bg-color-changer" data-category="image" data-tool-id="bg-color-changer">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">palette</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Image BG Color Changer</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Change the background color of images.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Image BG Color Changer</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Change the background color of images.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-merger" data-category="pdf" data-tool-id="pdf-merger">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">description</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Merger</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Combine multiple PDF files into one A4-sized PDF.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Merger</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Combine multiple PDF files into one A4-sized PDF.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/paragraph-counter" data-category="text" data-tool-id="paragraph-counter">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">build</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Paragraph Counter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Count paragraphs and line breaks.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Paragraph Counter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Count paragraphs and line breaks.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-to-url" data-category="image" data-tool-id="image-to-url">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Image to URL</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Create temporary browser image URLs and data URLs with automatic 2 MB compression.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Image to URL</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Create temporary browser image URLs and data URLs with automatic 2 MB compression.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-splitter" data-category="pdf" data-tool-id="pdf-splitter">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">description</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Splitter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Extract pages from a PDF to create a new one.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Splitter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Extract pages from a PDF to create a new one.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-compressor" data-category="pdf" data-tool-id="pdf-compressor">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">compress</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Compressor</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Reduce the file size of your PDF documents.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Compressor</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Reduce the file size of your PDF documents.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/images-to-pdf" data-category="pdf" data-tool-id="images-to-pdf">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Images to PDF</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert multiple images into a single PDF document.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Images to PDF</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert multiple images into a single PDF document.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/text-to-pdf" data-category="pdf" data-tool-id="text-to-pdf">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Text to PDF Converter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert raw text into a downloadable PDF document.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Text to PDF Converter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert raw text into a downloadable PDF document.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/jpg-to-pdf" data-category="pdf" data-tool-id="jpg-to-pdf">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">JPG to PDF</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert a JPG image to a PDF file.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">JPG to PDF</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert a JPG image to a PDF file.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-to-images" data-category="pdf" data-tool-id="pdf-to-images">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF to Images</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Extract all pages of a PDF into separate images.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF to Images</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Extract all pages of a PDF into separate images.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-rotator" data-category="pdf" data-tool-id="pdf-rotator">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">description</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Page Rotator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Rotate PDF pages permanently.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Page Rotator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Rotate PDF pages permanently.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-reorder" data-category="pdf" data-tool-id="pdf-reorder">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">description</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Page Reorder</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Change the order of pages within a PDF.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Page Reorder</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Change the order of pages within a PDF.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-extractor" data-category="pdf" data-tool-id="pdf-extractor">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">description</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Page Extractor</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Extract specific pages from your PDF.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Page Extractor</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Extract specific pages from your PDF.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-counter" data-category="pdf" data-tool-id="pdf-counter">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">description</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Page Counter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Count the total number of pages in a PDF file.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Page Counter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Count the total number of pages in a PDF file.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-metadata-viewer" data-category="pdf" data-tool-id="pdf-metadata-viewer">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">description</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Metadata Viewer</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">View author, title, and creation data of a PDF.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Metadata Viewer</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">View author, title, and creation data of a PDF.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-metadata-remover" data-category="pdf" data-tool-id="pdf-metadata-remover">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">description</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Metadata Remover</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Remove sensitive metadata from PDF files.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Metadata Remover</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Remove sensitive metadata from PDF files.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/add-page-numbers" data-category="pdf" data-tool-id="add-page-numbers">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Add Page Numbers to PDF</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Automatically insert page numbers into your PDF.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Add Page Numbers to PDF</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Automatically insert page numbers into your PDF.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-lock" data-category="pdf" data-tool-id="pdf-lock">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">lock</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Lock Tool</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Secure your PDF with a password.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Lock Tool</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Secure your PDF with a password.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-unlock" data-category="pdf" data-tool-id="pdf-unlock">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">lock</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Unlock Tool</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Remove password from a PDF (if you know the password).</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Unlock Tool</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Remove password from a PDF (if you know the password).</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-text-extractor" data-category="pdf" data-tool-id="pdf-text-extractor">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">text_fields</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Text Extractor</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Extract plain text content from a PDF document.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Text Extractor</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Extract plain text content from a PDF document.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-form-filler" data-category="pdf" data-tool-id="pdf-form-filler">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">description</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Form Filler</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Fill out interactive PDF forms directly in the browser.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Form Filler</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Fill out interactive PDF forms directly in the browser.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-signature" data-category="pdf" data-tool-id="pdf-signature">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">description</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Signature Tool</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Add your digital signature or drawing to a PDF.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Signature Tool</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Add your digital signature or drawing to a PDF.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-watermark" data-category="pdf" data-tool-id="pdf-watermark">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">description</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF Watermark Tool</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Add a text watermark across your PDF pages.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF Watermark Tool</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Add a text watermark across your PDF pages.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-to-zip" data-category="pdf" data-tool-id="pdf-to-zip">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">PDF to ZIP Image Pack</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert PDF to images and pack them in a ZIP archive.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">PDF to ZIP Image Pack</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert PDF to images and pack them in a ZIP archive.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/word-counter" data-category="text" data-tool-id="word-counter">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">text_fields</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Word Counter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Count words, characters, and spaces in your text.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Word Counter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Count words, characters, and spaces in your text.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/character-counter" data-category="text" data-tool-id="character-counter">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">text_fields</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Character Counter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Count the exact number of characters in a string.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Character Counter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Count the exact number of characters in a string.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/sentence-counter" data-category="text" data-tool-id="sentence-counter">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">text_fields</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Sentence Counter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Count the number of sentences in your text.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Sentence Counter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Count the number of sentences in your text.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/case-converter" data-category="text" data-tool-id="case-converter">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Case Converter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert text to UPPERCASE, lowercase, Title Case, etc.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Case Converter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert text to UPPERCASE, lowercase, Title Case, etc.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/remove-extra-spaces" data-category="text" data-tool-id="remove-extra-spaces">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">build</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Remove Extra Spaces</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Clear out multi-spaces and trailing whitespaces.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Remove Extra Spaces</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Clear out multi-spaces and trailing whitespaces.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/remove-duplicate-lines" data-category="text" data-tool-id="remove-duplicate-lines">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">build</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Remove Duplicate Lines</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Filter out duplicate lines from your text lists.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Remove Duplicate Lines</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Filter out duplicate lines from your text lists.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/sort-lines" data-category="text" data-tool-id="sort-lines">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">build</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Sort Lines Alphabetically</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Sort lines A-Z or Z-A easily.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Sort Lines Alphabetically</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Sort lines A-Z or Z-A easily.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/reverse-text" data-category="text" data-tool-id="reverse-text">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">text_fields</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Reverse Text Tool</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Reverse the exact character order of your text.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Reverse Text Tool</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Reverse the exact character order of your text.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/find-replace-text" data-category="text" data-tool-id="find-replace-text">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">text_fields</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Find and Replace Text</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Quickly find and replace strings in large texts.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Find and Replace Text</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Quickly find and replace strings in large texts.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/text-diff" data-category="text" data-tool-id="text-diff">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">text_fields</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Text Difference Checker</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Compare two text blocks to see the differences.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Text Difference Checker</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Compare two text blocks to see the differences.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/markdown-previewer" data-category="text" data-tool-id="markdown-previewer">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">build</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Markdown Previewer</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Write and preview Markdown syntax in real-time.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Markdown Previewer</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Write and preview Markdown syntax in real-time.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/html-entity-encoder" data-category="text" data-tool-id="html-entity-encoder">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">html</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">HTML Entity Encoder/Decoder</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Encode and decode HTML safe entities.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">HTML Entity Encoder/Decoder</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Encode and decode HTML safe entities.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/url-encoder" data-category="text" data-tool-id="url-encoder">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">link</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">URL Encoder/Decoder</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Safely encode and decode URL strings.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">URL Encoder/Decoder</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Safely encode and decode URL strings.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/base64-encoder" data-category="text" data-tool-id="base64-encoder">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">tag</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Base64 Encoder/Decoder</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert text or data to and from Base64.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Base64 Encoder/Decoder</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert text or data to and from Base64.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/slug-generator" data-category="text" data-tool-id="slug-generator">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">build</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Slug Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert any title into a URL-friendly slug.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Slug Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert any title into a URL-friendly slug.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/meta-title-checker" data-category="seo" data-tool-id="meta-title-checker">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
         <span class="material-symbols-outlined text-[28px]">search</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Meta Title Length Checker</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Check if your SEO title is within optimal length limits.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Meta Title Length Checker</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Check if your SEO title is within optimal length limits.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/meta-desc-checker" data-category="seo" data-tool-id="meta-desc-checker">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
         <span class="material-symbols-outlined text-[28px]">search</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Meta Description Length Checker</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Ensure your meta descriptions are perfectly sized.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Meta Description Length Checker</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Ensure your meta descriptions are perfectly sized.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/keyword-density" data-category="seo" data-tool-id="keyword-density">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
         <span class="material-symbols-outlined text-[28px]">text_fields</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Keyword Density Checker</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Analyze text for keyword usage and density.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Keyword Density Checker</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Analyze text for keyword usage and density.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/read-time-calculator" data-category="text" data-tool-id="read-time-calculator">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">build</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Read Time Calculator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Estimate how long it will take to read an article.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Read Time Calculator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Estimate how long it will take to read an article.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/qr-generator" data-category="qr" data-tool-id="qr-generator">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
         <span class="material-symbols-outlined text-[28px]">qr_code_2</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">QR Code Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Create a custom QR code from text or URL.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">QR Code Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Create a custom QR code from text or URL.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/qr-scanner" data-category="qr" data-tool-id="qr-scanner">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
         <span class="material-symbols-outlined text-[28px]">qr_code_2</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">QR Code Scanner</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Scan QR codes using your device camera or selected image.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">QR Code Scanner</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Scan QR codes using your device camera or selected image.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/wifi-qr" data-category="qr" data-tool-id="wifi-qr">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
         <span class="material-symbols-outlined text-[28px]">qr_code_2</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Wi-Fi QR Code Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Generate a QR code to easily share your Wi-Fi.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Wi-Fi QR Code Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Generate a QR code to easily share your Wi-Fi.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/vcard-qr" data-category="qr" data-tool-id="vcard-qr">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
         <span class="material-symbols-outlined text-[28px]">qr_code_2</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">vCard QR Code Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Create a digital business card QR code.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">vCard QR Code Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Create a digital business card QR code.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/whatsapp-link" data-category="qr" data-tool-id="whatsapp-link">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
         <span class="material-symbols-outlined text-[28px]">link</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">WhatsApp Chat Link Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Create direct click-to-chat WhatsApp links.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">WhatsApp Chat Link Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Create direct click-to-chat WhatsApp links.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/mailto-link" data-category="qr" data-tool-id="mailto-link">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
         <span class="material-symbols-outlined text-[28px]">link</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Mailto Link Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Generate HTML mailto links with subject and body.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Mailto Link Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Generate HTML mailto links with subject and body.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/tel-link" data-category="qr" data-tool-id="tel-link">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
         <span class="material-symbols-outlined text-[28px]">link</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Tel Link Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Create clickable telephone links for websites.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Tel Link Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Create clickable telephone links for websites.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/utm-builder" data-category="seo" data-tool-id="utm-builder">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
         <span class="material-symbols-outlined text-[28px]">link</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">UTM Link Builder</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Build tracking URLs for Google Analytics campaigns.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">UTM Link Builder</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Build tracking URLs for Google Analytics campaigns.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/short-link" data-category="qr" data-tool-id="short-link">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
         <span class="material-symbols-outlined text-[28px]">link</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Short Clean Link Display Tool</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Format and display long links cleanly.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Short Clean Link Display Tool</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Format and display long links cleanly.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/qr-label-maker" data-category="qr" data-tool-id="qr-label-maker">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
         <span class="material-symbols-outlined text-[28px]">qr_code_2</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">QR Code Label Maker</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Design printable labels featuring QR codes.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">QR Code Label Maker</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Design printable labels featuring QR codes.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/json-formatter" data-category="dev" data-tool-id="json-formatter">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">data_object</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">JSON Formatter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Format and beautify ugly JSON strings.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">JSON Formatter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Format and beautify ugly JSON strings.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/json-validator" data-category="dev" data-tool-id="json-validator">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">data_object</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">JSON Validator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Validate your JSON syntax and highlight errors.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">JSON Validator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Validate your JSON syntax and highlight errors.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/json-minifier" data-category="dev" data-tool-id="json-minifier">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">data_object</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">JSON Minifier</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Compress JSON strings by removing spaces.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">JSON Minifier</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Compress JSON strings by removing spaces.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/css-beautifier" data-category="dev" data-tool-id="css-beautifier">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code_blocks</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">CSS Beautifier</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Format and indent CSS code for readability.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">CSS Beautifier</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Format and indent CSS code for readability.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/css-minifier" data-category="dev" data-tool-id="css-minifier">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code_blocks</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">CSS Minifier</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Minify CSS files to speed up page load times.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">CSS Minifier</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Minify CSS files to speed up page load times.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/js-beautifier" data-category="dev" data-tool-id="js-beautifier">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">JavaScript Beautifier</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Format minified JavaScript code cleanly.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">JavaScript Beautifier</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Format minified JavaScript code cleanly.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/js-minifier" data-category="dev" data-tool-id="js-minifier">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">JavaScript Minifier</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Compress JavaScript code to save bandwidth.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">JavaScript Minifier</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Compress JavaScript code to save bandwidth.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/html-beautifier" data-category="dev" data-tool-id="html-beautifier">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">html</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">HTML Beautifier</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Format unstructured HTML code.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">HTML Beautifier</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Format unstructured HTML code.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/html-minifier" data-category="dev" data-tool-id="html-minifier">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">html</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">HTML Minifier</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Minify HTML to save space and load faster.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">HTML Minifier</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Minify HTML to save space and load faster.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/regex-tester" data-category="dev" data-tool-id="regex-tester">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Regex Tester</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Test regular expressions against text data.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Regex Tester</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Test regular expressions against text data.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/uuid-generator" data-category="dev" data-tool-id="uuid-generator">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">UUID Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Generate secure Version 4 UUIDs instantly.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">UUID Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Generate secure Version 4 UUIDs instantly.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/hash-generator" data-category="dev" data-tool-id="hash-generator">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">fingerprint</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Hash Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Generate MD5, SHA-1, SHA-256, and SHA-512 hashes.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Hash Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Generate MD5, SHA-1, SHA-256, and SHA-512 hashes.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/password-generator" data-category="dev" data-tool-id="password-generator">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">text_fields</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Password Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Create secure, highly randomized passwords.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Password Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Create secure, highly randomized passwords.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/color-converter" data-category="dev" data-tool-id="color-converter">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Color Converter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert colors between HEX, RGB, HSL, and CMYK.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Color Converter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert colors between HEX, RGB, HSL, and CMYK.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/css-gradient" data-category="dev" data-tool-id="css-gradient">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code_blocks</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">CSS Gradient Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Build and export CSS gradient code visually.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">CSS Gradient Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Build and export CSS gradient code visually.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/box-shadow" data-category="dev" data-tool-id="box-shadow">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Box Shadow Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Create CSS drop shadows with visual controls.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Box Shadow Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Create CSS drop shadows with visual controls.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/border-radius" data-category="dev" data-tool-id="border-radius">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Border Radius Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Generate complex CSS border-radius shapes.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Border Radius Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Generate complex CSS border-radius shapes.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/css-clamp" data-category="dev" data-tool-id="css-clamp">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code_blocks</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">CSS Clamp Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate fluid typography clamp() functions.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">CSS Clamp Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Calculate fluid typography clamp() functions.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/flexbox-play" data-category="dev" data-tool-id="flexbox-play">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Flexbox Playground</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Learn and test CSS Flexbox layouts.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Flexbox Playground</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Learn and test CSS Flexbox layouts.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/css-grid" data-category="dev" data-tool-id="css-grid">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code_blocks</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">CSS Grid Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Design CSS grid layouts and export code.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">CSS Grid Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Design CSS grid layouts and export code.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/percentage-calculator" data-category="calc" data-tool-id="percentage-calculator">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
         <span class="material-symbols-outlined text-[28px]">calculate</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Percentage Calculator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate percentages easily and accurately.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Percentage Calculator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Calculate percentages easily and accurately.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/discount-calculator" data-category="calc" data-tool-id="discount-calculator">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
         <span class="material-symbols-outlined text-[28px]">calculate</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Discount Calculator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Find out the final price after discount.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Discount Calculator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Find out the final price after discount.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/profit-margin" data-category="calc" data-tool-id="profit-margin">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
         <span class="material-symbols-outlined text-[28px]">calculate</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Profit Margin Calculator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate gross profit and margin percentages.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Profit Margin Calculator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Calculate gross profit and margin percentages.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/vat-tax" data-category="calc" data-tool-id="vat-tax">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
         <span class="material-symbols-outlined text-[28px]">calculate</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">VAT/Tax Calculator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Add or remove VAT/Tax amounts from a price.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">VAT/Tax Calculator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Add or remove VAT/Tax amounts from a price.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/loan-emi" data-category="calc" data-tool-id="loan-emi">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
         <span class="material-symbols-outlined text-[28px]">calculate</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Loan EMI Calculator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate your monthly loan payments.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Loan EMI Calculator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Calculate your monthly loan payments.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/date-diff" data-category="calc" data-tool-id="date-diff">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
         <span class="material-symbols-outlined text-[28px]">calculate</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Date Difference Calculator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate the total days between two dates.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Date Difference Calculator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Calculate the total days between two dates.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/age-calculator" data-category="calc" data-tool-id="age-calculator">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
         <span class="material-symbols-outlined text-[28px]">calculate</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Age Calculator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate your exact age in years, months, and days.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Age Calculator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Calculate your exact age in years, months, and days.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/time-duration" data-category="calc" data-tool-id="time-duration">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
         <span class="material-symbols-outlined text-[28px]">calculate</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Time Duration Calculator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Find the duration between two times.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Time Duration Calculator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Find the duration between two times.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/unit-converter" data-category="calc" data-tool-id="unit-converter">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Unit Converter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert length, weight, area, and temperature values.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Unit Converter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert length, weight, area, and temperature values.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/invoice-generator" data-category="calc" data-tool-id="invoice-generator">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
         <span class="material-symbols-outlined text-[28px]">calculate</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Invoice Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Create and generate fully functional invoice PDFs.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Invoice Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Create and generate fully functional invoice PDFs.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/sql-formatter" data-category="dev" data-tool-id="sql-formatter">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">code</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">SQL Formatter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Format and beautify SQL queries.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">SQL Formatter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Format and beautify SQL queries.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/lorem-ipsum" data-category="text" data-tool-id="lorem-ipsum">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
         <span class="material-symbols-outlined text-[28px]">build</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Lorem Ipsum Generator</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Generate dummy text for your projects.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Lorem Ipsum Generator</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Generate dummy text for your projects.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/og-previewer" data-category="seo" data-tool-id="og-previewer">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
         <span class="material-symbols-outlined text-[28px]">search</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Open Graph Previewer</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Preview how your website looks on social media.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Open Graph Previewer</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Preview how your website looks on social media.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/json-to-csv" data-category="dev" data-tool-id="json-to-csv">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">JSON to CSV Converter</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert JSON data to CSV format.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">JSON to CSV Converter</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert JSON data to CSV format.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-to-base64" data-category="image" data-tool-id="image-to-base64">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
         <span class="material-symbols-outlined text-[28px]">transform</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Image to Base64</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Convert image files into Base64 strings.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Image to Base64</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Convert image files into Base64 strings.</p>
     </a>
     </div>
   </main>
@@ -943,7 +956,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-native-css" defer></script>
+<script src="/assets/js/main.js?v=2026-07-21-stitch-theme-fix" defer></script>
 
 </body>
 </html>

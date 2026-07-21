@@ -4,7 +4,7 @@ import path from 'path';
 // Load tools data
 const toolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
 const SITE_LAST_UPDATED = '2026-06-06';
-const ASSET_VERSION = '2026-07-21-stitch-native-css';
+const ASSET_VERSION = '2026-07-21-stitch-theme-fix';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
 const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
 const adsenseScript = ADSENSE_CLIENT_ID
@@ -112,16 +112,29 @@ const head = `
 </script>
 <style>
     .bento-card {
-        background: rgba(30, 41, 59, 0.3);
+        background: var(--card-bg);
         backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-light);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
+    :root:not([data-theme="light"]) .bento-card, html.dark .bento-card {
+        background: rgba(30, 41, 59, 0.4);
+        border-color: rgba(255, 255, 255, 0.05);
+    }
+    [data-theme="light"] .bento-card, html:not(.dark) .bento-card {
+        background: #FFFFFF !important;
+        border-color: #E2E8F0 !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+    }
     .bento-card:hover {
-        border-color: rgba(139, 92, 246, 0.3);
-        background: rgba(30, 41, 59, 0.5);
+        border-color: var(--accent);
         transform: translateY(-2px);
-        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        box-shadow: var(--shadow-md);
+    }
+    [data-theme="light"] .bento-card:hover, html:not(.dark) .bento-card:hover {
+        background: #FFFFFF !important;
+        border-color: #4F46E5 !important;
+        box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.15) !important;
     }
     .glow-text {
         text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
@@ -256,8 +269,8 @@ function getToolHtml(t, index) {
       <div class="mb-4 group-hover:-translate-y-1 transition-transform ${c.text}">
         <span class="material-symbols-outlined text-[28px]">${iconName}</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">${escapeHtml(t.title)}</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">${escapeHtml(t.desc)}</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">${escapeHtml(t.title)}</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">${escapeHtml(t.desc)}</p>
     </a>
   `.trim();
 }

@@ -1,8 +1,12 @@
-// Apply theme before DOM loads to prevent flashing
+// Synchronize dark class and data-theme attribute on load
 (function() {
-  document.documentElement.setAttribute('data-theme', 'dark');
   const savedTheme = localStorage.getItem('theme');
-  if (savedTheme === 'light') {
-    document.documentElement.removeAttribute('data-theme');
+  const isLight = savedTheme === 'light';
+  if (isLight) {
+    document.documentElement.classList.remove('dark');
+    document.documentElement.setAttribute('data-theme', 'light');
+  } else {
+    document.documentElement.classList.add('dark');
+    document.documentElement.setAttribute('data-theme', 'dark');
   }
 })();

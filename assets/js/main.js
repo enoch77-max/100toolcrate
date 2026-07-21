@@ -33,7 +33,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateThemeUI() {
     if (themeToggle) {
-      if (document.documentElement.getAttribute('data-theme') === 'dark') {
+      const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
         themeToggle.innerHTML = sunIcon;
         themeToggle.setAttribute('aria-label', 'Toggle Light Mode');
       } else {
@@ -47,11 +48,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      if (currentTheme === 'dark') {
-        document.documentElement.removeAttribute('data-theme');
+      const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.setAttribute('data-theme', 'light');
         localStorage.setItem('theme', 'light');
       } else {
+        document.documentElement.classList.add('dark');
         document.documentElement.setAttribute('data-theme', 'dark');
         localStorage.setItem('theme', 'dark');
       }

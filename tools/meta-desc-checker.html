@@ -66,16 +66,29 @@
 </script>
 <style>
     .bento-card {
-        background: rgba(30, 41, 59, 0.3);
+        background: var(--card-bg);
         backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-light);
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
+    :root:not([data-theme="light"]) .bento-card, html.dark .bento-card {
+        background: rgba(30, 41, 59, 0.4);
+        border-color: rgba(255, 255, 255, 0.05);
+    }
+    [data-theme="light"] .bento-card, html:not(.dark) .bento-card {
+        background: #FFFFFF !important;
+        border-color: #E2E8F0 !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+    }
     .bento-card:hover {
-        border-color: rgba(139, 92, 246, 0.3);
-        background: rgba(30, 41, 59, 0.5);
+        border-color: var(--accent);
         transform: translateY(-2px);
-        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        box-shadow: var(--shadow-md);
+    }
+    [data-theme="light"] .bento-card:hover, html:not(.dark) .bento-card:hover {
+        background: #FFFFFF !important;
+        border-color: #4F46E5 !important;
+        box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.15) !important;
     }
     .glow-text {
         text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
@@ -94,9 +107,9 @@
     ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
 </style>
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-native-css">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-native-css"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-native-css" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-theme-fix">
+<script src="/assets/js/theme.js?v=2026-07-21-stitch-theme-fix"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-theme-fix" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Meta Description Length Checker Tool | SEO Snippet Optimize</title>
@@ -224,22 +237,22 @@
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
         <span class="material-symbols-outlined text-[28px]">text_fields</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Keyword Density Checker</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Analyze text for keyword usage and density.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Keyword Density Checker</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Analyze text for keyword usage and density.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/utm-builder" data-category="seo" data-tool-id="utm-builder">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
         <span class="material-symbols-outlined text-[28px]">link</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">UTM Link Builder</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Build tracking URLs for Google Analytics campaigns.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">UTM Link Builder</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Build tracking URLs for Google Analytics campaigns.</p>
     </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/og-previewer" data-category="seo" data-tool-id="og-previewer">
       <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
       <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
         <span class="material-symbols-outlined text-[28px]">search</span>
       </div>
-      <h4 class="font-semibold text-white mb-2 text-base">Open Graph Previewer</h4>
-      <p class="text-on-surface-variant text-sm line-clamp-2">Preview how your website looks on social media.</p>
+      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">Open Graph Previewer</h4>
+      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">Preview how your website looks on social media.</p>
     </a>
       </div>
     </section>
@@ -280,8 +293,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-native-css" defer></script>
+<script src="/assets/js/main.js?v=2026-07-21-stitch-theme-fix" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-native-css" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-theme-fix" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-const CACHE_NAME = '100toolcrate-v16';
-const ASSET_VERSION = '2026-07-21-stitch-native-css';
+const CACHE_NAME = '100toolcrate-v17';
+const ASSET_VERSION = '2026-07-21-stitch-theme-fix';
 const MAX_CACHE_ITEMS = 60;
 
 const PRECACHE = [

@@ -22,7 +22,7 @@
   --soft-rose: #FB7185;
 }
 
-[data-theme="light"] {
+[data-theme="light"], html:not(.dark) {
   --bg-color: #F8FAFC;
   --text-color: #0F172A;
   --text-muted: #64748B;
