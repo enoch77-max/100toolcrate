@@ -1,5 +1,5 @@
-const CACHE_NAME = '100toolcrate-v8';
-const ASSET_VERSION = '2026-06-08-compressor-cards';
+const CACHE_NAME = '100toolcrate-v9';
+const ASSET_VERSION = '2026-07-21-redesign';
 const MAX_CACHE_ITEMS = 60;
 
 const PRECACHE = [
