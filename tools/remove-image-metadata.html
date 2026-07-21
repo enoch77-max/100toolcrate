@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
 <head>
   
 <meta charset="UTF-8">
@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
 <link rel="service-doc" type="text/html" href="/docs/api">
@@ -19,12 +19,84 @@
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    try {
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#0B0E14",
+                        "on-secondary": "#c3c6d1",
+                        "surface-variant": "#1A1C1E",
+                        "on-surface-variant": "#94A3B8",
+                        "primary": "#F8FAFC",
+                        "glass-bg": "rgba(15, 23, 42, 0.75)",
+                        "electric-violet": "#8B5CF6",
+                        "cyber-cyan": "#06B6D4",
+                        "soft-rose": "#FB7185",
+                        "surface-container": "#0B0E14",
+                        "surface-container-high": "#1E293B",
+                        "background": "#0B0E14",
+                        "on-background": "#F8FAFC",
+                        "on-surface": "#F8FAFC"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Geist", "sans-serif"],
+                        "label-sm": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "button-text": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        };
+    } catch (_e) {}
+</script>
+<style>
+    .bento-card {
+        background: rgba(30, 41, 59, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bento-card:hover {
+        border-color: rgba(139, 92, 246, 0.3);
+        background: rgba(30, 41, 59, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .glow-text {
+        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
+    }
+    .search-input {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .search-input:focus {
+        border-color: rgba(139, 92, 246, 0.5);
+        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        outline: none;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+</style>
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-final">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-final"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-final" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-v100">
+<script src="/assets/js/theme.js?v=2026-07-21-stitch-v100"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-v100" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Strip EXIF Data &amp; Remove Image Metadata Online Free</title>
@@ -53,207 +125,171 @@
       "price": "0",
       "priceCurrency": "USD"
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://100toolcrate.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Tools",
-        "item": "https://100toolcrate.com/tools"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Image",
-        "item": "https://100toolcrate.com/tools?cat=image"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "Remove Image Metadata",
-        "item": "https://100toolcrate.com/tools/remove-image-metadata"
-      }
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What exactly is image metadata, and why should I remove it?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Image metadata is hidden information embedded in your photos, such as EXIF data, GPS coordinates, camera model, and the date/time a photo was taken. You should remove it to protect your privacy, as this data can reveal sensitive personal information about you, your location, and your devices, especially when sharing photos online."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How secure is my data when I upload images to your tool?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Your privacy and security are our top priority. When you select an image in our Remove Image Metadata tool, it is processed in your browser. We do not receive or store your selected image or the processed result."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What image formats does this tool support for metadata removal?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Our free online metadata removal tool supports the most common image formats, including JPEG (JPG) and PNG files. These are the formats most likely to contain EXIF and other types of metadata. Simply upload your file, and we&#39;ll strip the hidden data while preserving your image&#39;s quality."
-        }
-      }
-    ]
   }
 ]
   </script>
   
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-background text-on-background">
   
-<header class="header">
-  <div class="container navbar">
-    <div class="nav-left">
-      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      <a href="/" class="logo text-decoration-none">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            100ToolCrate
-          </span>
-        </div>
+<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
+  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Far Left: Hamburger Menu Toggle + Logo -->
+    <div class="flex items-center gap-3">
+      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-[24px]">menu</span>
+      </button>
+      <a href="/" class="flex items-center gap-2.5 text-decoration-none">
+        <img src="/assets/logo.png" alt="100ToolCrate Logo" class="h-8 w-auto transition-transform hover:scale-105" />
+        <span class="font-bold text-xl text-white tracking-tight">
+          100ToolCrate
+        </span>
       </a>
     </div>
-    <nav class="nav-links">
-      <a href="/">Home</a>
-      <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
-        <div class="dropdown-content">
-          <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
-          <a href="/tools?cat=dev">Dev Tools</a>
-          <a href="/tools?cat=calc">Calculators</a>
+
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-6">
+      <div class="flex gap-6 items-center">
+        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
+        <div class="dropdown relative group">
+          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
+            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </a>
+          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
+            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
+            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
+            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
+            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
+            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
+            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
+            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
+          </div>
         </div>
+        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
+        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
+        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-      <a href="/blog/index.html">Blog</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
-        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-      </button>
+
+      <!-- Far Right Actions: Theme Toggle Icon -->
+      <div class="flex items-center gap-4 text-white">
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
     </div>
   </div>
-</header>
+</nav>
 
-  <main class="container tool-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/" class="back-btn">&larr; Back</a>
-      <span class="divider">|</span>
-      <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools?cat=image">Image</a> &gt; <span>Remove Image Metadata</span>
+  <main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-white transition-colors">&larr; Back to Home</a>
+      <span>/</span>
+      <a href="/tools.html" class="hover:text-white transition-colors">Tools</a>
+      <span>/</span>
+      <span class="text-white">Remove Image Metadata</span>
     </nav>
-    <article class="card">
-      <h1 class="tool-title">Remove Image Metadata</h1>
-      <p class="tool-desc">Strip EXIF data from images for privacy.</p>
+    <article class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">Image</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 tracking-tight">Remove Image Metadata</h1>
+      <p class="text-on-surface-variant text-base mb-6 max-w-3xl">Strip EXIF data from images for privacy.</p>
       <div id="tool-app-container" data-tool-id="remove-image-metadata" data-category="Image" data-title="Remove Image Metadata" data-ui-template="tool-ui-2026-05-26-current">
-         <p>Loading tool...</p>
+         <p class="text-on-surface-variant">Loading tool...</p>
       </div>
     </article>
-    <section class="tool-content-seo content-box">
-      <h2>Remove Image Metadata Online: Protect Your Digital Privacy</h2><p>In today's digital age, every photo you take or share can contain hidden information known as metadata. This data, often invisible to the naked eye, can reveal sensitive details about you, your device, and even your location. Our free <strong>Remove Image Metadata</strong> tool empowers you to effortlessly strip this data, ensuring your privacy remains intact whenever you share images online.</p><p>Metadata, such as EXIF data, is automatically embedded into your photos by cameras and smartphones. While sometimes useful, it can also pose significant privacy risks, potentially exposing where and when a photo was taken, what device was used, and much more. By using our tool to <strong>strip EXIF data</strong>, you take control of your digital footprint.</p><h3>What is Image Metadata (EXIF Data)?</h3><p>Image metadata is a set of data embedded within an image file. The most common type is EXIF (Exchangeable Image File Format) data, which includes:</p><ul><li><strong>Date and Time:</strong> When the photo was taken.</li><li><strong>Camera Settings:</strong> Make, model, lens, aperture, shutter speed, ISO.</li><li><strong>Geolocation (GPS):</strong> Exact latitude and longitude where the photo was captured.</li><li><strong>Image Dimensions:</strong> Resolution, orientation.</li><li><strong>Copyright Information:</strong> If added by the photographer.</li></ul><p>Other forms of metadata include IPTC (International Press Telecommunications Council) and XMP (Extensible Metadata Platform), often used by professional photographers for cataloging.</p><h3>Why Remove Image Metadata?</h3><p>The primary reason to remove image metadata is to safeguard your privacy and security. Sharing photos with embedded metadata can inadvertently:</p><ul><li>Reveal your home address or frequent locations (via GPS data).</li><li>Expose personal details about your travel habits or daily routines.</li><li>Provide information about your specific camera or phone, which could be used for targeted attacks.</li><li>Lead to unintended data leakage when images are used in different contexts.</li></ul><p>By using our <strong>online EXIF remover</strong>, you ensure that only the visual content of your image is shared, not the hidden personal data.</p><h2>How to Strip EXIF Data with Our Free Online Tool</h2><p>Our <strong>Remove Image Metadata</strong> tool is designed for simplicity and efficiency. You don't need any technical expertise to clean your photos. Follow these straightforward steps to strip EXIF data from your images:</p><ol><li><strong>Upload Your Image:</strong> Click the 'Upload Image' button and select the image file (JPG, PNG) from your device. You can also drag and drop the file directly into the designated area.</li><li><strong>Process Instantly:</strong> Our tool automatically detects and removes all embedded metadata, including EXIF, GPS, and other hidden information. This process is instant and requires no further action from your side.</li><li><strong>Download Your Cleaned Image:</strong> Once the metadata is stripped, a new, clean version of your image will be available for download. It will retain its original quality but without any private data.</li></ol><h2>The Best Online Image Metadata Remover: Features & Benefits</h2><p>When it comes to protecting your digital privacy, our <strong>free image metadata remover</strong> stands out. Here's why our tool is the best choice for cleaning your photos:</p><h3>Key Features & Benefits:</h3><ul><li><strong>Complete Metadata Removal:</strong> Strips all common metadata types, including EXIF, GPS, IPTC, and XMP data.</li><li><strong>User-Friendly Interface:</strong> Designed for ease of use, making metadata removal accessible to everyone.</li><li><strong>Fast & Efficient Processing:</strong> Get your cleaned images in seconds, allowing for quick sharing.</li><li><strong>100% Free to Use:</strong> No hidden costs, subscriptions, or limits on usage.</li><li><strong>No Software Installation Required:</strong> Access and use the tool directly from your web browser on any device.</li><li><strong>Privacy-Focused & Secure:</strong> We prioritize your privacy; selected images are processed securely and not uploaded to or stored by our server.</li><li><strong>Supports Popular Image Formats:</strong> Works seamlessly with JPEG/JPG and PNG image files.</li><li><strong>Maintains Image Quality:</strong> Your image quality remains untouched; only the metadata is removed.</li></ul><h2>Enhance Your Digital Privacy Today</h2><p>Don't let hidden data compromise your privacy. Use our powerful and free <strong>Remove Image Metadata</strong> tool to ensure your photos are clean and safe before sharing them with the world. Take control of your digital privacy with just a few clicks!</p>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8 text-on-surface-variant">
+      
+    <h2 class="text-xl font-bold text-white mb-3">About Remove Image Metadata</h2>
+    <p class="mb-4">Strip EXIF data from images for privacy. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
+    <h3 class="text-lg font-semibold text-white mb-2">How to Use</h3>
+    <ol class="list-decimal list-inside space-y-1 mb-4">
+      <li>Upload or paste your input into the workspace above.</li>
+      <li>Adjust your desired settings or preferences.</li>
+      <li>Click process to view or download your results instantly.</li>
+    </ol>
+  
     </section>
-    <section class="tool-faqs content-box">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details class="faq-item"><summary>What exactly is image metadata, and why should I remove it?</summary><p>Image metadata is hidden information embedded in your photos, such as EXIF data, GPS coordinates, camera model, and the date/time a photo was taken. You should remove it to protect your privacy, as this data can reveal sensitive personal information about you, your location, and your devices, especially when sharing photos online.</p></details><details class="faq-item"><summary>How secure is my data when I upload images to your tool?</summary><p>Your privacy and security are our top priority. When you select an image in our Remove Image Metadata tool, it is processed in your browser. We do not receive or store your selected image or the processed result.</p></details><details class="faq-item"><summary>What image formats does this tool support for metadata removal?</summary><p>Our free online metadata removal tool supports the most common image formats, including JPEG (JPG) and PNG files. These are the formats most likely to contain EXIF and other types of metadata. Simply upload your file, and we&#39;ll strip the hidden data while preserving your image&#39;s quality.</p></details>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What exactly is image metadata, and why should I remove it?</summary><p class="mt-2 text-on-surface-variant text-sm">Image metadata is hidden information embedded in your photos, such as EXIF data, GPS coordinates, camera model, and the date/time a photo was taken. You should remove it to protect your privacy, as this data can reveal sensitive personal information about you, your location, and your devices, especially when sharing photos online.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">How secure is my data when I upload images to your tool?</summary><p class="mt-2 text-on-surface-variant text-sm">Your privacy and security are our top priority. When you select an image in our Remove Image Metadata tool, it is processed in your browser. We do not receive or store your selected image or the processed result.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What image formats does this tool support for metadata removal?</summary><p class="mt-2 text-on-surface-variant text-sm">Our free online metadata removal tool supports the most common image formats, including JPEG (JPG) and PNG files. These are the formats most likely to contain EXIF and other types of metadata. Simply upload your file, and we&#39;ll strip the hidden data while preserving your image&#39;s quality.</p></details>
       </div>
     </section>
     
-    <section class="content-box" style="margin-top:1.5rem;">
-      <h2 style="margin-bottom:1rem;">Related Tools You Might Like</h2>
-      <div class="tools-grid" style="margin-top:0;">
-        <a href="/tools/blur-face" class="tool-card group" data-category="image" data-tool-id="blur-face">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Blur Face / Blur Area</h3>
-       <p>Blur parts of an image to hide sensitive information.</p>
-     </a><a href="/tools/pixelate-image" class="tool-card group" data-category="image" data-tool-id="pixelate-image">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Pixelate Image</h3>
-       <p>Apply a pixelation effect to any image.</p>
-     </a><a href="/tools/color-picker-image" class="tool-card group" data-category="image" data-tool-id="color-picker-image">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
-       </div>
-       <h3>Color Picker from Image</h3>
-       <p>Extract exact colors from any part of an selected image.</p>
-     </a><a href="/tools/image-palette" class="tool-card group" data-category="image" data-tool-id="image-palette">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
-       </div>
-       <h3>Image Palette Generator</h3>
-       <p>Generate a color palette automatically from a photo.</p>
-     </a><a href="/tools/json-validator" class="tool-card group" data-category="dev" data-tool-id="json-validator">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JSON Validator</h3>
-       <p>Validate your JSON syntax and highlight errors.</p>
-     </a><a href="/tools/json-minifier" class="tool-card group" data-category="dev" data-tool-id="json-minifier">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JSON Minifier</h3>
-       <p>Compress JSON strings by removing spaces.</p>
-     </a>
+    <section class="mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Related Tools</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/blur-face" data-category="image" data-tool-id="blur-face">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Blur Face / Blur Area</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Blur parts of an image to hide sensitive information.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pixelate-image" data-category="image" data-tool-id="pixelate-image">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Pixelate Image</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Apply a pixelation effect to any image.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/color-picker-image" data-category="image" data-tool-id="color-picker-image">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">palette</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Color Picker from Image</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Extract exact colors from any part of an selected image.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-palette" data-category="image" data-tool-id="image-palette">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">palette</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image Palette Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Generate a color palette automatically from a photo.</p>
+    </a>
       </div>
     </section>
   
   </main>
   
-
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-brand">
-       <h3>100ToolCrate</h3>
-       <p>100 Free Online Tools in One Place - 100ToolCrate</p>
+<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+    <!-- Brand / Copyright -->
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-xl font-bold text-white mb-4">
+        100ToolCrate
+      </div>
+      <p class="text-on-surface-variant max-w-xs text-sm">
+        Precision built utilities for the modern web. Always free, always private.
+      </p>
+      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+        © 2026 100ToolCrate.
+      </div>
     </div>
-    <div class="footer-column">
-       <h4>Alternatives</h4>
-       <a href="/alternatives/smallseotools-alternative">SmallSEOTools Alternative</a>
-       <a href="/alternatives/ilovepdf-alternative">iLovePDF Alternative</a>
-       <a href="/alternatives/10015-io-alternative">10015.io Alternative</a>
-       <a href="/alternatives/tinywow-alternative">TinyWow Alternative</a>
-       <a href="/alternatives/duplichecker-alternative">DupliChecker Alternative</a>
-    </div>
-    <div class="footer-column">
-       <h4>Legal & Info</h4>
-       <a href="/about">About</a>
-       <a href="/contact">Contact</a>
-       <a href="/privacy-policy">Privacy Policy</a>
-       <a href="/terms">Terms of Service</a>
-       <a href="/disclaimer">Disclaimer</a>
+    <!-- Links -->
+    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
+      </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-final" defer></script>
+<script src="/assets/js/main.js?v=2026-07-21-stitch-v100" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-final" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-v100" defer></script>
 </body>
 </html>

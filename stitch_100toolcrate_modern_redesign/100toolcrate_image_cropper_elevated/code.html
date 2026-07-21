@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Image Cropper - DevStudio Pro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@latest/latin-400-normal.woff2') format('woff2');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@latest/latin-500-normal.woff2') format('woff2');
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@latest/latin-600-normal.woff2') format('woff2');
+            font-weight: 600;
+        }
+
+        /* Glassmorphism Levels */
+        .glass-level-1 {
+            background-color: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-level-1:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+
+        .glass-level-2 {
+            background-color: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 40px rgba(73, 75, 214, 0.1);
+        }
+
+        /* Custom UI Elements */
+        .primary-btn {
+            background-color: #494bd6; /* inverse-primary from config */
+            color: #ffffff;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.2s ease;
+        }
+        .primary-btn:hover {
+            background-color: #5a5ce5;
+        }
+
+        .secondary-btn {
+            background-color: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+        }
+        .secondary-btn:hover {
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+
+        .input-field {
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(144, 143, 160, 0.1);
+            transition: all 0.2s ease;
+        }
+        .input-field:focus {
+            border-color: #c0c1ff; /* primary */
+            box-shadow: 0 0 0 2px rgba(192, 193, 255, 0.15);
+            outline: none;
+        }
+
+        /* Crop Box Overlay */
+        .crop-overlay {
+            background: rgba(0, 0, 0, 0.6);
+        }
+        .crop-box {
+            border: 2px solid #c0c1ff; /* primary */
+            box-shadow: 0 0 20px rgba(192, 193, 255, 0.3);
+            background: transparent;
+            position: relative;
+        }
+        .crop-handle {
+            width: 12px;
+            height: 12px;
+            background-color: #ffffff;
+            border: 2px solid #c0c1ff;
+            position: absolute;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#323537",
+                        "surface-container-lowest": "#0b0f10",
+                        "primary-fixed": "#e1e0ff",
+                        "on-tertiary-fixed-variant": "#44474e",
+                        "surface-bright": "#363a3b",
+                        "primary-container": "#8083ff",
+                        "surface-container-high": "#272a2c",
+                        "inverse-primary": "#494bd6",
+                        "on-error": "#690005",
+                        "secondary": "#b9c8de",
+                        "on-primary": "#1000a9",
+                        "outline-variant": "#464554",
+                        "on-background": "#e0e3e5",
+                        "on-tertiary-fixed": "#191c22",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "surface-container-low": "#191c1e",
+                        "on-surface": "#e0e3e5",
+                        "surface-dim": "#101415",
+                        "on-tertiary": "#2e3037",
+                        "outline": "#908fa0",
+                        "on-tertiary-container": "#272a30",
+                        "inverse-on-surface": "#2d3133",
+                        "surface": "#101415",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "tertiary-fixed": "#e1e2eb",
+                        "background": "#101415",
+                        "on-secondary-container": "#a7b6cc",
+                        "on-secondary": "#233143",
+                        "inverse-surface": "#e0e3e5",
+                        "on-surface-variant": "#c7c4d7",
+                        "tertiary-container": "#8e9099",
+                        "tertiary-fixed-dim": "#c4c6cf",
+                        "surface-tint": "#c0c1ff",
+                        "on-primary-fixed": "#07006c",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "tertiary": "#c4c6cf",
+                        "on-primary-container": "#0d0096",
+                        "secondary-container": "#39485a",
+                        "secondary-fixed": "#d4e4fa",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "surface-variant": "#323537",
+                        "primary": "#c0c1ff",
+                        "surface-container": "#1d2022"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xxl": "80px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "container-max": "1440px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist"],
+                        "label-sm": ["Geist"],
+                        "caption": ["Geist"],
+                        "body-md": ["Geist"],
+                        "display-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "label-sm": ["13px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md overflow-x-hidden selection:bg-primary/30 selection:text-primary-fixed">
+<!-- Top Navigation (Shell suppressed as per intent rule - Task-Focused) -->
+<!-- Creating a custom header for the tool -->
+<header class="w-full h-16 flex items-center justify-between px-lg border-b border-white/5 bg-surface-container-lowest/80 backdrop-blur-xl z-50">
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Image Cropper</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="secondary-btn rounded-full px-lg py-sm font-label-sm text-label-sm text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">undo</span>
+                Reset
+            </button>
+<button class="primary-btn rounded-full px-lg py-sm font-label-sm text-label-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                Crop and Download
+            </button>
+</div>
+</header>
+<main class="flex-1 flex flex-col md:flex-row overflow-hidden">
+<!-- Main Workspace (Canvas) -->
+<div class="flex-1 bg-surface-dim relative flex items-center justify-center p-md md:p-xl overflow-hidden">
+<!-- Checkerboard background for transparency context -->
+<div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(circle, #ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+<!-- Image Container -->
+<div class="relative max-w-full max-h-full rounded-lg overflow-hidden shadow-2xl shadow-black/50">
+<img alt="Workspace Image" class="max-w-full max-h-[calc(100vh-140px)] object-contain block" data-alt="A breathtaking, high-resolution landscape photograph of jagged, snow-capped mountains at twilight. The sky is a deep, moody indigo blending into a vibrant, ethereal cyan near the horizon. A glassy, perfectly still alpine lake reflects the peaks flawlessly. The scene is illuminated by a soft, cinematic light that highlights the rugged textures of the rock while maintaining a calm, serene atmosphere. The overall aesthetic is incredibly sharp, professional, and evocative of premium nature photography, fitting for a dark-mode design studio interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmwtF5PoqE2AQtEEz2rMoe-pw7v12BWSK-0-KamnoK9plw-uoFPyU-LF9WimUaN3_BA8dgmbrDo4lH6sL_grcTfaOj9djVtyrgndL6QRDl-vx1l9euW1jdxg1bUPgRq6S3JXaTdXjiSbZfKsFFSwxhtOBkRHrZ3TNCXRTi8eKcEFYv3I2D873FDLs3vkrCw4E-o2ozPjBNu_MND4phoi0Kdz2i4ZyJv_BoIBKDPp4yWMLDr5wqcIUYY7FkSNZkoq_dd7HI1ma5UpmQ"/>
+<!-- Crop Overlay Simulator -->
+<div class="absolute inset-0 crop-overlay pointer-events-none flex items-center justify-center">
+<!-- Crop Box (Centered for demo) -->
+<div class="crop-box w-2/3 h-2/3 relative pointer-events-auto cursor-move">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-evenly pointer-events-none opacity-30">
+<div class="w-full h-px bg-white"></div>
+<div class="w-full h-px bg-white"></div>
+</div>
+<div class="absolute inset-0 flex justify-evenly pointer-events-none opacity-30">
+<div class="w-px h-full bg-white"></div>
+<div class="w-px h-full bg-white"></div>
+</div>
+<!-- Handles -->
+<div class="crop-handle -top-1.5 -left-1.5 cursor-nwse-resize"></div>
+<div class="crop-handle -top-1.5 left-1/2 -translate-x-1/2 cursor-ns-resize"></div>
+<div class="crop-handle -top-1.5 -right-1.5 cursor-nesw-resize"></div>
+<div class="crop-handle top-1/2 -right-1.5 -translate-y-1/2 cursor-ew-resize"></div>
+<div class="crop-handle -bottom-1.5 -right-1.5 cursor-nwse-resize"></div>
+<div class="crop-handle -bottom-1.5 left-1/2 -translate-x-1/2 cursor-ns-resize"></div>
+<div class="crop-handle -bottom-1.5 -left-1.5 cursor-nesw-resize"></div>
+<div class="crop-handle top-1/2 -left-1.5 -translate-y-1/2 cursor-ew-resize"></div>
+</div>
+</div>
+</div>
+<!-- Zoom Controls Floating -->
+<div class="absolute bottom-xl left-1/2 -translate-x-1/2 glass-level-2 rounded-full px-md py-sm flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center w-8 h-8 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<div class="font-label-sm text-label-sm text-on-surface w-12 text-center">100%</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center w-8 h-8 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+<!-- Sidebar Controls -->
+<aside class="w-full md:w-80 lg:w-[360px] glass-level-1 border-l border-white/5 flex flex-col h-[calc(100vh-64px)] overflow-y-auto">
+<div class="p-lg flex flex-col gap-xl">
+<!-- Aspect Ratio Section -->
+<section class="flex flex-col gap-md">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Aspect Ratio</h2>
+<div class="grid grid-cols-3 gap-sm">
+<!-- Freeform (Active) -->
+<button class="flex flex-col items-center justify-center gap-sm p-md rounded-lg border border-primary bg-primary/10 text-primary transition-all">
+<span class="material-symbols-outlined">crop_free</span>
+<span class="font-caption text-caption">Free</span>
+</button>
+<!-- 1:1 -->
+<button class="flex flex-col items-center justify-center gap-sm p-md rounded-lg glass-level-1 text-on-surface-variant hover:text-on-surface transition-all">
+<span class="material-symbols-outlined">crop_square</span>
+<span class="font-caption text-caption">1:1</span>
+</button>
+<!-- 4:3 -->
+<button class="flex flex-col items-center justify-center gap-sm p-md rounded-lg glass-level-1 text-on-surface-variant hover:text-on-surface transition-all">
+<span class="material-symbols-outlined">crop_5_4</span>
+<span class="font-caption text-caption">4:3</span>
+</button>
+<!-- 16:9 -->
+<button class="flex flex-col items-center justify-center gap-sm p-md rounded-lg glass-level-1 text-on-surface-variant hover:text-on-surface transition-all">
+<span class="material-symbols-outlined">crop_16_9</span>
+<span class="font-caption text-caption">16:9</span>
+</button>
+<!-- 9:16 -->
+<button class="flex flex-col items-center justify-center gap-sm p-md rounded-lg glass-level-1 text-on-surface-variant hover:text-on-surface transition-all">
+<span class="material-symbols-outlined text-[20px] rotate-90">crop_16_9</span>
+<span class="font-caption text-caption">9:16</span>
+</button>
+<!-- Original -->
+<button class="flex flex-col items-center justify-center gap-sm p-md rounded-lg glass-level-1 text-on-surface-variant hover:text-on-surface transition-all">
+<span class="material-symbols-outlined">image</span>
+<span class="font-caption text-caption">Original</span>
+</button>
+</div>
+</section>
+<div class="w-full h-px bg-white/5"></div>
+<!-- Dimensions Section -->
+<section class="flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Dimensions</h2>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center w-6 h-6 rounded">
+<span class="material-symbols-outlined text-[16px]">link</span>
+</button>
+</div>
+<div class="flex gap-md items-center">
+<div class="flex-1 flex flex-col gap-xs">
+<label class="font-caption text-caption text-on-surface-variant">Width (px)</label>
+<input class="input-field w-full rounded-md px-sm py-xs text-on-surface font-body-md bg-black/20 border-white/10 h-10" type="number" value="1920"/>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-6">close</span>
+<div class="flex-1 flex flex-col gap-xs">
+<label class="font-caption text-caption text-on-surface-variant">Height (px)</label>
+<input class="input-field w-full rounded-md px-sm py-xs text-on-surface font-body-md bg-black/20 border-white/10 h-10" type="number" value="1080"/>
+</div>
+</div>
+</section>
+<div class="w-full h-px bg-white/5"></div>
+<!-- Transform Section -->
+<section class="flex flex-col gap-md">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Transform</h2>
+<div class="flex flex-col gap-lg">
+<!-- Rotation -->
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center">
+<label class="font-caption text-caption text-on-surface-variant">Rotate</label>
+<span class="font-caption text-caption text-on-surface">0°</span>
+</div>
+<input class="w-full h-1 bg-surface-container-high rounded-full appearance-none cursor-pointer accent-primary" max="180" min="-180" type="range" value="0"/>
+<div class="flex gap-sm mt-xs">
+<button class="flex-1 py-sm rounded-md glass-level-1 text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[18px]">rotate_left</span>
+</button>
+<button class="flex-1 py-sm rounded-md glass-level-1 text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[18px]">rotate_right</span>
+</button>
+</div>
+</div>
+<!-- Flip -->
+<div class="flex flex-col gap-sm">
+<label class="font-caption text-caption text-on-surface-variant">Flip</label>
+<div class="flex gap-sm">
+<button class="flex-1 py-sm rounded-md glass-level-1 text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[18px]">flip</span>
+</button>
+<button class="flex-1 py-sm rounded-md glass-level-1 text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[18px] rotate-90">flip</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</aside>
+</main>
+</body></html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#44474e",
+                    "on-primary": "#2e3037",
+                    "on-surface-variant": "#45474b",
+                    "cyber-cyan": "#06B6D4",
+                    "outline-variant": "#c6c6cb",
+                    "tertiary-fixed-dim": "#c3c0ff",
+                    "surface-dim": "#121414",
+                    "on-secondary-container": "#b5b8c3",
+                    "on-error-container": "#ffdad6",
+                    "error": "#ffb4ab",
+                    "surface-container-high": "#f0f0f5",
+                    "soft-rose": "#FB7185",
+                    "primary-container": "#e1e2eb",
+                    "primary-fixed-dim": "#c4c6cf",
+                    "on-tertiary": "#1d00a5",
+                    "background": "#ffffff",
+                    "on-primary-fixed": "#191c22",
+                    "on-secondary-fixed": "#181c24",
+                    "tertiary": "#c3c0ff",
+                    "inverse-primary": "#5c5e66",
+                    "surface-container-highest": "#e8e9ee",
+                    "inverse-on-surface": "#2f3131",
+                    "on-tertiary-fixed": "#0f0069",
+                    "tertiary-container": "#060042",
+                    "surface-bright": "#ffffff",
+                    "secondary-fixed-dim": "#c3c6d1",
+                    "on-secondary": "#2c3039",
+                    "surface": "#ffffff",
+                    "surface-container-low": "#f8f8fc",
+                    "inverse-surface": "#e2e2e2",
+                    "tertiary-fixed": "#e2dfff",
+                    "secondary-fixed": "#dfe2ee",
+                    "on-error": "#690005",
+                    "on-surface": "#191c22",
+                    "outline": "#909095",
+                    "primary-fixed": "#e1e2eb",
+                    "surface-container-lowest": "#ffffff",
+                    "border-low": "rgba(0, 0, 0, 0.08)",
+                    "primary": "#44474e",
+                    "surface-tint": "#c4c6cf",
+                    "glass-bg": "rgba(255, 255, 255, 0.7)",
+                    "on-tertiary-container": "#6c66ff",
+                    "error-container": "#93000a",
+                    "secondary-container": "#dfe2ee",
+                    "secondary": "#c3c6d1",
+                    "surface-container": "#f4f4f9",
+                    "on-primary-container": "#797b83",
+                    "electric-violet": "#8B5CF6",
+                    "on-secondary-fixed-variant": "#434750",
+                    "on-background": "#191c22",
+                    "surface-variant": "#e1e2eb",
+                    "on-tertiary-fixed-variant": "#3323cc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "40px",
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": [
+                            "Geist"
+                    ],
+                    "label-sm": [
+                            "Geist"
+                    ],
+                    "display-lg": [
+                            "Geist"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "button-text": [
+                            "Geist"
+                    ],
+                    "headline-md": [
+                            "Geist"
+                    ]
+            },
+            "fontSize": {
+                    "display-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.04em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "button-text": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    }catch(_e){}</script></head><body class="min-h-screen flex flex-col font-body-md text-body-md overflow-hidden bg-background">
+<!-- TopNavBar (Generated from JSON) -->
+<nav class="fixed top-0 w-full z-50 bg-[#F8FAFB] border-b border-border-low h-16">
+<div class="flex justify-between items-center h-full px-6 w-full">
+<!-- Logo -->
+<div class="flex items-center w-64 shrink-0">
+<span class="text-headline-md font-headline-md font-bold text-on-surface tracking-tighter">
+                    100ToolCrate
+                </span>
+</div>
+<!-- Top Actions -->
+<div class="hidden md:flex items-center justify-end flex-grow">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:bg-surface-variant transition-colors duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_circle" data-original-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+<!-- Mobile Menu Toggle -->
+<div class="md:hidden flex items-center text-on-surface-variant">
+<button class="p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<div class="flex flex-1 pt-16 h-screen w-full">
+<!-- Left Sidebar -->
+<aside class="hidden md:flex flex-col w-64 border-r border-border-low bg-[#F8FAFB] h-full overflow-y-auto shrink-0">
+<div class="p-6">
+<div class="mb-8">
+<h3 class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-3">Navigation</h3>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-md bg-surface-variant text-on-surface text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">home</span> Home
+                    </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">star</span> Popular
+                    </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">history</span> Recent
+                    </a>
+</div>
+</div>
+<div>
+<h3 class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-3">Categories</h3>
+<div class="flex flex-col gap-1">
+<a class="flex items-center justify-between px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-sm transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-outline-variant group-hover:bg-on-surface transition-colors"></span>
+                            All Tools
+                        </div>
+<span class="text-xs opacity-60">100</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-sm transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-cyber-cyan transition-colors"></span>
+                            Dev Tools
+                        </div>
+<span class="text-xs opacity-60">42</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-sm transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-electric-violet transition-colors"></span>
+                            Image Tools
+                        </div>
+<span class="text-xs opacity-60">28</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-sm transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-soft-rose transition-colors"></span>
+                            PDF Utilities
+                        </div>
+<span class="text-xs opacity-60">15</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high text-sm transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-yellow-500 transition-colors"></span>
+                            Text Tools
+                        </div>
+<span class="text-xs opacity-60">15</span>
+</a>
+</div>
+</div>
+</div>
+<div class="mt-auto p-6 border-t border-border-low">
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-grow h-full overflow-y-auto bg-background">
+<div class="max-w-6xl mx-auto px-6 py-8">
+<!-- -->
+<section class="mb-12">
+<h1 class="font-display-lg-mobile text-2xl md:text-3xl text-on-surface mb-2 tracking-tight">
+                    The Utility Crate for Modern Creators
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6 max-w-2xl">
+                    100+ free online tools for developers, designers, and students.
+                </p>
+<!-- Search Bar -->
+<div class="w-full max-w-2xl relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="search">search</span>
+</div>
+<input class="w-full bg-surface border border-outline-variant text-on-surface font-body-md rounded-lg py-3 pl-12 pr-12 search-input transition-all shadow-sm placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" placeholder="Search for a tool... (e.g., 'JSON Format')" type="text"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+<kbd class="hidden sm:inline-block bg-surface-container-high text-on-surface-variant px-1.5 py-0.5 rounded text-[10px] font-mono border border-border-low">⌘K</kbd>
+</div>
+</div>
+</section>
+<!-- Featured 'Most Used' Section -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-lg text-on-surface tracking-tight">Most Used Modules</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Featured Card 1 -->
+<div class="bento-card img-tool rounded-lg p-5 flex items-start gap-4 cursor-pointer bg-surface border border-border-low shadow-sm hover:shadow-md transition-shadow">
+<div class="w-10 h-10 shrink-0 rounded-md bg-electric-violet/10 flex items-center justify-center text-electric-violet border border-electric-violet/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="compress">compress</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-button-text text-sm font-medium text-on-surface">Image Compressor</h3>
+<span class="text-[10px] uppercase tracking-wider text-electric-violet border border-electric-violet/20 px-1.5 py-0.5 rounded-sm">IMG</span>
+</div>
+<p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Lossless &amp; lossy compression for PNG, JPEG, and WebP.</p>
+<div class="mt-3 flex items-center gap-3 text-[11px] text-on-surface-variant opacity-80">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">speed</span> Fast</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">cloud_off</span> Local</span>
+</div>
+</div>
+</div>
+<!-- Featured Card 2 -->
+<div class="bento-card dev-tool rounded-lg p-5 flex items-start gap-4 cursor-pointer bg-surface border border-border-low shadow-sm hover:shadow-md transition-shadow">
+<div class="w-10 h-10 shrink-0 rounded-md bg-cyber-cyan/10 flex items-center justify-center text-cyber-cyan border border-cyber-cyan/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="data_object">data_object</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-button-text text-sm font-medium text-on-surface">JSON Formatter</h3>
+<span class="text-[10px] uppercase tracking-wider text-cyber-cyan border border-cyber-cyan/20 px-1.5 py-0.5 rounded-sm">DEV</span>
+</div>
+<p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Validate, format, and beautify your JSON data instantly.</p>
+<div class="mt-3 flex items-center gap-3 text-[11px] text-on-surface-variant opacity-80">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">code</span> Indent</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">content_copy</span> Copy</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- All Tools Grid -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-4 border-b border-border-low pb-2">
+<h2 class="font-headline-md text-lg text-on-surface tracking-tight">Utility Grid</h2>
+<div class="hidden sm:flex items-center gap-2 text-on-surface-variant text-xs">
+<span class="">Sort:</span>
+<select class="bg-transparent border-none text-on-surface focus:ring-0 cursor-pointer p-0 text-xs">
+<option>Popularity</option>
+<option>A-Z</option>
+<option>Newest</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+<!-- Grid Item 1 -->
+<a class="bento-card dev-tool block rounded-lg p-4 group bg-surface border border-border-low shadow-sm hover:shadow-md transition-shadow" href="#">
+<div class="flex items-start justify-between mb-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-cyber-cyan border border-border-low group-hover:bg-cyber-cyan/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="tag">tag</span>
+</div>
+<span class="text-[9px] uppercase tracking-wider text-cyber-cyan opacity-80">DEV</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">Base64 Encode/Decode</h4>
+<p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Convert strings to Base64 format locally.</p>
+</a>
+<!-- Grid Item 2 -->
+<a class="bento-card img-tool block rounded-lg p-4 group bg-surface border border-border-low shadow-sm hover:shadow-md transition-shadow" href="#">
+<div class="flex items-start justify-between mb-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-electric-violet border border-border-low group-hover:bg-electric-violet/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="crop">crop</span>
+</div>
+<span class="text-[9px] uppercase tracking-wider text-electric-violet opacity-80">IMG</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">Image Cropper</h4>
+<p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Crop images to specific aspect ratios.</p>
+</a>
+<!-- Grid Item 3 -->
+<a class="bento-card block rounded-lg p-4 group bg-surface border border-border-low shadow-sm hover:shadow-md transition-shadow hover:border-soft-rose/30" href="#">
+<div class="flex items-start justify-between mb-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-soft-rose border border-border-low group-hover:bg-soft-rose/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="description">description</span>
+</div>
+<span class="text-[9px] uppercase tracking-wider text-soft-rose opacity-80">PDF</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">PDF to Word</h4>
+<p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Convert PDF documents into editable Word.</p>
+</a>
+<!-- Grid Item 4 -->
+<a class="bento-card dev-tool block rounded-lg p-4 group bg-surface border border-border-low shadow-sm hover:shadow-md transition-shadow" href="#">
+<div class="flex items-start justify-between mb-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-cyber-cyan border border-border-low group-hover:bg-cyber-cyan/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="palette">palette</span>
+</div>
+<span class="text-[9px] uppercase tracking-wider text-cyber-cyan opacity-80">DEV</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">Color Picker</h4>
+<p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Extract HEX, RGB, from any image.</p>
+</a>
+<!-- Grid Item 5 -->
+<a class="bento-card dev-tool block rounded-lg p-4 group bg-surface border border-border-low shadow-sm hover:shadow-md transition-shadow" href="#">
+<div class="flex items-start justify-between mb-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-cyber-cyan border border-border-low group-hover:bg-cyber-cyan/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="code_blocks">code_blocks</span>
+</div>
+<span class="text-[9px] uppercase tracking-wider text-cyber-cyan opacity-80">DEV</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">CSS Minifier</h4>
+<p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Compress CSS code to reduce size.</p>
+</a>
+<!-- Grid Item 6 -->
+<a class="bento-card block rounded-lg p-4 group bg-surface border border-border-low shadow-sm hover:shadow-md transition-shadow hover:border-yellow-500/30" href="#">
+<div class="flex items-start justify-between mb-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-yellow-500 border border-border-low group-hover:bg-yellow-500/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="text_fields">text_fields</span>
+</div>
+<span class="text-[9px] uppercase tracking-wider text-yellow-500 opacity-80">TXT</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">Word Counter</h4>
+<p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Count words, characters in real-time.</p>
+</a>
+<!-- Grid Item 7 -->
+<a class="bento-card dev-tool block rounded-lg p-4 group bg-surface border border-border-low shadow-sm hover:shadow-md transition-shadow" href="#">
+<div class="flex items-start justify-between mb-3">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-cyber-cyan border border-border-low group-hover:bg-cyber-cyan/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="lock">lock</span>
+</div>
+<span class="text-[9px] uppercase tracking-wider text-cyber-cyan opacity-80">DEV</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">Password Generator</h4>
+<p class="font-body-md text-xs text-on-surface-variant line-clamp-2">Create strong, secure passwords.</p>
+</a>
+<!-- Grid Item 8 (More) -->
+<a class="bento-card block rounded-lg p-4 flex flex-col items-center justify-center min-h-[120px] bg-surface-container-low hover:bg-surface-container-high border-dashed border-border-low border" href="#">
+<div class="w-8 h-8 rounded-full bg-surface flex items-center justify-center mb-2 text-on-surface-variant border border-border-low">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span>
+</div>
+<span class="font-label-sm text-xs text-on-surface-variant">Explore 92 More</span>
+</a>
+</div>
+</section>
+<!-- Trust Section (Comp-->
+<section class="py-8 border-t border-border-low">
+<div class="flex flex-wrap justify-between items-center gap-4 text-xs text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="money_off">money_off</span>
+<span class="">100% Free</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="shield_lock">shield_lock</span>
+<span class="">Privacy First (Local Processing)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="no_accounts">no_accounts</span>
+<span class="">No Registration</span>
+</div>
+</div>
+</section>
+<!-- Footer inline -->
+</div></main></div></body></html>

@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
 <head>
   
 <meta charset="UTF-8">
@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
 <link rel="service-doc" type="text/html" href="/docs/api">
@@ -19,12 +19,84 @@
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    try {
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#0B0E14",
+                        "on-secondary": "#c3c6d1",
+                        "surface-variant": "#1A1C1E",
+                        "on-surface-variant": "#94A3B8",
+                        "primary": "#F8FAFC",
+                        "glass-bg": "rgba(15, 23, 42, 0.75)",
+                        "electric-violet": "#8B5CF6",
+                        "cyber-cyan": "#06B6D4",
+                        "soft-rose": "#FB7185",
+                        "surface-container": "#0B0E14",
+                        "surface-container-high": "#1E293B",
+                        "background": "#0B0E14",
+                        "on-background": "#F8FAFC",
+                        "on-surface": "#F8FAFC"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Geist", "sans-serif"],
+                        "label-sm": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "button-text": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        };
+    } catch (_e) {}
+</script>
+<style>
+    .bento-card {
+        background: rgba(30, 41, 59, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bento-card:hover {
+        border-color: rgba(139, 92, 246, 0.3);
+        background: rgba(30, 41, 59, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .glow-text {
+        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
+    }
+    .search-input {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .search-input:focus {
+        border-color: rgba(139, 92, 246, 0.5);
+        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        outline: none;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+</style>
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-final">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-final"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-final" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-v100">
+<script src="/assets/js/theme.js?v=2026-07-21-stitch-v100"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-v100" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Sort Lines Alphabetically Online Free | A-Z &amp; Z-A Text Sorter</title>
@@ -53,207 +125,171 @@
       "price": "0",
       "priceCurrency": "USD"
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://100toolcrate.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Tools",
-        "item": "https://100toolcrate.com/tools"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Text",
-        "item": "https://100toolcrate.com/tools?cat=text"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "Sort Lines Alphabetically",
-        "item": "https://100toolcrate.com/tools/sort-lines"
-      }
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What exactly does &#39;Sort Lines Alphabetically&#39; do?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Our tool rearranges each individual line of text you provide into a specific alphabetical sequence. You can choose to sort from A-Z (ascending order) or Z-A (descending order), making it easy to organize lists, paragraphs, or any line-separated data."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is this online line sorting tool free to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, absolutely! Our &#39;Sort Lines Alphabetically&#39; tool is completely free for everyone to use, with no hidden costs, subscriptions, or limits on how often you can use it. Enjoy unlimited sorting at no charge."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is my text safe and private when I use this tool?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Your privacy and data security are our top priority. The sorting process happens entirely within your web browser. This means your text data is not uploaded to our server, keeping it remains completely private and secure on your local machine."
-        }
-      }
-    ]
   }
 ]
   </script>
   
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-background text-on-background">
   
-<header class="header">
-  <div class="container navbar">
-    <div class="nav-left">
-      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      <a href="/" class="logo text-decoration-none">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            100ToolCrate
-          </span>
-        </div>
+<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
+  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Far Left: Hamburger Menu Toggle + Logo -->
+    <div class="flex items-center gap-3">
+      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-[24px]">menu</span>
+      </button>
+      <a href="/" class="flex items-center gap-2.5 text-decoration-none">
+        <img src="/assets/logo.png" alt="100ToolCrate Logo" class="h-8 w-auto transition-transform hover:scale-105" />
+        <span class="font-bold text-xl text-white tracking-tight">
+          100ToolCrate
+        </span>
       </a>
     </div>
-    <nav class="nav-links">
-      <a href="/">Home</a>
-      <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
-        <div class="dropdown-content">
-          <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
-          <a href="/tools?cat=dev">Dev Tools</a>
-          <a href="/tools?cat=calc">Calculators</a>
+
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-6">
+      <div class="flex gap-6 items-center">
+        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
+        <div class="dropdown relative group">
+          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
+            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </a>
+          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
+            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
+            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
+            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
+            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
+            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
+            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
+            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
+          </div>
         </div>
+        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
+        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
+        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-      <a href="/blog/index.html">Blog</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
-        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-      </button>
+
+      <!-- Far Right Actions: Theme Toggle Icon -->
+      <div class="flex items-center gap-4 text-white">
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
     </div>
   </div>
-</header>
+</nav>
 
-  <main class="container tool-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/" class="back-btn">&larr; Back</a>
-      <span class="divider">|</span>
-      <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools?cat=text">Text</a> &gt; <span>Sort Lines Alphabetically</span>
+  <main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-white transition-colors">&larr; Back to Home</a>
+      <span>/</span>
+      <a href="/tools.html" class="hover:text-white transition-colors">Tools</a>
+      <span>/</span>
+      <span class="text-white">Sort Lines Alphabetically</span>
     </nav>
-    <article class="card">
-      <h1 class="tool-title">Sort Lines Alphabetically</h1>
-      <p class="tool-desc">Sort lines A-Z or Z-A easily.</p>
+    <article class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">Text</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 tracking-tight">Sort Lines Alphabetically</h1>
+      <p class="text-on-surface-variant text-base mb-6 max-w-3xl">Sort lines A-Z or Z-A easily.</p>
       <div id="tool-app-container" data-tool-id="sort-lines" data-category="Text" data-title="Sort Lines Alphabetically" data-ui-template="tool-ui-2026-05-26-current">
-         <p>Loading tool...</p>
+         <p class="text-on-surface-variant">Loading tool...</p>
       </div>
     </article>
-    <section class="tool-content-seo content-box">
-      <h2>Sort Lines Alphabetically Online: Your Free Text Organizer</h2><p>Tired of manually organizing your text data? Our free online <strong>Sort Lines Alphabetically</strong> tool is designed to save you time and effort. Whether you need to arrange a list of names, organize code snippets, clean up data, or simply put a document in perfect order, our easy-to-use utility handles it all with precision.</p><p>This tool is perfect for students, developers, writers, and anyone who deals with text that needs to be arranged in a specific order. Say goodbye to tedious copy-pasting and manual reordering, and let our intelligent sorter do the work for you.</p><h3>What is the Sort Lines Alphabetically Tool?</h3><p>The Sort Lines Alphabetically tool is a simple yet powerful web-based utility that allows you to reorder any given text based on the alphabetical sequence of its individual lines. You have the flexibility to choose between ascending (A-Z) or descending (Z-A) order, giving you complete control over how your text is organized. Each line of your input text is treated as a separate item, ensuring accurate and consistent sorting every time.</p><h3>How to Use Our Alphabetical Line Sorter</h3><p>Using our online tool couldn't be simpler. Follow these three easy steps:</p><ol><li><strong>Paste Your Text:</strong> Copy the text you wish to sort from any source (document, spreadsheet, code editor, etc.) and paste it directly into the input text area provided.</li><li><strong>Choose Sort Order:</strong> Select your desired sorting method. You can choose to sort lines from A to Z (ascending) or from Z to A (descending) by clicking the respective buttons.</li><li><strong>Get Your Sorted Text:</strong> Instantly, your text will be rearranged according to your chosen order in the output area. You can then copy the sorted text with a single click, ready for use elsewhere.</li></ol><h3>Why Choose Our Sort Lines Tool?</h3><p>While many tools offer text sorting, ours stands out as the best for several compelling reasons:</p><ul><li><strong>Completely Free:</strong> Enjoy unlimited access to all features without any cost, subscriptions, or hidden fees.</li><li><strong>Blazing Fast:</strong> Get instant results, even with large volumes of text. Our tool processes your data client-side for maximum speed.</li><li><strong>User-Friendly Interface:</strong> Designed with simplicity in mind, anyone can use it without prior technical knowledge.</li><li><strong>Secure & Private:</strong> Your text data is processed entirely within your browser and is not uploaded to our server, keeping your privacy and data security.</li><li><strong>Versatile Sorting:</strong> Supports both ascending (A-Z) and descending (Z-A) alphabetical order.</li><li><strong>No Downloads or Installation:</strong> As a web-based tool, it works directly in your browser – no software to download or install.</li><li><strong>Cross-Platform Compatibility:</strong> Use it on any operating system or device with a web browser.</li></ul><h3>Key Features of Our Online Text Sorter</h3><ul><li><strong>Sort A-Z (Ascending):</strong> Organizes lines from the beginning of the alphabet to the end.</li><li><strong>Sort Z-A (Descending):</strong> Arranges lines from the end of the alphabet to the beginning.</li><li><strong>Handles Various Character Sets:</strong> Works efficiently with different languages and special characters.</li><li><strong>Instant Feedback:</strong> See your sorted text appear immediately.</li><li><strong>Copy to Clipboard:</strong> Easily copy the processed text with a dedicated button.</li><li><strong>Clean Output:</strong> Maintains line breaks and structure for easy integration.</li></ul><h3>Enhance Your Productivity with Sorted Text</h3><p>From organizing bibliographies and contact lists to cleaning up data for analysis or debugging code, our Sort Lines Alphabetically tool is an indispensable asset for various tasks. Streamline your workflow, ensure consistency, and save valuable time by letting our tool handle the heavy lifting of text organization.</p>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8 text-on-surface-variant">
+      
+    <h2 class="text-xl font-bold text-white mb-3">About Sort Lines Alphabetically</h2>
+    <p class="mb-4">Sort lines A-Z or Z-A easily. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
+    <h3 class="text-lg font-semibold text-white mb-2">How to Use</h3>
+    <ol class="list-decimal list-inside space-y-1 mb-4">
+      <li>Upload or paste your input into the workspace above.</li>
+      <li>Adjust your desired settings or preferences.</li>
+      <li>Click process to view or download your results instantly.</li>
+    </ol>
+  
     </section>
-    <section class="tool-faqs content-box">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details class="faq-item"><summary>What exactly does &#39;Sort Lines Alphabetically&#39; do?</summary><p>Our tool rearranges each individual line of text you provide into a specific alphabetical sequence. You can choose to sort from A-Z (ascending order) or Z-A (descending order), making it easy to organize lists, paragraphs, or any line-separated data.</p></details><details class="faq-item"><summary>Is this online line sorting tool free to use?</summary><p>Yes, absolutely! Our &#39;Sort Lines Alphabetically&#39; tool is completely free for everyone to use, with no hidden costs, subscriptions, or limits on how often you can use it. Enjoy unlimited sorting at no charge.</p></details><details class="faq-item"><summary>Is my text safe and private when I use this tool?</summary><p>Your privacy and data security are our top priority. The sorting process happens entirely within your web browser. This means your text data is not uploaded to our server, keeping it remains completely private and secure on your local machine.</p></details>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What exactly does &#39;Sort Lines Alphabetically&#39; do?</summary><p class="mt-2 text-on-surface-variant text-sm">Our tool rearranges each individual line of text you provide into a specific alphabetical sequence. You can choose to sort from A-Z (ascending order) or Z-A (descending order), making it easy to organize lists, paragraphs, or any line-separated data.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Is this online line sorting tool free to use?</summary><p class="mt-2 text-on-surface-variant text-sm">Yes, absolutely! Our &#39;Sort Lines Alphabetically&#39; tool is completely free for everyone to use, with no hidden costs, subscriptions, or limits on how often you can use it. Enjoy unlimited sorting at no charge.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Is my text safe and private when I use this tool?</summary><p class="mt-2 text-on-surface-variant text-sm">Your privacy and data security are our top priority. The sorting process happens entirely within your web browser. This means your text data is not uploaded to our server, keeping it remains completely private and secure on your local machine.</p></details>
       </div>
     </section>
     
-    <section class="content-box" style="margin-top:1.5rem;">
-      <h2 style="margin-bottom:1rem;">Related Tools You Might Like</h2>
-      <div class="tools-grid" style="margin-top:0;">
-        <a href="/tools/sentence-counter" class="tool-card group" data-category="text" data-tool-id="sentence-counter">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Sentence Counter</h3>
-       <p>Count the number of sentences in your text.</p>
-     </a><a href="/tools/case-converter" class="tool-card group" data-category="text" data-tool-id="case-converter">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Case Converter</h3>
-       <p>Convert text to UPPERCASE, lowercase, Title Case, etc.</p>
-     </a><a href="/tools/remove-extra-spaces" class="tool-card group" data-category="text" data-tool-id="remove-extra-spaces">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>Remove Extra Spaces</h3>
-       <p>Clear out multi-spaces and trailing whitespaces.</p>
-     </a><a href="/tools/remove-duplicate-lines" class="tool-card group" data-category="text" data-tool-id="remove-duplicate-lines">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>Remove Duplicate Lines</h3>
-       <p>Filter out duplicate lines from your text lists.</p>
-     </a><a href="/tools/js-minifier" class="tool-card group" data-category="dev" data-tool-id="js-minifier">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JavaScript Minifier</h3>
-       <p>Compress JavaScript code to save bandwidth.</p>
-     </a><a href="/tools/html-beautifier" class="tool-card group" data-category="dev" data-tool-id="html-beautifier">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>HTML Beautifier</h3>
-       <p>Format unstructured HTML code.</p>
-     </a>
+    <section class="mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Related Tools</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/sentence-counter" data-category="text" data-tool-id="sentence-counter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">text_fields</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Sentence Counter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Count the number of sentences in your text.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/case-converter" data-category="text" data-tool-id="case-converter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Case Converter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert text to UPPERCASE, lowercase, Title Case, etc.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/remove-extra-spaces" data-category="text" data-tool-id="remove-extra-spaces">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">build</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Remove Extra Spaces</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Clear out multi-spaces and trailing whitespaces.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/remove-duplicate-lines" data-category="text" data-tool-id="remove-duplicate-lines">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">build</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Remove Duplicate Lines</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Filter out duplicate lines from your text lists.</p>
+    </a>
       </div>
     </section>
   
   </main>
   
-
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-brand">
-       <h3>100ToolCrate</h3>
-       <p>100 Free Online Tools in One Place - 100ToolCrate</p>
+<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+    <!-- Brand / Copyright -->
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-xl font-bold text-white mb-4">
+        100ToolCrate
+      </div>
+      <p class="text-on-surface-variant max-w-xs text-sm">
+        Precision built utilities for the modern web. Always free, always private.
+      </p>
+      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+        © 2026 100ToolCrate.
+      </div>
     </div>
-    <div class="footer-column">
-       <h4>Alternatives</h4>
-       <a href="/alternatives/smallseotools-alternative">SmallSEOTools Alternative</a>
-       <a href="/alternatives/ilovepdf-alternative">iLovePDF Alternative</a>
-       <a href="/alternatives/10015-io-alternative">10015.io Alternative</a>
-       <a href="/alternatives/tinywow-alternative">TinyWow Alternative</a>
-       <a href="/alternatives/duplichecker-alternative">DupliChecker Alternative</a>
-    </div>
-    <div class="footer-column">
-       <h4>Legal & Info</h4>
-       <a href="/about">About</a>
-       <a href="/contact">Contact</a>
-       <a href="/privacy-policy">Privacy Policy</a>
-       <a href="/terms">Terms of Service</a>
-       <a href="/disclaimer">Disclaimer</a>
+    <!-- Links -->
+    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
+      </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-final" defer></script>
+<script src="/assets/js/main.js?v=2026-07-21-stitch-v100" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-final" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-v100" defer></script>
 </body>
 </html>

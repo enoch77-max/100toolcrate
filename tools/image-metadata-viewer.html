@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
 <head>
   
 <meta charset="UTF-8">
@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
 <link rel="service-doc" type="text/html" href="/docs/api">
@@ -19,12 +19,84 @@
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    try {
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#0B0E14",
+                        "on-secondary": "#c3c6d1",
+                        "surface-variant": "#1A1C1E",
+                        "on-surface-variant": "#94A3B8",
+                        "primary": "#F8FAFC",
+                        "glass-bg": "rgba(15, 23, 42, 0.75)",
+                        "electric-violet": "#8B5CF6",
+                        "cyber-cyan": "#06B6D4",
+                        "soft-rose": "#FB7185",
+                        "surface-container": "#0B0E14",
+                        "surface-container-high": "#1E293B",
+                        "background": "#0B0E14",
+                        "on-background": "#F8FAFC",
+                        "on-surface": "#F8FAFC"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Geist", "sans-serif"],
+                        "label-sm": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "button-text": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        };
+    } catch (_e) {}
+</script>
+<style>
+    .bento-card {
+        background: rgba(30, 41, 59, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bento-card:hover {
+        border-color: rgba(139, 92, 246, 0.3);
+        background: rgba(30, 41, 59, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .glow-text {
+        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
+    }
+    .search-input {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .search-input:focus {
+        border-color: rgba(139, 92, 246, 0.5);
+        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        outline: none;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+</style>
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-final">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-final"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-final" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-v100">
+<script src="/assets/js/theme.js?v=2026-07-21-stitch-v100"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-v100" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Image Metadata Viewer - Online EXIF &amp; Photo Data Tool</title>
@@ -53,207 +125,171 @@
       "price": "0",
       "priceCurrency": "USD"
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://100toolcrate.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Tools",
-        "item": "https://100toolcrate.com/tools"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Image",
-        "item": "https://100toolcrate.com/tools?cat=image"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "Image Metadata Viewer",
-        "item": "https://100toolcrate.com/tools/image-metadata-viewer"
-      }
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is image metadata?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Image metadata is data embedded within an image file that provides information about the image. This can include technical details like camera model, lens, exposure settings (aperture, shutter speed, ISO), date and time the photo was taken, and even GPS location if enabled. It can also include copyright information or software used for editing."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is the Image Metadata Viewer free to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, our Image Metadata Viewer is completely free to use. There are no hidden costs, subscriptions, or software installations required. You can access it anytime, anywhere, directly from your web browser."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What types of image files does this tool support?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Our online tool primarily supports popular image formats such as JPEG, PNG, and TIFF. While EXIF data is most commonly found in JPEG files, the viewer will extract any available metadata from the supported formats you upload."
-        }
-      }
-    ]
   }
 ]
   </script>
   
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-background text-on-background">
   
-<header class="header">
-  <div class="container navbar">
-    <div class="nav-left">
-      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      <a href="/" class="logo text-decoration-none">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            100ToolCrate
-          </span>
-        </div>
+<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
+  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Far Left: Hamburger Menu Toggle + Logo -->
+    <div class="flex items-center gap-3">
+      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-[24px]">menu</span>
+      </button>
+      <a href="/" class="flex items-center gap-2.5 text-decoration-none">
+        <img src="/assets/logo.png" alt="100ToolCrate Logo" class="h-8 w-auto transition-transform hover:scale-105" />
+        <span class="font-bold text-xl text-white tracking-tight">
+          100ToolCrate
+        </span>
       </a>
     </div>
-    <nav class="nav-links">
-      <a href="/">Home</a>
-      <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
-        <div class="dropdown-content">
-          <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
-          <a href="/tools?cat=dev">Dev Tools</a>
-          <a href="/tools?cat=calc">Calculators</a>
+
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-6">
+      <div class="flex gap-6 items-center">
+        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
+        <div class="dropdown relative group">
+          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
+            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </a>
+          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
+            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
+            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
+            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
+            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
+            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
+            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
+            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
+          </div>
         </div>
+        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
+        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
+        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-      <a href="/blog/index.html">Blog</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
-        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-      </button>
+
+      <!-- Far Right Actions: Theme Toggle Icon -->
+      <div class="flex items-center gap-4 text-white">
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
     </div>
   </div>
-</header>
+</nav>
 
-  <main class="container tool-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/" class="back-btn">&larr; Back</a>
-      <span class="divider">|</span>
-      <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools?cat=image">Image</a> &gt; <span>Image Metadata Viewer</span>
+  <main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-white transition-colors">&larr; Back to Home</a>
+      <span>/</span>
+      <a href="/tools.html" class="hover:text-white transition-colors">Tools</a>
+      <span>/</span>
+      <span class="text-white">Image Metadata Viewer</span>
     </nav>
-    <article class="card">
-      <h1 class="tool-title">Image Metadata Viewer</h1>
-      <p class="tool-desc">View EXIF and metadata information of an image.</p>
+    <article class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">Image</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 tracking-tight">Image Metadata Viewer</h1>
+      <p class="text-on-surface-variant text-base mb-6 max-w-3xl">View EXIF and metadata information of an image.</p>
       <div id="tool-app-container" data-tool-id="image-metadata-viewer" data-category="Image" data-title="Image Metadata Viewer" data-ui-template="tool-ui-2026-05-26-current">
-         <p>Loading tool...</p>
+         <p class="text-on-surface-variant">Loading tool...</p>
       </div>
     </article>
-    <section class="tool-content-seo content-box">
-      <h2>Unlock Hidden Insights with Our Free Online Image Metadata Viewer</h2><p>Every digital image carries a wealth of information beyond what meets the eye. From the camera model that captured the shot to the exact date and time it was taken, and even precise GPS coordinates, this data is embedded as 'metadata' within the image file itself. Our free <a href="#">Image Metadata Viewer</a> is an indispensable online tool designed to effortlessly extract and display this hidden information, giving you a deeper understanding of any photograph.</p><p>Metadata, often referred to as EXIF (Exchangeable Image File Format), IPTC, or XMP data, provides crucial context. Whether you're a professional photographer analyzing your work, a curious enthusiast, or someone needing to verify details about an image, our viewer makes accessing this data simple and straightforward.</p><h2>How to Use Our Online EXIF Viewer</h2><p>Accessing the metadata of your images has never been easier. Our Image Metadata Viewer is designed for simplicity, requiring no software download or technical expertise. Follow these quick steps:</p><ul><li><strong>Step 1: Upload Your Image</strong> – Click the 'Upload Image' button and select the image file from your computer or device. We support popular formats like JPEG, PNG, and TIFF.</li><li><strong>Step 2: Instant Analysis</strong> – Once uploaded, our tool automatically processes the image and extracts all available metadata within seconds.</li><li><strong>Step 3: View the Details</strong> – All the extracted EXIF and metadata will be displayed in an organized, easy-to-read format directly in your browser.</li></ul><h2>Key Features of Our Image Metadata Viewer</h2><p>Our online tool provides a comprehensive breakdown of your image's hidden data, presenting it clearly and concisely. Here are some of the critical details you can expect to uncover:</p><ul><li><strong>Camera & Lens Information:</strong> Discover the camera make and model, specific lens used, focal length, aperture (f-number), shutter speed, and ISO speed rating.</li><li><strong>Date & Time:</strong> See the exact date and time the photo was taken, often including the original creation and last modification dates.</li><li><strong>Location Data (GPS):</strong> If the camera or device had GPS enabled, view the latitude, longitude, and altitude where the image was captured.</li><li><strong>Image Properties:</strong> Access details like image dimensions (width, height), resolution, and file size.</li><li><strong>Exposure Settings:</strong> Get insights into exposure bias, metering mode, flash status, and white balance settings.</li><li><strong>Software & Copyright:</strong> Identify the software used to process the image and any embedded copyright information.</li></ul><h2>Why Choose Our Free Image Metadata Viewer?</h2><p>While there are various tools available, our Image Metadata Viewer stands out for several compelling reasons:</p><ul><li><strong>Completely Free:</strong> Access all features without any cost, subscriptions, or hidden fees.</li><li><strong>User-Friendly Interface:</strong> Designed for ease of use, making complex data accessible to everyone.</li><li><strong>No Installation Required:</strong> As an online tool, you can use it directly from your web browser on any device – desktop, laptop, tablet, or smartphone.</li><li><strong>Fast & Efficient:</strong> Get instant results with rapid image processing and data extraction.</li><li><strong>Privacy-Focused:</strong> We prioritize your privacy. Images are processed in your browser for analysis and are not uploaded to our server.</li></ul><h3>Who Can Benefit?</h3><p>This tool is invaluable for a wide range of users:</p><ul><li><strong>Photographers:</strong> Analyze your own photos or learn from others' work by examining camera settings.</li><li><strong>Researchers & Investigators:</strong> Verify image authenticity, origin, or gather crucial information from visual evidence.</li><li><strong>Digital Artists & Designers:</strong> Understand image properties for optimal integration into projects.</li><li><strong>General Users:</strong> Satisfy your curiosity about how and where a photo was taken.</li></ul><p>Start exploring the hidden stories within your images today. Our Image Metadata Viewer is your gateway to understanding the digital DNA of every photograph.</p>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8 text-on-surface-variant">
+      
+    <h2 class="text-xl font-bold text-white mb-3">About Image Metadata Viewer</h2>
+    <p class="mb-4">View EXIF and metadata information of an image. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
+    <h3 class="text-lg font-semibold text-white mb-2">How to Use</h3>
+    <ol class="list-decimal list-inside space-y-1 mb-4">
+      <li>Upload or paste your input into the workspace above.</li>
+      <li>Adjust your desired settings or preferences.</li>
+      <li>Click process to view or download your results instantly.</li>
+    </ol>
+  
     </section>
-    <section class="tool-faqs content-box">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details class="faq-item"><summary>What is image metadata?</summary><p>Image metadata is data embedded within an image file that provides information about the image. This can include technical details like camera model, lens, exposure settings (aperture, shutter speed, ISO), date and time the photo was taken, and even GPS location if enabled. It can also include copyright information or software used for editing.</p></details><details class="faq-item"><summary>Is the Image Metadata Viewer free to use?</summary><p>Yes, our Image Metadata Viewer is completely free to use. There are no hidden costs, subscriptions, or software installations required. You can access it anytime, anywhere, directly from your web browser.</p></details><details class="faq-item"><summary>What types of image files does this tool support?</summary><p>Our online tool primarily supports popular image formats such as JPEG, PNG, and TIFF. While EXIF data is most commonly found in JPEG files, the viewer will extract any available metadata from the supported formats you upload.</p></details>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What is image metadata?</summary><p class="mt-2 text-on-surface-variant text-sm">Image metadata is data embedded within an image file that provides information about the image. This can include technical details like camera model, lens, exposure settings (aperture, shutter speed, ISO), date and time the photo was taken, and even GPS location if enabled. It can also include copyright information or software used for editing.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Is the Image Metadata Viewer free to use?</summary><p class="mt-2 text-on-surface-variant text-sm">Yes, our Image Metadata Viewer is completely free to use. There are no hidden costs, subscriptions, or software installations required. You can access it anytime, anywhere, directly from your web browser.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What types of image files does this tool support?</summary><p class="mt-2 text-on-surface-variant text-sm">Our online tool primarily supports popular image formats such as JPEG, PNG, and TIFF. While EXIF data is most commonly found in JPEG files, the viewer will extract any available metadata from the supported formats you upload.</p></details>
       </div>
     </section>
     
-    <section class="content-box" style="margin-top:1.5rem;">
-      <h2 style="margin-bottom:1rem;">Related Tools You Might Like</h2>
-      <div class="tools-grid" style="margin-top:0;">
-        <a href="/tools/grayscale-image" class="tool-card group" data-category="image" data-tool-id="grayscale-image">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Grayscale Image</h3>
-       <p>Convert colored images into black and white.</p>
-     </a><a href="/tools/bg-color-changer" class="tool-card group" data-category="image" data-tool-id="bg-color-changer">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
-       </div>
-       <h3>Image BG Color Changer</h3>
-       <p>Change the background color of images.</p>
-     </a><a href="/tools/image-to-url" class="tool-card group" data-category="image" data-tool-id="image-to-url">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Image to URL</h3>
-       <p>Create temporary browser image URLs and data URLs with automatic 2 MB compression.</p>
-     </a><a href="/tools/image-to-base64" class="tool-card group" data-category="image" data-tool-id="image-to-base64">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Image to Base64</h3>
-       <p>Convert image files into Base64 strings.</p>
-     </a><a href="/tools/js-beautifier" class="tool-card group" data-category="dev" data-tool-id="js-beautifier">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JavaScript Beautifier</h3>
-       <p>Format minified JavaScript code cleanly.</p>
-     </a><a href="/tools/js-minifier" class="tool-card group" data-category="dev" data-tool-id="js-minifier">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JavaScript Minifier</h3>
-       <p>Compress JavaScript code to save bandwidth.</p>
-     </a>
+    <section class="mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Related Tools</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/grayscale-image" data-category="image" data-tool-id="grayscale-image">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Grayscale Image</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert colored images into black and white.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/bg-color-changer" data-category="image" data-tool-id="bg-color-changer">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">palette</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image BG Color Changer</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Change the background color of images.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-to-url" data-category="image" data-tool-id="image-to-url">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image to URL</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Create temporary browser image URLs and data URLs with automatic 2 MB compression.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-to-base64" data-category="image" data-tool-id="image-to-base64">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image to Base64</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert image files into Base64 strings.</p>
+    </a>
       </div>
     </section>
   
   </main>
   
-
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-brand">
-       <h3>100ToolCrate</h3>
-       <p>100 Free Online Tools in One Place - 100ToolCrate</p>
+<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+    <!-- Brand / Copyright -->
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-xl font-bold text-white mb-4">
+        100ToolCrate
+      </div>
+      <p class="text-on-surface-variant max-w-xs text-sm">
+        Precision built utilities for the modern web. Always free, always private.
+      </p>
+      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+        © 2026 100ToolCrate.
+      </div>
     </div>
-    <div class="footer-column">
-       <h4>Alternatives</h4>
-       <a href="/alternatives/smallseotools-alternative">SmallSEOTools Alternative</a>
-       <a href="/alternatives/ilovepdf-alternative">iLovePDF Alternative</a>
-       <a href="/alternatives/10015-io-alternative">10015.io Alternative</a>
-       <a href="/alternatives/tinywow-alternative">TinyWow Alternative</a>
-       <a href="/alternatives/duplichecker-alternative">DupliChecker Alternative</a>
-    </div>
-    <div class="footer-column">
-       <h4>Legal & Info</h4>
-       <a href="/about">About</a>
-       <a href="/contact">Contact</a>
-       <a href="/privacy-policy">Privacy Policy</a>
-       <a href="/terms">Terms of Service</a>
-       <a href="/disclaimer">Disclaimer</a>
+    <!-- Links -->
+    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
+      </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-final" defer></script>
+<script src="/assets/js/main.js?v=2026-07-21-stitch-v100" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-final" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-v100" defer></script>
 </body>
 </html>

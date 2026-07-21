@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
 <head>
   
 <meta charset="UTF-8">
@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
 <link rel="service-doc" type="text/html" href="/docs/api">
@@ -19,12 +19,84 @@
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    try {
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#0B0E14",
+                        "on-secondary": "#c3c6d1",
+                        "surface-variant": "#1A1C1E",
+                        "on-surface-variant": "#94A3B8",
+                        "primary": "#F8FAFC",
+                        "glass-bg": "rgba(15, 23, 42, 0.75)",
+                        "electric-violet": "#8B5CF6",
+                        "cyber-cyan": "#06B6D4",
+                        "soft-rose": "#FB7185",
+                        "surface-container": "#0B0E14",
+                        "surface-container-high": "#1E293B",
+                        "background": "#0B0E14",
+                        "on-background": "#F8FAFC",
+                        "on-surface": "#F8FAFC"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Geist", "sans-serif"],
+                        "label-sm": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "button-text": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        };
+    } catch (_e) {}
+</script>
+<style>
+    .bento-card {
+        background: rgba(30, 41, 59, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bento-card:hover {
+        border-color: rgba(139, 92, 246, 0.3);
+        background: rgba(30, 41, 59, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .glow-text {
+        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
+    }
+    .search-input {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .search-input:focus {
+        border-color: rgba(139, 92, 246, 0.5);
+        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        outline: none;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+</style>
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-final">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-final"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-final" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-v100">
+<script src="/assets/js/theme.js?v=2026-07-21-stitch-v100"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-v100" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Image to Base64 Converter Online - Free &amp; Fast Tool</title>
@@ -53,223 +125,171 @@
       "price": "0",
       "priceCurrency": "USD"
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://100toolcrate.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Tools",
-        "item": "https://100toolcrate.com/tools"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Image",
-        "item": "https://100toolcrate.com/tools?cat=image"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "Image to Base64",
-        "item": "https://100toolcrate.com/tools/image-to-base64"
-      }
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is Base64 encoding for images?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Base64 encoding converts binary data, like image files, into an ASCII text string. This allows images to be embedded directly into text-based formats such as HTML, CSS, or email bodies, rather than being linked as external files."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why should I convert images to Base64?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Converting images to Base64 can help reduce the number of HTTP requests a browser makes, potentially speeding up page load times for small images. It&#39;s also useful for embedding images in email signatures, CSS files, or JavaScript, where external links might be problematic or undesirable."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is this Image to Base64 converter free to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, absolutely! Our Image to Base64 converter is completely free to use, without any hidden costs, subscriptions, or limitations on the number of conversions."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What image formats are supported by this tool?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Our tool supports a wide range of popular image formats, including JPG/JPEG, PNG, GIF, BMP, SVG, and WEBP."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is my image data secure when using this converter?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, your privacy and security are paramount. Our converter processes images directly within your browser (client-side), meaning your image files are not uploaded to our server. This ensures your data remains private and secure."
-        }
-      }
-    ]
   }
 ]
   </script>
   
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-background text-on-background">
   
-<header class="header">
-  <div class="container navbar">
-    <div class="nav-left">
-      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      <a href="/" class="logo text-decoration-none">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            100ToolCrate
-          </span>
-        </div>
+<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
+  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Far Left: Hamburger Menu Toggle + Logo -->
+    <div class="flex items-center gap-3">
+      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-[24px]">menu</span>
+      </button>
+      <a href="/" class="flex items-center gap-2.5 text-decoration-none">
+        <img src="/assets/logo.png" alt="100ToolCrate Logo" class="h-8 w-auto transition-transform hover:scale-105" />
+        <span class="font-bold text-xl text-white tracking-tight">
+          100ToolCrate
+        </span>
       </a>
     </div>
-    <nav class="nav-links">
-      <a href="/">Home</a>
-      <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
-        <div class="dropdown-content">
-          <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
-          <a href="/tools?cat=dev">Dev Tools</a>
-          <a href="/tools?cat=calc">Calculators</a>
+
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-6">
+      <div class="flex gap-6 items-center">
+        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
+        <div class="dropdown relative group">
+          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
+            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </a>
+          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
+            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
+            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
+            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
+            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
+            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
+            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
+            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
+          </div>
         </div>
+        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
+        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
+        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-      <a href="/blog/index.html">Blog</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
-        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-      </button>
+
+      <!-- Far Right Actions: Theme Toggle Icon -->
+      <div class="flex items-center gap-4 text-white">
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
     </div>
   </div>
-</header>
+</nav>
 
-  <main class="container tool-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/" class="back-btn">&larr; Back</a>
-      <span class="divider">|</span>
-      <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools?cat=image">Image</a> &gt; <span>Image to Base64</span>
+  <main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-white transition-colors">&larr; Back to Home</a>
+      <span>/</span>
+      <a href="/tools.html" class="hover:text-white transition-colors">Tools</a>
+      <span>/</span>
+      <span class="text-white">Image to Base64</span>
     </nav>
-    <article class="card">
-      <h1 class="tool-title">Image to Base64</h1>
-      <p class="tool-desc">Convert image files into Base64 strings.</p>
+    <article class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">Image</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 tracking-tight">Image to Base64</h1>
+      <p class="text-on-surface-variant text-base mb-6 max-w-3xl">Convert image files into Base64 strings.</p>
       <div id="tool-app-container" data-tool-id="image-to-base64" data-category="Image" data-title="Image to Base64" data-ui-template="tool-ui-2026-05-26-current">
-         <p>Loading tool...</p>
+         <p class="text-on-surface-variant">Loading tool...</p>
       </div>
     </article>
-    <section class="tool-content-seo content-box">
-      <h2>Convert Images to Base64 Online Instantly</h2><p>Welcome to our free online <strong>Image to Base64 converter</strong>, the fastest and easiest way to transform your image files into Base64 encoded strings. Whether you're a web developer looking to embed small images directly into your HTML or CSS, an email marketer designing rich email templates, or simply need to convert an image for a specific application, our tool simplifies the entire process. Say goodbye to complex command-line tools or bulky software – just upload your image, and get your Base64 string instantly!</p><h3>What is Base64 Encoding and Why is it Useful for Images?</h3><p>Base64 is a binary-to-text encoding scheme that represents binary data (like images) in an ASCII string format. Essentially, it takes your image data and converts it into a long sequence of characters that can be safely transmitted over media that do not handle binary data well, such as text-based protocols like HTTP (in certain contexts), email, or directly embedded within source code. For images, Base64 encoding is particularly useful for:</p><ul>    <li><strong>Embedding Small Images:</strong> Instead of making a separate HTTP request for each image, you can embed the Base64 string directly into your HTML, CSS, or JavaScript. This can reduce the number of HTTP requests, potentially speeding up page load times for small assets.</li>    <li><strong>Email Signatures &amp; Templates:</strong> Many email clients and services prefer embedded images via Base64 to ensure they display correctly without being blocked as external content.</li>    <li><strong>CSS Sprites Alternatives:</strong> For small icons or background images, using Base64 can be an efficient alternative to traditional sprites.</li>    <li><strong>Data URIs:</strong> Base64 encoded images are commonly used as Data URIs, allowing developers to include file content inline in web pages rather than linking to external resources.</li></ul><h3>How to Use Our Free Image to Base64 Converter</h3><p>Our tool is designed for simplicity and efficiency. Follow these easy steps to convert your image:</p><ol>    <li><strong>Upload Your Image:</strong> Click the "Upload Image" button or simply drag and drop your image file (JPG, PNG, GIF, BMP, SVG, WEBP) into the designated area.</li>    <li><strong>Instant Conversion:</strong> As soon as your image is uploaded, our tool will automatically process and convert it into a Base64 string. The encoded string will appear in the output text area.</li>    <li><strong>Copy to Clipboard:</strong> Click the "Copy" button next to the output to quickly copy the entire Base64 string to your clipboard, ready for pasting into your code, email, or document.</li></ol><p>No downloads, no installations, just pure, straightforward conversion.</p><h3>Why Our Image to Base64 Tool is the Best Choice</h3><p>We believe in providing the best user experience with powerful functionality. Here's why our converter stands out:</p><ul>    <li><strong>Completely Free:</strong> Convert as many images as you need without any hidden costs or subscriptions.</li>    <li><strong>Blazing Fast:</strong> Our optimized algorithms ensure near-instant conversion, saving you precious time.</li>    <li><strong>User-Friendly Interface:</strong> A clean, intuitive design makes the conversion process accessible to everyone, regardless of technical expertise.</li>    <li><strong>Wide Format Support:</strong> We support all popular image formats including JPG/JPEG, PNG, GIF, BMP, SVG, and WEBP.</li>    <li><strong>Secure &amp; Private:</strong> Your images are processed in your browser, ensuring that no data is uploaded to our server. Your privacy is our top priority.</li>    <li><strong>No Software Required:</strong> Access the tool anytime, anywhere, directly from your web browser – no installations needed.</li></ul><h3>Key Features of Our Image to Base64 Converter</h3><ul>    <li>Supports JPG, PNG, GIF, BMP, SVG, WEBP image formats.</li>    <li>One-click "Copy to Clipboard" functionality.</li>    <li>Drag-and-drop file upload for convenience.</li>    <li>Real-time conversion upon upload.</li>    <li>Clean and responsive design for all devices.</li>    <li>Client-side processing for enhanced privacy and speed.</li></ul><p>Leverage the power of Base64 encoding to optimize your web projects, streamline your email campaigns, and handle image data more efficiently. Our <strong>Image to Base64 converter</strong> is your go-to online utility for all your encoding needs. Try it now and experience the difference!</p>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8 text-on-surface-variant">
+      
+    <h2 class="text-xl font-bold text-white mb-3">About Image to Base64</h2>
+    <p class="mb-4">Convert image files into Base64 strings. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
+    <h3 class="text-lg font-semibold text-white mb-2">How to Use</h3>
+    <ol class="list-decimal list-inside space-y-1 mb-4">
+      <li>Upload or paste your input into the workspace above.</li>
+      <li>Adjust your desired settings or preferences.</li>
+      <li>Click process to view or download your results instantly.</li>
+    </ol>
+  
     </section>
-    <section class="tool-faqs content-box">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details class="faq-item"><summary>What is Base64 encoding for images?</summary><p>Base64 encoding converts binary data, like image files, into an ASCII text string. This allows images to be embedded directly into text-based formats such as HTML, CSS, or email bodies, rather than being linked as external files.</p></details><details class="faq-item"><summary>Why should I convert images to Base64?</summary><p>Converting images to Base64 can help reduce the number of HTTP requests a browser makes, potentially speeding up page load times for small images. It&#39;s also useful for embedding images in email signatures, CSS files, or JavaScript, where external links might be problematic or undesirable.</p></details><details class="faq-item"><summary>Is this Image to Base64 converter free to use?</summary><p>Yes, absolutely! Our Image to Base64 converter is completely free to use, without any hidden costs, subscriptions, or limitations on the number of conversions.</p></details><details class="faq-item"><summary>What image formats are supported by this tool?</summary><p>Our tool supports a wide range of popular image formats, including JPG/JPEG, PNG, GIF, BMP, SVG, and WEBP.</p></details><details class="faq-item"><summary>Is my image data secure when using this converter?</summary><p>Yes, your privacy and security are paramount. Our converter processes images directly within your browser (client-side), meaning your image files are not uploaded to our server. This ensures your data remains private and secure.</p></details>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What is Base64 encoding for images?</summary><p class="mt-2 text-on-surface-variant text-sm">Base64 encoding converts binary data, like image files, into an ASCII text string. This allows images to be embedded directly into text-based formats such as HTML, CSS, or email bodies, rather than being linked as external files.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Why should I convert images to Base64?</summary><p class="mt-2 text-on-surface-variant text-sm">Converting images to Base64 can help reduce the number of HTTP requests a browser makes, potentially speeding up page load times for small images. It&#39;s also useful for embedding images in email signatures, CSS files, or JavaScript, where external links might be problematic or undesirable.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Is this Image to Base64 converter free to use?</summary><p class="mt-2 text-on-surface-variant text-sm">Yes, absolutely! Our Image to Base64 converter is completely free to use, without any hidden costs, subscriptions, or limitations on the number of conversions.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What image formats are supported by this tool?</summary><p class="mt-2 text-on-surface-variant text-sm">Our tool supports a wide range of popular image formats, including JPG/JPEG, PNG, GIF, BMP, SVG, and WEBP.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Is my image data secure when using this converter?</summary><p class="mt-2 text-on-surface-variant text-sm">Yes, your privacy and security are paramount. Our converter processes images directly within your browser (client-side), meaning your image files are not uploaded to our server. This ensures your data remains private and secure.</p></details>
       </div>
     </section>
     
-    <section class="content-box" style="margin-top:1.5rem;">
-      <h2 style="margin-bottom:1rem;">Related Tools You Might Like</h2>
-      <div class="tools-grid" style="margin-top:0;">
-        <a href="/tools/webp-to-jpg" class="tool-card group" data-category="image" data-tool-id="webp-to-jpg">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>WebP to JPG</h3>
-       <p>Convert WebP images back to compatible JPG format.</p>
-     </a><a href="/tools/image-cropper" class="tool-card group" data-category="image" data-tool-id="image-cropper">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
-       </div>
-       <h3>Image Cropper</h3>
-       <p>Crop your images easily in the browser.</p>
-     </a><a href="/tools/profile-picture-maker" class="tool-card group" data-category="image" data-tool-id="profile-picture-maker">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
-       </div>
-       <h3>Profile Picture Cropper</h3>
-       <p>Create perfect circular profile pictures for social media.</p>
-     </a><a href="/tools/passport-photo-maker" class="tool-card group" data-category="image" data-tool-id="passport-photo-maker">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Passport Photo Size Maker</h3>
-       <p>Resize images to standard passport photo sizes.</p>
-     </a><a href="/tools/vat-tax" class="tool-card group" data-category="calc" data-tool-id="vat-tax">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>VAT/Tax Calculator</h3>
-       <p>Add or remove VAT/Tax amounts from a price.</p>
-     </a><a href="/tools/loan-emi" class="tool-card group" data-category="calc" data-tool-id="loan-emi">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Loan EMI Calculator</h3>
-       <p>Calculate your monthly loan payments.</p>
-     </a>
+    <section class="mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Related Tools</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/webp-to-jpg" data-category="image" data-tool-id="webp-to-jpg">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">WebP to JPG</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert WebP images back to compatible JPG format.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-cropper" data-category="image" data-tool-id="image-cropper">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">crop</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image Cropper</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Crop your images easily in the browser.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/profile-picture-maker" data-category="image" data-tool-id="profile-picture-maker">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">crop</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Profile Picture Cropper</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Create perfect circular profile pictures for social media.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/passport-photo-maker" data-category="image" data-tool-id="passport-photo-maker">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Passport Photo Size Maker</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Resize images to standard passport photo sizes.</p>
+    </a>
       </div>
     </section>
   
   </main>
   
-
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-brand">
-       <h3>100ToolCrate</h3>
-       <p>100 Free Online Tools in One Place - 100ToolCrate</p>
+<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+    <!-- Brand / Copyright -->
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-xl font-bold text-white mb-4">
+        100ToolCrate
+      </div>
+      <p class="text-on-surface-variant max-w-xs text-sm">
+        Precision built utilities for the modern web. Always free, always private.
+      </p>
+      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+        © 2026 100ToolCrate.
+      </div>
     </div>
-    <div class="footer-column">
-       <h4>Alternatives</h4>
-       <a href="/alternatives/smallseotools-alternative">SmallSEOTools Alternative</a>
-       <a href="/alternatives/ilovepdf-alternative">iLovePDF Alternative</a>
-       <a href="/alternatives/10015-io-alternative">10015.io Alternative</a>
-       <a href="/alternatives/tinywow-alternative">TinyWow Alternative</a>
-       <a href="/alternatives/duplichecker-alternative">DupliChecker Alternative</a>
-    </div>
-    <div class="footer-column">
-       <h4>Legal & Info</h4>
-       <a href="/about">About</a>
-       <a href="/contact">Contact</a>
-       <a href="/privacy-policy">Privacy Policy</a>
-       <a href="/terms">Terms of Service</a>
-       <a href="/disclaimer">Disclaimer</a>
+    <!-- Links -->
+    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
+      </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-final" defer></script>
+<script src="/assets/js/main.js?v=2026-07-21-stitch-v100" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-final" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-v100" defer></script>
 </body>
 </html>

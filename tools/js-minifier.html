@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
 <head>
   
 <meta charset="UTF-8">
@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
 <link rel="service-doc" type="text/html" href="/docs/api">
@@ -19,12 +19,84 @@
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    try {
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#0B0E14",
+                        "on-secondary": "#c3c6d1",
+                        "surface-variant": "#1A1C1E",
+                        "on-surface-variant": "#94A3B8",
+                        "primary": "#F8FAFC",
+                        "glass-bg": "rgba(15, 23, 42, 0.75)",
+                        "electric-violet": "#8B5CF6",
+                        "cyber-cyan": "#06B6D4",
+                        "soft-rose": "#FB7185",
+                        "surface-container": "#0B0E14",
+                        "surface-container-high": "#1E293B",
+                        "background": "#0B0E14",
+                        "on-background": "#F8FAFC",
+                        "on-surface": "#F8FAFC"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Geist", "sans-serif"],
+                        "label-sm": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "button-text": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        };
+    } catch (_e) {}
+</script>
+<style>
+    .bento-card {
+        background: rgba(30, 41, 59, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bento-card:hover {
+        border-color: rgba(139, 92, 246, 0.3);
+        background: rgba(30, 41, 59, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .glow-text {
+        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
+    }
+    .search-input {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .search-input:focus {
+        border-color: rgba(139, 92, 246, 0.5);
+        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        outline: none;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+</style>
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-final">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-final"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-final" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-v100">
+<script src="/assets/js/theme.js?v=2026-07-21-stitch-v100"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-v100" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>JavaScript Minifier: Compress JS Code &amp; Boost Website Speed</title>
@@ -53,207 +125,171 @@
       "price": "0",
       "priceCurrency": "USD"
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://100toolcrate.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Tools",
-        "item": "https://100toolcrate.com/tools"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Dev",
-        "item": "https://100toolcrate.com/tools?cat=dev"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "JavaScript Minifier",
-        "item": "https://100toolcrate.com/tools/js-minifier"
-      }
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is JavaScript Minification?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "JavaScript minification is the process of removing all unnecessary characters from JavaScript source code without altering its functionality. This includes whitespace, comments, newlines, and sometimes shortening variable names to reduce the file size and improve loading speed."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does minifying JavaScript improve website performance?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "By reducing the file size of your JavaScript code, minification decreases the amount of data that needs to be downloaded by a user&#39;s browser. This results in faster page load times, a smoother user experience, lower bandwidth consumption, and can positively impact your website&#39;s search engine ranking."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Will minifying my JavaScript code break its functionality?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No, a properly designed JavaScript minifier, like ours, is engineered to remove only non-essential characters while preserving the full functionality and logic of your code. It ensures that your scripts will continue to run exactly as intended after minification."
-        }
-      }
-    ]
   }
 ]
   </script>
   
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-background text-on-background">
   
-<header class="header">
-  <div class="container navbar">
-    <div class="nav-left">
-      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      <a href="/" class="logo text-decoration-none">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            100ToolCrate
-          </span>
-        </div>
+<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
+  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Far Left: Hamburger Menu Toggle + Logo -->
+    <div class="flex items-center gap-3">
+      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-[24px]">menu</span>
+      </button>
+      <a href="/" class="flex items-center gap-2.5 text-decoration-none">
+        <img src="/assets/logo.png" alt="100ToolCrate Logo" class="h-8 w-auto transition-transform hover:scale-105" />
+        <span class="font-bold text-xl text-white tracking-tight">
+          100ToolCrate
+        </span>
       </a>
     </div>
-    <nav class="nav-links">
-      <a href="/">Home</a>
-      <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
-        <div class="dropdown-content">
-          <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
-          <a href="/tools?cat=dev">Dev Tools</a>
-          <a href="/tools?cat=calc">Calculators</a>
+
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-6">
+      <div class="flex gap-6 items-center">
+        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
+        <div class="dropdown relative group">
+          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
+            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </a>
+          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
+            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
+            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
+            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
+            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
+            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
+            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
+            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
+          </div>
         </div>
+        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
+        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
+        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-      <a href="/blog/index.html">Blog</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
-        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-      </button>
+
+      <!-- Far Right Actions: Theme Toggle Icon -->
+      <div class="flex items-center gap-4 text-white">
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
     </div>
   </div>
-</header>
+</nav>
 
-  <main class="container tool-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/" class="back-btn">&larr; Back</a>
-      <span class="divider">|</span>
-      <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools?cat=dev">Dev</a> &gt; <span>JavaScript Minifier</span>
+  <main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-white transition-colors">&larr; Back to Home</a>
+      <span>/</span>
+      <a href="/tools.html" class="hover:text-white transition-colors">Tools</a>
+      <span>/</span>
+      <span class="text-white">JavaScript Minifier</span>
     </nav>
-    <article class="card">
-      <h1 class="tool-title">JavaScript Minifier</h1>
-      <p class="tool-desc">Compress JavaScript code to save bandwidth.</p>
+    <article class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">Dev</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 tracking-tight">JavaScript Minifier</h1>
+      <p class="text-on-surface-variant text-base mb-6 max-w-3xl">Compress JavaScript code to save bandwidth.</p>
       <div id="tool-app-container" data-tool-id="js-minifier" data-category="Dev" data-title="JavaScript Minifier" data-ui-template="tool-ui-2026-05-26-current">
-         <p>Loading tool...</p>
+         <p class="text-on-surface-variant">Loading tool...</p>
       </div>
     </article>
-    <section class="tool-content-seo content-box">
-      <h2>What is a JavaScript Minifier?</h2><p>A JavaScript Minifier is an essential online tool designed to optimize your website's performance by reducing the size of your JavaScript code. Minification is the process of removing all unnecessary characters from source code without changing its functionality. This includes whitespace characters, newlines, comments, and sometimes shortening variable names. The primary goal is to make your script files smaller, which translates directly into faster loading times for your website visitors and reduced bandwidth usage for your server. Our JavaScript Minifier provides a quick, efficient, and reliable way to achieve this optimization effortlessly.</p><h2>How to Use Our Free JavaScript Minifier</h2><p>Our online JavaScript Minifier is incredibly user-friendly, designed for developers and webmasters of all skill levels. Optimizing your JS code takes just a few simple steps:</p><h3>Step-by-Step Guide:</h3><ul><li><strong>Step 1:</strong> Copy your JavaScript code from your editor or file.</li><li><strong>Step 2:</strong> Paste the copied JavaScript code into the input text area provided on our tool.</li><li><strong>Step 3:</strong> Click the 'Minify JavaScript' button.</li><li><strong>Step 4:</strong> The minified, compressed JavaScript code will instantly appear in the output area.</li><li><strong>Step 5:</strong> Copy the optimized code and replace your original JavaScript file with the new, smaller version.</li></ul><p>It's that simple! In just a few moments, you can significantly improve your website's performance without any complex installations or technical hurdles.</p><h2>Why Choose Our JavaScript Minifier?</h2><p>When it comes to optimizing your website, speed and efficiency are paramount. Our JavaScript Minifier stands out as the best choice for several reasons:</p><ul><li><strong>Exceptional Speed:</strong> Our tool processes your JavaScript code in milliseconds, delivering minified results almost instantly.</li><li><strong>Highly Efficient Compression:</strong> We employ advanced algorithms to ensure maximum compression without compromising the functionality of your code.</li><li><strong>Completely Free:</strong> Enjoy unlimited access to our powerful minifier without any hidden costs, subscriptions, or sign-ups.</li><li><strong>Online & Accessible:</strong> As a web-based tool, it's accessible from anywhere, anytime, on any device with an internet connection.</li><li><strong>User-Friendly Interface:</strong> Designed for simplicity, our clean and intuitive interface makes minifying JavaScript a breeze for everyone.</li><li><strong>Secure & Private:</strong> We value your privacy. Your code is processed in your browser and is not uploaded to our server, helping keep your work private.</li></ul><h2>Key Features of Our JavaScript Compressor</h2><ul><li><strong>Instant Minification:</strong> Get results in real-time.</li><li><strong>High Compression Ratio:</strong> Achieve significant file size reductions.</li><li><strong>Preserves Functionality:</strong> Ensures your code works exactly as intended after minification.</li><li><strong>Error-Free Output:</strong> Generates valid and runnable JavaScript code.</li><li><strong>Cross-Browser Compatibility:</strong> Minified code works across all modern browsers.</li><li><strong>No Downloads or Installation:</strong> Everything happens directly in your web browser.</li><li><strong>Supports ES6+ Syntax:</strong> Handles modern JavaScript features effortlessly.</li></ul><h3>Benefits of Minifying JavaScript</h3><p>Minifying your JavaScript code offers a multitude of benefits, directly impacting your website's success. It leads to faster page load times, which significantly improves user experience and engagement. Search engines like Google also favor faster websites, potentially boosting your SEO rankings. Reduced file sizes mean less bandwidth consumption, saving costs for both you and your users. Ultimately, using our JavaScript Minifier is a quick win for anyone looking to optimize their web presence.</p>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8 text-on-surface-variant">
+      
+    <h2 class="text-xl font-bold text-white mb-3">About JavaScript Minifier</h2>
+    <p class="mb-4">Compress JavaScript code to save bandwidth. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
+    <h3 class="text-lg font-semibold text-white mb-2">How to Use</h3>
+    <ol class="list-decimal list-inside space-y-1 mb-4">
+      <li>Upload or paste your input into the workspace above.</li>
+      <li>Adjust your desired settings or preferences.</li>
+      <li>Click process to view or download your results instantly.</li>
+    </ol>
+  
     </section>
-    <section class="tool-faqs content-box">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details class="faq-item"><summary>What is JavaScript Minification?</summary><p>JavaScript minification is the process of removing all unnecessary characters from JavaScript source code without altering its functionality. This includes whitespace, comments, newlines, and sometimes shortening variable names to reduce the file size and improve loading speed.</p></details><details class="faq-item"><summary>How does minifying JavaScript improve website performance?</summary><p>By reducing the file size of your JavaScript code, minification decreases the amount of data that needs to be downloaded by a user&#39;s browser. This results in faster page load times, a smoother user experience, lower bandwidth consumption, and can positively impact your website&#39;s search engine ranking.</p></details><details class="faq-item"><summary>Will minifying my JavaScript code break its functionality?</summary><p>No, a properly designed JavaScript minifier, like ours, is engineered to remove only non-essential characters while preserving the full functionality and logic of your code. It ensures that your scripts will continue to run exactly as intended after minification.</p></details>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What is JavaScript Minification?</summary><p class="mt-2 text-on-surface-variant text-sm">JavaScript minification is the process of removing all unnecessary characters from JavaScript source code without altering its functionality. This includes whitespace, comments, newlines, and sometimes shortening variable names to reduce the file size and improve loading speed.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">How does minifying JavaScript improve website performance?</summary><p class="mt-2 text-on-surface-variant text-sm">By reducing the file size of your JavaScript code, minification decreases the amount of data that needs to be downloaded by a user&#39;s browser. This results in faster page load times, a smoother user experience, lower bandwidth consumption, and can positively impact your website&#39;s search engine ranking.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Will minifying my JavaScript code break its functionality?</summary><p class="mt-2 text-on-surface-variant text-sm">No, a properly designed JavaScript minifier, like ours, is engineered to remove only non-essential characters while preserving the full functionality and logic of your code. It ensures that your scripts will continue to run exactly as intended after minification.</p></details>
       </div>
     </section>
     
-    <section class="content-box" style="margin-top:1.5rem;">
-      <h2 style="margin-bottom:1rem;">Related Tools You Might Like</h2>
-      <div class="tools-grid" style="margin-top:0;">
-        <a href="/tools/css-minifier" class="tool-card group" data-category="dev" data-tool-id="css-minifier">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>CSS Minifier</h3>
-       <p>Minify CSS files to speed up page load times.</p>
-     </a><a href="/tools/js-beautifier" class="tool-card group" data-category="dev" data-tool-id="js-beautifier">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JavaScript Beautifier</h3>
-       <p>Format minified JavaScript code cleanly.</p>
-     </a><a href="/tools/html-beautifier" class="tool-card group" data-category="dev" data-tool-id="html-beautifier">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>HTML Beautifier</h3>
-       <p>Format unstructured HTML code.</p>
-     </a><a href="/tools/html-minifier" class="tool-card group" data-category="dev" data-tool-id="html-minifier">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>HTML Minifier</h3>
-       <p>Minify HTML to save space and load faster.</p>
-     </a><a href="/tools/remove-image-metadata" class="tool-card group" data-category="image" data-tool-id="remove-image-metadata">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Remove Image Metadata</h3>
-       <p>Strip EXIF data from images for privacy.</p>
-     </a><a href="/tools/image-metadata-viewer" class="tool-card group" data-category="image" data-tool-id="image-metadata-viewer">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Image Metadata Viewer</h3>
-       <p>View EXIF and metadata information of an image.</p>
-     </a>
+    <section class="mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Related Tools</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/css-minifier" data-category="dev" data-tool-id="css-minifier">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code_blocks</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">CSS Minifier</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Minify CSS files to speed up page load times.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/js-beautifier" data-category="dev" data-tool-id="js-beautifier">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">JavaScript Beautifier</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Format minified JavaScript code cleanly.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/html-beautifier" data-category="dev" data-tool-id="html-beautifier">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">html</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">HTML Beautifier</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Format unstructured HTML code.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/html-minifier" data-category="dev" data-tool-id="html-minifier">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">html</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">HTML Minifier</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Minify HTML to save space and load faster.</p>
+    </a>
       </div>
     </section>
   
   </main>
   
-
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-brand">
-       <h3>100ToolCrate</h3>
-       <p>100 Free Online Tools in One Place - 100ToolCrate</p>
+<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+    <!-- Brand / Copyright -->
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-xl font-bold text-white mb-4">
+        100ToolCrate
+      </div>
+      <p class="text-on-surface-variant max-w-xs text-sm">
+        Precision built utilities for the modern web. Always free, always private.
+      </p>
+      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+        © 2026 100ToolCrate.
+      </div>
     </div>
-    <div class="footer-column">
-       <h4>Alternatives</h4>
-       <a href="/alternatives/smallseotools-alternative">SmallSEOTools Alternative</a>
-       <a href="/alternatives/ilovepdf-alternative">iLovePDF Alternative</a>
-       <a href="/alternatives/10015-io-alternative">10015.io Alternative</a>
-       <a href="/alternatives/tinywow-alternative">TinyWow Alternative</a>
-       <a href="/alternatives/duplichecker-alternative">DupliChecker Alternative</a>
-    </div>
-    <div class="footer-column">
-       <h4>Legal & Info</h4>
-       <a href="/about">About</a>
-       <a href="/contact">Contact</a>
-       <a href="/privacy-policy">Privacy Policy</a>
-       <a href="/terms">Terms of Service</a>
-       <a href="/disclaimer">Disclaimer</a>
+    <!-- Links -->
+    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
+      </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-final" defer></script>
+<script src="/assets/js/main.js?v=2026-07-21-stitch-v100" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-final" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-v100" defer></script>
 </body>
 </html>

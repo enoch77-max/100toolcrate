@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "tertiary": "#c3c0ff",
+                            "surface-dim": "#121414",
+                            "on-secondary": "#2c3039",
+                            "surface-variant": "#333535",
+                            "secondary-container": "#454952",
+                            "on-surface-variant": "#c6c6cb",
+                            "inverse-on-surface": "#2f3131",
+                            "primary": "#c4c6cf",
+                            "glass-bg": "rgba(18, 20, 20, 0.6)",
+                            "on-tertiary-fixed": "#0f0069",
+                            "primary-fixed-dim": "#c4c6cf",
+                            "tertiary-container": "#060042",
+                            "surface-container-lowest": "#0c0f0f",
+                            "on-tertiary": "#1d00a5",
+                            "inverse-surface": "#e2e2e2",
+                            "on-primary-fixed-variant": "#44474e",
+                            "outline": "#909095",
+                            "tertiary-fixed-dim": "#c3c0ff",
+                            "inverse-primary": "#5c5e66",
+                            "surface-container-high": "#282a2b",
+                            "on-error": "#690005",
+                            "border-low": "rgba(255, 255, 255, 0.08)",
+                            "on-tertiary-container": "#6c66ff",
+                            "on-error-container": "#ffdad6",
+                            "secondary": "#c3c6d1",
+                            "secondary-fixed": "#dfe2ee",
+                            "soft-rose": "#FB7185",
+                            "surface-container-low": "#1a1c1c",
+                            "surface-container": "#1e2020",
+                            "primary-fixed": "#e1e2eb",
+                            "surface": "#121414",
+                            "on-secondary-fixed": "#181c24",
+                            "error": "#ffb4ab",
+                            "surface-bright": "#37393a",
+                            "on-background": "#e2e2e2",
+                            "on-primary": "#2e3037",
+                            "on-primary-container": "#797b83",
+                            "electric-violet": "#8B5CF6",
+                            "on-tertiary-fixed-variant": "#3323cc",
+                            "on-secondary-container": "#b5b8c3",
+                            "primary-container": "#0b0e14",
+                            "error-container": "#93000a",
+                            "surface-tint": "#c4c6cf",
+                            "tertiary-fixed": "#e2dfff",
+                            "outline-variant": "#45474b",
+                            "on-primary-fixed": "#191c22",
+                            "surface-container-highest": "#333535",
+                            "on-surface": "#e2e2e2",
+                            "cyber-cyan": "#06B6D4",
+                            "secondary-fixed-dim": "#c3c6d1",
+                            "background": "#0B0E14",
+                            "on-secondary-fixed-variant": "#434750"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.5rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "margin-desktop": "40px",
+                            "base": "8px",
+                            "margin-mobile": "16px",
+                            "gutter": "24px",
+                            "container-max": "1280px"
+                        },
+                        "fontFamily": {
+                            "display-lg-mobile": ["Geist"],
+                            "label-sm": ["Geist"],
+                            "display-lg": ["Geist"],
+                            "body-md": ["Inter"],
+                            "body-lg": ["Inter"],
+                            "button-text": ["Geist"],
+                            "headline-md": ["Geist"]
+                        },
+                        "fontSize": {
+                            "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "button-text": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                            "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                        }
+                    },
+                },
+            }
+        } catch (_e) {}
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(139, 92, 246, 0.3); /* electric-violet tint */
+            transform: translateY(-2px);
+        }
+        .search-input {
+            background: rgba(21, 25, 33, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-body-md overflow-hidden bg-background">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-white/5 h-16">
+<div class="flex justify-between items-center h-full px-6 w-full">
+<!-- Logo -->
+<div class="flex items-center w-64 shrink-0">
+<span class="text-headline-md font-headline-md font-bold text-on-surface tracking-tighter">
+                    100ToolCrate
+                </span>
+</div>
+<!-- Top Actions -->
+<div class="hidden md:flex items-center justify-end flex-grow">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-on-surface transition-colors duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+<!-- Mobile Menu Toggle -->
+<div class="md:hidden flex items-center text-on-surface-variant">
+<button class="p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<div class="flex flex-1 pt-16 h-screen w-full">
+<!-- Left Sidebar -->
+<aside class="hidden md:flex flex-col w-64 border-r border-white/5 bg-background h-full overflow-y-auto shrink-0">
+<div class="p-6">
+<div class="mb-8">
+<h3 class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest mb-4 opacity-50">Navigation</h3>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-md bg-white/5 text-on-surface text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">home</span> Home
+                        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-white/[0.03] text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">star</span> Popular
+                        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-white/[0.03] text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">history</span> Recent
+                        </a>
+</div>
+</div>
+<div>
+<h3 class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest mb-4 opacity-50">Categories</h3>
+<div class="flex flex-col gap-1">
+<a class="flex items-center justify-between px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-white/[0.03] text-sm transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-white/20 group-hover:bg-on-surface transition-colors"></span>
+                                All Tools
+                            </div>
+<span class="text-[10px] font-mono opacity-40">100</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-white/[0.03] text-sm transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-cyber-cyan transition-colors"></span>
+                                Dev Tools
+                            </div>
+<span class="text-[10px] font-mono opacity-40">42</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-white/[0.03] text-sm transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-electric-violet transition-colors"></span>
+                                Image Tools
+                            </div>
+<span class="text-[10px] font-mono opacity-40">28</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-white/[0.03] text-sm transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-soft-rose transition-colors"></span>
+                                PDF Utilities
+                            </div>
+<span class="text-[10px] font-mono opacity-40">15</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-white/[0.03] text-sm transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500 transition-colors"></span>
+                                Text Tools
+                            </div>
+<span class="text-[10px] font-mono opacity-40">15</span>
+</a>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-grow h-full overflow-y-auto bg-background">
+<div class="max-w-6xl mx-auto px-6 py-12">
+<section class="mb-16">
+<h1 class="font-display-lg text-3xl md:text-5xl text-on-surface mb-4 tracking-tight">
+                        The Utility Crate for Modern Creators
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-2xl opacity-70">
+                        A curated collection of 100+ precision tools designed for developers, designers, and thinkers.
+                    </p>
+<!-- Search Bar -->
+<div class="w-full max-w-2xl relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant/50 text-[20px]" data-icon="search">search</span>
+</div>
+<input class="w-full bg-white/[0.03] border border-white/5 text-on-surface font-body-md rounded-xl py-4 pl-12 pr-12 search-input transition-all focus:outline-none focus:ring-1 focus:ring-white/20 placeholder:text-on-surface-variant/30" placeholder="Search for a tool... (e.g., 'JSON Format')" type="text"/>
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center">
+<kbd class="hidden sm:inline-block bg-white/5 text-on-surface-variant/50 px-2 py-1 rounded text-[10px] font-mono border border-white/5">⌘K</kbd>
+</div>
+</div>
+</section>
+<!-- Featured 'Most Used' Section -->
+<section class="mb-16">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline-md text-xl text-on-surface tracking-tight">Most Used Modules</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Featured Card 1 -->
+<div class="glass-card rounded-xl p-6 flex items-start gap-5 cursor-pointer">
+<div class="w-12 h-12 shrink-0 rounded-lg bg-electric-violet/10 flex items-center justify-center text-electric-violet border border-electric-violet/20">
+<span class="material-symbols-outlined text-[24px]" data-icon="compress">compress</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-button-text text-base font-medium text-on-surface">Image Compressor</h3>
+<span class="text-[9px] font-bold uppercase tracking-widest text-electric-violet bg-electric-violet/10 px-2 py-0.5 rounded">IMG</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant opacity-60 leading-relaxed mb-4">Lossless &amp; lossy compression for PNG, JPEG, and WebP.</p>
+<div class="flex items-center gap-4 text-[11px] text-on-surface-variant/40">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">speed</span> Fast</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">cloud_off</span> Local</span>
+</div>
+</div>
+</div>
+<!-- Featured Card 2 -->
+<div class="glass-card rounded-xl p-6 flex items-start gap-5 cursor-pointer">
+<div class="w-12 h-12 shrink-0 rounded-lg bg-cyber-cyan/10 flex items-center justify-center text-cyber-cyan border border-cyber-cyan/20">
+<span class="material-symbols-outlined text-[24px]" data-icon="data_object">data_object</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-button-text text-base font-medium text-on-surface">JSON Formatter</h3>
+<span class="text-[9px] font-bold uppercase tracking-widest text-cyber-cyan bg-cyber-cyan/10 px-2 py-0.5 rounded">DEV</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant opacity-60 leading-relaxed mb-4">Validate, format, and beautify your JSON data instantly.</p>
+<div class="flex items-center gap-4 text-[11px] text-on-surface-variant/40">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">code</span> Indent</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">content_copy</span> Copy</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- All Tools Grid -->
+<section class="mb-16">
+<div class="flex items-center justify-between mb-8 border-b border-white/5 pb-4">
+<h2 class="font-headline-md text-xl text-on-surface tracking-tight">Utility Grid</h2>
+<div class="hidden sm:flex items-center gap-3 text-on-surface-variant text-xs opacity-50">
+<span>Sort:</span>
+<select class="bg-transparent border-none text-on-surface focus:ring-0 cursor-pointer p-0 text-xs font-medium">
+<option class="bg-background">Popularity</option>
+<option class="bg-background">A-Z</option>
+<option class="bg-background">Newest</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+<!-- Grid Item 1 -->
+<a class="glass-card block rounded-xl p-5 group" href="#">
+<div class="flex items-start justify-between mb-4">
+<div class="w-9 h-9 rounded bg-white/5 flex items-center justify-center text-cyber-cyan border border-white/5 transition-colors group-hover:bg-cyber-cyan/10 group-hover:border-cyber-cyan/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="tag">tag</span>
+</div>
+<span class="text-[9px] font-bold uppercase tracking-widest text-cyber-cyan opacity-40 group-hover:opacity-100">DEV</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">Base64 Encode/Decode</h4>
+<p class="font-body-md text-xs text-on-surface-variant opacity-40 line-clamp-2">Convert strings to Base64 format locally.</p>
+</a>
+<!-- Grid Item 2 -->
+<a class="glass-card block rounded-xl p-5 group" href="#">
+<div class="flex items-start justify-between mb-4">
+<div class="w-9 h-9 rounded bg-white/5 flex items-center justify-center text-electric-violet border border-white/5 transition-colors group-hover:bg-electric-violet/10 group-hover:border-electric-violet/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="crop">crop</span>
+</div>
+<span class="text-[9px] font-bold uppercase tracking-widest text-electric-violet opacity-40 group-hover:opacity-100">IMG</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">Image Cropper</h4>
+<p class="font-body-md text-xs text-on-surface-variant opacity-40 line-clamp-2">Crop images to specific aspect ratios.</p>
+</a>
+<!-- Grid Item 3 -->
+<a class="glass-card block rounded-xl p-5 group" href="#">
+<div class="flex items-start justify-between mb-4">
+<div class="w-9 h-9 rounded bg-white/5 flex items-center justify-center text-soft-rose border border-white/5 transition-colors group-hover:bg-soft-rose/10 group-hover:border-soft-rose/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+</div>
+<span class="text-[9px] font-bold uppercase tracking-widest text-soft-rose opacity-40 group-hover:opacity-100">PDF</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">PDF to Word</h4>
+<p class="font-body-md text-xs text-on-surface-variant opacity-40 line-clamp-2">Convert PDF documents into editable Word.</p>
+</a>
+<!-- Grid Item 4 -->
+<a class="glass-card block rounded-xl p-5 group" href="#">
+<div class="flex items-start justify-between mb-4">
+<div class="w-9 h-9 rounded bg-white/5 flex items-center justify-center text-cyber-cyan border border-white/5 transition-colors group-hover:bg-cyber-cyan/10 group-hover:border-cyber-cyan/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="palette">palette</span>
+</div>
+<span class="text-[9px] font-bold uppercase tracking-widest text-cyber-cyan opacity-40 group-hover:opacity-100">DEV</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">Color Picker</h4>
+<p class="font-body-md text-xs text-on-surface-variant opacity-40 line-clamp-2">Extract HEX, RGB, from any image.</p>
+</a>
+<!-- Grid Item 5 -->
+<a class="glass-card block rounded-xl p-5 group" href="#">
+<div class="flex items-start justify-between mb-4">
+<div class="w-9 h-9 rounded bg-white/5 flex items-center justify-center text-cyber-cyan border border-white/5 transition-colors group-hover:bg-cyber-cyan/10 group-hover:border-cyber-cyan/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="code_blocks">code_blocks</span>
+</div>
+<span class="text-[9px] font-bold uppercase tracking-widest text-cyber-cyan opacity-40 group-hover:opacity-100">DEV</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">CSS Minifier</h4>
+<p class="font-body-md text-xs text-on-surface-variant opacity-40 line-clamp-2">Compress CSS code to reduce size.</p>
+</a>
+<!-- Grid Item 6 -->
+<a class="glass-card block rounded-xl p-5 group" href="#">
+<div class="flex items-start justify-between mb-4">
+<div class="w-9 h-9 rounded bg-white/5 flex items-center justify-center text-yellow-500 border border-white/5 transition-colors group-hover:bg-yellow-500/10 group-hover:border-yellow-500/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="text_fields">text_fields</span>
+</div>
+<span class="text-[9px] font-bold uppercase tracking-widest text-yellow-500 opacity-40 group-hover:opacity-100">TXT</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">Word Counter</h4>
+<p class="font-body-md text-xs text-on-surface-variant opacity-40 line-clamp-2">Count words, characters in real-time.</p>
+</a>
+<!-- Grid Item 7 -->
+<a class="glass-card block rounded-xl p-5 group" href="#">
+<div class="flex items-start justify-between mb-4">
+<div class="w-9 h-9 rounded bg-white/5 flex items-center justify-center text-cyber-cyan border border-white/5 transition-colors group-hover:bg-cyber-cyan/10 group-hover:border-cyber-cyan/20">
+<span class="material-symbols-outlined text-[20px]" data-icon="lock">lock</span>
+</div>
+<span class="text-[9px] font-bold uppercase tracking-widest text-cyber-cyan opacity-40 group-hover:opacity-100">DEV</span>
+</div>
+<h4 class="font-button-text text-sm font-medium text-on-surface mb-1 truncate">Password Generator</h4>
+<p class="font-body-md text-xs text-on-surface-variant opacity-40 line-clamp-2">Create strong, secure passwords.</p>
+</a>
+<!-- Grid Item 8 (More) -->
+<a class="glass-card block rounded-xl p-5 flex flex-col items-center justify-center min-h-[140px] border-dashed border-white/10 hover:border-white/20" href="#">
+<div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center mb-3 text-on-surface border border-white/5">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+</div>
+<span class="font-label-sm text-xs text-on-surface-variant opacity-40">Explore 92 More</span>
+</a>
+</div>
+</section>
+<!-- Trust Section -->
+<section class="py-12 border-t border-white/5">
+<div class="flex flex-wrap justify-between items-center gap-8 text-[11px] font-medium uppercase tracking-widest text-on-surface-variant/40">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="money_off">money_off</span>
+<span>100% Free Forever</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="shield_lock">shield_lock</span>
+<span>Privacy First (Local Execution)</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[18px]" data-icon="no_accounts">no_accounts</span>
+<span>Zero Registration Required</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

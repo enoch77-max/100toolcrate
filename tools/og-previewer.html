@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
 <head>
   
 <meta charset="UTF-8">
@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
 <link rel="service-doc" type="text/html" href="/docs/api">
@@ -19,12 +19,84 @@
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    try {
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#0B0E14",
+                        "on-secondary": "#c3c6d1",
+                        "surface-variant": "#1A1C1E",
+                        "on-surface-variant": "#94A3B8",
+                        "primary": "#F8FAFC",
+                        "glass-bg": "rgba(15, 23, 42, 0.75)",
+                        "electric-violet": "#8B5CF6",
+                        "cyber-cyan": "#06B6D4",
+                        "soft-rose": "#FB7185",
+                        "surface-container": "#0B0E14",
+                        "surface-container-high": "#1E293B",
+                        "background": "#0B0E14",
+                        "on-background": "#F8FAFC",
+                        "on-surface": "#F8FAFC"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Geist", "sans-serif"],
+                        "label-sm": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "button-text": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        };
+    } catch (_e) {}
+</script>
+<style>
+    .bento-card {
+        background: rgba(30, 41, 59, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bento-card:hover {
+        border-color: rgba(139, 92, 246, 0.3);
+        background: rgba(30, 41, 59, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .glow-text {
+        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
+    }
+    .search-input {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .search-input:focus {
+        border-color: rgba(139, 92, 246, 0.5);
+        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        outline: none;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+</style>
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-final">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-final"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-final" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-v100">
+<script src="/assets/js/theme.js?v=2026-07-21-stitch-v100"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-v100" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Open Graph Previewer: Social Media SEO Tool</title>
@@ -53,207 +125,171 @@
       "price": "0",
       "priceCurrency": "USD"
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://100toolcrate.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Tools",
-        "item": "https://100toolcrate.com/tools"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "SEO",
-        "item": "https://100toolcrate.com/tools?cat=seo"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "Open Graph Previewer",
-        "item": "https://100toolcrate.com/tools/og-previewer"
-      }
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is Open Graph protocol?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The Open Graph protocol allows web developers to control how their web pages appear when shared on social media platforms. It uses specific meta tags (like &lt;code&gt;og:title&lt;/code&gt;, &lt;code&gt;og:description&lt;/code&gt;, &lt;code&gt;og:image&lt;/code&gt;) to define the content snippet shown in a social media post, ensuring a consistent and attractive presentation."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why is it important to preview Open Graph tags?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Previewing your Open Graph tags is crucial because incorrect or missing tags can lead to unattractive or irrelevant social media shares. This can reduce click-through rates, negatively impact engagement, and diminish your brand&#39;s professional image. A previewer helps you catch and fix these issues before your content goes live."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I fix issues shown by the Open Graph Previewer?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "If our previewer shows issues, you&#39;ll need to update the Open Graph meta tags directly in the &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt; section of your website&#39;s HTML code. After making changes (e.g., updating the &lt;code&gt;og:image&lt;/code&gt; URL or &lt;code&gt;og:description&lt;/code&gt;), save your page and then re-enter the URL into the previewer to see the updated results. Some platforms might also require you to use their specific debugging tools to clear caches (e.g., Facebook Sharing Debugger)."
-        }
-      }
-    ]
   }
 ]
   </script>
   
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-background text-on-background">
   
-<header class="header">
-  <div class="container navbar">
-    <div class="nav-left">
-      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      <a href="/" class="logo text-decoration-none">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            100ToolCrate
-          </span>
-        </div>
+<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
+  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Far Left: Hamburger Menu Toggle + Logo -->
+    <div class="flex items-center gap-3">
+      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-[24px]">menu</span>
+      </button>
+      <a href="/" class="flex items-center gap-2.5 text-decoration-none">
+        <img src="/assets/logo.png" alt="100ToolCrate Logo" class="h-8 w-auto transition-transform hover:scale-105" />
+        <span class="font-bold text-xl text-white tracking-tight">
+          100ToolCrate
+        </span>
       </a>
     </div>
-    <nav class="nav-links">
-      <a href="/">Home</a>
-      <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
-        <div class="dropdown-content">
-          <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
-          <a href="/tools?cat=dev">Dev Tools</a>
-          <a href="/tools?cat=calc">Calculators</a>
+
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-6">
+      <div class="flex gap-6 items-center">
+        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
+        <div class="dropdown relative group">
+          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
+            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </a>
+          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
+            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
+            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
+            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
+            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
+            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
+            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
+            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
+          </div>
         </div>
+        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
+        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
+        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-      <a href="/blog/index.html">Blog</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
-        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-      </button>
+
+      <!-- Far Right Actions: Theme Toggle Icon -->
+      <div class="flex items-center gap-4 text-white">
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
     </div>
   </div>
-</header>
+</nav>
 
-  <main class="container tool-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/" class="back-btn">&larr; Back</a>
-      <span class="divider">|</span>
-      <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools?cat=seo">SEO</a> &gt; <span>Open Graph Previewer</span>
+  <main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-white transition-colors">&larr; Back to Home</a>
+      <span>/</span>
+      <a href="/tools.html" class="hover:text-white transition-colors">Tools</a>
+      <span>/</span>
+      <span class="text-white">Open Graph Previewer</span>
     </nav>
-    <article class="card">
-      <h1 class="tool-title">Open Graph Previewer</h1>
-      <p class="tool-desc">Preview how your website looks on social media.</p>
+    <article class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">SEO</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 tracking-tight">Open Graph Previewer</h1>
+      <p class="text-on-surface-variant text-base mb-6 max-w-3xl">Preview how your website looks on social media.</p>
       <div id="tool-app-container" data-tool-id="og-previewer" data-category="SEO" data-title="Open Graph Previewer" data-ui-template="tool-ui-2026-05-26-current">
-         <p>Loading tool...</p>
+         <p class="text-on-surface-variant">Loading tool...</p>
       </div>
     </article>
-    <section class="tool-content-seo content-box">
-      <h2>Elevate Your Social Shares with Our Free Open Graph Previewer</h2><p>In today's digital landscape, how your website appears on social media can significantly impact traffic, engagement, and brand perception. The Open Graph protocol is crucial for controlling how your web pages are displayed when shared on platforms like Facebook, Twitter, LinkedIn, and more. Without correctly configured Open Graph (OG) tags, your links might appear as plain text, display the wrong image, or show an irrelevant description, leading to missed opportunities and a poor user experience. This is where our <strong>Open Graph Previewer</strong> comes in.</p><p>Our powerful, free online tool allows you to instantly visualize how your website content will look when shared across various social media platforms. Say goodbye to guesswork and potential embarrassments. With our Open Graph Previewer, you can ensure every link you share is optimized, attractive, and drives maximum engagement, boosting your overall <strong>social media SEO</strong>.</p><h3>How to Use Our Open Graph Previewer</h3><p>Using our Open Graph Previewer is incredibly simple and efficient, designed to save you time and effort in optimizing your social shares:</p><ol>    <li><strong>Enter Your URL:</strong> Simply paste the full URL of the web page you want to preview into the designated input field.</li>    <li><strong>Click "Preview":</strong> Hit the preview button, and our tool will fetch your page's Open Graph data in real-time.</li>    <li><strong>Review Your Previews:</strong> Instantly see how your link will appear on popular social networks, including Facebook, Twitter, and LinkedIn. Our tool provides a clear, accurate depiction of the title, description, and image that will be displayed.</li>    <li><strong>Identify & Optimize:</strong> If anything looks less than perfect, you'll immediately know which Open Graph tags need adjustment. Update your website's OG tags in your HTML, then re-preview until you achieve the desired outcome.</li></ol><p>This straightforward process empowers you to take full control of your social presence before your content ever goes live.</p><h3>Why Our Open Graph Previewer is the Best Choice</h3><p>While other tools exist, our Open Graph Previewer stands out as the ultimate solution for several compelling reasons:</p><ul>    <li><strong>Absolutely Free:</strong> Get professional-grade previews without any cost.</li>    <li><strong>Real-time Accuracy:</strong> Our tool fetches live data, giving you the most accurate representation of your current OG tags.</li>    <li><strong>Multi-Platform Support:</strong> Preview your content across the most important social media networks: Facebook, Twitter, and LinkedIn, ensuring consistent branding.</li>    <li><strong>User-Friendly Interface:</strong> Designed for simplicity, anyone can use it without technical expertise.</li>    <li><strong>Boost Your SEO & Engagement:</strong> By optimizing your social snippets, you naturally improve click-through rates, drive more traffic, and enhance your website's overall visibility and organic reach through social signals.</li>    <li><strong>Error Detection:</strong> Quickly spot missing or incorrectly configured Open Graph tags that could hinder your social performance.</li></ul><p>Don't leave your social media appearance to chance. Our Open Graph Previewer is your essential partner for maximizing every share.</p><h3>Key Features of Our Open Graph Previewer</h3><ul>    <li><strong>Instant Live Previews:</strong> See exactly what your shared links will look like across major social platforms.</li>    <li><strong>Dedicated Facebook Preview:</strong> Understand how your og:title, og:description, and og:image will render on the world's largest social network.</li>    <li><strong>Twitter Card Preview:</strong> Verify your Twitter Cards (summary, summary_large_image) are correctly configured for optimal display on Twitter.</li>    <li><strong>LinkedIn Preview:</strong> Ensure professional and consistent presentation for your business connections.</li>    <li><strong>Open Graph Tag Debugger:</strong> Get insights into the specific OG tags being read from your URL.</li>    <li><strong>Seamless URL Input:</strong> Quick and easy pasting of your website links.</li>    <li><strong>Mobile-Friendly Design:</strong> Use our tool effortlessly from any device.</li></ul><p>Leverage our Open Graph Previewer to optimize your website's social media presence, drive more clicks, and enhance your online marketing efforts today!</p>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8 text-on-surface-variant">
+      
+    <h2 class="text-xl font-bold text-white mb-3">About Open Graph Previewer</h2>
+    <p class="mb-4">Preview how your website looks on social media. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
+    <h3 class="text-lg font-semibold text-white mb-2">How to Use</h3>
+    <ol class="list-decimal list-inside space-y-1 mb-4">
+      <li>Upload or paste your input into the workspace above.</li>
+      <li>Adjust your desired settings or preferences.</li>
+      <li>Click process to view or download your results instantly.</li>
+    </ol>
+  
     </section>
-    <section class="tool-faqs content-box">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details class="faq-item"><summary>What is Open Graph protocol?</summary><p>The Open Graph protocol allows web developers to control how their web pages appear when shared on social media platforms. It uses specific meta tags (like &lt;code&gt;og:title&lt;/code&gt;, &lt;code&gt;og:description&lt;/code&gt;, &lt;code&gt;og:image&lt;/code&gt;) to define the content snippet shown in a social media post, ensuring a consistent and attractive presentation.</p></details><details class="faq-item"><summary>Why is it important to preview Open Graph tags?</summary><p>Previewing your Open Graph tags is crucial because incorrect or missing tags can lead to unattractive or irrelevant social media shares. This can reduce click-through rates, negatively impact engagement, and diminish your brand&#39;s professional image. A previewer helps you catch and fix these issues before your content goes live.</p></details><details class="faq-item"><summary>How do I fix issues shown by the Open Graph Previewer?</summary><p>If our previewer shows issues, you&#39;ll need to update the Open Graph meta tags directly in the &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt; section of your website&#39;s HTML code. After making changes (e.g., updating the &lt;code&gt;og:image&lt;/code&gt; URL or &lt;code&gt;og:description&lt;/code&gt;), save your page and then re-enter the URL into the previewer to see the updated results. Some platforms might also require you to use their specific debugging tools to clear caches (e.g., Facebook Sharing Debugger).</p></details>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What is Open Graph protocol?</summary><p class="mt-2 text-on-surface-variant text-sm">The Open Graph protocol allows web developers to control how their web pages appear when shared on social media platforms. It uses specific meta tags (like &lt;code&gt;og:title&lt;/code&gt;, &lt;code&gt;og:description&lt;/code&gt;, &lt;code&gt;og:image&lt;/code&gt;) to define the content snippet shown in a social media post, ensuring a consistent and attractive presentation.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Why is it important to preview Open Graph tags?</summary><p class="mt-2 text-on-surface-variant text-sm">Previewing your Open Graph tags is crucial because incorrect or missing tags can lead to unattractive or irrelevant social media shares. This can reduce click-through rates, negatively impact engagement, and diminish your brand&#39;s professional image. A previewer helps you catch and fix these issues before your content goes live.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">How do I fix issues shown by the Open Graph Previewer?</summary><p class="mt-2 text-on-surface-variant text-sm">If our previewer shows issues, you&#39;ll need to update the Open Graph meta tags directly in the &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt; section of your website&#39;s HTML code. After making changes (e.g., updating the &lt;code&gt;og:image&lt;/code&gt; URL or &lt;code&gt;og:description&lt;/code&gt;), save your page and then re-enter the URL into the previewer to see the updated results. Some platforms might also require you to use their specific debugging tools to clear caches (e.g., Facebook Sharing Debugger).</p></details>
       </div>
     </section>
     
-    <section class="content-box" style="margin-top:1.5rem;">
-      <h2 style="margin-bottom:1rem;">Related Tools You Might Like</h2>
-      <div class="tools-grid" style="margin-top:0;">
-        <a href="/tools/meta-title-checker" class="tool-card group" data-category="seo" data-tool-id="meta-title-checker">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-       </div>
-       <h3>Meta Title Length Checker</h3>
-       <p>Check if your SEO title is within optimal length limits.</p>
-     </a><a href="/tools/meta-desc-checker" class="tool-card group" data-category="seo" data-tool-id="meta-desc-checker">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-       </div>
-       <h3>Meta Description Length Checker</h3>
-       <p>Ensure your meta descriptions are perfectly sized.</p>
-     </a><a href="/tools/keyword-density" class="tool-card group" data-category="seo" data-tool-id="keyword-density">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-       </div>
-       <h3>Keyword Density Checker</h3>
-       <p>Analyze text for keyword usage and density.</p>
-     </a><a href="/tools/utm-builder" class="tool-card group" data-category="seo" data-tool-id="utm-builder">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-       </div>
-       <h3>UTM Link Builder</h3>
-       <p>Build tracking URLs for Google Analytics campaigns.</p>
-     </a><a href="/tools/pdf-merger" class="tool-card group" data-category="pdf" data-tool-id="pdf-merger">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Merger</h3>
-       <p>Combine multiple PDF files into one A4-sized PDF.</p>
-     </a><a href="/tools/paragraph-counter" class="tool-card group" data-category="text" data-tool-id="paragraph-counter">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Paragraph Counter</h3>
-       <p>Count paragraphs and line breaks.</p>
-     </a>
+    <section class="mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Related Tools</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/meta-title-checker" data-category="seo" data-tool-id="meta-title-checker">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
+        <span class="material-symbols-outlined text-[28px]">search</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Meta Title Length Checker</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Check if your SEO title is within optimal length limits.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/meta-desc-checker" data-category="seo" data-tool-id="meta-desc-checker">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
+        <span class="material-symbols-outlined text-[28px]">search</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Meta Description Length Checker</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Ensure your meta descriptions are perfectly sized.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/keyword-density" data-category="seo" data-tool-id="keyword-density">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
+        <span class="material-symbols-outlined text-[28px]">text_fields</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Keyword Density Checker</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Analyze text for keyword usage and density.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/utm-builder" data-category="seo" data-tool-id="utm-builder">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
+        <span class="material-symbols-outlined text-[28px]">link</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">UTM Link Builder</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Build tracking URLs for Google Analytics campaigns.</p>
+    </a>
       </div>
     </section>
   
   </main>
   
-
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-brand">
-       <h3>100ToolCrate</h3>
-       <p>100 Free Online Tools in One Place - 100ToolCrate</p>
+<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+    <!-- Brand / Copyright -->
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-xl font-bold text-white mb-4">
+        100ToolCrate
+      </div>
+      <p class="text-on-surface-variant max-w-xs text-sm">
+        Precision built utilities for the modern web. Always free, always private.
+      </p>
+      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+        © 2026 100ToolCrate.
+      </div>
     </div>
-    <div class="footer-column">
-       <h4>Alternatives</h4>
-       <a href="/alternatives/smallseotools-alternative">SmallSEOTools Alternative</a>
-       <a href="/alternatives/ilovepdf-alternative">iLovePDF Alternative</a>
-       <a href="/alternatives/10015-io-alternative">10015.io Alternative</a>
-       <a href="/alternatives/tinywow-alternative">TinyWow Alternative</a>
-       <a href="/alternatives/duplichecker-alternative">DupliChecker Alternative</a>
-    </div>
-    <div class="footer-column">
-       <h4>Legal & Info</h4>
-       <a href="/about">About</a>
-       <a href="/contact">Contact</a>
-       <a href="/privacy-policy">Privacy Policy</a>
-       <a href="/terms">Terms of Service</a>
-       <a href="/disclaimer">Disclaimer</a>
+    <!-- Links -->
+    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
+      </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-final" defer></script>
+<script src="/assets/js/main.js?v=2026-07-21-stitch-v100" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-final" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-v100" defer></script>
 </body>
 </html>

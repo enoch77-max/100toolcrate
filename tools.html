@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
 <head>
   
 <meta charset="UTF-8">
@@ -7,7 +7,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
 <link rel="service-doc" type="text/html" href="/docs/api">
@@ -18,807 +18,933 @@
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    try {
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#0B0E14",
+                        "on-secondary": "#c3c6d1",
+                        "surface-variant": "#1A1C1E",
+                        "on-surface-variant": "#94A3B8",
+                        "primary": "#F8FAFC",
+                        "glass-bg": "rgba(15, 23, 42, 0.75)",
+                        "electric-violet": "#8B5CF6",
+                        "cyber-cyan": "#06B6D4",
+                        "soft-rose": "#FB7185",
+                        "surface-container": "#0B0E14",
+                        "surface-container-high": "#1E293B",
+                        "background": "#0B0E14",
+                        "on-background": "#F8FAFC",
+                        "on-surface": "#F8FAFC"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Geist", "sans-serif"],
+                        "label-sm": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "button-text": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        };
+    } catch (_e) {}
+</script>
+<style>
+    .bento-card {
+        background: rgba(30, 41, 59, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bento-card:hover {
+        border-color: rgba(139, 92, 246, 0.3);
+        background: rgba(30, 41, 59, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .glow-text {
+        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
+    }
+    .search-input {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .search-input:focus {
+        border-color: rgba(139, 92, 246, 0.5);
+        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        outline: none;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+</style>
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-final">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-final"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-final" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-v100">
+<script src="/assets/js/theme.js?v=2026-07-21-stitch-v100"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-v100" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
-  <title>All Tools Categories - 100ToolCrate</title>
-  <meta property="og:title" content="All Tools Categories - 100ToolCrate">
-  <meta property="og:site_name" content="100ToolCrate">
-  <meta property="og:type" content="website">
+  <title>All Tools - 100ToolCrate</title>
   <link rel="canonical" href="https://100toolcrate.com/tools">
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-background text-on-background font-body-md">
   
-<header class="header">
-  <div class="container navbar">
-    <div class="nav-left">
-      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      <a href="/" class="logo text-decoration-none">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            100ToolCrate
-          </span>
-        </div>
+<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
+  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Far Left: Hamburger Menu Toggle + Logo -->
+    <div class="flex items-center gap-3">
+      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-[24px]">menu</span>
+      </button>
+      <a href="/" class="flex items-center gap-2.5 text-decoration-none">
+        <img src="/assets/logo.png" alt="100ToolCrate Logo" class="h-8 w-auto transition-transform hover:scale-105" />
+        <span class="font-bold text-xl text-white tracking-tight">
+          100ToolCrate
+        </span>
       </a>
     </div>
-    <nav class="nav-links">
-      <a href="/">Home</a>
-      <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
-        <div class="dropdown-content">
-          <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
-          <a href="/tools?cat=dev">Dev Tools</a>
-          <a href="/tools?cat=calc">Calculators</a>
+
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-6">
+      <div class="flex gap-6 items-center">
+        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
+        <div class="dropdown relative group">
+          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
+            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </a>
+          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
+            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
+            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
+            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
+            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
+            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
+            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
+            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
+          </div>
         </div>
+        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
+        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
+        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-      <a href="/blog/index.html">Blog</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
-        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-      </button>
+
+      <!-- Far Right Actions: Theme Toggle Icon -->
+      <div class="flex items-center gap-4 text-white">
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
     </div>
   </div>
-</header>
+</nav>
 
-  <main class="container py-4 content-box" style="margin-top: 1rem;">
-    <div style="margin-bottom: 1rem;">
-        <a href="/" class="back-btn">&larr; Back</a>
+  <main class="flex-grow pt-28 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <div class="flex flex-col items-center text-center mb-12">
+      <h1 class="text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">All Tools Directory</h1>
+      <p class="text-on-surface-variant text-base max-w-xl">Browse our complete collection of 100+ browser-based tools categorized by functionality.</p>
     </div>
-    <h1>All Tools Categories</h1>
-    
-  <section class="category-tabs" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 1rem;">
-      <button class="cat-btn active" data-filter="all">All</button>
-      <button class="cat-btn" data-filter="image">Image</button>
-      <button class="cat-btn" data-filter="pdf">PDF</button>
-      <button class="cat-btn" data-filter="text">Text</button>
-      <button class="cat-btn" data-filter="seo">SEO</button>
-      <button class="cat-btn" data-filter="qr">QR</button>
-      <button class="cat-btn" data-filter="dev">Dev</button>
-      <button class="cat-btn" data-filter="calc">Calc</button>
-  </section>
-  <p>Browse our complete collection of 100 free browser-based tools.</p>
-  <div class="tools-grid"><a href="/tools/image-compressor" class="tool-card group" data-category="image" data-tool-id="image-compressor">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0l-4 4m4-4v12"></path></svg>
-       </div>
-       <h3>Image Compressor</h3>
-       <p>Compress JPG, PNG, and WebP images locally in your browser.</p>
-     </a><a href="/tools/image-resizer" class="tool-card group" data-category="image" data-tool-id="image-resizer">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
-       </div>
-       <h3>Image Resizer</h3>
-       <p>Resize dimensions of your images quickly online.</p>
-     </a><a href="/tools/jpg-to-png" class="tool-card group" data-category="image" data-tool-id="jpg-to-png">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>JPG to PNG Converter</h3>
-       <p>Convert JPG files to PNG format with transparency support.</p>
-     </a><a href="/tools/png-to-jpg" class="tool-card group" data-category="image" data-tool-id="png-to-jpg">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>PNG to JPG Converter</h3>
-       <p>Convert PNG images to JPG for smaller file sizes.</p>
-     </a><a href="/tools/image-to-webp" class="tool-card group" data-category="image" data-tool-id="image-to-webp">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>JPG/PNG to WebP</h3>
-       <p>Convert images to WebP format for fast web delivery.</p>
-     </a><a href="/tools/webp-to-jpg" class="tool-card group" data-category="image" data-tool-id="webp-to-jpg">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>WebP to JPG</h3>
-       <p>Convert WebP images back to compatible JPG format.</p>
-     </a><a href="/tools/image-cropper" class="tool-card group" data-category="image" data-tool-id="image-cropper">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
-       </div>
-       <h3>Image Cropper</h3>
-       <p>Crop your images easily in the browser.</p>
-     </a><a href="/tools/profile-picture-maker" class="tool-card group" data-category="image" data-tool-id="profile-picture-maker">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
-       </div>
-       <h3>Profile Picture Cropper</h3>
-       <p>Create perfect circular profile pictures for social media.</p>
-     </a><a href="/tools/passport-photo-maker" class="tool-card group" data-category="image" data-tool-id="passport-photo-maker">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Passport Photo Size Maker</h3>
-       <p>Resize images to standard passport photo sizes.</p>
-     </a><a href="/tools/gradient-generator-img" class="tool-card group" data-category="image" data-tool-id="gradient-generator-img">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
-       </div>
-       <h3>Gradient Generator</h3>
-       <p>Create beautiful gradient backgrounds and save them.</p>
-     </a><a href="/tools/image-flip" class="tool-card group" data-category="image" data-tool-id="image-flip">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Image Flip/Mirror</h3>
-       <p>Flip or mirror your images horizontally and vertically.</p>
-     </a><a href="/tools/image-watermark" class="tool-card group" data-category="image" data-tool-id="image-watermark">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Image Watermark Tool</h3>
-       <p>Add text watermarks to your images locally.</p>
-     </a><a href="/tools/remove-image-metadata" class="tool-card group" data-category="image" data-tool-id="remove-image-metadata">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Remove Image Metadata</h3>
-       <p>Strip EXIF data from images for privacy.</p>
-     </a><a href="/tools/image-metadata-viewer" class="tool-card group" data-category="image" data-tool-id="image-metadata-viewer">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Image Metadata Viewer</h3>
-       <p>View EXIF and metadata information of an image.</p>
-     </a><a href="/tools/blur-face" class="tool-card group" data-category="image" data-tool-id="blur-face">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Blur Face / Blur Area</h3>
-       <p>Blur parts of an image to hide sensitive information.</p>
-     </a><a href="/tools/pixelate-image" class="tool-card group" data-category="image" data-tool-id="pixelate-image">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Pixelate Image</h3>
-       <p>Apply a pixelation effect to any image.</p>
-     </a><a href="/tools/color-picker-image" class="tool-card group" data-category="image" data-tool-id="color-picker-image">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
-       </div>
-       <h3>Color Picker from Image</h3>
-       <p>Extract exact colors from any part of an selected image.</p>
-     </a><a href="/tools/image-palette" class="tool-card group" data-category="image" data-tool-id="image-palette">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
-       </div>
-       <h3>Image Palette Generator</h3>
-       <p>Generate a color palette automatically from a photo.</p>
-     </a><a href="/tools/grayscale-image" class="tool-card group" data-category="image" data-tool-id="grayscale-image">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 002-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Grayscale Image</h3>
-       <p>Convert colored images into black and white.</p>
-     </a><a href="/tools/bg-color-changer" class="tool-card group" data-category="image" data-tool-id="bg-color-changer">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
-       </div>
-       <h3>Image BG Color Changer</h3>
-       <p>Change the background color of images.</p>
-     </a><a href="/tools/pdf-merger" class="tool-card group" data-category="pdf" data-tool-id="pdf-merger">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Merger</h3>
-       <p>Combine multiple PDF files into one A4-sized PDF.</p>
-     </a><a href="/tools/paragraph-counter" class="tool-card group" data-category="text" data-tool-id="paragraph-counter">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Paragraph Counter</h3>
-       <p>Count paragraphs and line breaks.</p>
-     </a><a href="/tools/image-to-url" class="tool-card group" data-category="image" data-tool-id="image-to-url">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Image to URL</h3>
-       <p>Create temporary browser image URLs and data URLs with automatic 2 MB compression.</p>
-     </a><a href="/tools/pdf-splitter" class="tool-card group" data-category="pdf" data-tool-id="pdf-splitter">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Splitter</h3>
-       <p>Extract pages from a PDF to create a new one.</p>
-     </a><a href="/tools/pdf-compressor" class="tool-card group" data-category="pdf" data-tool-id="pdf-compressor">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0l-4 4m4-4v12"></path></svg>
-       </div>
-       <h3>PDF Compressor</h3>
-       <p>Reduce the file size of your PDF documents.</p>
-     </a><a href="/tools/images-to-pdf" class="tool-card group" data-category="pdf" data-tool-id="images-to-pdf">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Images to PDF</h3>
-       <p>Convert multiple images into a single PDF document.</p>
-     </a><a href="/tools/text-to-pdf" class="tool-card group" data-category="pdf" data-tool-id="text-to-pdf">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Text to PDF Converter</h3>
-       <p>Convert raw text into a downloadable PDF document.</p>
-     </a><a href="/tools/jpg-to-pdf" class="tool-card group" data-category="pdf" data-tool-id="jpg-to-pdf">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>JPG to PDF</h3>
-       <p>Convert a JPG image to a PDF file.</p>
-     </a><a href="/tools/pdf-to-images" class="tool-card group" data-category="pdf" data-tool-id="pdf-to-images">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>PDF to Images</h3>
-       <p>Extract all pages of a PDF into separate images.</p>
-     </a><a href="/tools/pdf-rotator" class="tool-card group" data-category="pdf" data-tool-id="pdf-rotator">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Page Rotator</h3>
-       <p>Rotate PDF pages permanently.</p>
-     </a><a href="/tools/pdf-reorder" class="tool-card group" data-category="pdf" data-tool-id="pdf-reorder">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Page Reorder</h3>
-       <p>Change the order of pages within a PDF.</p>
-     </a><a href="/tools/pdf-extractor" class="tool-card group" data-category="pdf" data-tool-id="pdf-extractor">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Page Extractor</h3>
-       <p>Extract specific pages from your PDF.</p>
-     </a><a href="/tools/pdf-counter" class="tool-card group" data-category="pdf" data-tool-id="pdf-counter">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Page Counter</h3>
-       <p>Count the total number of pages in a PDF file.</p>
-     </a><a href="/tools/pdf-metadata-viewer" class="tool-card group" data-category="pdf" data-tool-id="pdf-metadata-viewer">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Metadata Viewer</h3>
-       <p>View author, title, and creation data of a PDF.</p>
-     </a><a href="/tools/pdf-metadata-remover" class="tool-card group" data-category="pdf" data-tool-id="pdf-metadata-remover">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Metadata Remover</h3>
-       <p>Remove sensitive metadata from PDF files.</p>
-     </a><a href="/tools/add-page-numbers" class="tool-card group" data-category="pdf" data-tool-id="add-page-numbers">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Add Page Numbers to PDF</h3>
-       <p>Automatically insert page numbers into your PDF.</p>
-     </a><a href="/tools/pdf-lock" class="tool-card group" data-category="pdf" data-tool-id="pdf-lock">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-       </div>
-       <h3>PDF Lock Tool</h3>
-       <p>Secure your PDF with a password.</p>
-     </a><a href="/tools/pdf-unlock" class="tool-card group" data-category="pdf" data-tool-id="pdf-unlock">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-       </div>
-       <h3>PDF Unlock Tool</h3>
-       <p>Remove password from a PDF (if you know the password).</p>
-     </a><a href="/tools/pdf-text-extractor" class="tool-card group" data-category="pdf" data-tool-id="pdf-text-extractor">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Text Extractor</h3>
-       <p>Extract plain text content from a PDF document.</p>
-     </a><a href="/tools/pdf-form-filler" class="tool-card group" data-category="pdf" data-tool-id="pdf-form-filler">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Form Filler</h3>
-       <p>Fill out interactive PDF forms directly in the browser.</p>
-     </a><a href="/tools/pdf-signature" class="tool-card group" data-category="pdf" data-tool-id="pdf-signature">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Signature Tool</h3>
-       <p>Add your digital signature or drawing to a PDF.</p>
-     </a><a href="/tools/pdf-watermark" class="tool-card group" data-category="pdf" data-tool-id="pdf-watermark">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Watermark Tool</h3>
-       <p>Add a text watermark across your PDF pages.</p>
-     </a><a href="/tools/pdf-to-zip" class="tool-card group" data-category="pdf" data-tool-id="pdf-to-zip">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>PDF to ZIP Image Pack</h3>
-       <p>Convert PDF to images and pack them in a ZIP archive.</p>
-     </a><a href="/tools/word-counter" class="tool-card group" data-category="text" data-tool-id="word-counter">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Word Counter</h3>
-       <p>Count words, characters, and spaces in your text.</p>
-     </a><a href="/tools/character-counter" class="tool-card group" data-category="text" data-tool-id="character-counter">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Character Counter</h3>
-       <p>Count the exact number of characters in a string.</p>
-     </a><a href="/tools/sentence-counter" class="tool-card group" data-category="text" data-tool-id="sentence-counter">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Sentence Counter</h3>
-       <p>Count the number of sentences in your text.</p>
-     </a><a href="/tools/case-converter" class="tool-card group" data-category="text" data-tool-id="case-converter">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Case Converter</h3>
-       <p>Convert text to UPPERCASE, lowercase, Title Case, etc.</p>
-     </a><a href="/tools/remove-extra-spaces" class="tool-card group" data-category="text" data-tool-id="remove-extra-spaces">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>Remove Extra Spaces</h3>
-       <p>Clear out multi-spaces and trailing whitespaces.</p>
-     </a><a href="/tools/remove-duplicate-lines" class="tool-card group" data-category="text" data-tool-id="remove-duplicate-lines">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>Remove Duplicate Lines</h3>
-       <p>Filter out duplicate lines from your text lists.</p>
-     </a><a href="/tools/sort-lines" class="tool-card group" data-category="text" data-tool-id="sort-lines">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>Sort Lines Alphabetically</h3>
-       <p>Sort lines A-Z or Z-A easily.</p>
-     </a><a href="/tools/reverse-text" class="tool-card group" data-category="text" data-tool-id="reverse-text">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>Reverse Text Tool</h3>
-       <p>Reverse the exact character order of your text.</p>
-     </a><a href="/tools/find-replace-text" class="tool-card group" data-category="text" data-tool-id="find-replace-text">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>Find and Replace Text</h3>
-       <p>Quickly find and replace strings in large texts.</p>
-     </a><a href="/tools/text-diff" class="tool-card group" data-category="text" data-tool-id="text-diff">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>Text Difference Checker</h3>
-       <p>Compare two text blocks to see the differences.</p>
-     </a><a href="/tools/markdown-previewer" class="tool-card group" data-category="text" data-tool-id="markdown-previewer">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>Markdown Previewer</h3>
-       <p>Write and preview Markdown syntax in real-time.</p>
-     </a><a href="/tools/html-entity-encoder" class="tool-card group" data-category="text" data-tool-id="html-entity-encoder">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>HTML Entity Encoder/Decoder</h3>
-       <p>Encode and decode HTML safe entities.</p>
-     </a><a href="/tools/url-encoder" class="tool-card group" data-category="text" data-tool-id="url-encoder">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-       </div>
-       <h3>URL Encoder/Decoder</h3>
-       <p>Safely encode and decode URL strings.</p>
-     </a><a href="/tools/base64-encoder" class="tool-card group" data-category="text" data-tool-id="base64-encoder">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>Base64 Encoder/Decoder</h3>
-       <p>Convert text or data to and from Base64.</p>
-     </a><a href="/tools/slug-generator" class="tool-card group" data-category="text" data-tool-id="slug-generator">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>Slug Generator</h3>
-       <p>Convert any title into a URL-friendly slug.</p>
-     </a><a href="/tools/meta-title-checker" class="tool-card group" data-category="seo" data-tool-id="meta-title-checker">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-       </div>
-       <h3>Meta Title Length Checker</h3>
-       <p>Check if your SEO title is within optimal length limits.</p>
-     </a><a href="/tools/meta-desc-checker" class="tool-card group" data-category="seo" data-tool-id="meta-desc-checker">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-       </div>
-       <h3>Meta Description Length Checker</h3>
-       <p>Ensure your meta descriptions are perfectly sized.</p>
-     </a><a href="/tools/keyword-density" class="tool-card group" data-category="seo" data-tool-id="keyword-density">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-       </div>
-       <h3>Keyword Density Checker</h3>
-       <p>Analyze text for keyword usage and density.</p>
-     </a><a href="/tools/read-time-calculator" class="tool-card group" data-category="text" data-tool-id="read-time-calculator">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Read Time Calculator</h3>
-       <p>Estimate how long it will take to read an article.</p>
-     </a><a href="/tools/qr-generator" class="tool-card group" data-category="qr" data-tool-id="qr-generator">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
-       </div>
-       <h3>QR Code Generator</h3>
-       <p>Create a custom QR code from text or URL.</p>
-     </a><a href="/tools/qr-scanner" class="tool-card group" data-category="qr" data-tool-id="qr-scanner">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
-       </div>
-       <h3>QR Code Scanner</h3>
-       <p>Scan QR codes using your device camera or selected image.</p>
-     </a><a href="/tools/wifi-qr" class="tool-card group" data-category="qr" data-tool-id="wifi-qr">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
-       </div>
-       <h3>Wi-Fi QR Code Generator</h3>
-       <p>Generate a QR code to easily share your Wi-Fi.</p>
-     </a><a href="/tools/vcard-qr" class="tool-card group" data-category="qr" data-tool-id="vcard-qr">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
-       </div>
-       <h3>vCard QR Code Generator</h3>
-       <p>Create a digital business card QR code.</p>
-     </a><a href="/tools/whatsapp-link" class="tool-card group" data-category="qr" data-tool-id="whatsapp-link">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-       </div>
-       <h3>WhatsApp Chat Link Generator</h3>
-       <p>Create direct click-to-chat WhatsApp links.</p>
-     </a><a href="/tools/mailto-link" class="tool-card group" data-category="qr" data-tool-id="mailto-link">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-       </div>
-       <h3>Mailto Link Generator</h3>
-       <p>Generate HTML mailto links with subject and body.</p>
-     </a><a href="/tools/tel-link" class="tool-card group" data-category="qr" data-tool-id="tel-link">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-       </div>
-       <h3>Tel Link Generator</h3>
-       <p>Create clickable telephone links for websites.</p>
-     </a><a href="/tools/utm-builder" class="tool-card group" data-category="seo" data-tool-id="utm-builder">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-       </div>
-       <h3>UTM Link Builder</h3>
-       <p>Build tracking URLs for Google Analytics campaigns.</p>
-     </a><a href="/tools/short-link" class="tool-card group" data-category="qr" data-tool-id="short-link">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>Short Clean Link Display Tool</h3>
-       <p>Format and display long links cleanly.</p>
-     </a><a href="/tools/qr-label-maker" class="tool-card group" data-category="qr" data-tool-id="qr-label-maker">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
-       </div>
-       <h3>QR Code Label Maker</h3>
-       <p>Design printable labels featuring QR codes.</p>
-     </a><a href="/tools/json-formatter" class="tool-card group" data-category="dev" data-tool-id="json-formatter">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JSON Formatter</h3>
-       <p>Format and beautify ugly JSON strings.</p>
-     </a><a href="/tools/json-validator" class="tool-card group" data-category="dev" data-tool-id="json-validator">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JSON Validator</h3>
-       <p>Validate your JSON syntax and highlight errors.</p>
-     </a><a href="/tools/json-minifier" class="tool-card group" data-category="dev" data-tool-id="json-minifier">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JSON Minifier</h3>
-       <p>Compress JSON strings by removing spaces.</p>
-     </a><a href="/tools/css-beautifier" class="tool-card group" data-category="dev" data-tool-id="css-beautifier">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>CSS Beautifier</h3>
-       <p>Format and indent CSS code for readability.</p>
-     </a><a href="/tools/css-minifier" class="tool-card group" data-category="dev" data-tool-id="css-minifier">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>CSS Minifier</h3>
-       <p>Minify CSS files to speed up page load times.</p>
-     </a><a href="/tools/js-beautifier" class="tool-card group" data-category="dev" data-tool-id="js-beautifier">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JavaScript Beautifier</h3>
-       <p>Format minified JavaScript code cleanly.</p>
-     </a><a href="/tools/js-minifier" class="tool-card group" data-category="dev" data-tool-id="js-minifier">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JavaScript Minifier</h3>
-       <p>Compress JavaScript code to save bandwidth.</p>
-     </a><a href="/tools/html-beautifier" class="tool-card group" data-category="dev" data-tool-id="html-beautifier">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>HTML Beautifier</h3>
-       <p>Format unstructured HTML code.</p>
-     </a><a href="/tools/html-minifier" class="tool-card group" data-category="dev" data-tool-id="html-minifier">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>HTML Minifier</h3>
-       <p>Minify HTML to save space and load faster.</p>
-     </a><a href="/tools/regex-tester" class="tool-card group" data-category="dev" data-tool-id="regex-tester">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>Regex Tester</h3>
-       <p>Test regular expressions against text data.</p>
-     </a><a href="/tools/uuid-generator" class="tool-card group" data-category="dev" data-tool-id="uuid-generator">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>UUID Generator</h3>
-       <p>Generate secure Version 4 UUIDs instantly.</p>
-     </a><a href="/tools/hash-generator" class="tool-card group" data-category="dev" data-tool-id="hash-generator">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>Hash Generator</h3>
-       <p>Generate MD5, SHA-1, SHA-256, and SHA-512 hashes.</p>
-     </a><a href="/tools/password-generator" class="tool-card group" data-category="dev" data-tool-id="password-generator">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-       </div>
-       <h3>Password Generator</h3>
-       <p>Create secure, highly randomized passwords.</p>
-     </a><a href="/tools/color-converter" class="tool-card group" data-category="dev" data-tool-id="color-converter">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Color Converter</h3>
-       <p>Convert colors between HEX, RGB, HSL, and CMYK.</p>
-     </a><a href="/tools/css-gradient" class="tool-card group" data-category="dev" data-tool-id="css-gradient">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
-       </div>
-       <h3>CSS Gradient Generator</h3>
-       <p>Build and export CSS gradient code visually.</p>
-     </a><a href="/tools/box-shadow" class="tool-card group" data-category="dev" data-tool-id="box-shadow">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>Box Shadow Generator</h3>
-       <p>Create CSS drop shadows with visual controls.</p>
-     </a><a href="/tools/border-radius" class="tool-card group" data-category="dev" data-tool-id="border-radius">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>Border Radius Generator</h3>
-       <p>Generate complex CSS border-radius shapes.</p>
-     </a><a href="/tools/css-clamp" class="tool-card group" data-category="dev" data-tool-id="css-clamp">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>CSS Clamp Generator</h3>
-       <p>Calculate fluid typography clamp() functions.</p>
-     </a><a href="/tools/flexbox-play" class="tool-card group" data-category="dev" data-tool-id="flexbox-play">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>Flexbox Playground</h3>
-       <p>Learn and test CSS Flexbox layouts.</p>
-     </a><a href="/tools/css-grid" class="tool-card group" data-category="dev" data-tool-id="css-grid">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>CSS Grid Generator</h3>
-       <p>Design CSS grid layouts and export code.</p>
-     </a><a href="/tools/percentage-calculator" class="tool-card group" data-category="calc" data-tool-id="percentage-calculator">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Percentage Calculator</h3>
-       <p>Calculate percentages easily and accurately.</p>
-     </a><a href="/tools/discount-calculator" class="tool-card group" data-category="calc" data-tool-id="discount-calculator">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Discount Calculator</h3>
-       <p>Find out the final price after discount.</p>
-     </a><a href="/tools/profit-margin" class="tool-card group" data-category="calc" data-tool-id="profit-margin">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Profit Margin Calculator</h3>
-       <p>Calculate gross profit and margin percentages.</p>
-     </a><a href="/tools/vat-tax" class="tool-card group" data-category="calc" data-tool-id="vat-tax">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>VAT/Tax Calculator</h3>
-       <p>Add or remove VAT/Tax amounts from a price.</p>
-     </a><a href="/tools/loan-emi" class="tool-card group" data-category="calc" data-tool-id="loan-emi">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Loan EMI Calculator</h3>
-       <p>Calculate your monthly loan payments.</p>
-     </a><a href="/tools/date-diff" class="tool-card group" data-category="calc" data-tool-id="date-diff">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Date Difference Calculator</h3>
-       <p>Calculate the total days between two dates.</p>
-     </a><a href="/tools/age-calculator" class="tool-card group" data-category="calc" data-tool-id="age-calculator">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Age Calculator</h3>
-       <p>Calculate your exact age in years, months, and days.</p>
-     </a><a href="/tools/time-duration" class="tool-card group" data-category="calc" data-tool-id="time-duration">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Time Duration Calculator</h3>
-       <p>Find the duration between two times.</p>
-     </a><a href="/tools/unit-converter" class="tool-card group" data-category="calc" data-tool-id="unit-converter">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Unit Converter</h3>
-       <p>Convert length, weight, area, and temperature values.</p>
-     </a><a href="/tools/invoice-generator" class="tool-card group" data-category="calc" data-tool-id="invoice-generator">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-       </div>
-       <h3>Invoice Generator</h3>
-       <p>Create and generate fully functional invoice PDFs.</p>
-     </a><a href="/tools/sql-formatter" class="tool-card group" data-category="dev" data-tool-id="sql-formatter">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>SQL Formatter</h3>
-       <p>Format and beautify SQL queries.</p>
-     </a><a href="/tools/lorem-ipsum" class="tool-card group" data-category="text" data-tool-id="lorem-ipsum">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
-       </div>
-       <h3>Lorem Ipsum Generator</h3>
-       <p>Generate dummy text for your projects.</p>
-     </a><a href="/tools/og-previewer" class="tool-card group" data-category="seo" data-tool-id="og-previewer">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-       </div>
-       <h3>Open Graph Previewer</h3>
-       <p>Preview how your website looks on social media.</p>
-     </a><a href="/tools/json-to-csv" class="tool-card group" data-category="dev" data-tool-id="json-to-csv">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>JSON to CSV Converter</h3>
-       <p>Convert JSON data to CSV format.</p>
-     </a><a href="/tools/image-to-base64" class="tool-card group" data-category="image" data-tool-id="image-to-base64">
-       <div class="icon-box" style="--icon-bg:rgba(239, 68, 68, 0.15); --icon-text:#ef4444; --icon-hover-bg:#ef4444; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Image to Base64</h3>
-       <p>Convert image files into Base64 strings.</p>
-     </a></div>
-  
-  <section class="content-box" style="margin-top: 3rem; margin-bottom: 2rem;">
-    <h2>100ToolCrate Tool Categories</h2>
-    <p>We've designed our platform to be your one-stop shop for digital utilities. All tools execute locally in your browser, ensuring maximum privacy and speed without relying on external servers to process your files.</p>
-    <ul style="padding-left:1.5rem; margin-top: 1rem;">
-      <li style="margin-bottom:0.5rem;"><strong>Image Tools:</strong> Optimize your visual media with our image compressors, resizers, croppers, format converters (including modern WebP), and metadata strippers. Our image processing happens entirely client-side.</li>
-      <li style="margin-bottom:0.5rem;"><strong>PDF Tools:</strong> Manage your documents securely. Merge multiple PDFs, split large documents, compress files for email, and lock/unlock PDFs without ever uploading sensitive documents to a server.</li>
-      <li style="margin-bottom:0.5rem;"><strong>Text Tools:</strong> Perfect for writers and editors. Perform real-time word counting, change text cases, remove line breaks, and convert between various string encodings instantly.</li>
-      <li style="margin-bottom:0.5rem;"><strong>SEO Tools:</strong> Build better websites. Generate Open Graph tags, check your SERP preview, extract meta data, and create robust robots.txt files.</li>
-      <li style="margin-bottom:0.5rem;"><strong>Developer Tools:</strong> Streamline your coding workflow. Format JSON, minify CSS and JavaScript, convert JSON to CSV, generate UUIDs, and more.</li>
-      <li style="margin-bottom:0.5rem;"><strong>Calculators:</strong> Solve everyday math. From percentage calculators and loan estimators to margin calculators and random number generators, get precise results instantly.</li>
-    </ul>
-    <p style="margin-top:1rem;">Select a category above to filter the tools and find exactly what you need.</p>
-  </section>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const btns = document.querySelectorAll('.cat-btn');
-        const cards = document.querySelectorAll('.tool-card');
-        
-        function applyFilter(filter) {
-            btns.forEach(b => b.classList.remove('active'));
-            const activeBtn = document.querySelector(`.cat-btn[data-filter="${filter}"]`);
-            if (activeBtn) activeBtn.classList.add('active');
-            
-            cards.forEach(card => {
-                if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        // Apply from URL param if present
-        const urlParams = new URLSearchParams(window.location.search);
-        const catParam = urlParams.get('cat');
-        if (catParam) {
-            applyFilter(catParam.toLowerCase());
-        }
-
-        btns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                applyFilter(btn.getAttribute('data-filter'));
-                // Update URL without reload
-                const url = new URL(window.location);
-                url.searchParams.set('cat', btn.getAttribute('data-filter'));
-                window.history.pushState({}, '', url);
-            });
-        });
-    });
-  </script>
-  <style>
-    .cat-btn { padding: 0.5rem 1rem; border-radius: 9999px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-muted); cursor: pointer; transition: 0.2s; }
-    .cat-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-  </style>
-
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="all-tools-grid">
+      <a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-compressor" data-category="image" data-tool-id="image-compressor">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">compress</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image Compressor</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Compress JPG, PNG, and WebP images locally in your browser.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-resizer" data-category="image" data-tool-id="image-resizer">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">aspect_ratio</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image Resizer</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Resize dimensions of your images quickly online.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/jpg-to-png" data-category="image" data-tool-id="jpg-to-png">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">JPG to PNG Converter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert JPG files to PNG format with transparency support.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/png-to-jpg" data-category="image" data-tool-id="png-to-jpg">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PNG to JPG Converter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert PNG images to JPG for smaller file sizes.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-to-webp" data-category="image" data-tool-id="image-to-webp">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">JPG/PNG to WebP</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert images to WebP format for fast web delivery.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/webp-to-jpg" data-category="image" data-tool-id="webp-to-jpg">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">WebP to JPG</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert WebP images back to compatible JPG format.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-cropper" data-category="image" data-tool-id="image-cropper">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">crop</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image Cropper</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Crop your images easily in the browser.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/profile-picture-maker" data-category="image" data-tool-id="profile-picture-maker">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">crop</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Profile Picture Cropper</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Create perfect circular profile pictures for social media.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/passport-photo-maker" data-category="image" data-tool-id="passport-photo-maker">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Passport Photo Size Maker</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Resize images to standard passport photo sizes.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/gradient-generator-img" data-category="image" data-tool-id="gradient-generator-img">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Gradient Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Create beautiful gradient backgrounds and save them.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-flip" data-category="image" data-tool-id="image-flip">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image Flip/Mirror</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Flip or mirror your images horizontally and vertically.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-watermark" data-category="image" data-tool-id="image-watermark">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image Watermark Tool</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Add text watermarks to your images locally.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/remove-image-metadata" data-category="image" data-tool-id="remove-image-metadata">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Remove Image Metadata</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Strip EXIF data from images for privacy.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-metadata-viewer" data-category="image" data-tool-id="image-metadata-viewer">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image Metadata Viewer</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">View EXIF and metadata information of an image.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/blur-face" data-category="image" data-tool-id="blur-face">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Blur Face / Blur Area</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Blur parts of an image to hide sensitive information.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pixelate-image" data-category="image" data-tool-id="pixelate-image">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Pixelate Image</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Apply a pixelation effect to any image.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/color-picker-image" data-category="image" data-tool-id="color-picker-image">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">palette</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Color Picker from Image</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Extract exact colors from any part of an selected image.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-palette" data-category="image" data-tool-id="image-palette">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">palette</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image Palette Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Generate a color palette automatically from a photo.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/grayscale-image" data-category="image" data-tool-id="grayscale-image">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">image</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Grayscale Image</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert colored images into black and white.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/bg-color-changer" data-category="image" data-tool-id="bg-color-changer">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">palette</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image BG Color Changer</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Change the background color of images.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-merger" data-category="pdf" data-tool-id="pdf-merger">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">description</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Merger</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Combine multiple PDF files into one A4-sized PDF.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/paragraph-counter" data-category="text" data-tool-id="paragraph-counter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">build</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Paragraph Counter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Count paragraphs and line breaks.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-to-url" data-category="image" data-tool-id="image-to-url">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image to URL</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Create temporary browser image URLs and data URLs with automatic 2 MB compression.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-splitter" data-category="pdf" data-tool-id="pdf-splitter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">description</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Splitter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Extract pages from a PDF to create a new one.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-compressor" data-category="pdf" data-tool-id="pdf-compressor">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">compress</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Compressor</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Reduce the file size of your PDF documents.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/images-to-pdf" data-category="pdf" data-tool-id="images-to-pdf">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Images to PDF</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert multiple images into a single PDF document.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/text-to-pdf" data-category="pdf" data-tool-id="text-to-pdf">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Text to PDF Converter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert raw text into a downloadable PDF document.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/jpg-to-pdf" data-category="pdf" data-tool-id="jpg-to-pdf">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">JPG to PDF</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert a JPG image to a PDF file.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-to-images" data-category="pdf" data-tool-id="pdf-to-images">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF to Images</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Extract all pages of a PDF into separate images.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-rotator" data-category="pdf" data-tool-id="pdf-rotator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">description</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Page Rotator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Rotate PDF pages permanently.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-reorder" data-category="pdf" data-tool-id="pdf-reorder">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">description</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Page Reorder</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Change the order of pages within a PDF.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-extractor" data-category="pdf" data-tool-id="pdf-extractor">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">description</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Page Extractor</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Extract specific pages from your PDF.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-counter" data-category="pdf" data-tool-id="pdf-counter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">description</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Page Counter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Count the total number of pages in a PDF file.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-metadata-viewer" data-category="pdf" data-tool-id="pdf-metadata-viewer">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">description</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Metadata Viewer</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">View author, title, and creation data of a PDF.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-metadata-remover" data-category="pdf" data-tool-id="pdf-metadata-remover">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">description</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Metadata Remover</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Remove sensitive metadata from PDF files.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/add-page-numbers" data-category="pdf" data-tool-id="add-page-numbers">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Add Page Numbers to PDF</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Automatically insert page numbers into your PDF.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-lock" data-category="pdf" data-tool-id="pdf-lock">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">lock</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Lock Tool</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Secure your PDF with a password.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-unlock" data-category="pdf" data-tool-id="pdf-unlock">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">lock</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Unlock Tool</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Remove password from a PDF (if you know the password).</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-text-extractor" data-category="pdf" data-tool-id="pdf-text-extractor">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">text_fields</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Text Extractor</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Extract plain text content from a PDF document.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-form-filler" data-category="pdf" data-tool-id="pdf-form-filler">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">description</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Form Filler</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Fill out interactive PDF forms directly in the browser.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-signature" data-category="pdf" data-tool-id="pdf-signature">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">description</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Signature Tool</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Add your digital signature or drawing to a PDF.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-watermark" data-category="pdf" data-tool-id="pdf-watermark">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">description</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Watermark Tool</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Add a text watermark across your PDF pages.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-to-zip" data-category="pdf" data-tool-id="pdf-to-zip">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF to ZIP Image Pack</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert PDF to images and pack them in a ZIP archive.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/word-counter" data-category="text" data-tool-id="word-counter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">text_fields</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Word Counter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Count words, characters, and spaces in your text.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/character-counter" data-category="text" data-tool-id="character-counter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">text_fields</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Character Counter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Count the exact number of characters in a string.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/sentence-counter" data-category="text" data-tool-id="sentence-counter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">text_fields</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Sentence Counter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Count the number of sentences in your text.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/case-converter" data-category="text" data-tool-id="case-converter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Case Converter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert text to UPPERCASE, lowercase, Title Case, etc.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/remove-extra-spaces" data-category="text" data-tool-id="remove-extra-spaces">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">build</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Remove Extra Spaces</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Clear out multi-spaces and trailing whitespaces.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/remove-duplicate-lines" data-category="text" data-tool-id="remove-duplicate-lines">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">build</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Remove Duplicate Lines</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Filter out duplicate lines from your text lists.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/sort-lines" data-category="text" data-tool-id="sort-lines">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">build</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Sort Lines Alphabetically</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Sort lines A-Z or Z-A easily.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/reverse-text" data-category="text" data-tool-id="reverse-text">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">text_fields</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Reverse Text Tool</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Reverse the exact character order of your text.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/find-replace-text" data-category="text" data-tool-id="find-replace-text">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">text_fields</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Find and Replace Text</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Quickly find and replace strings in large texts.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/text-diff" data-category="text" data-tool-id="text-diff">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">text_fields</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Text Difference Checker</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Compare two text blocks to see the differences.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/markdown-previewer" data-category="text" data-tool-id="markdown-previewer">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">build</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Markdown Previewer</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Write and preview Markdown syntax in real-time.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/html-entity-encoder" data-category="text" data-tool-id="html-entity-encoder">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">html</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">HTML Entity Encoder/Decoder</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Encode and decode HTML safe entities.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/url-encoder" data-category="text" data-tool-id="url-encoder">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">link</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">URL Encoder/Decoder</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Safely encode and decode URL strings.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/base64-encoder" data-category="text" data-tool-id="base64-encoder">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">tag</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Base64 Encoder/Decoder</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert text or data to and from Base64.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/slug-generator" data-category="text" data-tool-id="slug-generator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">build</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Slug Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert any title into a URL-friendly slug.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/meta-title-checker" data-category="seo" data-tool-id="meta-title-checker">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
+        <span class="material-symbols-outlined text-[28px]">search</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Meta Title Length Checker</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Check if your SEO title is within optimal length limits.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/meta-desc-checker" data-category="seo" data-tool-id="meta-desc-checker">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
+        <span class="material-symbols-outlined text-[28px]">search</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Meta Description Length Checker</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Ensure your meta descriptions are perfectly sized.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/keyword-density" data-category="seo" data-tool-id="keyword-density">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
+        <span class="material-symbols-outlined text-[28px]">text_fields</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Keyword Density Checker</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Analyze text for keyword usage and density.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/read-time-calculator" data-category="text" data-tool-id="read-time-calculator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">build</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Read Time Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Estimate how long it will take to read an article.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/qr-generator" data-category="qr" data-tool-id="qr-generator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
+        <span class="material-symbols-outlined text-[28px]">qr_code_2</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">QR Code Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Create a custom QR code from text or URL.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/qr-scanner" data-category="qr" data-tool-id="qr-scanner">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
+        <span class="material-symbols-outlined text-[28px]">qr_code_2</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">QR Code Scanner</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Scan QR codes using your device camera or selected image.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/wifi-qr" data-category="qr" data-tool-id="wifi-qr">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
+        <span class="material-symbols-outlined text-[28px]">qr_code_2</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Wi-Fi QR Code Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Generate a QR code to easily share your Wi-Fi.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/vcard-qr" data-category="qr" data-tool-id="vcard-qr">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
+        <span class="material-symbols-outlined text-[28px]">qr_code_2</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">vCard QR Code Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Create a digital business card QR code.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/whatsapp-link" data-category="qr" data-tool-id="whatsapp-link">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
+        <span class="material-symbols-outlined text-[28px]">link</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">WhatsApp Chat Link Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Create direct click-to-chat WhatsApp links.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/mailto-link" data-category="qr" data-tool-id="mailto-link">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
+        <span class="material-symbols-outlined text-[28px]">link</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Mailto Link Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Generate HTML mailto links with subject and body.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/tel-link" data-category="qr" data-tool-id="tel-link">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
+        <span class="material-symbols-outlined text-[28px]">link</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Tel Link Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Create clickable telephone links for websites.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/utm-builder" data-category="seo" data-tool-id="utm-builder">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
+        <span class="material-symbols-outlined text-[28px]">link</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">UTM Link Builder</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Build tracking URLs for Google Analytics campaigns.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/short-link" data-category="qr" data-tool-id="short-link">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
+        <span class="material-symbols-outlined text-[28px]">link</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Short Clean Link Display Tool</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Format and display long links cleanly.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/qr-label-maker" data-category="qr" data-tool-id="qr-label-maker">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-indigo-400 border-indigo-400/20 bg-indigo-400/10">QR</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-indigo-400">
+        <span class="material-symbols-outlined text-[28px]">qr_code_2</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">QR Code Label Maker</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Design printable labels featuring QR codes.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/json-formatter" data-category="dev" data-tool-id="json-formatter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">data_object</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">JSON Formatter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Format and beautify ugly JSON strings.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/json-validator" data-category="dev" data-tool-id="json-validator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">data_object</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">JSON Validator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Validate your JSON syntax and highlight errors.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/json-minifier" data-category="dev" data-tool-id="json-minifier">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">data_object</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">JSON Minifier</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Compress JSON strings by removing spaces.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/css-beautifier" data-category="dev" data-tool-id="css-beautifier">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code_blocks</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">CSS Beautifier</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Format and indent CSS code for readability.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/css-minifier" data-category="dev" data-tool-id="css-minifier">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code_blocks</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">CSS Minifier</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Minify CSS files to speed up page load times.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/js-beautifier" data-category="dev" data-tool-id="js-beautifier">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">JavaScript Beautifier</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Format minified JavaScript code cleanly.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/js-minifier" data-category="dev" data-tool-id="js-minifier">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">JavaScript Minifier</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Compress JavaScript code to save bandwidth.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/html-beautifier" data-category="dev" data-tool-id="html-beautifier">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">html</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">HTML Beautifier</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Format unstructured HTML code.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/html-minifier" data-category="dev" data-tool-id="html-minifier">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">html</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">HTML Minifier</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Minify HTML to save space and load faster.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/regex-tester" data-category="dev" data-tool-id="regex-tester">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Regex Tester</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Test regular expressions against text data.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/uuid-generator" data-category="dev" data-tool-id="uuid-generator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">UUID Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Generate secure Version 4 UUIDs instantly.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/hash-generator" data-category="dev" data-tool-id="hash-generator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">fingerprint</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Hash Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Generate MD5, SHA-1, SHA-256, and SHA-512 hashes.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/password-generator" data-category="dev" data-tool-id="password-generator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">text_fields</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Password Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Create secure, highly randomized passwords.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/color-converter" data-category="dev" data-tool-id="color-converter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Color Converter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert colors between HEX, RGB, HSL, and CMYK.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/css-gradient" data-category="dev" data-tool-id="css-gradient">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code_blocks</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">CSS Gradient Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Build and export CSS gradient code visually.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/box-shadow" data-category="dev" data-tool-id="box-shadow">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Box Shadow Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Create CSS drop shadows with visual controls.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/border-radius" data-category="dev" data-tool-id="border-radius">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Border Radius Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Generate complex CSS border-radius shapes.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/css-clamp" data-category="dev" data-tool-id="css-clamp">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code_blocks</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">CSS Clamp Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate fluid typography clamp() functions.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/flexbox-play" data-category="dev" data-tool-id="flexbox-play">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Flexbox Playground</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Learn and test CSS Flexbox layouts.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/css-grid" data-category="dev" data-tool-id="css-grid">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code_blocks</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">CSS Grid Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Design CSS grid layouts and export code.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/percentage-calculator" data-category="calc" data-tool-id="percentage-calculator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Percentage Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate percentages easily and accurately.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/discount-calculator" data-category="calc" data-tool-id="discount-calculator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Discount Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Find out the final price after discount.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/profit-margin" data-category="calc" data-tool-id="profit-margin">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Profit Margin Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate gross profit and margin percentages.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/vat-tax" data-category="calc" data-tool-id="vat-tax">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">VAT/Tax Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Add or remove VAT/Tax amounts from a price.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/loan-emi" data-category="calc" data-tool-id="loan-emi">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Loan EMI Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate your monthly loan payments.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/date-diff" data-category="calc" data-tool-id="date-diff">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Date Difference Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate the total days between two dates.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/age-calculator" data-category="calc" data-tool-id="age-calculator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Age Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate your exact age in years, months, and days.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/time-duration" data-category="calc" data-tool-id="time-duration">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Time Duration Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Find the duration between two times.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/unit-converter" data-category="calc" data-tool-id="unit-converter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Unit Converter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert length, weight, area, and temperature values.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/invoice-generator" data-category="calc" data-tool-id="invoice-generator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Invoice Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Create and generate fully functional invoice PDFs.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/sql-formatter" data-category="dev" data-tool-id="sql-formatter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">SQL Formatter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Format and beautify SQL queries.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/lorem-ipsum" data-category="text" data-tool-id="lorem-ipsum">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-yellow-500 border-yellow-500/20 bg-yellow-500/10">TEXT</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-yellow-500">
+        <span class="material-symbols-outlined text-[28px]">build</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Lorem Ipsum Generator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Generate dummy text for your projects.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/og-previewer" data-category="seo" data-tool-id="og-previewer">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-emerald-400 border-emerald-400/20 bg-emerald-400/10">SEO</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-emerald-400">
+        <span class="material-symbols-outlined text-[28px]">search</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Open Graph Previewer</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Preview how your website looks on social media.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/json-to-csv" data-category="dev" data-tool-id="json-to-csv">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">JSON to CSV Converter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert JSON data to CSV format.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/image-to-base64" data-category="image" data-tool-id="image-to-base64">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-electric-violet border-electric-violet/20 bg-electric-violet/10">IMAGE</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-electric-violet">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Image to Base64</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert image files into Base64 strings.</p>
+    </a>
+    </div>
   </main>
   
-
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-brand">
-       <h3>100ToolCrate</h3>
-       <p>100 Free Online Tools in One Place - 100ToolCrate</p>
+<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+    <!-- Brand / Copyright -->
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-xl font-bold text-white mb-4">
+        100ToolCrate
+      </div>
+      <p class="text-on-surface-variant max-w-xs text-sm">
+        Precision built utilities for the modern web. Always free, always private.
+      </p>
+      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+        © 2026 100ToolCrate.
+      </div>
     </div>
-    <div class="footer-column">
-       <h4>Alternatives</h4>
-       <a href="/alternatives/smallseotools-alternative">SmallSEOTools Alternative</a>
-       <a href="/alternatives/ilovepdf-alternative">iLovePDF Alternative</a>
-       <a href="/alternatives/10015-io-alternative">10015.io Alternative</a>
-       <a href="/alternatives/tinywow-alternative">TinyWow Alternative</a>
-       <a href="/alternatives/duplichecker-alternative">DupliChecker Alternative</a>
-    </div>
-    <div class="footer-column">
-       <h4>Legal & Info</h4>
-       <a href="/about">About</a>
-       <a href="/contact">Contact</a>
-       <a href="/privacy-policy">Privacy Policy</a>
-       <a href="/terms">Terms of Service</a>
-       <a href="/disclaimer">Disclaimer</a>
+    <!-- Links -->
+    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
+      </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-final" defer></script>
+<script src="/assets/js/main.js?v=2026-07-21-stitch-v100" defer></script>
 
 </body>
 </html>

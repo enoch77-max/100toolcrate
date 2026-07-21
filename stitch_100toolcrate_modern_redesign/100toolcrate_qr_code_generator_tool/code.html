@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>100ToolCrate - QR Code Generator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f9f9ff",
+                        "surface-dim": "#d8d9e2",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-fixed": "#390c00",
+                        "on-error-container": "#93000a",
+                        "surface": "#f9f9ff",
+                        "secondary-fixed-dim": "#bcc7dd",
+                        "on-tertiary-fixed-variant": "#832600",
+                        "on-tertiary-container": "#fff6f4",
+                        "on-primary-fixed": "#001849",
+                        "primary": "#0050cb",
+                        "tertiary-fixed": "#ffdbd0",
+                        "secondary-container": "#d5e0f7",
+                        "on-secondary-container": "#586377",
+                        "outline-variant": "#c2c6d8",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#ecedf6",
+                        "surface-variant": "#e1e2eb",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191c22",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "outline": "#727687",
+                        "secondary-fixed": "#d8e3fa",
+                        "on-surface": "#191c22",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "on-error": "#ffffff",
+                        "tertiary": "#a33200",
+                        "secondary": "#545f72",
+                        "primary-container": "#0066ff",
+                        "tertiary-container": "#cc4204",
+                        "surface-container-highest": "#e1e2eb",
+                        "on-surface-variant": "#424656",
+                        "surface-container-low": "#f2f3fc",
+                        "inverse-surface": "#2e3037",
+                        "inverse-primary": "#b3c5ff",
+                        "inverse-on-surface": "#eff0f9",
+                        "surface-tint": "#0054d6",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#dae1ff",
+                        "surface-container-high": "#e6e8f1",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-secondary-fixed": "#111c2c",
+                        "on-primary-container": "#f8f7ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "base": "8px",
+                        "margin-desktop": "48px",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "label-md": ["Geist"],
+                        "body-sm": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "headline-xl": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "label-sm": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col pt-16">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 text-primary font-headline-md font-bold tracking-tighter fixed top-0 w-full z-50 backdrop-blur-md border-b border-border-low">
+<div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<div class="text-headline-md font-headline-md font-bold text-on-surface tracking-tighter">100ToolCrate</div>
+<div class="hidden md:flex items-center space-x-gutter">
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/10 transition-colors duration-200 px-sm py-base rounded-md" href="#">Popular</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/10 transition-colors duration-200 px-sm py-base rounded-md" href="#">Categories</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/10 transition-colors duration-200 px-sm py-base rounded-md" href="#">Recent</a>
+<a class="text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/10 transition-colors duration-200 px-sm py-base rounded-md" href="#">Pro</a>
+</div>
+<div class="flex items-center space-x-sm">
+<button aria-label="search" class="text-on-surface-variant hover:text-on-surface transition-colors p-xs">
+<span class="material-symbols-outlined text-headline-md">search</span>
+</button>
+<button aria-label="account_circle" class="text-on-surface-variant hover:text-on-surface transition-colors p-xs">
+<span class="material-symbols-outlined text-headline-md">account_circle</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center justify-center py-xl px-margin-mobile md:px-margin-desktop w-full max-w-7xl mx-auto">
+<div class="w-full mb-xl">
+<h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-lg-mobile md:font-headline-xl text-on-surface mb-sm">QR Code Generator</h1>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-2xl">Create high-quality, customizable QR codes instantly. Enter your data, adjust settings, and download in your preferred format.</p>
+</div>
+<div class="w-full grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- Left Column: Input Controls -->
+<div class="flex flex-col space-y-lg">
+<!-- Data Input -->
+<div class="bg-surface border border-outline-variant rounded-lg p-lg shadow-sm">
+<label class="block text-label-md font-label-md text-on-surface mb-xs" for="qr-data">URL or Text</label>
+<textarea class="w-full bg-surface border border-outline-variant rounded focus:border-primary focus:ring-2 focus:ring-primary/10 text-body-md font-body-md text-on-surface p-sm transition-all" id="qr-data" placeholder="https://example.com" rows="4"></textarea>
+</div>
+<!-- Customization Options -->
+<div class="bg-surface border border-outline-variant rounded-lg p-lg shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-lg">
+<!-- Color Picker -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-xs" for="qr-color">Foreground Color</label>
+<div class="flex items-center space-x-sm">
+<input class="h-10 w-10 rounded cursor-pointer border border-outline-variant bg-surface p-0.5" id="qr-color" type="color" value="#191c22"/>
+<span class="text-body-sm font-body-sm text-on-surface-variant font-mono" id="color-hex-display">#191C22</span>
+</div>
+</div>
+<!-- Size Slider -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-xs flex justify-between" for="qr-size">
+<span>Size</span>
+<span class="text-on-surface-variant" id="size-value">512px</span>
+</label>
+<input class="w-full h-2 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary mt-sm" id="qr-size" max="1024" min="256" step="128" type="range" value="512"/>
+</div>
+</div>
+<!-- Error Correction -->
+<div class="bg-surface border border-outline-variant rounded-lg p-lg shadow-sm">
+<label class="block text-label-md font-label-md text-on-surface mb-sm">Error Correction Level</label>
+<div class="flex space-x-sm">
+<label class="flex-1 text-center cursor-pointer">
+<input checked="" class="peer sr-only" name="ec-level" type="radio" value="L"/>
+<div class="px-sm py-xs border border-outline-variant rounded-md text-body-sm font-body-sm text-on-surface-variant peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-colors">Low (7%)</div>
+</label>
+<label class="flex-1 text-center cursor-pointer">
+<input class="peer sr-only" name="ec-level" type="radio" value="M"/>
+<div class="px-sm py-xs border border-outline-variant rounded-md text-body-sm font-body-sm text-on-surface-variant peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-colors">Medium (15%)</div>
+</label>
+<label class="flex-1 text-center cursor-pointer">
+<input class="peer sr-only" name="ec-level" type="radio" value="Q"/>
+<div class="px-sm py-xs border border-outline-variant rounded-md text-body-sm font-body-sm text-on-surface-variant peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-colors">Quartile (25%)</div>
+</label>
+<label class="flex-1 text-center cursor-pointer">
+<input class="peer sr-only" name="ec-level" type="radio" value="H"/>
+<div class="px-sm py-xs border border-outline-variant rounded-md text-body-sm font-body-sm text-on-surface-variant peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-colors">High (30%)</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Right Column: Preview & Actions -->
+<div class="flex flex-col space-y-lg h-full">
+<!-- Preview Card -->
+<div class="bg-surface border border-outline-variant rounded-lg p-xl flex-grow flex flex-col items-center justify-center shadow-sm relative overflow-hidden group hover:shadow-md transition-shadow duration-300 min-h-[400px]">
+<!-- decorative background pattern -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#191c22 1px, transparent 1px); background-size: 16px 16px;"></div>
+<div class="relative bg-white p-lg rounded-lg border border-outline-variant shadow-sm w-64 h-64 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+<!-- Placeholder for actual QR code -->
+<div class="grid grid-cols-5 grid-rows-5 gap-1 w-full h-full opacity-80" id="mock-qr-grid">
+<!-- JS will populate some squares to look like a QR code -->
+</div>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mt-lg">Live Preview</p>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-2 gap-md">
+<button class="bg-surface text-on-surface border border-outline-variant hover:bg-surface-dim hover:shadow-sm px-lg py-sm rounded-md text-label-md font-label-md flex items-center justify-center space-x-xs transition-all duration-200">
+<span class="material-symbols-outlined text-lg">download</span>
+<span>Download SVG</span>
+</button>
+<button class="bg-primary text-on-primary hover:bg-primary/90 shadow-sm hover:shadow-md px-lg py-sm rounded-md text-label-md font-label-md flex items-center justify-center space-x-xs transition-all duration-200">
+<span class="material-symbols-outlined text-lg">image</span>
+<span>Download PNG</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface w-full py-12 px-margin-mobile md:px-margin-desktop border-t border-border-low mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-7xl mx-auto text-body-md font-body-md text-on-surface-variant">
+<div class="col-span-1 md:col-span-2">
+<div class="text-headline-md font-headline-md font-bold text-on-surface mb-sm">100ToolCrate</div>
+<p class="text-body-sm font-body-sm">© 2024 100ToolCrate. Precision built for creators.</p>
+</div>
+<div class="flex flex-col space-y-sm">
+<a class="hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col space-y-sm">
+<a class="hover:text-primary transition-colors text-label-sm font-label-sm" href="#">API Docs</a>
+<a class="hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and UI logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const colorInput = document.getElementById('qr-color');
+            const colorDisplay = document.getElementById('color-hex-display');
+            const sizeInput = document.getElementById('qr-size');
+            const sizeDisplay = document.getElementById('size-value');
+            const mockQrGrid = document.getElementById('mock-qr-grid');
+
+            // Update color hex display
+            colorInput.addEventListener('input', (e) => {
+                const hex = e.target.value.toUpperCase();
+                colorDisplay.textContent = hex;
+                updateMockQrColor(hex);
+            });
+
+            // Update size display
+            sizeInput.addEventListener('input', (e) => {
+                sizeDisplay.textContent = `${e.target.value}px`;
+            });
+
+            // Generate a simple mock QR pattern
+            function generateMockQr() {
+                mockQrGrid.innerHTML = '';
+                const totalCells = 25;
+                for (let i = 0; i < totalCells; i++) {
+                    const cell = document.createElement('div');
+                    // Positioning markers (top-left, top-right, bottom-left)
+                    const isMarker = [0, 4, 20].includes(i);
+                    
+                    if (isMarker) {
+                         cell.className = 'bg-[#191c22] rounded-sm relative';
+                         cell.innerHTML = '<div class="absolute inset-[3px] bg-white rounded-[1px]"></div><div class="absolute inset-[6px] bg-[#191c22]"></div>';
+                    } else {
+                        // Random blocks
+                        const isFilled = Math.random() > 0.4;
+                        cell.className = `${isFilled ? 'bg-[#191c22]' : 'bg-transparent'} rounded-sm transition-colors duration-300 mock-qr-cell`;
+                    }
+                    mockQrGrid.appendChild(cell);
+                }
+            }
+
+            function updateMockQrColor(color) {
+                const cells = mockQrGrid.querySelectorAll('.mock-qr-cell.bg-\\[\\#191c22\\], .mock-qr-cell[style*="background-color"]');
+                cells.forEach(cell => {
+                     // Check if it's currently meant to be filled
+                     if (cell.classList.contains('bg-[#191c22]') || cell.style.backgroundColor) {
+                          cell.style.backgroundColor = color;
+                          cell.classList.remove('bg-[#191c22]'); // Remove tailwind class if set initially
+                     }
+                });
+                
+                // Update markers
+                const markers = mockQrGrid.querySelectorAll('.relative.bg-\\[\\#191c22\\]');
+                markers.forEach(marker => {
+                    marker.style.backgroundColor = color;
+                    marker.classList.remove('bg-[#191c22]');
+                    const innerSquare = marker.querySelector('div:last-child');
+                    if(innerSquare) {
+                        innerSquare.style.backgroundColor = color;
+                        innerSquare.classList.remove('bg-[#191c22]');
+                    }
+                })
+            }
+
+            // Animate input changes
+            const textInput = document.getElementById('qr-data');
+            let timeout = null;
+            textInput.addEventListener('input', () => {
+                clearTimeout(timeout);
+                mockQrGrid.style.opacity = '0.5';
+                
+                timeout = setTimeout(() => {
+                    generateMockQr();
+                    updateMockQrColor(colorInput.value);
+                    mockQrGrid.style.opacity = '0.8';
+                }, 300);
+            });
+
+            // Initial render
+            generateMockQr();
+        });
+    </script>
+</body></html>

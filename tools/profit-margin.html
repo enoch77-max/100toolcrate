@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
 <head>
   
 <meta charset="UTF-8">
@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
 <link rel="service-doc" type="text/html" href="/docs/api">
@@ -19,12 +19,84 @@
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    try {
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#0B0E14",
+                        "on-secondary": "#c3c6d1",
+                        "surface-variant": "#1A1C1E",
+                        "on-surface-variant": "#94A3B8",
+                        "primary": "#F8FAFC",
+                        "glass-bg": "rgba(15, 23, 42, 0.75)",
+                        "electric-violet": "#8B5CF6",
+                        "cyber-cyan": "#06B6D4",
+                        "soft-rose": "#FB7185",
+                        "surface-container": "#0B0E14",
+                        "surface-container-high": "#1E293B",
+                        "background": "#0B0E14",
+                        "on-background": "#F8FAFC",
+                        "on-surface": "#F8FAFC"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Geist", "sans-serif"],
+                        "label-sm": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "button-text": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        };
+    } catch (_e) {}
+</script>
+<style>
+    .bento-card {
+        background: rgba(30, 41, 59, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bento-card:hover {
+        border-color: rgba(139, 92, 246, 0.3);
+        background: rgba(30, 41, 59, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .glow-text {
+        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
+    }
+    .search-input {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .search-input:focus {
+        border-color: rgba(139, 92, 246, 0.5);
+        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        outline: none;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+</style>
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-final">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-final"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-final" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-v100">
+<script src="/assets/js/theme.js?v=2026-07-21-stitch-v100"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-v100" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Profit Margin Calculator: Free Gross Profit &amp; Margin Tool</title>
@@ -53,215 +125,171 @@
       "price": "0",
       "priceCurrency": "USD"
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://100toolcrate.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Tools",
-        "item": "https://100toolcrate.com/tools"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Calc",
-        "item": "https://100toolcrate.com/tools?cat=calc"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "Profit Margin Calculator",
-        "item": "https://100toolcrate.com/tools/profit-margin"
-      }
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is the difference between gross profit and net profit?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Gross profit is calculated by subtracting the Cost of Goods Sold (COGS) from revenue, showing how much money is left to cover operating expenses. Net profit, or the &quot;bottom line,&quot; is what remains after all expenses, including COGS, operating expenses, interest, and taxes, have been deducted from revenue."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does a Profit Margin Calculator help my business?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Our Profit Margin Calculator helps you quickly assess the profitability of your products or services. It&#39;s crucial for setting competitive prices, identifying inefficient costs, evaluating product performance, and making strategic decisions to improve your overall financial health."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is a good profit margin percentage?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A &quot;good&quot; profit margin percentage varies significantly by industry. For instance, retail typically has lower margins than software or specialized services. Generally, a higher profit margin is better, but it&#39;s essential to compare your margins against industry benchmarks and your historical performance to gauge effectiveness."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is this Profit Margin Calculator completely free to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, absolutely! Our online Profit Margin Calculator is 100% free to use, without any hidden costs, subscriptions, or sign-ups required. We believe in providing accessible tools to help businesses succeed."
-        }
-      }
-    ]
   }
 ]
   </script>
   
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-background text-on-background">
   
-<header class="header">
-  <div class="container navbar">
-    <div class="nav-left">
-      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      <a href="/" class="logo text-decoration-none">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            100ToolCrate
-          </span>
-        </div>
+<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
+  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Far Left: Hamburger Menu Toggle + Logo -->
+    <div class="flex items-center gap-3">
+      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-[24px]">menu</span>
+      </button>
+      <a href="/" class="flex items-center gap-2.5 text-decoration-none">
+        <img src="/assets/logo.png" alt="100ToolCrate Logo" class="h-8 w-auto transition-transform hover:scale-105" />
+        <span class="font-bold text-xl text-white tracking-tight">
+          100ToolCrate
+        </span>
       </a>
     </div>
-    <nav class="nav-links">
-      <a href="/">Home</a>
-      <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
-        <div class="dropdown-content">
-          <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
-          <a href="/tools?cat=dev">Dev Tools</a>
-          <a href="/tools?cat=calc">Calculators</a>
+
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-6">
+      <div class="flex gap-6 items-center">
+        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
+        <div class="dropdown relative group">
+          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
+            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </a>
+          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
+            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
+            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
+            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
+            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
+            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
+            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
+            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
+          </div>
         </div>
+        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
+        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
+        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-      <a href="/blog/index.html">Blog</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
-        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-      </button>
+
+      <!-- Far Right Actions: Theme Toggle Icon -->
+      <div class="flex items-center gap-4 text-white">
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
     </div>
   </div>
-</header>
+</nav>
 
-  <main class="container tool-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/" class="back-btn">&larr; Back</a>
-      <span class="divider">|</span>
-      <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools?cat=calc">Calc</a> &gt; <span>Profit Margin Calculator</span>
+  <main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-white transition-colors">&larr; Back to Home</a>
+      <span>/</span>
+      <a href="/tools.html" class="hover:text-white transition-colors">Tools</a>
+      <span>/</span>
+      <span class="text-white">Profit Margin Calculator</span>
     </nav>
-    <article class="card">
-      <h1 class="tool-title">Profit Margin Calculator</h1>
-      <p class="tool-desc">Calculate gross profit and margin percentages.</p>
+    <article class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">Calc</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 tracking-tight">Profit Margin Calculator</h1>
+      <p class="text-on-surface-variant text-base mb-6 max-w-3xl">Calculate gross profit and margin percentages.</p>
       <div id="tool-app-container" data-tool-id="profit-margin" data-category="Calc" data-title="Profit Margin Calculator" data-ui-template="tool-ui-2026-05-26-current">
-         <p>Loading tool...</p>
+         <p class="text-on-surface-variant">Loading tool...</p>
       </div>
     </article>
-    <section class="tool-content-seo content-box">
-      <h2>Understanding Your Business Profitability with Our Free Profit Margin Calculator</h2><p>In the dynamic world of business, understanding your financial health is paramount. One of the most critical metrics for assessing a company's operational efficiency and pricing strategy is the profit margin. Our easy-to-use, free online <strong>Profit Margin Calculator</strong> is designed to help businesses and individuals quickly and accurately determine their gross profit and margin percentages, providing invaluable insights into their financial performance.</p><h3>What is Profit Margin?</h3><p>Profit margin is a measure of the degree to which a company or a business activity makes money, essentially by dividing profit by revenue. It represents the percentage of revenue that is left after subtracting costs. A higher profit margin indicates a more profitable business that has better control over its costs or more effective pricing strategies. Our calculator specifically focuses on <strong>gross profit margin</strong>, which is the percentage of revenue left after subtracting the cost of goods sold (COGS).</p><h2>How to Use Our Free Profit Margin Calculator</h2><p>Our tool is designed for simplicity and speed. You don't need to be a financial expert to get accurate results. Here's a quick guide:</p><ul><li><strong>Step 1: Enter Your Revenue (Sales Price).</strong> Input the total amount of money generated from sales before any expenses are subtracted.</li><li><strong>Step 2: Enter Your Cost of Goods Sold (COGS).</strong> This is the direct cost attributable to the production of the goods or services sold by a company. This might include material costs and direct labor.</li><li><strong>Step 3: Click "Calculate".</strong> Our calculator will instantly display your gross profit in monetary terms and your gross profit margin as a percentage.</li></ul><p>It's that simple! Get immediate financial clarity without complex spreadsheets or manual calculations.</p><h2>Key Features of Our Online Profit Margin Calculator</h2><p>We've built our calculator with your needs in mind, offering features that make financial analysis straightforward:</p><ul><li><strong>Instant Calculations:</strong> Get your gross profit and margin percentages in seconds.</li><li><strong>User-Friendly Interface:</strong> A clean, intuitive design ensures a smooth user experience.</li><li><strong>Accuracy Guaranteed:</strong> Rely on precise calculations for critical business decisions.</li><li><strong>Completely Free:</strong> Access essential financial insights without any cost or subscription.</li><li><strong>Web-Based:</strong> Use it anytime, anywhere, on any device with an internet connection.</li></ul><h2>Why Our Profit Margin Calculator is Your Best Choice</h2><p>While many tools exist, ours stands out for several reasons. We understand that business owners, entrepreneurs, and students need a reliable tool that is both efficient and accessible. Our <strong>Profit Margin Calculator</strong> eliminates the guesswork, reduces the potential for human error in manual calculations, and provides a clear picture of your product or service profitability. Whether you're setting prices, evaluating product lines, or simply monitoring your business's financial health, our tool offers the critical data you need to make informed decisions and drive growth. Stop wondering about your true profitability and start leveraging data-driven insights today.</p><h3>Enhance Your Business Profitability Today</h3><p>Don't let complex calculations hold you back. Use our free online Profit Margin Calculator to effortlessly analyze your revenue and costs. Empower your business with the knowledge to optimize pricing, reduce expenses, and ultimately boost your bottom line. It's time to take control of your financial future.</p>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8 text-on-surface-variant">
+      
+    <h2 class="text-xl font-bold text-white mb-3">About Profit Margin Calculator</h2>
+    <p class="mb-4">Calculate gross profit and margin percentages. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
+    <h3 class="text-lg font-semibold text-white mb-2">How to Use</h3>
+    <ol class="list-decimal list-inside space-y-1 mb-4">
+      <li>Upload or paste your input into the workspace above.</li>
+      <li>Adjust your desired settings or preferences.</li>
+      <li>Click process to view or download your results instantly.</li>
+    </ol>
+  
     </section>
-    <section class="tool-faqs content-box">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details class="faq-item"><summary>What is the difference between gross profit and net profit?</summary><p>Gross profit is calculated by subtracting the Cost of Goods Sold (COGS) from revenue, showing how much money is left to cover operating expenses. Net profit, or the &quot;bottom line,&quot; is what remains after all expenses, including COGS, operating expenses, interest, and taxes, have been deducted from revenue.</p></details><details class="faq-item"><summary>How does a Profit Margin Calculator help my business?</summary><p>Our Profit Margin Calculator helps you quickly assess the profitability of your products or services. It&#39;s crucial for setting competitive prices, identifying inefficient costs, evaluating product performance, and making strategic decisions to improve your overall financial health.</p></details><details class="faq-item"><summary>What is a good profit margin percentage?</summary><p>A &quot;good&quot; profit margin percentage varies significantly by industry. For instance, retail typically has lower margins than software or specialized services. Generally, a higher profit margin is better, but it&#39;s essential to compare your margins against industry benchmarks and your historical performance to gauge effectiveness.</p></details><details class="faq-item"><summary>Is this Profit Margin Calculator completely free to use?</summary><p>Yes, absolutely! Our online Profit Margin Calculator is 100% free to use, without any hidden costs, subscriptions, or sign-ups required. We believe in providing accessible tools to help businesses succeed.</p></details>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What is the difference between gross profit and net profit?</summary><p class="mt-2 text-on-surface-variant text-sm">Gross profit is calculated by subtracting the Cost of Goods Sold (COGS) from revenue, showing how much money is left to cover operating expenses. Net profit, or the &quot;bottom line,&quot; is what remains after all expenses, including COGS, operating expenses, interest, and taxes, have been deducted from revenue.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">How does a Profit Margin Calculator help my business?</summary><p class="mt-2 text-on-surface-variant text-sm">Our Profit Margin Calculator helps you quickly assess the profitability of your products or services. It&#39;s crucial for setting competitive prices, identifying inefficient costs, evaluating product performance, and making strategic decisions to improve your overall financial health.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What is a good profit margin percentage?</summary><p class="mt-2 text-on-surface-variant text-sm">A &quot;good&quot; profit margin percentage varies significantly by industry. For instance, retail typically has lower margins than software or specialized services. Generally, a higher profit margin is better, but it&#39;s essential to compare your margins against industry benchmarks and your historical performance to gauge effectiveness.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Is this Profit Margin Calculator completely free to use?</summary><p class="mt-2 text-on-surface-variant text-sm">Yes, absolutely! Our online Profit Margin Calculator is 100% free to use, without any hidden costs, subscriptions, or sign-ups required. We believe in providing accessible tools to help businesses succeed.</p></details>
       </div>
     </section>
     
-    <section class="content-box" style="margin-top:1.5rem;">
-      <h2 style="margin-bottom:1rem;">Related Tools You Might Like</h2>
-      <div class="tools-grid" style="margin-top:0;">
-        <a href="/tools/vat-tax" class="tool-card group" data-category="calc" data-tool-id="vat-tax">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>VAT/Tax Calculator</h3>
-       <p>Add or remove VAT/Tax amounts from a price.</p>
-     </a><a href="/tools/loan-emi" class="tool-card group" data-category="calc" data-tool-id="loan-emi">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Loan EMI Calculator</h3>
-       <p>Calculate your monthly loan payments.</p>
-     </a><a href="/tools/date-diff" class="tool-card group" data-category="calc" data-tool-id="date-diff">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Date Difference Calculator</h3>
-       <p>Calculate the total days between two dates.</p>
-     </a><a href="/tools/age-calculator" class="tool-card group" data-category="calc" data-tool-id="age-calculator">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>Age Calculator</h3>
-       <p>Calculate your exact age in years, months, and days.</p>
-     </a><a href="/tools/uuid-generator" class="tool-card group" data-category="dev" data-tool-id="uuid-generator">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>UUID Generator</h3>
-       <p>Generate secure Version 4 UUIDs instantly.</p>
-     </a><a href="/tools/hash-generator" class="tool-card group" data-category="dev" data-tool-id="hash-generator">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>Hash Generator</h3>
-       <p>Generate MD5, SHA-1, SHA-256, and SHA-512 hashes.</p>
-     </a>
+    <section class="mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Related Tools</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/vat-tax" data-category="calc" data-tool-id="vat-tax">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">VAT/Tax Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Add or remove VAT/Tax amounts from a price.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/loan-emi" data-category="calc" data-tool-id="loan-emi">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Loan EMI Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate your monthly loan payments.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/date-diff" data-category="calc" data-tool-id="date-diff">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Date Difference Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate the total days between two dates.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/age-calculator" data-category="calc" data-tool-id="age-calculator">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-amber-400 border-amber-400/20 bg-amber-400/10">CALC</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-amber-400">
+        <span class="material-symbols-outlined text-[28px]">calculate</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Age Calculator</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Calculate your exact age in years, months, and days.</p>
+    </a>
       </div>
     </section>
   
   </main>
   
-
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-brand">
-       <h3>100ToolCrate</h3>
-       <p>100 Free Online Tools in One Place - 100ToolCrate</p>
+<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+    <!-- Brand / Copyright -->
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-xl font-bold text-white mb-4">
+        100ToolCrate
+      </div>
+      <p class="text-on-surface-variant max-w-xs text-sm">
+        Precision built utilities for the modern web. Always free, always private.
+      </p>
+      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+        © 2026 100ToolCrate.
+      </div>
     </div>
-    <div class="footer-column">
-       <h4>Alternatives</h4>
-       <a href="/alternatives/smallseotools-alternative">SmallSEOTools Alternative</a>
-       <a href="/alternatives/ilovepdf-alternative">iLovePDF Alternative</a>
-       <a href="/alternatives/10015-io-alternative">10015.io Alternative</a>
-       <a href="/alternatives/tinywow-alternative">TinyWow Alternative</a>
-       <a href="/alternatives/duplichecker-alternative">DupliChecker Alternative</a>
-    </div>
-    <div class="footer-column">
-       <h4>Legal & Info</h4>
-       <a href="/about">About</a>
-       <a href="/contact">Contact</a>
-       <a href="/privacy-policy">Privacy Policy</a>
-       <a href="/terms">Terms of Service</a>
-       <a href="/disclaimer">Disclaimer</a>
+    <!-- Links -->
+    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
+      </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-final" defer></script>
+<script src="/assets/js/main.js?v=2026-07-21-stitch-v100" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-final" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-v100" defer></script>
 </body>
 </html>

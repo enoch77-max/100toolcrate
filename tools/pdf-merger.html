@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
 <head>
   
 <meta charset="UTF-8">
@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
 <link rel="service-doc" type="text/html" href="/docs/api">
@@ -19,12 +19,84 @@
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    try {
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#0B0E14",
+                        "on-secondary": "#c3c6d1",
+                        "surface-variant": "#1A1C1E",
+                        "on-surface-variant": "#94A3B8",
+                        "primary": "#F8FAFC",
+                        "glass-bg": "rgba(15, 23, 42, 0.75)",
+                        "electric-violet": "#8B5CF6",
+                        "cyber-cyan": "#06B6D4",
+                        "soft-rose": "#FB7185",
+                        "surface-container": "#0B0E14",
+                        "surface-container-high": "#1E293B",
+                        "background": "#0B0E14",
+                        "on-background": "#F8FAFC",
+                        "on-surface": "#F8FAFC"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Geist", "sans-serif"],
+                        "label-sm": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "button-text": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        };
+    } catch (_e) {}
+</script>
+<style>
+    .bento-card {
+        background: rgba(30, 41, 59, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bento-card:hover {
+        border-color: rgba(139, 92, 246, 0.3);
+        background: rgba(30, 41, 59, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .glow-text {
+        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
+    }
+    .search-input {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .search-input:focus {
+        border-color: rgba(139, 92, 246, 0.5);
+        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        outline: none;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+</style>
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-final">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-final"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-final" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-v100">
+<script src="/assets/js/theme.js?v=2026-07-21-stitch-v100"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-v100" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Free PDF Merger Online - Combine Multiple PDFs Easily</title>
@@ -53,216 +125,171 @@
       "price": "0",
       "priceCurrency": "USD"
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://100toolcrate.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Tools",
-        "item": "https://100toolcrate.com/tools"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "PDF",
-        "item": "https://100toolcrate.com/tools?cat=pdf"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "PDF Merger",
-        "item": "https://100toolcrate.com/tools/pdf-merger"
-      }
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Is this PDF Merger tool completely free to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, our online PDF Merger is absolutely free with no hidden costs, subscriptions, or limitations on usage. You can merge as many PDF files as you need."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is it safe to upload my PDF files to your merger tool?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Absolutely. We prioritize your privacy and security. Selected PDFs are processed in your browser and are not uploaded to our server, keeping your document content private."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does merging PDFs affect the quality or size (A4 aspect) of the original documents?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Our PDF merger is designed to maintain the quality of your original documents. It also specifically optimizes the output to be an A4-sized PDF, ensuring consistent formatting without compromising content quality."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I rearrange the order of the PDF pages before merging?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, our tool provides an intuitive interface that allows you to easily drag and drop your selected PDF files into your desired order before initiating the merging process. This ensures your final combined PDF is exactly as you intend."
-        }
-      }
-    ]
   }
 ]
   </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
-</head>
-<body>
   
-<header class="header">
-  <div class="container navbar">
-    <div class="nav-left">
-      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      <a href="/" class="logo text-decoration-none">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            100ToolCrate
-          </span>
-        </div>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-on-background">
+  
+<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
+  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Far Left: Hamburger Menu Toggle + Logo -->
+    <div class="flex items-center gap-3">
+      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-[24px]">menu</span>
+      </button>
+      <a href="/" class="flex items-center gap-2.5 text-decoration-none">
+        <img src="/assets/logo.png" alt="100ToolCrate Logo" class="h-8 w-auto transition-transform hover:scale-105" />
+        <span class="font-bold text-xl text-white tracking-tight">
+          100ToolCrate
+        </span>
       </a>
     </div>
-    <nav class="nav-links">
-      <a href="/">Home</a>
-      <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
-        <div class="dropdown-content">
-          <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
-          <a href="/tools?cat=dev">Dev Tools</a>
-          <a href="/tools?cat=calc">Calculators</a>
+
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-6">
+      <div class="flex gap-6 items-center">
+        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
+        <div class="dropdown relative group">
+          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
+            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </a>
+          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
+            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
+            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
+            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
+            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
+            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
+            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
+            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
+          </div>
         </div>
+        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
+        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
+        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-      <a href="/blog/index.html">Blog</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
-        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-      </button>
+
+      <!-- Far Right Actions: Theme Toggle Icon -->
+      <div class="flex items-center gap-4 text-white">
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
     </div>
   </div>
-</header>
+</nav>
 
-  <main class="container tool-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/" class="back-btn">&larr; Back</a>
-      <span class="divider">|</span>
-      <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools?cat=pdf">PDF</a> &gt; <span>PDF Merger</span>
+  <main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-white transition-colors">&larr; Back to Home</a>
+      <span>/</span>
+      <a href="/tools.html" class="hover:text-white transition-colors">Tools</a>
+      <span>/</span>
+      <span class="text-white">PDF Merger</span>
     </nav>
-    <article class="card">
-      <h1 class="tool-title">PDF Merger</h1>
-      <p class="tool-desc">Combine multiple PDF files into one A4-sized PDF.</p>
+    <article class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">PDF</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 tracking-tight">PDF Merger</h1>
+      <p class="text-on-surface-variant text-base mb-6 max-w-3xl">Combine multiple PDF files into one A4-sized PDF.</p>
       <div id="tool-app-container" data-tool-id="pdf-merger" data-category="PDF" data-title="PDF Merger" data-ui-template="tool-ui-2026-05-26-current">
-         <p>Loading tool...</p>
+         <p class="text-on-surface-variant">Loading tool...</p>
       </div>
     </article>
-    <section class="tool-content-seo content-box">
-      <h2>Free PDF Merger Online: Combine Multiple PDFs Seamlessly</h2><p>Tired of juggling multiple PDF documents? Our powerful and free online PDF Merger tool is designed to simplify your digital life. Easily combine multiple PDF files into one cohesive, organized document, perfectly optimized for A4 sizing. Whether you're a student compiling research, a professional organizing reports, or just need to streamline your digital files, our PDF merger makes the process effortless, fast, and completely free.</p><h2>What is a PDF Merger and Why Do You Need It?</h2><p>A PDF merger is an essential online utility that allows you to take several separate PDF files and join them together into a single, unified PDF document. This tool eliminates the hassle of managing numerous individual files, making sharing, archiving, and presenting your information much simpler.</p><p>You need a PDF merger when:</p><ul><li>You have multiple chapters or sections of a document saved as individual PDFs.</li><li>You want to consolidate research papers, articles, or notes into one master file.</li><li>You're preparing a portfolio or presentation that requires different PDF components.</li><li>You need to reduce clutter and keep your digital workspace organized.</li><li>You require a single, standardized A4-sized PDF for printing or submission.</li></ul><h2>How to Use Our Free PDF Merger Tool</h2><p>Combining your PDF files is incredibly simple with our intuitive online tool. Follow these quick steps to merge your documents:</p><h3>Step-by-Step Guide:</h3><ol><li><strong>Upload Your PDFs:</strong> Click the 'Upload Files' button or drag and drop your PDF documents directly into the designated area. You can select multiple files at once.</li><li><strong>Arrange as Needed:</strong> Once uploaded, your PDFs will appear as thumbnails. Drag and drop them to arrange them in your desired order.</li><li><strong>Merge Files:</strong> After arranging, click the 'Merge PDFs' button. Our tool will quickly process and combine your selected files.</li><li><strong>Download Your Combined PDF:</strong> Once the merging is complete, your new, single PDF document will be ready for download. Click the 'Download' button to save it to your device.</li></ol><h2>Why Choose Our Online PDF Merger?</h2><p>When it comes to merging your important documents, you need a tool that's reliable, efficient, and user-friendly. Here's why our PDF Merger stands out:</p><h3>Effortless & Intuitive Interface</h3><p>Our tool is designed for simplicity. With a clean, straightforward interface, anyone can merge PDFs without needing technical expertise or complicated instructions.</p><h3>Preserve A4 Document Sizing</h3><p>Unlike some other tools, our PDF merger is specifically designed to combine your documents while maintaining a consistent A4 sizing, ensuring your output is perfectly formatted for standard printing and viewing.</p><h3>Absolutely Free</h3><p>Enjoy all the powerful features of our PDF merger without any hidden costs, subscriptions, or limitations. It's truly free to use, as many times as you need.</p><h3>Secure & Private</h3><p>We prioritize your privacy and data security. Selected files are processed in your browser and are not uploaded to our server, keeping your document content private.</p><h3>No Software Installation Needed</h3><p>Being an online tool, there's no need to download or install any software. Access our PDF merger directly from your web browser, anytime, anywhere, on any operating system.</p><h3>Fast & Efficient Merging</h3><p>Browser-based processing merges your PDF files quickly, saving you valuable time, even when dealing with multiple large documents.</p><h2>Who Can Benefit from Our PDF Merger?</h2><p>Our online PDF merger is an invaluable tool for a wide range of users:</p><ul><li><strong>Students:</strong> Combine research papers, lecture notes, and study materials into single, easy-to-manage files.</li><li><strong>Professionals:</strong> Merge reports, proposals, contracts, and presentations for streamlined sharing and archiving.</li><li><strong>Businesses:</strong> Consolidate invoices, client documents, and internal memos into organized digital assets.</li><li><strong>Anyone:</strong> If you regularly work with PDFs and need an efficient way to combine them into one A4-sized document, our tool is perfect for you.</li></ul><p>Experience the simplicity and efficiency of combining your PDF files today. Our free online PDF Merger is your go-to solution for creating perfectly merged, A4-sized PDF documents with ease.</p>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8 text-on-surface-variant">
+      
+    <h2 class="text-xl font-bold text-white mb-3">About PDF Merger</h2>
+    <p class="mb-4">Combine multiple PDF files into one A4-sized PDF. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
+    <h3 class="text-lg font-semibold text-white mb-2">How to Use</h3>
+    <ol class="list-decimal list-inside space-y-1 mb-4">
+      <li>Upload or paste your input into the workspace above.</li>
+      <li>Adjust your desired settings or preferences.</li>
+      <li>Click process to view or download your results instantly.</li>
+    </ol>
+  
     </section>
-    <section class="tool-faqs content-box">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details class="faq-item"><summary>Is this PDF Merger tool completely free to use?</summary><p>Yes, our online PDF Merger is absolutely free with no hidden costs, subscriptions, or limitations on usage. You can merge as many PDF files as you need.</p></details><details class="faq-item"><summary>Is it safe to upload my PDF files to your merger tool?</summary><p>Absolutely. We prioritize your privacy and security. Selected PDFs are processed in your browser and are not uploaded to our server, keeping your document content private.</p></details><details class="faq-item"><summary>Does merging PDFs affect the quality or size (A4 aspect) of the original documents?</summary><p>Our PDF merger is designed to maintain the quality of your original documents. It also specifically optimizes the output to be an A4-sized PDF, ensuring consistent formatting without compromising content quality.</p></details><details class="faq-item"><summary>Can I rearrange the order of the PDF pages before merging?</summary><p>Yes, our tool provides an intuitive interface that allows you to easily drag and drop your selected PDF files into your desired order before initiating the merging process. This ensures your final combined PDF is exactly as you intend.</p></details>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Is this PDF Merger tool completely free to use?</summary><p class="mt-2 text-on-surface-variant text-sm">Yes, our online PDF Merger is absolutely free with no hidden costs, subscriptions, or limitations on usage. You can merge as many PDF files as you need.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Is it safe to upload my PDF files to your merger tool?</summary><p class="mt-2 text-on-surface-variant text-sm">Absolutely. We prioritize your privacy and security. Selected PDFs are processed in your browser and are not uploaded to our server, keeping your document content private.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Does merging PDFs affect the quality or size (A4 aspect) of the original documents?</summary><p class="mt-2 text-on-surface-variant text-sm">Our PDF merger is designed to maintain the quality of your original documents. It also specifically optimizes the output to be an A4-sized PDF, ensuring consistent formatting without compromising content quality.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Can I rearrange the order of the PDF pages before merging?</summary><p class="mt-2 text-on-surface-variant text-sm">Yes, our tool provides an intuitive interface that allows you to easily drag and drop your selected PDF files into your desired order before initiating the merging process. This ensures your final combined PDF is exactly as you intend.</p></details>
       </div>
     </section>
     
-    <section class="content-box" style="margin-top:1.5rem;">
-      <h2 style="margin-bottom:1rem;">Related Tools You Might Like</h2>
-      <div class="tools-grid" style="margin-top:0;">
-        <a href="/tools/pdf-compressor" class="tool-card group" data-category="pdf" data-tool-id="pdf-compressor">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0l-4 4m4-4v12"></path></svg>
-       </div>
-       <h3>PDF Compressor</h3>
-       <p>Reduce the file size of your PDF documents.</p>
-     </a><a href="/tools/images-to-pdf" class="tool-card group" data-category="pdf" data-tool-id="images-to-pdf">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Images to PDF</h3>
-       <p>Convert multiple images into a single PDF document.</p>
-     </a><a href="/tools/text-to-pdf" class="tool-card group" data-category="pdf" data-tool-id="text-to-pdf">
-       <div class="icon-box" style="--icon-bg:rgba(236, 72, 153, 0.15); --icon-text:#ec4899; --icon-hover-bg:#ec4899; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>Text to PDF Converter</h3>
-       <p>Convert raw text into a downloadable PDF document.</p>
-     </a><a href="/tools/jpg-to-pdf" class="tool-card group" data-category="pdf" data-tool-id="jpg-to-pdf">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>JPG to PDF</h3>
-       <p>Convert a JPG image to a PDF file.</p>
-     </a><a href="/tools/css-minifier" class="tool-card group" data-category="dev" data-tool-id="css-minifier">
-       <div class="icon-box" style="--icon-bg:rgba(6, 182, 212, 0.15); --icon-text:#06b6d4; --icon-hover-bg:#06b6d4; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>CSS Minifier</h3>
-       <p>Minify CSS files to speed up page load times.</p>
-     </a><a href="/tools/js-beautifier" class="tool-card group" data-category="dev" data-tool-id="js-beautifier">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JavaScript Beautifier</h3>
-       <p>Format minified JavaScript code cleanly.</p>
-     </a>
+    <section class="mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Related Tools</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/pdf-compressor" data-category="pdf" data-tool-id="pdf-compressor">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">compress</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">PDF Compressor</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Reduce the file size of your PDF documents.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/images-to-pdf" data-category="pdf" data-tool-id="images-to-pdf">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Images to PDF</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert multiple images into a single PDF document.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/text-to-pdf" data-category="pdf" data-tool-id="text-to-pdf">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">Text to PDF Converter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert raw text into a downloadable PDF document.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/jpg-to-pdf" data-category="pdf" data-tool-id="jpg-to-pdf">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-soft-rose border-soft-rose/20 bg-soft-rose/10">PDF</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-soft-rose">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">JPG to PDF</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert a JPG image to a PDF file.</p>
+    </a>
       </div>
     </section>
   
   </main>
   
-
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-brand">
-       <h3>100ToolCrate</h3>
-       <p>100 Free Online Tools in One Place - 100ToolCrate</p>
+<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+    <!-- Brand / Copyright -->
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-xl font-bold text-white mb-4">
+        100ToolCrate
+      </div>
+      <p class="text-on-surface-variant max-w-xs text-sm">
+        Precision built utilities for the modern web. Always free, always private.
+      </p>
+      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+        © 2026 100ToolCrate.
+      </div>
     </div>
-    <div class="footer-column">
-       <h4>Alternatives</h4>
-       <a href="/alternatives/smallseotools-alternative">SmallSEOTools Alternative</a>
-       <a href="/alternatives/ilovepdf-alternative">iLovePDF Alternative</a>
-       <a href="/alternatives/10015-io-alternative">10015.io Alternative</a>
-       <a href="/alternatives/tinywow-alternative">TinyWow Alternative</a>
-       <a href="/alternatives/duplichecker-alternative">DupliChecker Alternative</a>
-    </div>
-    <div class="footer-column">
-       <h4>Legal & Info</h4>
-       <a href="/about">About</a>
-       <a href="/contact">Contact</a>
-       <a href="/privacy-policy">Privacy Policy</a>
-       <a href="/terms">Terms of Service</a>
-       <a href="/disclaimer">Disclaimer</a>
+    <!-- Links -->
+    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
+      </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-final" defer></script>
+<script src="/assets/js/main.js?v=2026-07-21-stitch-v100" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-final" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-v100" defer></script>
 </body>
 </html>

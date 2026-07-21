@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html class="dark" lang="en">
 <head>
   
 <meta charset="UTF-8">
@@ -8,7 +8,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
 <link rel="service-doc" type="text/html" href="/docs/api">
@@ -19,12 +19,84 @@
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..900&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    try {
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#0B0E14",
+                        "on-secondary": "#c3c6d1",
+                        "surface-variant": "#1A1C1E",
+                        "on-surface-variant": "#94A3B8",
+                        "primary": "#F8FAFC",
+                        "glass-bg": "rgba(15, 23, 42, 0.75)",
+                        "electric-violet": "#8B5CF6",
+                        "cyber-cyan": "#06B6D4",
+                        "soft-rose": "#FB7185",
+                        "surface-container": "#0B0E14",
+                        "surface-container-high": "#1E293B",
+                        "background": "#0B0E14",
+                        "on-background": "#F8FAFC",
+                        "on-surface": "#F8FAFC"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Geist", "sans-serif"],
+                        "label-sm": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "button-text": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"]
+                    }
+                }
+            }
+        };
+    } catch (_e) {}
+</script>
+<style>
+    .bento-card {
+        background: rgba(30, 41, 59, 0.3);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bento-card:hover {
+        border-color: rgba(139, 92, 246, 0.3);
+        background: rgba(30, 41, 59, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .glow-text {
+        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
+    }
+    .search-input {
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .search-input:focus {
+        border-color: rgba(139, 92, 246, 0.5);
+        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        outline: none;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+</style>
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-final">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-final"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-final" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-v100">
+<script src="/assets/js/theme.js?v=2026-07-21-stitch-v100"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-v100" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>CSS Grid Generator: Design &amp; Export CSS Grid Layouts</title>
@@ -53,223 +125,157 @@
       "price": "0",
       "priceCurrency": "USD"
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://100toolcrate.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Tools",
-        "item": "https://100toolcrate.com/tools"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Dev",
-        "item": "https://100toolcrate.com/tools?cat=dev"
-      },
-      {
-        "@type": "ListItem",
-        "position": 4,
-        "name": "CSS Grid Generator",
-        "item": "https://100toolcrate.com/tools/css-grid"
-      }
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is CSS Grid and why should I use it?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "CSS Grid Layout is a powerful two-dimensional system in CSS that allows you to design complex responsive web layouts with rows and columns. It&#39;s superior to older methods like floats or flexbox for overall page layout because it enables precise control over item placement and spacing in both dimensions simultaneously, leading to more robust and maintainable designs."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is this CSS Grid Generator tool completely free to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, absolutely! Our CSS Grid Generator is 100% free to use, with no hidden costs, subscriptions, or feature limitations. You can design as many grid layouts as you need and export the code without any charge."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I use the generated CSS grid code for responsive designs?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, the CSS code generated by our tool is fully compatible with responsive design principles. You can use CSS media queries in conjunction with the generated code to adjust grid properties (like column/row counts or sizes) at different breakpoints, ensuring your layout adapts beautifully to various screen sizes."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do I need to register or sign up to use this tool?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No, there is no registration or sign-up required. You can immediately access and start using the CSS Grid Generator directly from your web browser without creating an account, making it quick and hassle-free."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What CSS properties can I control with this generator?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Our generator allows you to control key CSS Grid properties such as `grid-template-columns`, `grid-template-rows`, `grid-gap` (or `row-gap`/`column-gap`), `justify-items`, `align-items`, `justify-content`, and `align-content`. It provides a visual way to manipulate these properties and see the results instantly."
-        }
-      }
-    ]
   }
 ]
   </script>
   
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-background text-on-background">
   
-<header class="header">
-  <div class="container navbar">
-    <div class="nav-left">
-      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      <a href="/" class="logo text-decoration-none">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            100ToolCrate
-          </span>
-        </div>
+<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
+  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Far Left: Hamburger Menu Toggle + Logo -->
+    <div class="flex items-center gap-3">
+      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined text-[24px]">menu</span>
+      </button>
+      <a href="/" class="flex items-center gap-2.5 text-decoration-none">
+        <img src="/assets/logo.png" alt="100ToolCrate Logo" class="h-8 w-auto transition-transform hover:scale-105" />
+        <span class="font-bold text-xl text-white tracking-tight">
+          100ToolCrate
+        </span>
       </a>
     </div>
-    <nav class="nav-links">
-      <a href="/">Home</a>
-      <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
-        <div class="dropdown-content">
-          <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
-          <a href="/tools?cat=dev">Dev Tools</a>
-          <a href="/tools?cat=calc">Calculators</a>
+
+    <!-- Navigation Links -->
+    <div class="hidden md:flex items-center gap-6">
+      <div class="flex gap-6 items-center">
+        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
+        <div class="dropdown relative group">
+          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
+            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
+          </a>
+          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
+            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
+            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
+            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
+            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
+            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
+            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
+            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
+          </div>
         </div>
+        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
+        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
+        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-      <a href="/blog/index.html">Blog</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
-        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-      </button>
+
+      <!-- Far Right Actions: Theme Toggle Icon -->
+      <div class="flex items-center gap-4 text-white">
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
+          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
     </div>
   </div>
-</header>
+</nav>
 
-  <main class="container tool-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/" class="back-btn">&larr; Back</a>
-      <span class="divider">|</span>
-      <a href="/">Home</a> &gt; <a href="/tools.html">Tools</a> &gt; <a href="/tools?cat=dev">Dev</a> &gt; <span>CSS Grid Generator</span>
+  <main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-white transition-colors">&larr; Back to Home</a>
+      <span>/</span>
+      <a href="/tools.html" class="hover:text-white transition-colors">Tools</a>
+      <span>/</span>
+      <span class="text-white">CSS Grid Generator</span>
     </nav>
-    <article class="card">
-      <h1 class="tool-title">CSS Grid Generator</h1>
-      <p class="tool-desc">Design CSS grid layouts and export code.</p>
+    <article class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">Dev</span>
+      </div>
+      <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 tracking-tight">CSS Grid Generator</h1>
+      <p class="text-on-surface-variant text-base mb-6 max-w-3xl">Design CSS grid layouts and export code.</p>
       <div id="tool-app-container" data-tool-id="css-grid" data-category="Dev" data-title="CSS Grid Generator" data-ui-template="tool-ui-2026-05-26-current">
-         <p>Loading tool...</p>
+         <p class="text-on-surface-variant">Loading tool...</p>
       </div>
     </article>
-    <section class="tool-content-seo content-box">
-      <h2>What is the CSS Grid Generator?</h2><p>The CSS Grid Generator is a powerful, free online tool designed to help developers and designers effortlessly create complex CSS grid layouts. Forget the tedious manual coding and trial-and-error; our generator provides an intuitive visual interface where you can design your grid system in real-time. Whether you're building a simple two-column layout or a sophisticated, multi-area responsive design, this tool streamlines the entire process, allowing you to focus on creativity rather than syntax.</p><p>CSS Grid is a two-dimensional layout system for the web, offering unparalleled control over the positioning and sizing of elements. Our generator unlocks this power, making it accessible to everyone, from beginners learning CSS Grid to seasoned professionals seeking to accelerate their workflow. Design your grid, customize its properties, and instantly get clean, optimized CSS code ready to be dropped into your stylesheet.</p><h2>How to Use the CSS Grid Generator</h2><p>Using our CSS Grid Generator is incredibly straightforward. You don't need to download any software or sign up for an account – just open your browser and start designing!</p><h3>Step-by-Step Guide:</h3><ul><li><strong>Access the Tool:</strong> Navigate directly to our online CSS Grid Generator.</li><li><strong>Define Your Grid:</strong> Use the interactive interface to define your desired number of rows and columns. You can specify track sizes using units like <code>fr</code>, <code>px</code>, <code>%</code>, <code>auto</code>, and more.</li><li><strong>Adjust Gaps & Alignment:</strong> Easily set <code>row-gap</code> and <code>column-gap</code> values to control spacing between grid items. Experiment with <code>justify-items</code>, <code>align-items</code>, <code>justify-content</code>, and <code>align-content</code> to fine-tune the positioning of your content within the grid.</li><li><strong>Visualize in Real-Time:</strong> As you make changes, the live preview updates instantly, showing you exactly how your grid will look.</li><li><strong>Add Grid Items (Optional):</strong> If supported, you can even visually place grid items and define their span across rows and columns directly within the generator.</li><li><strong>Export CSS Code:</strong> Once satisfied with your design, simply click the 'Export' or 'Copy CSS' button. The tool generates clean, valid CSS code for both the grid container and its items, ready for immediate use in your projects.</li></ul><h2>Why Our CSS Grid Generator is the Best</h2><p>While other grid tools exist, our CSS Grid Generator stands out for several compelling reasons:</p><ul><li><strong>Completely Free & Online:</strong> No hidden costs, no software to install. It's accessible anytime, anywhere with an internet connection.</li><li><strong>Intuitive Visual Interface:</strong> Designed for ease of use, making complex grid layouts simple to create without writing a single line of code initially.</li><li><strong>Real-Time Preview:</strong> See your changes reflected instantly, allowing for rapid iteration and experimentation.</li><li><strong>Clean & Optimized CSS Output:</strong> Generates production-ready, semantic CSS code that adheres to best practices.</li><li><strong>Supports Advanced Features:</strong> From basic row/column definitions to intricate alignment and flexible sizing units, our generator covers a wide range of CSS Grid capabilities.</li><li><strong>Time-Saving:</strong> Dramatically reduces development time, especially for designers and developers who prefer a visual approach.</li></ul><h2>Key Features of Our CSS Grid Generator</h2><p>Our tool is packed with features designed to make CSS Grid layout design a breeze:</p><ul><li><strong>Visual Grid Builder:</strong> Drag-and-drop or click-to-define rows, columns, and grid areas.</li><li><strong>Custom Track Sizing:</strong> Support for <code>fr</code> units, <code>px</code>, <code>%</code>, <code>auto</code>, <code>min-content</code>, <code>max-content</code>, and <code>minmax()</code> functions.</li><li><strong>Adjustable Gaps:</strong> Control <code>grid-row-gap</code> and <code>grid-column-gap</code> (or the shorthand <code>grid-gap</code>).</li><li><strong>Comprehensive Alignment Options:</strong> Configure <code>justify-items</code>, <code>align-items</code>, <code>justify-content</code>, and <code>align-content</code> for precise item and track positioning.</li><li><strong>Responsive Design Considerations:</strong> Tools or guidance to help you think about how your grid will adapt to different screen sizes.</li><li><strong>Instant Code Export:</strong> One-click copying of all generated CSS for quick integration into your projects.</li><li><strong>User-Friendly Interface:</strong> Designed for both beginners and experienced developers.</li></ul><p>Start designing your next stunning web layout today with our free CSS Grid Generator and experience the power and flexibility of CSS Grid without the hassle!</p>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8 text-on-surface-variant">
+      
+    <h2 class="text-xl font-bold text-white mb-3">About CSS Grid Generator</h2>
+    <p class="mb-4">Design CSS grid layouts and export code. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
+    <h3 class="text-lg font-semibold text-white mb-2">How to Use</h3>
+    <ol class="list-decimal list-inside space-y-1 mb-4">
+      <li>Upload or paste your input into the workspace above.</li>
+      <li>Adjust your desired settings or preferences.</li>
+      <li>Click process to view or download your results instantly.</li>
+    </ol>
+  
     </section>
-    <section class="tool-faqs content-box">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details class="faq-item"><summary>What is CSS Grid and why should I use it?</summary><p>CSS Grid Layout is a powerful two-dimensional system in CSS that allows you to design complex responsive web layouts with rows and columns. It&#39;s superior to older methods like floats or flexbox for overall page layout because it enables precise control over item placement and spacing in both dimensions simultaneously, leading to more robust and maintainable designs.</p></details><details class="faq-item"><summary>Is this CSS Grid Generator tool completely free to use?</summary><p>Yes, absolutely! Our CSS Grid Generator is 100% free to use, with no hidden costs, subscriptions, or feature limitations. You can design as many grid layouts as you need and export the code without any charge.</p></details><details class="faq-item"><summary>Can I use the generated CSS grid code for responsive designs?</summary><p>Yes, the CSS code generated by our tool is fully compatible with responsive design principles. You can use CSS media queries in conjunction with the generated code to adjust grid properties (like column/row counts or sizes) at different breakpoints, ensuring your layout adapts beautifully to various screen sizes.</p></details><details class="faq-item"><summary>Do I need to register or sign up to use this tool?</summary><p>No, there is no registration or sign-up required. You can immediately access and start using the CSS Grid Generator directly from your web browser without creating an account, making it quick and hassle-free.</p></details><details class="faq-item"><summary>What CSS properties can I control with this generator?</summary><p>Our generator allows you to control key CSS Grid properties such as `grid-template-columns`, `grid-template-rows`, `grid-gap` (or `row-gap`/`column-gap`), `justify-items`, `align-items`, `justify-content`, and `align-content`. It provides a visual way to manipulate these properties and see the results instantly.</p></details>
+    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What is CSS Grid and why should I use it?</summary><p class="mt-2 text-on-surface-variant text-sm">CSS Grid Layout is a powerful two-dimensional system in CSS that allows you to design complex responsive web layouts with rows and columns. It&#39;s superior to older methods like floats or flexbox for overall page layout because it enables precise control over item placement and spacing in both dimensions simultaneously, leading to more robust and maintainable designs.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Is this CSS Grid Generator tool completely free to use?</summary><p class="mt-2 text-on-surface-variant text-sm">Yes, absolutely! Our CSS Grid Generator is 100% free to use, with no hidden costs, subscriptions, or feature limitations. You can design as many grid layouts as you need and export the code without any charge.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Can I use the generated CSS grid code for responsive designs?</summary><p class="mt-2 text-on-surface-variant text-sm">Yes, the CSS code generated by our tool is fully compatible with responsive design principles. You can use CSS media queries in conjunction with the generated code to adjust grid properties (like column/row counts or sizes) at different breakpoints, ensuring your layout adapts beautifully to various screen sizes.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Do I need to register or sign up to use this tool?</summary><p class="mt-2 text-on-surface-variant text-sm">No, there is no registration or sign-up required. You can immediately access and start using the CSS Grid Generator directly from your web browser without creating an account, making it quick and hassle-free.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What CSS properties can I control with this generator?</summary><p class="mt-2 text-on-surface-variant text-sm">Our generator allows you to control key CSS Grid properties such as `grid-template-columns`, `grid-template-rows`, `grid-gap` (or `row-gap`/`column-gap`), `justify-items`, `align-items`, `justify-content`, and `align-content`. It provides a visual way to manipulate these properties and see the results instantly.</p></details>
       </div>
     </section>
     
-    <section class="content-box" style="margin-top:1.5rem;">
-      <h2 style="margin-bottom:1rem;">Related Tools You Might Like</h2>
-      <div class="tools-grid" style="margin-top:0;">
-        <a href="/tools/sql-formatter" class="tool-card group" data-category="dev" data-tool-id="sql-formatter">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>SQL Formatter</h3>
-       <p>Format and beautify SQL queries.</p>
-     </a><a href="/tools/json-to-csv" class="tool-card group" data-category="dev" data-tool-id="json-to-csv">
-       <div class="icon-box" style="--icon-bg:rgba(59, 130, 246, 0.15); --icon-text:#3b82f6; --icon-hover-bg:#3b82f6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-       </div>
-       <h3>JSON to CSV Converter</h3>
-       <p>Convert JSON data to CSV format.</p>
-     </a><a href="/tools/json-formatter" class="tool-card group" data-category="dev" data-tool-id="json-formatter">
-       <div class="icon-box" style="--icon-bg:rgba(16, 185, 129, 0.15); --icon-text:#10b981; --icon-hover-bg:#10b981; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JSON Formatter</h3>
-       <p>Format and beautify ugly JSON strings.</p>
-     </a><a href="/tools/json-validator" class="tool-card group" data-category="dev" data-tool-id="json-validator">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-       </div>
-       <h3>JSON Validator</h3>
-       <p>Validate your JSON syntax and highlight errors.</p>
-     </a><a href="/tools/pdf-extractor" class="tool-card group" data-category="pdf" data-tool-id="pdf-extractor">
-       <div class="icon-box" style="--icon-bg:rgba(139, 92, 246, 0.15); --icon-text:#8b5cf6; --icon-hover-bg:#8b5cf6; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Page Extractor</h3>
-       <p>Extract specific pages from your PDF.</p>
-     </a><a href="/tools/pdf-counter" class="tool-card group" data-category="pdf" data-tool-id="pdf-counter">
-       <div class="icon-box" style="--icon-bg:rgba(245, 158, 11, 0.15); --icon-text:#f59e0b; --icon-hover-bg:#f59e0b; --icon-hover-text:#ffffff;">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-       </div>
-       <h3>PDF Page Counter</h3>
-       <p>Count the total number of pages in a PDF file.</p>
-     </a>
+    <section class="mb-8">
+      <h2 class="text-xl font-bold text-white mb-6">Related Tools</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/sql-formatter" data-category="dev" data-tool-id="sql-formatter">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">code</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">SQL Formatter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Format and beautify SQL queries.</p>
+    </a><a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/json-to-csv" data-category="dev" data-tool-id="json-to-csv">
+      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">DEV</div>
+      <div class="mb-4 group-hover:-translate-y-1 transition-transform text-cyber-cyan">
+        <span class="material-symbols-outlined text-[28px]">transform</span>
+      </div>
+      <h4 class="font-semibold text-white mb-2 text-base">JSON to CSV Converter</h4>
+      <p class="text-on-surface-variant text-sm line-clamp-2">Convert JSON data to CSV format.</p>
+    </a>
       </div>
     </section>
   
   </main>
   
-
-<footer class="footer">
-  <div class="container footer-content">
-    <div class="footer-brand">
-       <h3>100ToolCrate</h3>
-       <p>100 Free Online Tools in One Place - 100ToolCrate</p>
+<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+    <!-- Brand / Copyright -->
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-xl font-bold text-white mb-4">
+        100ToolCrate
+      </div>
+      <p class="text-on-surface-variant max-w-xs text-sm">
+        Precision built utilities for the modern web. Always free, always private.
+      </p>
+      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+        © 2026 100ToolCrate.
+      </div>
     </div>
-    <div class="footer-column">
-       <h4>Alternatives</h4>
-       <a href="/alternatives/smallseotools-alternative">SmallSEOTools Alternative</a>
-       <a href="/alternatives/ilovepdf-alternative">iLovePDF Alternative</a>
-       <a href="/alternatives/10015-io-alternative">10015.io Alternative</a>
-       <a href="/alternatives/tinywow-alternative">TinyWow Alternative</a>
-       <a href="/alternatives/duplichecker-alternative">DupliChecker Alternative</a>
-    </div>
-    <div class="footer-column">
-       <h4>Legal & Info</h4>
-       <a href="/about">About</a>
-       <a href="/contact">Contact</a>
-       <a href="/privacy-policy">Privacy Policy</a>
-       <a href="/terms">Terms of Service</a>
-       <a href="/disclaimer">Disclaimer</a>
+    <!-- Links -->
+    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
+        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
+      </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-final" defer></script>
+<script src="/assets/js/main.js?v=2026-07-21-stitch-v100" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-final" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-v100" defer></script>
 </body>
 </html>
