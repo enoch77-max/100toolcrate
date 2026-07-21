@@ -51,6 +51,7 @@ app.use(helmet({
     crossOriginEmbedderPolicy: false
 }));
 app.use((req, res, next) => {
+    res.setHeader('Link', '</.well-known/api-catalog>; rel="api-catalog", </docs/api>; rel="service-doc", </.well-known/mcp/server-card.json>; rel="mcp-server-card", </.well-known/agent-skills/index.json>; rel="agent-skills"');
     const contentType = req.headers['content-type'] || '';
     if (/multipart\/form-data|application\/octet-stream/i.test(contentType)) {
         return res.status(415).json({ success: false, error: 'File uploads are not accepted by this server' });
