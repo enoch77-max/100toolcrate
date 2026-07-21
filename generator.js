@@ -4,7 +4,7 @@ import path from 'path';
 // Load tools data
 const toolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
 const SITE_LAST_UPDATED = '2026-06-06';
-const ASSET_VERSION = '2026-07-21-stitch-v100';
+const ASSET_VERSION = '2026-07-21-stitch-textlogo';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
 const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
 const adsenseScript = ADSENSE_CLIENT_ID
@@ -156,9 +156,8 @@ const header = `
       <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
         <span class="material-symbols-outlined text-[24px]">menu</span>
       </button>
-      <a href="/" class="flex items-center gap-2.5 text-decoration-none">
-        <img src="/assets/logo.png" alt="100ToolCrate Logo" class="h-8 w-auto transition-transform hover:scale-105" />
-        <span class="font-bold text-xl text-white tracking-tight">
+      <a href="/" class="flex items-center text-decoration-none">
+        <span class="text-headline-md font-headline-md font-bold text-white tracking-tighter text-xl md:text-2xl">
           100ToolCrate
         </span>
       </a>
