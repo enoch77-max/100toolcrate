@@ -4,7 +4,7 @@ import path from 'path';
 // Load tools data
 const toolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
 const SITE_LAST_UPDATED = '2026-06-06';
-const ASSET_VERSION = '2026-07-21-stitch-theme-fix';
+const ASSET_VERSION = '2026-07-21-stitch-layout-clean';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
 const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
 const adsenseScript = ADSENSE_CLIENT_ID
@@ -252,25 +252,25 @@ const footer = `
 // Helper for generating Bento Cards
 function getToolHtml(t, index) {
   const catColorMap = {
-    'Image': { text: 'text-electric-violet', border: 'border-electric-violet/20', bg: 'bg-electric-violet/10' },
-    'Dev': { text: 'text-cyber-cyan', border: 'border-cyber-cyan/20', bg: 'bg-cyber-cyan/10' },
-    'PDF': { text: 'text-soft-rose', border: 'border-soft-rose/20', bg: 'bg-soft-rose/10' },
-    'Text': { text: 'text-yellow-500', border: 'border-yellow-500/20', bg: 'bg-yellow-500/10' },
-    'SEO': { text: 'text-emerald-400', border: 'border-emerald-400/20', bg: 'bg-emerald-400/10' },
-    'QR': { text: 'text-indigo-400', border: 'border-indigo-400/20', bg: 'bg-indigo-400/10' },
-    'Calc': { text: 'text-amber-400', border: 'border-amber-400/20', bg: 'bg-amber-400/10' },
+    'Image': { text: '#8B5CF6', border: 'rgba(139, 92, 246, 0.3)', bg: 'rgba(139, 92, 246, 0.12)' },
+    'Dev': { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', bg: 'rgba(6, 182, 212, 0.12)' },
+    'PDF': { text: '#FB7185', border: 'rgba(251, 113, 133, 0.3)', bg: 'rgba(251, 113, 133, 0.12)' },
+    'Text': { text: '#EAB308', border: 'rgba(234, 179, 8, 0.3)', bg: 'rgba(234, 179, 8, 0.12)' },
+    'SEO': { text: '#34D399', border: 'rgba(52, 211, 153, 0.3)', bg: 'rgba(52, 211, 153, 0.12)' },
+    'QR': { text: '#818CF8', border: 'rgba(129, 140, 248, 0.3)', bg: 'rgba(129, 140, 248, 0.12)' },
+    'Calc': { text: '#FBBF24', border: 'rgba(251, 191, 36, 0.3)', bg: 'rgba(251, 191, 36, 0.12)' },
   };
-  const c = catColorMap[t.cat] || { text: 'text-cyber-cyan', border: 'border-cyber-cyan/20', bg: 'bg-cyber-cyan/10' };
+  const c = catColorMap[t.cat] || { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', bg: 'rgba(6, 182, 212, 0.12)' };
   const iconName = getMaterialIconName(t.title, t.cat);
 
   return `
-    <a class="bento-card block rounded-xl p-6 relative group h-52 tool-card" href="/tools/${escapeHtml(t.id)}" data-category="${escapeHtml(t.cat.toLowerCase())}" data-tool-id="${escapeHtml(t.id)}">
-      <div class="absolute top-4 right-4 text-xs font-semibold px-2 py-0.5 rounded-full border ${c.text} ${c.border} ${c.bg}">${escapeHtml(t.cat.toUpperCase())}</div>
-      <div class="mb-4 group-hover:-translate-y-1 transition-transform ${c.text}">
-        <span class="material-symbols-outlined text-[28px]">${iconName}</span>
+    <a class="tool-card bento-card" href="/tools/${escapeHtml(t.id)}" data-category="${escapeHtml(t.cat.toLowerCase())}" data-tool-id="${escapeHtml(t.id)}">
+      <span class="card-category-badge" style="color: ${c.text}; border-color: ${c.border}; background-color: ${c.bg};">${escapeHtml(t.cat.toUpperCase())}</span>
+      <div class="icon-box" style="color: ${c.text}; background-color: ${c.bg};">
+        <span class="material-symbols-outlined text-[24px]">${iconName}</span>
       </div>
-      <h4 class="font-semibold mb-2 text-base" style="color: var(--text-color);">${escapeHtml(t.title)}</h4>
-      <p class="text-sm line-clamp-2" style="color: var(--text-muted);">${escapeHtml(t.desc)}</p>
+      <h4>${escapeHtml(t.title)}</h4>
+      <p>${escapeHtml(t.desc)}</p>
     </a>
   `.trim();
 }
