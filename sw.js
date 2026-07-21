@@ -1,64 +1,49 @@
-const CACHE_NAME = '100toolcrate-v18';
-const ASSET_VERSION = '2026-07-21-stitch-layout-clean';
-const MAX_CACHE_ITEMS = 60;
-
-const PRECACHE = [
-  '/',
-  '/tools',
-  '/about',
-  '/contact',
-  '/disclaimer',
-  '/privacy-policy',
-  '/terms',
-  '/manifest.json',
-  '/sitemap.xml',
-  `/assets/css/style.css?v=${ASSET_VERSION}`,
-  `/assets/js/main.js?v=${ASSET_VERSION}`,
-  `/assets/js/search.js?v=${ASSET_VERSION}`,
-  `/assets/js/theme.js?v=${ASSET_VERSION}`,
-  `/assets/js/tools-logic.js?v=${ASSET_VERSION}`
-];
+const CACHE_NAME = '100toolcrate-v19-clean';
+const ASSET_VERSION = '2026-07-21-stitch-clean-v19';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(PRECACHE.map((url) => cache.add(url).catch(() => {})))
-    )
-  );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    ).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (url.pathname.startsWith('/api/')) return;
 
+  // Network First for HTML and CSS to guarantee fresh styling on domain
+  if (event.request.mode === 'navigate' || url.pathname.endsWith('.css') || url.pathname.endsWith('.js') || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response.ok && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request).then((res) => res || new Response('Offline', { status: 503 })))
+    );
+    return;
+  }
+
+  // Cache first with network fallback for images/fonts
   event.respondWith(
-    fetch(event.request).then((response) => {
-      if (response.ok && response.type === 'basic') {
-        const clone = response.clone();
-        const cacheWork = caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, clone);
-          cache.keys().then((keys) => {
-            if (keys.length > MAX_CACHE_ITEMS) {
-              return Promise.all(
-                keys.slice(0, keys.length - MAX_CACHE_ITEMS).map((request) => cache.delete(request))
-              );
-            }
-            return Promise.resolve();
-          });
-        });
-        event.waitUntil(cacheWork);
-      }
-      return response;
-    }).catch(() => caches.match(event.request).then(r => r || new Response('Offline', { status: 503 })))
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((response) => {
+        if (response.ok && response.type === 'basic') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      });
+    })
   );
 });
