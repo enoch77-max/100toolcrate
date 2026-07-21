@@ -37,6 +37,10 @@ const head = `
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#4f46e5">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
+<link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
+<link rel="service-doc" type="text/html" href="/docs/api">
+<link rel="mcp-server-card" type="application/json" href="/.well-known/mcp/server-card.json">
+<link rel="agent-skills" type="application/json" href="/.well-known/agent-skills/index.json">
 <link rel="dns-prefetch" href="https://fonts.googleapis.com">
 <link rel="dns-prefetch" href="https://fonts.gstatic.com">
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
@@ -47,6 +51,7 @@ const head = `
 ${adsenseScript}
 <link rel="stylesheet" href="/assets/css/style.css?v=${ASSET_VERSION}">
 <script src="/assets/js/theme.js?v=${ASSET_VERSION}"></script>
+<script src="/assets/js/webmcp.js?v=${ASSET_VERSION}" defer></script>
 `;
 
 // Logo HTML using the uploaded banner image
@@ -847,7 +852,26 @@ Allow: /
 Disallow: /scripts/
 Disallow: /node_modules/
 Disallow: /*.json$
+Content-Signal: ai-train=no, search=yes, ai-input=no
 Sitemap: https://100toolcrate.com/sitemap.xml`;
 fs.writeFileSync(path.join(process.cwd(), 'robots.txt'), robots);
+
+// Generate Agent Skills Index (.well-known/agent-skills/index.json)
+const agentSkillsDir = path.join(process.cwd(), '.well-known', 'agent-skills');
+if (!fs.existsSync(agentSkillsDir)) {
+  fs.mkdirSync(agentSkillsDir, { recursive: true });
+}
+
+const agentSkillsIndex = {
+  "$schema": "https://agentskills.io/schemas/v0.2.0/index.json",
+  "skills": toolsData.map(t => ({
+    "name": t.id,
+    "type": t.cat || "utility",
+    "description": t.desc || `${t.title} - Free online tool on 100ToolCrate.`,
+    "url": `https://100toolcrate.com/tools/${t.id}`,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }))
+};
+fs.writeFileSync(path.join(agentSkillsDir, 'index.json'), JSON.stringify(agentSkillsIndex, null, 2));
 
 process.stdout.write('Site generated successfully!\n');

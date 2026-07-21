@@ -3,4 +3,5 @@ Allow: /
 Disallow: /scripts/
 Disallow: /node_modules/
 Disallow: /*.json$
+Content-Signal: ai-train=no, search=yes, ai-input=no
 Sitemap: https://100toolcrate.com/sitemap.xml

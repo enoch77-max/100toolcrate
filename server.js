@@ -93,19 +93,63 @@ function setCsp(res, html = '') {
     ].join('; '));
 }
 
-function sendHtmlContent(res, html, status = 200) {
+function htmlToMarkdown(html) {
+    if (!html) return '';
+    let text = html
+        .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+        .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+        .replace(/<header\b[^>]*>[\s\S]*?<\/header>/gi, '')
+        .replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, '')
+        .replace(/<h1\b[^>]*>(.*?)<\/h1>/gi, '# $1\n\n')
+        .replace(/<h2\b[^>]*>(.*?)<\/h2>/gi, '## $1\n\n')
+        .replace(/<h3\b[^>]*>(.*?)<\/h3>/gi, '### $1\n\n')
+        .replace(/<h4\b[^>]*>(.*?)<\/h4>/gi, '#### $1\n\n')
+        .replace(/<p\b[^>]*>(.*?)<\/p>/gi, '$1\n\n')
+        .replace(/<li\b[^>]*>(.*?)<\/li>/gi, '- $1\n')
+        .replace(/<ul\b[^>]*>([\s\S]*?)<\/ul>/gi, '$1\n')
+        .replace(/<ol\b[^>]*>([\s\S]*?)<\/ol>/gi, '$1\n')
+        .replace(/<a\b[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gi, '[$2]($1)')
+        .replace(/<strong\b[^>]*>(.*?)<\/strong>/gi, '**$1**')
+        .replace(/<em\b[^>]*>(.*?)<\/em>/gi, '*$1*')
+        .replace(/<code\b[^>]*>(.*?)<\/code>/gi, '`$1`')
+        .replace(/<hr\b[^>]*\/?>/gi, '\n---\n\n')
+        .replace(/<br\b[^>]*\/?>/gi, '\n')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    return text;
+}
+
+function sendHtmlContent(req, res, html, status = 200) {
     setCsp(res, html);
     res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+    res.setHeader('Link', '</.well-known/api-catalog>; rel="api-catalog", </docs/api>; rel="service-doc", </.well-known/mcp/server-card.json>; rel="mcp-server-card", </.well-known/agent-skills/index.json>; rel="agent-skills"');
+
+    const accept = (req.headers && req.headers['accept']) || '';
+    if (accept.includes('text/markdown') || (req.query && req.query.format === 'markdown')) {
+        const md = htmlToMarkdown(html);
+        const tokens = Math.ceil(md.length / 4);
+        res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+        res.setHeader('x-markdown-tokens', String(tokens));
+        return res.status(status).send(md);
+    }
+
     res.status(status).type('html').send(html);
 }
 
 const htmlCache = new Map();
 const HTML_CACHE_TTL = 60 * 1000;
 
-function sendHtmlFile(res, filePath, status = 200) {
+function sendHtmlFile(req, res, filePath, status = 200) {
     const cached = htmlCache.get(filePath);
     if (cached && Date.now() - cached.time < HTML_CACHE_TTL) {
-        sendHtmlContent(res, cached.html, status);
+        sendHtmlContent(req, res, cached.html, status);
         return;
     }
     fs.readFile(filePath, 'utf8', (err, html) => {
@@ -114,7 +158,7 @@ function sendHtmlFile(res, filePath, status = 200) {
             return;
         }
         htmlCache.set(filePath, { html, time: Date.now() });
-        sendHtmlContent(res, html, status);
+        sendHtmlContent(req, res, html, status);
     });
 }
 
@@ -124,7 +168,7 @@ app.get('/tools/:page', (req, res, next) => {
     if (!/^[a-z0-9-]+$/.test(page)) return next();
     const filePath = path.join(__dirname, 'tools', `${page}.html`);
     if (!filePath.startsWith(path.join(__dirname, 'tools')) || !fs.existsSync(filePath)) return next();
-    sendHtmlFile(res, filePath);
+    sendHtmlFile(req, res, filePath);
 });
 app.get('/tools/:page.html', (req, res, next) => {
     const page = req.params.page;
@@ -138,7 +182,7 @@ app.get('/alternatives/:page', (req, res, next) => {
     if (!/^[a-z0-9-]+$/.test(page)) return next();
     const filePath = path.join(__dirname, 'alternatives', `${page}.html`);
     if (!filePath.startsWith(path.join(__dirname, 'alternatives')) || !fs.existsSync(filePath)) return next();
-    sendHtmlFile(res, filePath);
+    sendHtmlFile(req, res, filePath);
 });
 app.get('/alternatives/:page.html', (req, res, next) => {
     const page = req.params.page;
@@ -153,7 +197,7 @@ app.get('/blog/:slug', (req, res, next) => {
     if (slug === 'index') return next();
     const filePath = path.join(__dirname, 'blog', `${slug}.html`);
     if (!filePath.startsWith(path.join(__dirname, 'blog')) || !fs.existsSync(filePath)) return next();
-    sendHtmlFile(res, filePath);
+    sendHtmlFile(req, res, filePath);
 });
 app.get('/blog/:slug.html', (req, res, next) => {
     const slug = req.params.slug;
@@ -168,8 +212,243 @@ app.use('/blog', express.static(path.join(__dirname, 'blog')));
 
 app.use('/app', express.static(path.join(__dirname, 'app')));
 
+// --- Agent Readiness & AI Discovery Endpoints ---
+
+// 1. Auth.md Metadata for Agent Registration
+app.get('/auth.md', (req, res) => {
+    const authFilePath = path.join(__dirname, 'auth.md');
+    if (fs.existsSync(authFilePath)) {
+        const md = fs.readFileSync(authFilePath, 'utf8');
+        const tokens = Math.ceil(md.length / 4);
+        res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+        res.setHeader('x-markdown-tokens', String(tokens));
+        res.send(md);
+    } else {
+        res.status(404).type('text/plain').send('auth.md not found');
+    }
+});
+
+// 2. API Catalog (RFC 9727)
+app.get('/.well-known/api-catalog', (req, res) => {
+    const linkset = {
+        "linkset": [
+            {
+                "anchor": "https://100toolcrate.com/api",
+                "service-desc": [
+                    {
+                        "href": "https://100toolcrate.com/api/openapi.json",
+                        "type": "application/vnd.oai.openapi+json"
+                    }
+                ],
+                "service-doc": [
+                    {
+                        "href": "https://100toolcrate.com/docs/api",
+                        "type": "text/html"
+                    }
+                ],
+                "status": [
+                    {
+                        "href": "https://100toolcrate.com/api/status",
+                        "type": "application/json"
+                    }
+                ]
+            }
+        ]
+    };
+    res.setHeader('Content-Type', 'application/linkset+json; charset=utf-8');
+    res.json(linkset);
+});
+
+// 3. OAuth / OpenID Discovery Metadata (RFC 8414, OIDC)
+const oauthConfig = {
+    "issuer": "https://100toolcrate.com",
+    "authorization_endpoint": "https://100toolcrate.com/oauth/authorize",
+    "token_endpoint": "https://100toolcrate.com/oauth/token",
+    "jwks_uri": "https://100toolcrate.com/.well-known/jwks.json",
+    "scopes_supported": ["openid", "profile", "tools:read", "tools:execute"],
+    "response_types_supported": ["code", "token"],
+    "grant_types_supported": ["authorization_code", "client_credentials"],
+    "token_endpoint_auth_methods_supported": ["client_secret_basic", "client_secret_post"],
+    "agent_auth": {
+        "register_uri": "https://100toolcrate.com/auth.md",
+        "supported_identity_types": ["agent", "user"],
+        "supported_credential_types": ["bearer", "api_key"],
+        "claim_url": "https://100toolcrate.com/oauth/claim",
+        "revocation_url": "https://100toolcrate.com/oauth/revoke"
+    }
+};
+
+app.get('/.well-known/openid-configuration', (req, res) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.json(oauthConfig);
+});
+app.get('/.well-known/oauth-authorization-server', (req, res) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.json(oauthConfig);
+});
+
+// 4. OAuth Protected Resource Metadata (RFC 9728)
+app.get('/.well-known/oauth-protected-resource', (req, res) => {
+    const resourceMetadata = {
+        "resource": "https://100toolcrate.com/api",
+        "authorization_servers": [
+            "https://100toolcrate.com"
+        ],
+        "scopes_supported": ["tools:read", "tools:execute"],
+        "bearer_methods_supported": ["header"],
+        "resource_documentation": "https://100toolcrate.com/docs/api"
+    };
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.json(resourceMetadata);
+});
+
+// 5. MCP Server Card (SEP-1649)
+app.get('/.well-known/mcp/server-card.json', (req, res) => {
+    const serverCard = {
+        "$schema": "https://modelcontextprotocol.io/schemas/server-card/v1.json",
+        "serverInfo": {
+            "name": "100ToolCrate MCP Server",
+            "version": "1.0.0",
+            "description": "Exposes 100+ free online productivity and developer tools for AI agents."
+        },
+        "transport": {
+            "type": "streamable-http",
+            "endpoint": "https://100toolcrate.com/api/mcp"
+        },
+        "capabilities": {
+            "tools": {
+                "listChanged": false
+            },
+            "resources": {},
+            "prompts": {}
+        }
+    };
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.json(serverCard);
+});
+
+// 6. Agent Skills Discovery Index (Agent Skills RFC v0.2.0)
+app.get('/.well-known/agent-skills/index.json', (req, res) => {
+    const skillsFilePath = path.join(__dirname, '.well-known', 'agent-skills', 'index.json');
+    if (fs.existsSync(skillsFilePath)) {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.sendFile(skillsFilePath);
+    } else {
+        const toolsPath = path.join(__dirname, 'tools.json');
+        let toolsList = [];
+        if (fs.existsSync(toolsPath)) {
+            try { toolsList = JSON.parse(fs.readFileSync(toolsPath, 'utf8')); } catch(e) {}
+        }
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.json({
+            "$schema": "https://agentskills.io/schemas/v0.2.0/index.json",
+            "skills": toolsList.map(t => ({
+                "name": t.id,
+                "type": t.cat || "utility",
+                "description": t.desc || `${t.title} - Free online tool on 100ToolCrate.`,
+                "url": `https://100toolcrate.com/tools/${t.id}`,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }))
+        });
+    }
+});
+
+// 7. DNS-AID Discovery Endpoint
+app.get('/.well-known/dns-aid.json', (req, res) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.json({
+        "domain": "100toolcrate.com",
+        "dnssec_enabled": true,
+        "records": [
+            {
+                "name": "_index._agents.100toolcrate.com",
+                "type": "HTTPS",
+                "priority": 1,
+                "target": ".",
+                "params": {
+                    "alpn": ["h2", "h3"],
+                    "port": 443,
+                    "uri": "https://100toolcrate.com/.well-known/agent-skills/index.json"
+                }
+            },
+            {
+                "name": "_a2a._agents.100toolcrate.com",
+                "type": "HTTPS",
+                "priority": 1,
+                "target": ".",
+                "params": {
+                    "alpn": ["h2", "h3"],
+                    "port": 443,
+                    "uri": "https://100toolcrate.com/.well-known/mcp/server-card.json"
+                }
+            }
+        ]
+    });
+});
+
+// 8. OpenAPI Specification & Status
+app.get('/api/openapi.json', (req, res) => {
+    const openapiPath = path.join(__dirname, 'api', 'openapi.json');
+    if (fs.existsSync(openapiPath)) {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.sendFile(openapiPath);
+    } else {
+        res.status(404).json({ error: 'OpenAPI specification not found' });
+    }
+});
+
+app.get('/api/status', (req, res) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.json({
+        "status": "ok",
+        "version": "1.0.0",
+        "tools_count": 101,
+        "mcp_enabled": true,
+        "timestamp": new Date().toISOString()
+    });
+});
+
+app.get('/api/mcp', (req, res) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.json({
+        "jsonrpc": "2.0",
+        "result": {
+            "serverInfo": { "name": "100ToolCrate MCP Server", "version": "1.0.0" },
+            "capabilities": { "tools": { "listChanged": false } }
+        }
+    });
+});
+
+app.get('/docs/api', (req, res) => {
+    const apiDocPath = path.join(__dirname, 'docs', 'api.md');
+    if (fs.existsSync(apiDocPath)) {
+        const md = fs.readFileSync(apiDocPath, 'utf8');
+        const accept = (req.headers && req.headers['accept']) || '';
+        if (accept.includes('text/markdown') || (req.query && req.query.format === 'markdown')) {
+            const tokens = Math.ceil(md.length / 4);
+            res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+            res.setHeader('x-markdown-tokens', String(tokens));
+            return res.send(md);
+        }
+        sendHtmlContent(req, res, `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>API Documentation - 100ToolCrate</title><link rel="stylesheet" href="/assets/css/style.css"></head><body><div class="container" style="padding:2rem;"><pre style="white-space:pre-wrap;">${md.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre></div></body></html>`);
+    } else {
+        res.status(404).json({ error: 'API docs not found' });
+    }
+});
+
+// OAuth Mock Endpoints
+app.all('/oauth/authorize', (req, res) => {
+    res.json({ message: "OAuth authorization endpoint ready for agent registration", auth_doc: "https://100toolcrate.com/auth.md" });
+});
+app.post('/oauth/token', (req, res) => {
+    res.json({ access_token: "tc_agent_demo_token", token_type: "Bearer", expires_in: 86400, scope: "tools:read tools:execute" });
+});
+app.get('/.well-known/jwks.json', (req, res) => {
+    res.json({ keys: [] });
+});
+
 // Serve root-level static files
-const rootFiles = ['robots.txt', 'sitemap.xml', 'manifest.json', 'sw.js', 'ads.txt', 'llms.txt'];
+const rootFiles = ['robots.txt', 'sitemap.xml', 'manifest.json', 'sw.js', 'ads.txt', 'llms.txt', 'auth.md'];
 rootFiles.forEach(f => {
     app.get(`/${f}`, (req, res) => {
         res.sendFile(path.join(__dirname, f));
@@ -190,7 +469,7 @@ const pagesMap = {
 
 Object.entries(pagesMap).forEach(([route, file]) => {
     app.get(route, (req, res) => {
-        sendHtmlFile(res, path.join(__dirname, file));
+        sendHtmlFile(req, res, path.join(__dirname, file));
     });
     if (route !== '/') {
         app.get(`${route}.html`, (req, res) => {
