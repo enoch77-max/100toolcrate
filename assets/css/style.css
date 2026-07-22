@@ -1,26 +1,43 @@
 /* ==========================================================================
-   100ToolCrate Modern Stitch Design System (Standalone CSS)
+   100ToolCrate Bulletproof Design System (Pure CSS - Zero External JIT Dependencies)
    ========================================================================== */
 
-/* 1. Theme Color Tokens & Root Variables */
+/* 1. Material Symbols Font Declaration */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+  font-weight: normal !important;
+  font-style: normal !important;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'liga';
+}
+
+/* 2. Theme Tokens */
 :root {
   --bg-color: #0B0E14;
   --bg-subtle: #161B26;
   --text-color: #F8FAFC;
   --text-muted: #94A3B8;
-  --card-bg: #1E293B;
+  --card-bg: rgba(30, 41, 59, 0.45);
   --card-border: rgba(255, 255, 255, 0.08);
   --card-hover-border: rgba(139, 92, 246, 0.4);
-  --header-bg: rgba(15, 23, 42, 0.85);
+  --header-bg: rgba(11, 14, 20, 0.85);
   --primary: #06B6D4;
   --secondary: #8B5CF6;
   --tertiary: #FB7185;
   --accent: #8B5CF6;
-  --border: #334155;
   --border-light: rgba(255, 255, 255, 0.08);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.5);
   --glow-shadow: 0 8px 25px -5px rgba(6, 182, 212, 0.35);
 }
 
@@ -32,20 +49,18 @@
   --card-bg: #FFFFFF;
   --card-border: #E2E8F0;
   --card-hover-border: #4F46E5;
-  --header-bg: rgba(255, 255, 255, 0.85);
+  --header-bg: rgba(255, 255, 255, 0.88);
   --primary: #4F46E5;
   --secondary: #06B6D4;
   --tertiary: #E11D48;
   --accent: #4F46E5;
-  --border: #E2E8F0;
-  --border-light: rgba(0, 0, 0, 0.08);
+  --border-light: #E2E8F0;
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.12);
-  --glow-shadow: 0 8px 25px -5px rgba(79, 70, 229, 0.25);
+  --glow-shadow: 0 8px 25px -5px rgba(79, 70, 229, 0.2);
 }
 
-/* 2. Global Reset & Base Styles */
+/* 3. Reset & Typography */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -53,14 +68,14 @@
 }
 
 body {
-  font-family: 'Inter', 'Geist', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-color);
   color: var(--text-color);
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 a {
@@ -69,8 +84,8 @@ a {
   transition: color 0.2s ease;
 }
 
-/* 3. Navigation Header */
-nav, .header {
+/* 4. Top Navigation Bar */
+.site-nav {
   position: fixed;
   top: 0;
   left: 0;
@@ -81,10 +96,10 @@ nav, .header {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-light);
-  z-index: 100;
+  z-index: 1000;
 }
 
-.navbar, nav > div {
+.nav-wrapper {
   max-width: 1280px;
   margin: 0 auto;
   height: 100%;
@@ -94,10 +109,10 @@ nav, .header {
   justify-content: space-between;
 }
 
-.nav-left {
+.nav-brand-group {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .menu-toggle {
@@ -119,7 +134,7 @@ nav, .header {
 }
 
 .logo-text {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--text-color);
@@ -135,14 +150,13 @@ nav, .header {
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-muted);
-  transition: color 0.2s ease;
 }
 
 .nav-links a:hover, .nav-links a.active {
   color: var(--text-color);
 }
 
-.theme-btn {
+.theme-toggle-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -156,118 +170,197 @@ nav, .header {
   transition: all 0.2s ease;
 }
 
-.theme-btn:hover {
+.theme-toggle-btn:hover {
   background-color: rgba(255, 255, 255, 0.08);
   border-color: var(--primary);
   color: var(--primary);
 }
 
-/* 4. Dropdown */
-.dropdown {
+/* 5. Dropdown Menu */
+.nav-dropdown {
   position: relative;
 }
 
-.dropdown-content {
+.nav-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+}
+
+.nav-dropdown-content {
   display: none;
   position: absolute;
   top: 100%;
   left: 0;
-  min-width: 180px;
+  min-width: 190px;
   background-color: var(--card-bg);
   border: 1px solid var(--border-light);
   border-radius: 0.75rem;
   padding: 0.5rem;
-  box-shadow: var(--shadow-lg);
-  z-index: 200;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+  z-index: 1001;
   margin-top: 0.5rem;
 }
 
-.dropdown:hover .dropdown-content {
+.nav-dropdown:hover .nav-dropdown-content {
   display: block;
 }
 
-.dropdown-content a {
+.nav-dropdown-content a {
   display: block;
   padding: 0.5rem 0.85rem;
   font-size: 0.85rem;
   color: var(--text-muted);
   border-radius: 0.5rem;
-  transition: background-color 0.15s, color 0.15s;
 }
 
-.dropdown-content a:hover {
+.nav-dropdown-content a:hover {
   background-color: var(--bg-subtle);
   color: var(--text-color);
 }
 
-/* 5. Hero Banner */
-.hero-banner {
-  padding: 6rem 1.5rem 3rem;
-  text-align: center;
+/* 6. Layout Main & Containers */
+main.main-content {
+  flex: 1 0 auto;
+  padding-top: 5.5rem;
+  padding-bottom: 4rem;
   max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* 7. Hero Section */
+.hero-section {
+  text-align: center;
+  padding: 3rem 1rem 2.5rem;
+  max-width: 900px;
   margin: 0 auto;
 }
 
 .hero-title {
   font-size: clamp(2.2rem, 5vw, 3.8rem);
   font-weight: 900;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   line-height: 1.15;
   margin-bottom: 1rem;
   color: var(--text-color);
+  background: linear-gradient(135deg, #F8FAFC 0%, var(--primary) 50%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .hero-title, html:not(.dark) .hero-title {
+  background: linear-gradient(135deg, #0F172A 0%, var(--primary) 60%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .hero-subtitle {
   font-size: 1.1rem;
   color: var(--text-muted);
-  max-width: 46rem;
+  max-width: 44rem;
   margin: 0 auto 2rem;
 }
 
-.hero-search-wrapper {
+/* Search Box */
+.hero-search-box {
   position: relative;
-  max-width: 36rem;
-  margin: 0 auto 1.75rem;
+  max-width: 680px;
+  margin: 0 auto 2rem;
 }
 
-.hero-search-wrapper input {
+.hero-search-box input {
   width: 100%;
-  padding: 0.9rem 1.25rem 0.9rem 3.25rem;
+  padding: 1.1rem 3.5rem 1.1rem 3.5rem;
   border-radius: 9999px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-light);
   background-color: var(--card-bg);
   color: var(--text-color);
-  font-size: 1rem;
+  font-size: 1.05rem;
   outline: none;
+  box-shadow: var(--shadow-sm);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.hero-search-wrapper input:focus {
+.hero-search-box input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15);
 }
 
-.hero-search-wrapper .search-icon {
+.hero-search-box .search-icon {
   position: absolute;
-  left: 1.15rem;
+  left: 1.25rem;
   top: 50%;
   transform: translateY(-50%);
   color: var(--text-muted);
   pointer-events: none;
-  font-size: 1.25rem;
 }
 
-.hero-category-filters {
+.hero-search-box kbd {
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.35rem;
+  font-size: 0.75rem;
+  font-family: monospace;
+  border: 1px solid var(--border-light);
+}
+
+/* Search Dropdown Preview */
+.search-preview {
+  display: none;
+  position: absolute;
+  top: 105%;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 1rem;
+  padding: 0.75rem;
+  max-height: 380px;
+  overflow-y: auto;
+  box-shadow: var(--shadow-md);
+  z-index: 500;
+  text-align: left;
+}
+
+.search-preview.active {
+  display: block;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  color: var(--text-color);
+  transition: background 0.15s;
+}
+
+.search-result-item:hover {
+  background-color: var(--card-bg);
+}
+
+/* Filter Pills */
+.filter-pills {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 0.65rem;
   flex-wrap: wrap;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
 }
 
-.hero-category-filters .filter-btn {
-  padding: 0.45rem 1rem;
+.filter-btn {
+  padding: 0.45rem 1.1rem;
   border-radius: 9999px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -278,34 +371,60 @@ nav, .header {
   transition: all 0.2s ease;
 }
 
-.hero-category-filters .filter-btn:hover {
+.filter-btn:hover {
   border-color: var(--primary);
   color: var(--primary);
 }
 
-.hero-category-filters .filter-btn.active {
+.filter-btn.active {
   background-color: var(--primary);
-  color: #ffffff;
+  color: #ffffff !important;
   border-color: var(--primary);
 }
 
-/* 6. Bento Cards & Tools Grid */
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-  width: 100%;
+/* 8. Bento Grid & Tool Cards */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-color);
+  letter-spacing: -0.02em;
+}
+
+.section-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.section-link:hover {
+  color: var(--primary);
+}
+
+.featured-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
 }
 
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1.25rem;
-  margin-top: 1rem;
   margin-bottom: 4rem;
 }
 
-.tool-card, .bento-card {
+.bento-card, .tool-card {
   background-color: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 1rem;
@@ -313,24 +432,24 @@ nav, .header {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 180px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  min-height: 175px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   text-decoration: none;
+  backdrop-filter: blur(8px);
 }
 
-.tool-card:hover, .bento-card:hover {
+.bento-card:hover, .tool-card:hover {
   transform: translateY(-4px);
   border-color: var(--card-hover-border);
   box-shadow: var(--shadow-md);
-  text-decoration: none;
 }
 
 .card-category-badge {
   position: absolute;
   top: 1.15rem;
   right: 1.15rem;
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.65rem;
+  font-weight: 800;
   padding: 0.2rem 0.55rem;
   border-radius: 9999px;
   text-transform: uppercase;
@@ -349,15 +468,15 @@ nav, .header {
   flex-shrink: 0;
 }
 
-.tool-card h4, .tool-card h3 {
-  font-size: 1.05rem;
+.bento-card h3, .tool-card h4 {
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--text-color);
   margin-bottom: 0.4rem;
   line-height: 1.3;
 }
 
-.tool-card p {
+.bento-card p, .tool-card p {
   font-size: 0.85rem;
   color: var(--text-muted);
   line-height: 1.5;
@@ -368,102 +487,52 @@ nav, .header {
   overflow: hidden;
 }
 
-/* 7. Tool Application Page Containers */
-.tool-content-split {
-  display: grid;
-  grid-template-columns: 3fr 1fr;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-}
-
-.card {
-  background-color: var(--card-bg);
-  padding: 2rem;
-  border-radius: 1rem;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border-light);
-}
-
-.content-box {
-  background-color: var(--card-bg);
-  padding: 1.25rem;
-  border-radius: 0.75rem;
-  margin-top: 1rem;
-  border: 1px solid var(--border-light);
-}
-
-.tool-title {
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--text-color);
-  margin-bottom: 0.5rem;
-}
-
-.tool-desc {
-  font-size: 1rem;
+/* 9. Tool Application Pages */
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
   margin-bottom: 1.5rem;
 }
 
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.65rem 1.25rem;
-  border-radius: 9999px;
-  font-weight: 600;
-  font-size: 0.875rem;
-  cursor: pointer;
-  border: 1px solid var(--border-light);
+.tool-page-container {
   background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.tool-header-title {
+  font-size: 2.25rem;
+  font-weight: 900;
   color: var(--text-color);
-  transition: all 0.2s ease;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
 }
 
-.btn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+.tool-header-desc {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  max-width: 48rem;
 }
 
-.primary-btn {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  color: #ffffff !important;
-  border: none;
-  font-weight: 700;
+.tool-workspace {
+  margin-top: 1.5rem;
 }
 
-.primary-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(6, 182, 212, 0.4);
-}
-
-/* Inputs & Form Elements */
-input[type="text"], input[type="number"], textarea, select {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.625rem;
-  background-color: var(--bg-subtle);
-  color: var(--text-color);
-  outline: none;
-  font-size: 0.95rem;
-  transition: border-color 0.2s;
-}
-
-input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus {
-  border-color: var(--primary);
-}
-
-/* 8. Footer */
-footer {
+/* 10. Footer */
+footer.site-footer {
   margin-top: auto;
   background-color: var(--bg-subtle);
   border-top: 1px solid var(--border-light);
   padding: 4rem 1.5rem 3rem;
 }
 
-.footer-container {
+.footer-wrapper {
   max-width: 1280px;
   margin: 0 auto;
   display: grid;
@@ -472,8 +541,8 @@ footer {
 }
 
 .footer-brand h3 {
-  font-size: 1.25rem;
-  font-weight: 800;
+  font-size: 1.3rem;
+  font-weight: 900;
   color: var(--text-color);
   margin-bottom: 0.75rem;
 }
@@ -482,12 +551,12 @@ footer {
   color: var(--text-muted);
   font-size: 0.9rem;
   max-width: 22rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .footer-col h4 {
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-color);
@@ -498,15 +567,14 @@ footer {
   display: block;
   font-size: 0.88rem;
   color: var(--text-muted);
-  margin-bottom: 0.6rem;
-  transition: color 0.2s;
+  margin-bottom: 0.65rem;
 }
 
 .footer-col a:hover {
   color: var(--primary);
 }
 
-/* 9. Responsive Mobile Navigation Drawer */
+/* 11. Mobile Responsiveness */
 @media (max-width: 768px) {
   .nav-links {
     display: none;
@@ -523,16 +591,12 @@ footer {
     background-color: var(--bg-color);
     padding: 2rem 1.5rem;
     gap: 1.25rem;
-    z-index: 150;
+    z-index: 2000;
     overflow-y: auto;
   }
 
-  .tool-content-split {
+  .footer-wrapper {
     grid-template-columns: 1fr;
-  }
-
-  .footer-container {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2.5rem;
   }
 }

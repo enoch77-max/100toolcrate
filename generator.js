@@ -4,7 +4,7 @@ import path from 'path';
 // Load tools data
 const toolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
 const SITE_LAST_UPDATED = '2026-06-06';
-const ASSET_VERSION = '2026-07-21-stitch-clean-v19';
+const ASSET_VERSION = '2026-07-22-pure-css-v20';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
 const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
 const adsenseScript = ADSENSE_CLIENT_ID
@@ -47,7 +47,7 @@ function getMaterialIconName(title, cat) {
   return 'build';
 }
 
-// Stitch Modern Redesign Head partial
+// Head partial (No external JS tailwind compiler dependencies)
 const head = `
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -56,193 +56,82 @@ const head = `
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
-<link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
-<link rel="service-doc" type="text/html" href="/docs/api">
-<link rel="mcp-server-card" type="application/json" href="/.well-known/mcp/server-card.json">
-<link rel="agent-skills" type="application/json" href="/.well-known/agent-skills/index.json">
-<link rel="dns-prefetch" href="https://fonts.googleapis.com">
-<link rel="dns-prefetch" href="https://fonts.gstatic.com">
-<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    try {
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "surface-dim": "#0B0E14",
-                        "on-secondary": "#c3c6d1",
-                        "surface-variant": "#1A1C1E",
-                        "on-surface-variant": "#94A3B8",
-                        "primary": "#F8FAFC",
-                        "glass-bg": "rgba(15, 23, 42, 0.75)",
-                        "electric-violet": "#8B5CF6",
-                        "cyber-cyan": "#06B6D4",
-                        "soft-rose": "#FB7185",
-                        "surface-container": "#0B0E14",
-                        "surface-container-high": "#1E293B",
-                        "background": "#0B0E14",
-                        "on-background": "#F8FAFC",
-                        "on-surface": "#F8FAFC"
-                    },
-                    "spacing": {
-                        "margin-desktop": "40px",
-                        "margin-mobile": "16px",
-                        "gutter": "24px",
-                        "container-max": "1280px"
-                    },
-                    "fontFamily": {
-                        "display-lg-mobile": ["Geist", "sans-serif"],
-                        "label-sm": ["Geist", "sans-serif"],
-                        "display-lg": ["Geist", "sans-serif"],
-                        "body-md": ["Inter", "sans-serif"],
-                        "body-lg": ["Inter", "sans-serif"],
-                        "button-text": ["Geist", "sans-serif"],
-                        "headline-md": ["Geist", "sans-serif"]
-                    }
-                }
-            }
-        };
-    } catch (_e) {}
-</script>
-<style>
-    .bento-card {
-        background: var(--card-bg);
-        backdrop-filter: blur(8px);
-        border: 1px solid var(--border-light);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    :root:not([data-theme="light"]) .bento-card, html.dark .bento-card {
-        background: rgba(30, 41, 59, 0.4);
-        border-color: rgba(255, 255, 255, 0.05);
-    }
-    [data-theme="light"] .bento-card, html:not(.dark) .bento-card {
-        background: #FFFFFF !important;
-        border-color: #E2E8F0 !important;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
-    }
-    .bento-card:hover {
-        border-color: var(--accent);
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-md);
-    }
-    [data-theme="light"] .bento-card:hover, html:not(.dark) .bento-card:hover {
-        background: #FFFFFF !important;
-        border-color: #4F46E5 !important;
-        box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.15) !important;
-    }
-    .glow-text {
-        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
-    }
-    .search-input {
-        background: rgba(15, 23, 42, 0.8);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .search-input:focus {
-        border-color: rgba(139, 92, 246, 0.5);
-        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
-        outline: none;
-    }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
-</style>
-${adsenseScript}
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v=${ASSET_VERSION}">
+${adsenseScript}
 <script src="/assets/js/theme.js?v=${ASSET_VERSION}"></script>
 <script src="/assets/js/webmcp.js?v=${ASSET_VERSION}" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 `;
 
-// Stitch Header Navigation
-// Far left: 3-line hamburger menu toggle. Logo immediately to its right. Far right: theme toggle icon.
+// Header Navigation
 const header = `
-<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
-  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-    <!-- Far Left: Hamburger Menu Toggle + Logo -->
-    <div class="flex items-center gap-3">
-      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
-        <span class="material-symbols-outlined text-[24px]">menu</span>
+<nav class="site-nav">
+  <div class="nav-wrapper">
+    <div class="nav-brand-group">
+      <button class="menu-toggle" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined">menu</span>
       </button>
-      <a href="/" class="flex items-center text-decoration-none">
-        <span class="text-headline-md font-headline-md font-bold text-white tracking-tighter text-xl md:text-2xl">
-          100ToolCrate
-        </span>
+      <a href="/" class="logo-text">
+        100ToolCrate
       </a>
     </div>
 
-    <!-- Navigation Links -->
-    <div class="nav-links hidden md:flex items-center gap-6">
-      <div class="flex gap-6 items-center">
-        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
-        <div class="dropdown relative group">
-          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
-            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
-          </a>
-          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
-            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
-            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
-            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
-            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
-            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
-            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
-            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
-          </div>
+    <div class="nav-links">
+      <a href="/" class="active">Home</a>
+      <div class="nav-dropdown">
+        <span class="nav-dropdown-trigger">
+          Categories <span class="material-symbols-outlined" style="font-size: 18px;">expand_more</span>
+        </span>
+        <div class="nav-dropdown-content">
+          <a href="/tools?cat=image">Image Tools</a>
+          <a href="/tools?cat=pdf">PDF Tools</a>
+          <a href="/tools?cat=text">Text Tools</a>
+          <a href="/tools?cat=seo">SEO Tools</a>
+          <a href="/tools?cat=qr">QR Tools</a>
+          <a href="/tools?cat=dev">Dev Tools</a>
+          <a href="/tools?cat=calc">Calculators</a>
         </div>
-        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
-        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
-        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-
-      <!-- Far Right Actions: Theme Toggle Icon -->
-      <div class="flex items-center gap-4 text-white">
-        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
-          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
-        </button>
-      </div>
+      <a href="/blog/index.html">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-toggle-btn">
+        <span class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
+      </button>
     </div>
   </div>
 </nav>
 `;
 
-// Stitch Footer
+// Footer
 const footer = `
-<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
-    <!-- Brand / Copyright -->
-    <div class="col-span-1 md:col-span-2">
-      <div class="text-xl font-bold text-white mb-4">
-        100ToolCrate
-      </div>
-      <p class="text-on-surface-variant max-w-xs text-sm">
-        Precision built utilities for the modern web. Always free, always private.
-      </p>
-      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+<footer class="site-footer">
+  <div class="footer-wrapper">
+    <div class="footer-brand">
+      <h3>100ToolCrate</h3>
+      <p>Precision built utilities for the modern web. Always free, always private.</p>
+      <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted);">
         © 2026 100ToolCrate.
       </div>
     </div>
-    <!-- Links -->
-    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
-      <div class="flex flex-col gap-3">
-        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
-      </div>
-      <div class="flex flex-col gap-3">
-        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
-      </div>
+    <div class="footer-col">
+      <h4>Alternatives</h4>
+      <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+      <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+      <a href="/alternatives/10015-io-alternative">10015.io</a>
+      <a href="/alternatives/tinywow-alternative">TinyWow</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal & Info</h4>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/disclaimer">Disclaimer</a>
     </div>
   </div>
 </footer>
@@ -267,7 +156,7 @@ function getToolHtml(t, index) {
     <a class="tool-card bento-card" href="/tools/${escapeHtml(t.id)}" data-category="${escapeHtml(t.cat.toLowerCase())}" data-tool-id="${escapeHtml(t.id)}">
       <span class="card-category-badge" style="color: ${c.text}; border-color: ${c.border}; background-color: ${c.bg};">${escapeHtml(t.cat.toUpperCase())}</span>
       <div class="icon-box" style="color: ${c.text}; background-color: ${c.bg};">
-        <span class="material-symbols-outlined text-[24px]">${iconName}</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">${iconName}</span>
       </div>
       <h4>${escapeHtml(t.title)}</h4>
       <p>${escapeHtml(t.desc)}</p>
@@ -295,34 +184,33 @@ const toolTemplate = `
   <script type="application/ld+json">
   {{schemas}}
   </script>
-  {{cdnScripts}}
 </head>
-<body class="min-h-screen flex flex-col bg-background text-on-background">
+<body>
   ${header}
-  <main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
-    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-6" aria-label="Breadcrumb">
-      <a href="/" class="hover:text-white transition-colors">&larr; Back to Home</a>
+  <main class="main-content">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">&larr; Back to Home</a>
       <span>/</span>
-      <a href="/tools.html" class="hover:text-white transition-colors">Tools</a>
+      <a href="/tools.html">Tools</a>
       <span>/</span>
-      <span class="text-white">{{title}}</span>
+      <span style="color: var(--text-color); font-weight: 600;">{{title}}</span>
     </nav>
-    <article class="bento-card rounded-2xl p-6 md:p-8 mb-8">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">{{cat}}</span>
+    <article class="tool-page-container">
+      <div style="margin-bottom: 0.75rem;">
+        <span class="card-category-badge" style="position: relative; top: 0; right: 0; display: inline-block;">{{cat}}</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 tracking-tight">{{title}}</h1>
-      <p class="text-on-surface-variant text-base mb-6 max-w-3xl">{{desc}}</p>
-      <div id="tool-app-container" data-tool-id="{{id}}" data-category="{{cat}}" data-title="{{title}}" data-ui-template="${TOOL_UI_TEMPLATE_VERSION}">
-         <p class="text-on-surface-variant">Loading tool...</p>
+      <h1 class="tool-header-title">{{title}}</h1>
+      <p class="tool-header-desc">{{desc}}</p>
+      <div id="tool-app-container" class="tool-workspace" data-tool-id="{{id}}" data-category="{{cat}}" data-title="{{title}}" data-ui-template="${TOOL_UI_TEMPLATE_VERSION}">
+         <p style="color: var(--text-muted);">Loading tool workspace...</p>
       </div>
     </article>
-    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8 text-on-surface-variant">
+    <section class="tool-page-container">
       {{content}}
     </section>
-    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8">
-      <h2 class="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
-      <div class="space-y-4">
+    <section class="tool-page-container">
+      <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text-color);">Frequently Asked Questions</h2>
+      <div style="display: flex; flex-direction: column; gap: 0.85rem;">
         {{faqs}}
       </div>
     </section>
@@ -340,18 +228,17 @@ if (!fs.existsSync(path.join(process.cwd(), 'tools'))) {
 
 // Generate unique SEO content per tool
 function generateToolContent(tool) {
-  const cat = tool.cat;
   const title = tool.title;
   const desc = tool.desc;
 
   return `
-    <h2 class="text-xl font-bold text-white mb-3">About ${escapeHtml(title)}</h2>
-    <p class="mb-4">${escapeHtml(desc)} All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
-    <h3 class="text-lg font-semibold text-white mb-2">How to Use</h3>
-    <ol class="list-decimal list-inside space-y-1 mb-4">
-      <li>Upload or paste your input into the workspace above.</li>
-      <li>Adjust your desired settings or preferences.</li>
-      <li>Click process to view or download your results instantly.</li>
+    <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--text-color);">About ${escapeHtml(title)}</h2>
+    <p style="margin-bottom: 1rem; color: var(--text-muted);">${escapeHtml(desc)} All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
+    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-color);">How to Use</h3>
+    <ol style="padding-left: 1.25rem; margin-bottom: 1rem; color: var(--text-muted);">
+      <li style="margin-bottom: 0.35rem;">Upload or paste your input into the workspace above.</li>
+      <li style="margin-bottom: 0.35rem;">Adjust your desired settings or preferences.</li>
+      <li style="margin-bottom: 0.35rem;">Click process to view or download your results instantly.</li>
     </ol>
   `;
 }
@@ -367,9 +254,9 @@ function generateRelatedTools(tool) {
   const selected = sameCategory.slice(start, start + 4);
 
   return `
-    <section class="mb-8">
-      <h2 class="text-xl font-bold text-white mb-6">Related Tools</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <section style="margin-bottom: 2rem;">
+      <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text-color);">Related Tools</h2>
+      <div class="tools-grid">
         ${selected.map((t, i) => getToolHtml(t, i)).join('')}
       </div>
     </section>
@@ -384,7 +271,6 @@ toolsData.forEach(tool => {
   html = html.replace(/{{cat}}/g, escapeHtml(tool.cat));
   html = html.replace(/{{seoTitle}}/g, escapeHtml(tool.seoTitle));
   html = html.replace(/{{seoDesc}}/g, escapeHtml(tool.seoDesc));
-  html = html.replace(/{{cdnScripts}}/g, '');
 
   html = html.replace(/{{content}}/g, generateToolContent(tool));
   html = html.replace(/{{relatedTools}}/g, generateRelatedTools(tool));
@@ -393,7 +279,7 @@ toolsData.forEach(tool => {
   let faqMainEntity = [];
   if (tool.faqs) {
     tool.faqs.forEach(f => {
-      faqsHtml += `<details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">${escapeHtml(f.q)}</summary><p class="mt-2 text-on-surface-variant text-sm">${escapeHtml(f.a)}</p></details>`;
+      faqsHtml += `<details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">${escapeHtml(f.q)}</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">${escapeHtml(f.a)}</p></details>`;
       faqMainEntity.push({
         "@type": "Question",
         "name": escapeHtml(f.q),
@@ -430,12 +316,14 @@ function writePage(filename, title, content) {
   <title>${escapeHtml(title)} - 100ToolCrate</title>
   <link rel="canonical" href="https://100toolcrate.com/${cleanPath}">
 </head>
-<body class="min-h-screen flex flex-col bg-background text-on-background">
+<body>
   ${header}
-  <main class="flex-grow pt-28 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
-    <div class="bento-card rounded-2xl p-8 text-on-surface-variant">
-      <h1 class="text-3xl font-bold text-white mb-6">${escapeHtml(title)}</h1>
-      ${content}
+  <main class="main-content">
+    <div class="tool-page-container">
+      <h1 style="font-size: 2rem; font-weight: 900; margin-bottom: 1.25rem; color: var(--text-color);">${escapeHtml(title)}</h1>
+      <div style="color: var(--text-muted); line-height: 1.7;">
+        ${content}
+      </div>
     </div>
   </main>
   ${footer}
@@ -450,7 +338,7 @@ writePage('about.html', 'About Us', `<p>100ToolCrate delivers 100+ high-performa
 writePage('contact.html', 'Contact', `<p>Have questions or feedback? Reach out to us at contact@100toolcrate.com.</p>`);
 writePage('disclaimer.html', 'Disclaimer', `<p>All tools are provided as-is without warranty.</p>`);
 
-// Generate Homepage (index.html) matching Stitch Redesign
+// Generate Homepage (index.html)
 const homeHtml = `<!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
@@ -459,118 +347,82 @@ const homeHtml = `<!DOCTYPE html>
   <meta name="description" content="100+ Free Online Tools in One Place - 100ToolCrate. Image edits, PDFs, Generators, Minifiers, and Calculators working locally in your browser.">
   <link rel="canonical" href="https://100toolcrate.com/">
 </head>
-<body class="min-h-screen flex flex-col bg-background text-on-background font-body-md">
+<body>
   ${header}
 
-  <main class="flex-grow pt-32 pb-24 px-margin-mobile md:px-margin-desktop">
-    <div class="max-w-container-max mx-auto">
-      <!-- Hero Section -->
-      <section class="flex flex-col items-center justify-center text-center py-16 md:py-24 max-w-4xl mx-auto">
-        <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 glow-text tracking-tighter">
-          The Utility Crate for Modern Creators
-        </h1>
-        <p class="text-on-surface-variant text-base md:text-lg mb-12 max-w-2xl">
-          100+ free online tools for developers, designers, and students. No bloat, no ads, just precision engineering.
-        </p>
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <h1 class="hero-title">
+        The Utility Crate for Modern Creators
+      </h1>
+      <p class="hero-subtitle">
+        100+ free online tools for developers, designers, and students. No bloat, no ads, just precision engineering.
+      </p>
 
-        <!-- Giant Search Bar -->
-        <div class="w-full max-w-3xl relative mb-8 group">
-          <div class="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
-            <span class="material-symbols-outlined text-on-surface-variant text-[28px]">search</span>
-          </div>
-          <input id="global-search" class="w-full search-input text-white text-base md:text-lg rounded-2xl py-5 pl-16 pr-6 transition-all shadow-2xl placeholder:text-slate-500" placeholder="Search for a tool... (e.g., 'JSON Format', 'Compress JPG')" type="text" autocomplete="off" aria-expanded="false" aria-controls="search-preview"/>
-          <div class="absolute inset-y-0 right-0 pr-4 flex items-center">
-            <kbd class="hidden sm:inline-block bg-white/5 text-on-surface-variant px-2 py-1 rounded text-xs font-mono border border-white/10">⌘K</kbd>
-          </div>
-          <div id="search-preview" class="search-preview" role="listbox" aria-label="Search suggestions"></div>
-        </div>
+      <!-- Search Box -->
+      <div class="hero-search-box">
+        <span class="material-symbols-outlined search-icon" style="font-size: 24px;">search</span>
+        <input id="global-search" placeholder="Search for a tool... (e.g., 'JSON Format', 'Compress JPG')" type="text" autocomplete="off" aria-expanded="false" aria-controls="search-preview"/>
+        <kbd>⌘K</kbd>
+        <div id="search-preview" class="search-preview" role="listbox" aria-label="Search suggestions"></div>
+      </div>
 
-        <!-- Filter Pills -->
-        <div class="flex flex-wrap justify-center gap-3" id="home-categories">
-          <button class="filter-btn category-btn active px-4 py-1.5 rounded-full bg-white/10 text-white border border-white/20 text-xs font-semibold cursor-pointer hover:bg-white/20 transition-colors" data-filter="all">All Tools</button>
-          <button class="filter-btn category-btn px-4 py-1.5 rounded-full bg-electric-violet/10 text-electric-violet border border-electric-violet/20 text-xs font-semibold cursor-pointer hover:bg-electric-violet/20 transition-colors" data-filter="image">Image Tools</button>
-          <button class="filter-btn category-btn px-4 py-1.5 rounded-full bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/20 text-xs font-semibold cursor-pointer hover:bg-cyber-cyan/20 transition-colors" data-filter="dev">Dev Tools</button>
-          <button class="filter-btn category-btn px-4 py-1.5 rounded-full bg-soft-rose/10 text-soft-rose border border-soft-rose/20 text-xs font-semibold cursor-pointer hover:bg-soft-rose/20 transition-colors" data-filter="pdf">PDF Utilities</button>
-          <button class="filter-btn category-btn px-4 py-1.5 rounded-full bg-yellow-500/10 text-yellow-500 border border-yellow-500/20 text-xs font-semibold cursor-pointer hover:bg-yellow-500/20 transition-colors" data-filter="text">Text Tools</button>
-          <button class="filter-btn category-btn px-4 py-1.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 text-xs font-semibold cursor-pointer hover:bg-emerald-400/20 transition-colors" data-filter="seo">SEO Tools</button>
-          <button class="filter-btn category-btn px-4 py-1.5 rounded-full bg-indigo-400/10 text-indigo-400 border border-indigo-400/20 text-xs font-semibold cursor-pointer hover:bg-indigo-400/20 transition-colors" data-filter="qr">QR Tools</button>
-          <button class="filter-btn category-btn px-4 py-1.5 rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 text-xs font-semibold cursor-pointer hover:bg-amber-400/20 transition-colors" data-filter="calc">Calculators</button>
-        </div>
-      </section>
+      <!-- Filter Pills -->
+      <div class="filter-pills" id="home-categories">
+        <button class="filter-btn category-btn active" data-filter="all">All Tools</button>
+        <button class="filter-btn category-btn" data-filter="image">Image Tools</button>
+        <button class="filter-btn category-btn" data-filter="dev">Dev Tools</button>
+        <button class="filter-btn category-btn" data-filter="pdf">PDF Utilities</button>
+        <button class="filter-btn category-btn" data-filter="text">Text Tools</button>
+        <button class="filter-btn category-btn" data-filter="seo">SEO Tools</button>
+        <button class="filter-btn category-btn" data-filter="qr">QR Tools</button>
+        <button class="filter-btn category-btn" data-filter="calc">Calculators</button>
+      </div>
+    </section>
 
-      <!-- Featured Modules Section (Bento Grid) -->
-      <section class="mb-24">
-        <div class="flex items-center justify-between mb-8">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">Most Used Modules</h2>
-          <a class="text-on-surface-variant hover:text-white transition-colors flex items-center gap-1 text-sm font-medium" href="/tools.html">
-            View All <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-          </a>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <!-- Featured Card 1 -->
-          <a href="/tools/image-compressor" class="bento-card rounded-2xl p-8 md:col-span-6 flex flex-col justify-between h-72 relative overflow-hidden group border-indigo-500/10">
-            <div class="absolute top-6 right-6 text-xs font-semibold text-electric-violet bg-electric-violet/10 px-3 py-1 rounded-full border border-electric-violet/20">Image</div>
-            <div>
-              <div class="w-14 h-14 rounded-xl bg-electric-violet/10 flex items-center justify-center mb-6 text-electric-violet border border-electric-violet/20 group-hover:scale-110 transition-transform">
-                <span class="material-symbols-outlined text-[32px]">compress</span>
-              </div>
-              <h3 class="text-xl font-bold text-white mb-2">Image Compressor</h3>
-              <p class="text-on-surface-variant text-sm max-w-sm">Lossless & lossy compression for PNG, JPEG, and WebP. Drastically reduce file size without losing quality.</p>
-            </div>
-          </a>
-          <!-- Featured Card 2 -->
-          <a href="/tools/json-formatter" class="bento-card rounded-2xl p-8 md:col-span-6 flex flex-col justify-between h-72 relative overflow-hidden group border-cyan-500/10">
-            <div class="absolute top-6 right-6 text-xs font-semibold text-cyber-cyan bg-cyber-cyan/10 px-3 py-1 rounded-full border border-cyber-cyan/20">Developer</div>
-            <div>
-              <div class="w-14 h-14 rounded-xl bg-cyber-cyan/10 flex items-center justify-center mb-6 text-cyber-cyan border border-cyber-cyan/20 group-hover:scale-110 transition-transform">
-                <span class="material-symbols-outlined text-[32px]">data_object</span>
-              </div>
-              <h3 class="text-xl font-bold text-white mb-2">JSON Formatter</h3>
-              <p class="text-on-surface-variant text-sm max-w-sm">Validate, format, and beautify your JSON data. Instantly spot errors and copy formatted output.</p>
-            </div>
-          </a>
-        </div>
-      </section>
+    <!-- Featured Modules Section (Bento Grid) -->
+    <section style="margin-bottom: 3rem;">
+      <div class="section-header">
+        <h2 class="section-title">Most Used Modules</h2>
+        <a class="section-link" href="/tools.html">
+          View All <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+        </a>
+      </div>
+      <div class="featured-bento-grid">
+        <!-- Featured Card 1 -->
+        <a href="/tools/image-compressor" class="bento-card">
+          <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
+          <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
+            <span class="material-symbols-outlined" style="font-size: 30px;">compress</span>
+          </div>
+          <h3>Image Compressor</h3>
+          <p>Lossless & lossy compression for PNG, JPEG, and WebP. Drastically reduce file size without losing quality.</p>
+        </a>
+        <!-- Featured Card 2 -->
+        <a href="/tools/json-formatter" class="bento-card">
+          <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEVELOPER</span>
+          <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
+            <span class="material-symbols-outlined" style="font-size: 30px;">data_object</span>
+          </div>
+          <h3>JSON Formatter</h3>
+          <p>Validate, format, and beautify your JSON data. Instantly spot errors and copy formatted output.</p>
+        </a>
+      </div>
+    </section>
 
-      <!-- Utility Grid -->
-      <section class="mb-24">
-        <div class="flex items-center justify-between mb-8">
-          <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight">Utility Grid</h2>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="featured-tools">
-          ${toolsData.map((t, i) => getToolHtml(t, i)).join('')}
-        </div>
-        <div id="search-no-results" style="display:none;" class="text-center py-12 text-on-surface-variant">
-          No tools found matching your search.
-        </div>
-      </section>
-
-      <!-- Trust Section -->
-      <section class="py-20 border-t border-white/5">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          <div class="flex flex-col items-center">
-            <span class="material-symbols-outlined text-[36px] text-electric-violet mb-4 font-light">money_off</span>
-            <h5 class="text-white font-semibold mb-1">100% Free</h5>
-            <p class="text-xs text-on-surface-variant">No hidden fees ever.</p>
-          </div>
-          <div class="flex flex-col items-center">
-            <span class="material-symbols-outlined text-[36px] text-cyber-cyan mb-4 font-light">shield_lock</span>
-            <h5 class="text-white font-semibold mb-1">Privacy First</h5>
-            <p class="text-xs text-on-surface-variant">Files processed locally.</p>
-          </div>
-          <div class="flex flex-col items-center">
-            <span class="material-symbols-outlined text-[36px] text-soft-rose mb-4 font-light">no_accounts</span>
-            <h5 class="text-white font-semibold mb-1">No Registration</h5>
-            <p class="text-xs text-on-surface-variant">Start using instantly.</p>
-          </div>
-          <div class="flex flex-col items-center">
-            <span class="material-symbols-outlined text-[36px] text-yellow-500 mb-4 font-light">bolt</span>
-            <h5 class="text-white font-semibold mb-1">Lightning Fast</h5>
-            <p class="text-xs text-on-surface-variant">Client-side execution.</p>
-          </div>
-        </div>
-      </section>
-    </div>
+    <!-- Utility Grid -->
+    <section style="margin-bottom: 3.5rem;">
+      <div class="section-header">
+        <h2 class="section-title">Utility Grid</h2>
+      </div>
+      <div class="tools-grid" id="featured-tools">
+        ${toolsData.map((t, i) => getToolHtml(t, i)).join('')}
+      </div>
+      <div id="search-no-results" style="display:none; text-align: center; padding: 3rem; color: var(--text-muted);">
+        No tools found matching your search.
+      </div>
+    </section>
   </main>
 
   ${footer}
@@ -587,14 +439,14 @@ const toolsHtml = `<!DOCTYPE html>
   <title>All Tools - 100ToolCrate</title>
   <link rel="canonical" href="https://100toolcrate.com/tools">
 </head>
-<body class="min-h-screen flex flex-col bg-background text-on-background font-body-md">
+<body>
   ${header}
-  <main class="flex-grow pt-28 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
-    <div class="flex flex-col items-center text-center mb-12">
-      <h1 class="text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">All Tools Directory</h1>
-      <p class="text-on-surface-variant text-base max-w-xl">Browse our complete collection of 100+ browser-based tools categorized by functionality.</p>
+  <main class="main-content">
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <h1 style="font-size: 2.5rem; font-weight: 900; color: var(--text-color); margin-bottom: 0.5rem; letter-spacing: -0.03em;">All Tools Directory</h1>
+      <p style="color: var(--text-muted); font-size: 1.05rem; max-width: 36rem; margin: 0 auto;">Browse our complete collection of 100+ browser-based tools categorized by functionality.</p>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="all-tools-grid">
+    <div class="tools-grid" id="all-tools-grid">
       ${toolsData.map((t, i) => getToolHtml(t, i)).join('')}
     </div>
   </main>
@@ -603,4 +455,4 @@ const toolsHtml = `<!DOCTYPE html>
 </html>`;
 fs.writeFileSync(path.join(process.cwd(), 'tools.html'), toolsHtml);
 
-process.stdout.write('Site generated successfully with complete Stitch Redesign!\n');
+process.stdout.write('Site generated successfully with pure standalone CSS layout!\n');

@@ -10,106 +10,14 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
-<link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
-<link rel="service-doc" type="text/html" href="/docs/api">
-<link rel="mcp-server-card" type="application/json" href="/.well-known/mcp/server-card.json">
-<link rel="agent-skills" type="application/json" href="/.well-known/agent-skills/index.json">
-<link rel="dns-prefetch" href="https://fonts.googleapis.com">
-<link rel="dns-prefetch" href="https://fonts.gstatic.com">
-<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    try {
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "surface-dim": "#0B0E14",
-                        "on-secondary": "#c3c6d1",
-                        "surface-variant": "#1A1C1E",
-                        "on-surface-variant": "#94A3B8",
-                        "primary": "#F8FAFC",
-                        "glass-bg": "rgba(15, 23, 42, 0.75)",
-                        "electric-violet": "#8B5CF6",
-                        "cyber-cyan": "#06B6D4",
-                        "soft-rose": "#FB7185",
-                        "surface-container": "#0B0E14",
-                        "surface-container-high": "#1E293B",
-                        "background": "#0B0E14",
-                        "on-background": "#F8FAFC",
-                        "on-surface": "#F8FAFC"
-                    },
-                    "spacing": {
-                        "margin-desktop": "40px",
-                        "margin-mobile": "16px",
-                        "gutter": "24px",
-                        "container-max": "1280px"
-                    },
-                    "fontFamily": {
-                        "display-lg-mobile": ["Geist", "sans-serif"],
-                        "label-sm": ["Geist", "sans-serif"],
-                        "display-lg": ["Geist", "sans-serif"],
-                        "body-md": ["Inter", "sans-serif"],
-                        "body-lg": ["Inter", "sans-serif"],
-                        "button-text": ["Geist", "sans-serif"],
-                        "headline-md": ["Geist", "sans-serif"]
-                    }
-                }
-            }
-        };
-    } catch (_e) {}
-</script>
-<style>
-    .bento-card {
-        background: var(--card-bg);
-        backdrop-filter: blur(8px);
-        border: 1px solid var(--border-light);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    :root:not([data-theme="light"]) .bento-card, html.dark .bento-card {
-        background: rgba(30, 41, 59, 0.4);
-        border-color: rgba(255, 255, 255, 0.05);
-    }
-    [data-theme="light"] .bento-card, html:not(.dark) .bento-card {
-        background: #FFFFFF !important;
-        border-color: #E2E8F0 !important;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
-    }
-    .bento-card:hover {
-        border-color: var(--accent);
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-md);
-    }
-    [data-theme="light"] .bento-card:hover, html:not(.dark) .bento-card:hover {
-        background: #FFFFFF !important;
-        border-color: #4F46E5 !important;
-        box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.15) !important;
-    }
-    .glow-text {
-        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
-    }
-    .search-input {
-        background: rgba(15, 23, 42, 0.8);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .search-input:focus {
-        border-color: rgba(139, 92, 246, 0.5);
-        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
-        outline: none;
-    }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-22-pure-css-v20">
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-clean-v19">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-clean-v19"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-clean-v19" defer></script>
+<script src="/assets/js/theme.js?v=2026-07-22-pure-css-v20"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-22-pure-css-v20" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Complex CSS Border Radius Generator - Free Online Tool</title>
@@ -141,122 +49,111 @@
   }
 ]
   </script>
-  
 </head>
-<body class="min-h-screen flex flex-col bg-background text-on-background">
+<body>
   
-<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
-  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-    <!-- Far Left: Hamburger Menu Toggle + Logo -->
-    <div class="flex items-center gap-3">
-      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
-        <span class="material-symbols-outlined text-[24px]">menu</span>
+<nav class="site-nav">
+  <div class="nav-wrapper">
+    <div class="nav-brand-group">
+      <button class="menu-toggle" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined">menu</span>
       </button>
-      <a href="/" class="flex items-center text-decoration-none">
-        <span class="text-headline-md font-headline-md font-bold text-white tracking-tighter text-xl md:text-2xl">
-          100ToolCrate
-        </span>
+      <a href="/" class="logo-text">
+        100ToolCrate
       </a>
     </div>
 
-    <!-- Navigation Links -->
-    <div class="nav-links hidden md:flex items-center gap-6">
-      <div class="flex gap-6 items-center">
-        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
-        <div class="dropdown relative group">
-          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
-            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
-          </a>
-          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
-            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
-            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
-            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
-            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
-            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
-            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
-            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
-          </div>
+    <div class="nav-links">
+      <a href="/" class="active">Home</a>
+      <div class="nav-dropdown">
+        <span class="nav-dropdown-trigger">
+          Categories <span class="material-symbols-outlined" style="font-size: 18px;">expand_more</span>
+        </span>
+        <div class="nav-dropdown-content">
+          <a href="/tools?cat=image">Image Tools</a>
+          <a href="/tools?cat=pdf">PDF Tools</a>
+          <a href="/tools?cat=text">Text Tools</a>
+          <a href="/tools?cat=seo">SEO Tools</a>
+          <a href="/tools?cat=qr">QR Tools</a>
+          <a href="/tools?cat=dev">Dev Tools</a>
+          <a href="/tools?cat=calc">Calculators</a>
         </div>
-        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
-        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
-        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-
-      <!-- Far Right Actions: Theme Toggle Icon -->
-      <div class="flex items-center gap-4 text-white">
-        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
-          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
-        </button>
-      </div>
+      <a href="/blog/index.html">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-toggle-btn">
+        <span class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
+      </button>
     </div>
   </div>
 </nav>
 
-  <main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
-    <nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-6" aria-label="Breadcrumb">
-      <a href="/" class="hover:text-white transition-colors">&larr; Back to Home</a>
+  <main class="main-content">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">&larr; Back to Home</a>
       <span>/</span>
-      <a href="/tools.html" class="hover:text-white transition-colors">Tools</a>
+      <a href="/tools.html">Tools</a>
       <span>/</span>
-      <span class="text-white">Border Radius Generator</span>
+      <span style="color: var(--text-color); font-weight: 600;">Border Radius Generator</span>
     </nav>
-    <article class="bento-card rounded-2xl p-6 md:p-8 mb-8">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border text-cyber-cyan border-cyber-cyan/20 bg-cyber-cyan/10">Dev</span>
+    <article class="tool-page-container">
+      <div style="margin-bottom: 0.75rem;">
+        <span class="card-category-badge" style="position: relative; top: 0; right: 0; display: inline-block;">Dev</span>
       </div>
-      <h1 class="text-2xl md:text-4xl font-bold text-white mb-3 tracking-tight">Border Radius Generator</h1>
-      <p class="text-on-surface-variant text-base mb-6 max-w-3xl">Generate complex CSS border-radius shapes.</p>
-      <div id="tool-app-container" data-tool-id="border-radius" data-category="Dev" data-title="Border Radius Generator" data-ui-template="tool-ui-2026-05-26-current">
-         <p class="text-on-surface-variant">Loading tool...</p>
+      <h1 class="tool-header-title">Border Radius Generator</h1>
+      <p class="tool-header-desc">Generate complex CSS border-radius shapes.</p>
+      <div id="tool-app-container" class="tool-workspace" data-tool-id="border-radius" data-category="Dev" data-title="Border Radius Generator" data-ui-template="tool-ui-2026-05-26-current">
+         <p style="color: var(--text-muted);">Loading tool workspace...</p>
       </div>
     </article>
-    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8 text-on-surface-variant">
+    <section class="tool-page-container">
       
-    <h2 class="text-xl font-bold text-white mb-3">About Border Radius Generator</h2>
-    <p class="mb-4">Generate complex CSS border-radius shapes. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
-    <h3 class="text-lg font-semibold text-white mb-2">How to Use</h3>
-    <ol class="list-decimal list-inside space-y-1 mb-4">
-      <li>Upload or paste your input into the workspace above.</li>
-      <li>Adjust your desired settings or preferences.</li>
-      <li>Click process to view or download your results instantly.</li>
+    <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--text-color);">About Border Radius Generator</h2>
+    <p style="margin-bottom: 1rem; color: var(--text-muted);">Generate complex CSS border-radius shapes. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
+    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-color);">How to Use</h3>
+    <ol style="padding-left: 1.25rem; margin-bottom: 1rem; color: var(--text-muted);">
+      <li style="margin-bottom: 0.35rem;">Upload or paste your input into the workspace above.</li>
+      <li style="margin-bottom: 0.35rem;">Adjust your desired settings or preferences.</li>
+      <li style="margin-bottom: 0.35rem;">Click process to view or download your results instantly.</li>
     </ol>
   
     </section>
-    <section class="bento-card rounded-2xl p-6 md:p-8 mb-8">
-      <h2 class="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
-      <div class="space-y-4">
-        <details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">What is the CSS border-radius property?</summary><p class="mt-2 text-on-surface-variant text-sm">The `border-radius` CSS property allows you to round the corners of an element. You can specify a single value for symmetrical rounding, or up to eight values to create complex, elliptical, or asymmetrical rounded corners by defining independent horizontal and vertical radii for each corner.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">How does this Border Radius Generator help create complex shapes?</summary><p class="mt-2 text-on-surface-variant text-sm">Our generator provides individual controls (sliders) for all eight `border-radius` values (top-left-horizontal, top-left-vertical, top-right-horizontal, etc.). By manipulating these independently, you can create intricate, non-uniform, and organic shapes that would be very difficult to calculate and visualize manually using just CSS code.</p></details><details class="border border-white/10 rounded-xl p-4 cursor-pointer hover:bg-white/5 transition-colors"><summary class="font-semibold text-white">Is the generated CSS code compatible with all browsers?</summary><p class="mt-2 text-on-surface-variant text-sm">Yes, the `border-radius` property is widely supported across all modern web browsers. The code generated by our tool adheres to standard CSS specifications, ensuring broad compatibility without the need for vendor prefixes for basic functionality, though older browsers might require them for specific features (which our tool simplifies by outputting the modern standard).</p></details>
+    <section class="tool-page-container">
+      <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text-color);">Frequently Asked Questions</h2>
+      <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+        <details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">What is the CSS border-radius property?</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">The `border-radius` CSS property allows you to round the corners of an element. You can specify a single value for symmetrical rounding, or up to eight values to create complex, elliptical, or asymmetrical rounded corners by defining independent horizontal and vertical radii for each corner.</p></details><details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">How does this Border Radius Generator help create complex shapes?</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Our generator provides individual controls (sliders) for all eight `border-radius` values (top-left-horizontal, top-left-vertical, top-right-horizontal, etc.). By manipulating these independently, you can create intricate, non-uniform, and organic shapes that would be very difficult to calculate and visualize manually using just CSS code.</p></details><details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">Is the generated CSS code compatible with all browsers?</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Yes, the `border-radius` property is widely supported across all modern web browsers. The code generated by our tool adheres to standard CSS specifications, ensuring broad compatibility without the need for vendor prefixes for basic functionality, though older browsers might require them for specific features (which our tool simplifies by outputting the modern standard).</p></details>
       </div>
     </section>
     
-    <section class="mb-8">
-      <h2 class="text-xl font-bold text-white mb-6">Related Tools</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <section style="margin-bottom: 2rem;">
+      <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text-color);">Related Tools</h2>
+      <div class="tools-grid">
         <a class="tool-card bento-card" href="/tools/html-minifier" data-category="dev" data-tool-id="html-minifier">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">html</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">html</span>
       </div>
       <h4>HTML Minifier</h4>
       <p>Minify HTML to save space and load faster.</p>
     </a><a class="tool-card bento-card" href="/tools/regex-tester" data-category="dev" data-tool-id="regex-tester">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code</span>
       </div>
       <h4>Regex Tester</h4>
       <p>Test regular expressions against text data.</p>
     </a><a class="tool-card bento-card" href="/tools/uuid-generator" data-category="dev" data-tool-id="uuid-generator">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code</span>
       </div>
       <h4>UUID Generator</h4>
       <p>Generate secure Version 4 UUIDs instantly.</p>
     </a><a class="tool-card bento-card" href="/tools/hash-generator" data-category="dev" data-tool-id="hash-generator">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">fingerprint</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">fingerprint</span>
       </div>
       <h4>Hash Generator</h4>
       <p>Generate MD5, SHA-1, SHA-256, and SHA-512 hashes.</p>
@@ -266,42 +163,34 @@
   
   </main>
   
-<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
-    <!-- Brand / Copyright -->
-    <div class="col-span-1 md:col-span-2">
-      <div class="text-xl font-bold text-white mb-4">
-        100ToolCrate
-      </div>
-      <p class="text-on-surface-variant max-w-xs text-sm">
-        Precision built utilities for the modern web. Always free, always private.
-      </p>
-      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+<footer class="site-footer">
+  <div class="footer-wrapper">
+    <div class="footer-brand">
+      <h3>100ToolCrate</h3>
+      <p>Precision built utilities for the modern web. Always free, always private.</p>
+      <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted);">
         © 2026 100ToolCrate.
       </div>
     </div>
-    <!-- Links -->
-    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
-      <div class="flex flex-col gap-3">
-        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
-      </div>
-      <div class="flex flex-col gap-3">
-        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
-      </div>
+    <div class="footer-col">
+      <h4>Alternatives</h4>
+      <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+      <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+      <a href="/alternatives/10015-io-alternative">10015.io</a>
+      <a href="/alternatives/tinywow-alternative">TinyWow</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal & Info</h4>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/disclaimer">Disclaimer</a>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-clean-v19" defer></script>
+<script src="/assets/js/main.js?v=2026-07-22-pure-css-v20" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-21-stitch-clean-v19" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-07-22-pure-css-v20" defer></script>
 </body>
 </html>

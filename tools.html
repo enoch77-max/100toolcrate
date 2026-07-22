@@ -9,912 +9,810 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
-<link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
-<link rel="service-doc" type="text/html" href="/docs/api">
-<link rel="mcp-server-card" type="application/json" href="/.well-known/mcp/server-card.json">
-<link rel="agent-skills" type="application/json" href="/.well-known/agent-skills/index.json">
-<link rel="dns-prefetch" href="https://fonts.googleapis.com">
-<link rel="dns-prefetch" href="https://fonts.gstatic.com">
-<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    try {
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "surface-dim": "#0B0E14",
-                        "on-secondary": "#c3c6d1",
-                        "surface-variant": "#1A1C1E",
-                        "on-surface-variant": "#94A3B8",
-                        "primary": "#F8FAFC",
-                        "glass-bg": "rgba(15, 23, 42, 0.75)",
-                        "electric-violet": "#8B5CF6",
-                        "cyber-cyan": "#06B6D4",
-                        "soft-rose": "#FB7185",
-                        "surface-container": "#0B0E14",
-                        "surface-container-high": "#1E293B",
-                        "background": "#0B0E14",
-                        "on-background": "#F8FAFC",
-                        "on-surface": "#F8FAFC"
-                    },
-                    "spacing": {
-                        "margin-desktop": "40px",
-                        "margin-mobile": "16px",
-                        "gutter": "24px",
-                        "container-max": "1280px"
-                    },
-                    "fontFamily": {
-                        "display-lg-mobile": ["Geist", "sans-serif"],
-                        "label-sm": ["Geist", "sans-serif"],
-                        "display-lg": ["Geist", "sans-serif"],
-                        "body-md": ["Inter", "sans-serif"],
-                        "body-lg": ["Inter", "sans-serif"],
-                        "button-text": ["Geist", "sans-serif"],
-                        "headline-md": ["Geist", "sans-serif"]
-                    }
-                }
-            }
-        };
-    } catch (_e) {}
-</script>
-<style>
-    .bento-card {
-        background: var(--card-bg);
-        backdrop-filter: blur(8px);
-        border: 1px solid var(--border-light);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    :root:not([data-theme="light"]) .bento-card, html.dark .bento-card {
-        background: rgba(30, 41, 59, 0.4);
-        border-color: rgba(255, 255, 255, 0.05);
-    }
-    [data-theme="light"] .bento-card, html:not(.dark) .bento-card {
-        background: #FFFFFF !important;
-        border-color: #E2E8F0 !important;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
-    }
-    .bento-card:hover {
-        border-color: var(--accent);
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-md);
-    }
-    [data-theme="light"] .bento-card:hover, html:not(.dark) .bento-card:hover {
-        background: #FFFFFF !important;
-        border-color: #4F46E5 !important;
-        box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.15) !important;
-    }
-    .glow-text {
-        text-shadow: 0 0 20px rgba(248, 250, 252, 0.2);
-    }
-    .search-input {
-        background: rgba(15, 23, 42, 0.8);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .search-input:focus {
-        border-color: rgba(139, 92, 246, 0.5);
-        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
-        outline: none;
-    }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-22-pure-css-v20">
 
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-clean-v19">
-<script src="/assets/js/theme.js?v=2026-07-21-stitch-clean-v19"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-21-stitch-clean-v19" defer></script>
+<script src="/assets/js/theme.js?v=2026-07-22-pure-css-v20"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-22-pure-css-v20" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>All Tools - 100ToolCrate</title>
   <link rel="canonical" href="https://100toolcrate.com/tools">
 </head>
-<body class="min-h-screen flex flex-col bg-background text-on-background font-body-md">
+<body>
   
-<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
-  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-    <!-- Far Left: Hamburger Menu Toggle + Logo -->
-    <div class="flex items-center gap-3">
-      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
-        <span class="material-symbols-outlined text-[24px]">menu</span>
+<nav class="site-nav">
+  <div class="nav-wrapper">
+    <div class="nav-brand-group">
+      <button class="menu-toggle" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined">menu</span>
       </button>
-      <a href="/" class="flex items-center text-decoration-none">
-        <span class="text-headline-md font-headline-md font-bold text-white tracking-tighter text-xl md:text-2xl">
-          100ToolCrate
-        </span>
+      <a href="/" class="logo-text">
+        100ToolCrate
       </a>
     </div>
 
-    <!-- Navigation Links -->
-    <div class="nav-links hidden md:flex items-center gap-6">
-      <div class="flex gap-6 items-center">
-        <a href="/" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Home</a>
-        <div class="dropdown relative group">
-          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
-            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
-          </a>
-          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
-            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
-            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
-            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
-            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
-            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
-            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
-            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
-          </div>
+    <div class="nav-links">
+      <a href="/" class="active">Home</a>
+      <div class="nav-dropdown">
+        <span class="nav-dropdown-trigger">
+          Categories <span class="material-symbols-outlined" style="font-size: 18px;">expand_more</span>
+        </span>
+        <div class="nav-dropdown-content">
+          <a href="/tools?cat=image">Image Tools</a>
+          <a href="/tools?cat=pdf">PDF Tools</a>
+          <a href="/tools?cat=text">Text Tools</a>
+          <a href="/tools?cat=seo">SEO Tools</a>
+          <a href="/tools?cat=qr">QR Tools</a>
+          <a href="/tools?cat=dev">Dev Tools</a>
+          <a href="/tools?cat=calc">Calculators</a>
         </div>
-        <a href="/blog/index.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Blog</a>
-        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
-        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
       </div>
-
-      <!-- Far Right Actions: Theme Toggle Icon -->
-      <div class="flex items-center gap-4 text-white">
-        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
-          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
-        </button>
-      </div>
+      <a href="/blog/index.html">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-toggle-btn">
+        <span class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
+      </button>
     </div>
   </div>
 </nav>
 
-  <main class="flex-grow pt-28 pb-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
-    <div class="flex flex-col items-center text-center mb-12">
-      <h1 class="text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">All Tools Directory</h1>
-      <p class="text-on-surface-variant text-base max-w-xl">Browse our complete collection of 100+ browser-based tools categorized by functionality.</p>
+  <main class="main-content">
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <h1 style="font-size: 2.5rem; font-weight: 900; color: var(--text-color); margin-bottom: 0.5rem; letter-spacing: -0.03em;">All Tools Directory</h1>
+      <p style="color: var(--text-muted); font-size: 1.05rem; max-width: 36rem; margin: 0 auto;">Browse our complete collection of 100+ browser-based tools categorized by functionality.</p>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="all-tools-grid">
+    <div class="tools-grid" id="all-tools-grid">
       <a class="tool-card bento-card" href="/tools/image-compressor" data-category="image" data-tool-id="image-compressor">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">compress</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">compress</span>
       </div>
       <h4>Image Compressor</h4>
       <p>Compress JPG, PNG, and WebP images locally in your browser.</p>
     </a><a class="tool-card bento-card" href="/tools/image-resizer" data-category="image" data-tool-id="image-resizer">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">aspect_ratio</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">aspect_ratio</span>
       </div>
       <h4>Image Resizer</h4>
       <p>Resize dimensions of your images quickly online.</p>
     </a><a class="tool-card bento-card" href="/tools/jpg-to-png" data-category="image" data-tool-id="jpg-to-png">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>JPG to PNG Converter</h4>
       <p>Convert JPG files to PNG format with transparency support.</p>
     </a><a class="tool-card bento-card" href="/tools/png-to-jpg" data-category="image" data-tool-id="png-to-jpg">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>PNG to JPG Converter</h4>
       <p>Convert PNG images to JPG for smaller file sizes.</p>
     </a><a class="tool-card bento-card" href="/tools/image-to-webp" data-category="image" data-tool-id="image-to-webp">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>JPG/PNG to WebP</h4>
       <p>Convert images to WebP format for fast web delivery.</p>
     </a><a class="tool-card bento-card" href="/tools/webp-to-jpg" data-category="image" data-tool-id="webp-to-jpg">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>WebP to JPG</h4>
       <p>Convert WebP images back to compatible JPG format.</p>
     </a><a class="tool-card bento-card" href="/tools/image-cropper" data-category="image" data-tool-id="image-cropper">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">crop</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">crop</span>
       </div>
       <h4>Image Cropper</h4>
       <p>Crop your images easily in the browser.</p>
     </a><a class="tool-card bento-card" href="/tools/profile-picture-maker" data-category="image" data-tool-id="profile-picture-maker">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">crop</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">crop</span>
       </div>
       <h4>Profile Picture Cropper</h4>
       <p>Create perfect circular profile pictures for social media.</p>
     </a><a class="tool-card bento-card" href="/tools/passport-photo-maker" data-category="image" data-tool-id="passport-photo-maker">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">image</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">image</span>
       </div>
       <h4>Passport Photo Size Maker</h4>
       <p>Resize images to standard passport photo sizes.</p>
     </a><a class="tool-card bento-card" href="/tools/gradient-generator-img" data-category="image" data-tool-id="gradient-generator-img">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">image</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">image</span>
       </div>
       <h4>Gradient Generator</h4>
       <p>Create beautiful gradient backgrounds and save them.</p>
     </a><a class="tool-card bento-card" href="/tools/image-flip" data-category="image" data-tool-id="image-flip">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">image</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">image</span>
       </div>
       <h4>Image Flip/Mirror</h4>
       <p>Flip or mirror your images horizontally and vertically.</p>
     </a><a class="tool-card bento-card" href="/tools/image-watermark" data-category="image" data-tool-id="image-watermark">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">image</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">image</span>
       </div>
       <h4>Image Watermark Tool</h4>
       <p>Add text watermarks to your images locally.</p>
     </a><a class="tool-card bento-card" href="/tools/remove-image-metadata" data-category="image" data-tool-id="remove-image-metadata">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">image</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">image</span>
       </div>
       <h4>Remove Image Metadata</h4>
       <p>Strip EXIF data from images for privacy.</p>
     </a><a class="tool-card bento-card" href="/tools/image-metadata-viewer" data-category="image" data-tool-id="image-metadata-viewer">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">image</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">image</span>
       </div>
       <h4>Image Metadata Viewer</h4>
       <p>View EXIF and metadata information of an image.</p>
     </a><a class="tool-card bento-card" href="/tools/blur-face" data-category="image" data-tool-id="blur-face">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">image</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">image</span>
       </div>
       <h4>Blur Face / Blur Area</h4>
       <p>Blur parts of an image to hide sensitive information.</p>
     </a><a class="tool-card bento-card" href="/tools/pixelate-image" data-category="image" data-tool-id="pixelate-image">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">image</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">image</span>
       </div>
       <h4>Pixelate Image</h4>
       <p>Apply a pixelation effect to any image.</p>
     </a><a class="tool-card bento-card" href="/tools/color-picker-image" data-category="image" data-tool-id="color-picker-image">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">palette</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">palette</span>
       </div>
       <h4>Color Picker from Image</h4>
       <p>Extract exact colors from any part of an selected image.</p>
     </a><a class="tool-card bento-card" href="/tools/image-palette" data-category="image" data-tool-id="image-palette">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">palette</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">palette</span>
       </div>
       <h4>Image Palette Generator</h4>
       <p>Generate a color palette automatically from a photo.</p>
     </a><a class="tool-card bento-card" href="/tools/grayscale-image" data-category="image" data-tool-id="grayscale-image">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">image</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">image</span>
       </div>
       <h4>Grayscale Image</h4>
       <p>Convert colored images into black and white.</p>
     </a><a class="tool-card bento-card" href="/tools/bg-color-changer" data-category="image" data-tool-id="bg-color-changer">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">palette</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">palette</span>
       </div>
       <h4>Image BG Color Changer</h4>
       <p>Change the background color of images.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-merger" data-category="pdf" data-tool-id="pdf-merger">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
       </div>
       <h4>PDF Merger</h4>
       <p>Combine multiple PDF files into one A4-sized PDF.</p>
     </a><a class="tool-card bento-card" href="/tools/paragraph-counter" data-category="text" data-tool-id="paragraph-counter">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">build</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">build</span>
       </div>
       <h4>Paragraph Counter</h4>
       <p>Count paragraphs and line breaks.</p>
     </a><a class="tool-card bento-card" href="/tools/image-to-url" data-category="image" data-tool-id="image-to-url">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>Image to URL</h4>
       <p>Create temporary browser image URLs and data URLs with automatic 2 MB compression.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-splitter" data-category="pdf" data-tool-id="pdf-splitter">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
       </div>
       <h4>PDF Splitter</h4>
       <p>Extract pages from a PDF to create a new one.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-compressor" data-category="pdf" data-tool-id="pdf-compressor">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">compress</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">compress</span>
       </div>
       <h4>PDF Compressor</h4>
       <p>Reduce the file size of your PDF documents.</p>
     </a><a class="tool-card bento-card" href="/tools/images-to-pdf" data-category="pdf" data-tool-id="images-to-pdf">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>Images to PDF</h4>
       <p>Convert multiple images into a single PDF document.</p>
     </a><a class="tool-card bento-card" href="/tools/text-to-pdf" data-category="pdf" data-tool-id="text-to-pdf">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>Text to PDF Converter</h4>
       <p>Convert raw text into a downloadable PDF document.</p>
     </a><a class="tool-card bento-card" href="/tools/jpg-to-pdf" data-category="pdf" data-tool-id="jpg-to-pdf">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>JPG to PDF</h4>
       <p>Convert a JPG image to a PDF file.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-to-images" data-category="pdf" data-tool-id="pdf-to-images">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>PDF to Images</h4>
       <p>Extract all pages of a PDF into separate images.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-rotator" data-category="pdf" data-tool-id="pdf-rotator">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
       </div>
       <h4>PDF Page Rotator</h4>
       <p>Rotate PDF pages permanently.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-reorder" data-category="pdf" data-tool-id="pdf-reorder">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
       </div>
       <h4>PDF Page Reorder</h4>
       <p>Change the order of pages within a PDF.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-extractor" data-category="pdf" data-tool-id="pdf-extractor">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
       </div>
       <h4>PDF Page Extractor</h4>
       <p>Extract specific pages from your PDF.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-counter" data-category="pdf" data-tool-id="pdf-counter">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
       </div>
       <h4>PDF Page Counter</h4>
       <p>Count the total number of pages in a PDF file.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-metadata-viewer" data-category="pdf" data-tool-id="pdf-metadata-viewer">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
       </div>
       <h4>PDF Metadata Viewer</h4>
       <p>View author, title, and creation data of a PDF.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-metadata-remover" data-category="pdf" data-tool-id="pdf-metadata-remover">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
       </div>
       <h4>PDF Metadata Remover</h4>
       <p>Remove sensitive metadata from PDF files.</p>
     </a><a class="tool-card bento-card" href="/tools/add-page-numbers" data-category="pdf" data-tool-id="add-page-numbers">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>Add Page Numbers to PDF</h4>
       <p>Automatically insert page numbers into your PDF.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-lock" data-category="pdf" data-tool-id="pdf-lock">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">lock</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">lock</span>
       </div>
       <h4>PDF Lock Tool</h4>
       <p>Secure your PDF with a password.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-unlock" data-category="pdf" data-tool-id="pdf-unlock">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">lock</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">lock</span>
       </div>
       <h4>PDF Unlock Tool</h4>
       <p>Remove password from a PDF (if you know the password).</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-text-extractor" data-category="pdf" data-tool-id="pdf-text-extractor">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">text_fields</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">text_fields</span>
       </div>
       <h4>PDF Text Extractor</h4>
       <p>Extract plain text content from a PDF document.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-form-filler" data-category="pdf" data-tool-id="pdf-form-filler">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
       </div>
       <h4>PDF Form Filler</h4>
       <p>Fill out interactive PDF forms directly in the browser.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-signature" data-category="pdf" data-tool-id="pdf-signature">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
       </div>
       <h4>PDF Signature Tool</h4>
       <p>Add your digital signature or drawing to a PDF.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-watermark" data-category="pdf" data-tool-id="pdf-watermark">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
       </div>
       <h4>PDF Watermark Tool</h4>
       <p>Add a text watermark across your PDF pages.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-to-zip" data-category="pdf" data-tool-id="pdf-to-zip">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>PDF to ZIP Image Pack</h4>
       <p>Convert PDF to images and pack them in a ZIP archive.</p>
     </a><a class="tool-card bento-card" href="/tools/word-counter" data-category="text" data-tool-id="word-counter">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">text_fields</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">text_fields</span>
       </div>
       <h4>Word Counter</h4>
       <p>Count words, characters, and spaces in your text.</p>
     </a><a class="tool-card bento-card" href="/tools/character-counter" data-category="text" data-tool-id="character-counter">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">text_fields</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">text_fields</span>
       </div>
       <h4>Character Counter</h4>
       <p>Count the exact number of characters in a string.</p>
     </a><a class="tool-card bento-card" href="/tools/sentence-counter" data-category="text" data-tool-id="sentence-counter">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">text_fields</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">text_fields</span>
       </div>
       <h4>Sentence Counter</h4>
       <p>Count the number of sentences in your text.</p>
     </a><a class="tool-card bento-card" href="/tools/case-converter" data-category="text" data-tool-id="case-converter">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>Case Converter</h4>
       <p>Convert text to UPPERCASE, lowercase, Title Case, etc.</p>
     </a><a class="tool-card bento-card" href="/tools/remove-extra-spaces" data-category="text" data-tool-id="remove-extra-spaces">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">build</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">build</span>
       </div>
       <h4>Remove Extra Spaces</h4>
       <p>Clear out multi-spaces and trailing whitespaces.</p>
     </a><a class="tool-card bento-card" href="/tools/remove-duplicate-lines" data-category="text" data-tool-id="remove-duplicate-lines">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">build</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">build</span>
       </div>
       <h4>Remove Duplicate Lines</h4>
       <p>Filter out duplicate lines from your text lists.</p>
     </a><a class="tool-card bento-card" href="/tools/sort-lines" data-category="text" data-tool-id="sort-lines">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">build</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">build</span>
       </div>
       <h4>Sort Lines Alphabetically</h4>
       <p>Sort lines A-Z or Z-A easily.</p>
     </a><a class="tool-card bento-card" href="/tools/reverse-text" data-category="text" data-tool-id="reverse-text">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">text_fields</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">text_fields</span>
       </div>
       <h4>Reverse Text Tool</h4>
       <p>Reverse the exact character order of your text.</p>
     </a><a class="tool-card bento-card" href="/tools/find-replace-text" data-category="text" data-tool-id="find-replace-text">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">text_fields</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">text_fields</span>
       </div>
       <h4>Find and Replace Text</h4>
       <p>Quickly find and replace strings in large texts.</p>
     </a><a class="tool-card bento-card" href="/tools/text-diff" data-category="text" data-tool-id="text-diff">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">text_fields</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">text_fields</span>
       </div>
       <h4>Text Difference Checker</h4>
       <p>Compare two text blocks to see the differences.</p>
     </a><a class="tool-card bento-card" href="/tools/markdown-previewer" data-category="text" data-tool-id="markdown-previewer">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">build</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">build</span>
       </div>
       <h4>Markdown Previewer</h4>
       <p>Write and preview Markdown syntax in real-time.</p>
     </a><a class="tool-card bento-card" href="/tools/html-entity-encoder" data-category="text" data-tool-id="html-entity-encoder">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">html</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">html</span>
       </div>
       <h4>HTML Entity Encoder/Decoder</h4>
       <p>Encode and decode HTML safe entities.</p>
     </a><a class="tool-card bento-card" href="/tools/url-encoder" data-category="text" data-tool-id="url-encoder">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">link</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">link</span>
       </div>
       <h4>URL Encoder/Decoder</h4>
       <p>Safely encode and decode URL strings.</p>
     </a><a class="tool-card bento-card" href="/tools/base64-encoder" data-category="text" data-tool-id="base64-encoder">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">tag</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">tag</span>
       </div>
       <h4>Base64 Encoder/Decoder</h4>
       <p>Convert text or data to and from Base64.</p>
     </a><a class="tool-card bento-card" href="/tools/slug-generator" data-category="text" data-tool-id="slug-generator">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">build</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">build</span>
       </div>
       <h4>Slug Generator</h4>
       <p>Convert any title into a URL-friendly slug.</p>
     </a><a class="tool-card bento-card" href="/tools/meta-title-checker" data-category="seo" data-tool-id="meta-title-checker">
       <span class="card-category-badge" style="color: #34D399; border-color: rgba(52, 211, 153, 0.3); background-color: rgba(52, 211, 153, 0.12);">SEO</span>
       <div class="icon-box" style="color: #34D399; background-color: rgba(52, 211, 153, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">search</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">search</span>
       </div>
       <h4>Meta Title Length Checker</h4>
       <p>Check if your SEO title is within optimal length limits.</p>
     </a><a class="tool-card bento-card" href="/tools/meta-desc-checker" data-category="seo" data-tool-id="meta-desc-checker">
       <span class="card-category-badge" style="color: #34D399; border-color: rgba(52, 211, 153, 0.3); background-color: rgba(52, 211, 153, 0.12);">SEO</span>
       <div class="icon-box" style="color: #34D399; background-color: rgba(52, 211, 153, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">search</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">search</span>
       </div>
       <h4>Meta Description Length Checker</h4>
       <p>Ensure your meta descriptions are perfectly sized.</p>
     </a><a class="tool-card bento-card" href="/tools/keyword-density" data-category="seo" data-tool-id="keyword-density">
       <span class="card-category-badge" style="color: #34D399; border-color: rgba(52, 211, 153, 0.3); background-color: rgba(52, 211, 153, 0.12);">SEO</span>
       <div class="icon-box" style="color: #34D399; background-color: rgba(52, 211, 153, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">text_fields</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">text_fields</span>
       </div>
       <h4>Keyword Density Checker</h4>
       <p>Analyze text for keyword usage and density.</p>
     </a><a class="tool-card bento-card" href="/tools/read-time-calculator" data-category="text" data-tool-id="read-time-calculator">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">build</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">build</span>
       </div>
       <h4>Read Time Calculator</h4>
       <p>Estimate how long it will take to read an article.</p>
     </a><a class="tool-card bento-card" href="/tools/qr-generator" data-category="qr" data-tool-id="qr-generator">
       <span class="card-category-badge" style="color: #818CF8; border-color: rgba(129, 140, 248, 0.3); background-color: rgba(129, 140, 248, 0.12);">QR</span>
       <div class="icon-box" style="color: #818CF8; background-color: rgba(129, 140, 248, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">qr_code_2</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">qr_code_2</span>
       </div>
       <h4>QR Code Generator</h4>
       <p>Create a custom QR code from text or URL.</p>
     </a><a class="tool-card bento-card" href="/tools/qr-scanner" data-category="qr" data-tool-id="qr-scanner">
       <span class="card-category-badge" style="color: #818CF8; border-color: rgba(129, 140, 248, 0.3); background-color: rgba(129, 140, 248, 0.12);">QR</span>
       <div class="icon-box" style="color: #818CF8; background-color: rgba(129, 140, 248, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">qr_code_2</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">qr_code_2</span>
       </div>
       <h4>QR Code Scanner</h4>
       <p>Scan QR codes using your device camera or selected image.</p>
     </a><a class="tool-card bento-card" href="/tools/wifi-qr" data-category="qr" data-tool-id="wifi-qr">
       <span class="card-category-badge" style="color: #818CF8; border-color: rgba(129, 140, 248, 0.3); background-color: rgba(129, 140, 248, 0.12);">QR</span>
       <div class="icon-box" style="color: #818CF8; background-color: rgba(129, 140, 248, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">qr_code_2</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">qr_code_2</span>
       </div>
       <h4>Wi-Fi QR Code Generator</h4>
       <p>Generate a QR code to easily share your Wi-Fi.</p>
     </a><a class="tool-card bento-card" href="/tools/vcard-qr" data-category="qr" data-tool-id="vcard-qr">
       <span class="card-category-badge" style="color: #818CF8; border-color: rgba(129, 140, 248, 0.3); background-color: rgba(129, 140, 248, 0.12);">QR</span>
       <div class="icon-box" style="color: #818CF8; background-color: rgba(129, 140, 248, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">qr_code_2</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">qr_code_2</span>
       </div>
       <h4>vCard QR Code Generator</h4>
       <p>Create a digital business card QR code.</p>
     </a><a class="tool-card bento-card" href="/tools/whatsapp-link" data-category="qr" data-tool-id="whatsapp-link">
       <span class="card-category-badge" style="color: #818CF8; border-color: rgba(129, 140, 248, 0.3); background-color: rgba(129, 140, 248, 0.12);">QR</span>
       <div class="icon-box" style="color: #818CF8; background-color: rgba(129, 140, 248, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">link</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">link</span>
       </div>
       <h4>WhatsApp Chat Link Generator</h4>
       <p>Create direct click-to-chat WhatsApp links.</p>
     </a><a class="tool-card bento-card" href="/tools/mailto-link" data-category="qr" data-tool-id="mailto-link">
       <span class="card-category-badge" style="color: #818CF8; border-color: rgba(129, 140, 248, 0.3); background-color: rgba(129, 140, 248, 0.12);">QR</span>
       <div class="icon-box" style="color: #818CF8; background-color: rgba(129, 140, 248, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">link</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">link</span>
       </div>
       <h4>Mailto Link Generator</h4>
       <p>Generate HTML mailto links with subject and body.</p>
     </a><a class="tool-card bento-card" href="/tools/tel-link" data-category="qr" data-tool-id="tel-link">
       <span class="card-category-badge" style="color: #818CF8; border-color: rgba(129, 140, 248, 0.3); background-color: rgba(129, 140, 248, 0.12);">QR</span>
       <div class="icon-box" style="color: #818CF8; background-color: rgba(129, 140, 248, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">link</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">link</span>
       </div>
       <h4>Tel Link Generator</h4>
       <p>Create clickable telephone links for websites.</p>
     </a><a class="tool-card bento-card" href="/tools/utm-builder" data-category="seo" data-tool-id="utm-builder">
       <span class="card-category-badge" style="color: #34D399; border-color: rgba(52, 211, 153, 0.3); background-color: rgba(52, 211, 153, 0.12);">SEO</span>
       <div class="icon-box" style="color: #34D399; background-color: rgba(52, 211, 153, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">link</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">link</span>
       </div>
       <h4>UTM Link Builder</h4>
       <p>Build tracking URLs for Google Analytics campaigns.</p>
     </a><a class="tool-card bento-card" href="/tools/short-link" data-category="qr" data-tool-id="short-link">
       <span class="card-category-badge" style="color: #818CF8; border-color: rgba(129, 140, 248, 0.3); background-color: rgba(129, 140, 248, 0.12);">QR</span>
       <div class="icon-box" style="color: #818CF8; background-color: rgba(129, 140, 248, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">link</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">link</span>
       </div>
       <h4>Short Clean Link Display Tool</h4>
       <p>Format and display long links cleanly.</p>
     </a><a class="tool-card bento-card" href="/tools/qr-label-maker" data-category="qr" data-tool-id="qr-label-maker">
       <span class="card-category-badge" style="color: #818CF8; border-color: rgba(129, 140, 248, 0.3); background-color: rgba(129, 140, 248, 0.12);">QR</span>
       <div class="icon-box" style="color: #818CF8; background-color: rgba(129, 140, 248, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">qr_code_2</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">qr_code_2</span>
       </div>
       <h4>QR Code Label Maker</h4>
       <p>Design printable labels featuring QR codes.</p>
     </a><a class="tool-card bento-card" href="/tools/json-formatter" data-category="dev" data-tool-id="json-formatter">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">data_object</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">data_object</span>
       </div>
       <h4>JSON Formatter</h4>
       <p>Format and beautify ugly JSON strings.</p>
     </a><a class="tool-card bento-card" href="/tools/json-validator" data-category="dev" data-tool-id="json-validator">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">data_object</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">data_object</span>
       </div>
       <h4>JSON Validator</h4>
       <p>Validate your JSON syntax and highlight errors.</p>
     </a><a class="tool-card bento-card" href="/tools/json-minifier" data-category="dev" data-tool-id="json-minifier">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">data_object</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">data_object</span>
       </div>
       <h4>JSON Minifier</h4>
       <p>Compress JSON strings by removing spaces.</p>
     </a><a class="tool-card bento-card" href="/tools/css-beautifier" data-category="dev" data-tool-id="css-beautifier">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code_blocks</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code_blocks</span>
       </div>
       <h4>CSS Beautifier</h4>
       <p>Format and indent CSS code for readability.</p>
     </a><a class="tool-card bento-card" href="/tools/css-minifier" data-category="dev" data-tool-id="css-minifier">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code_blocks</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code_blocks</span>
       </div>
       <h4>CSS Minifier</h4>
       <p>Minify CSS files to speed up page load times.</p>
     </a><a class="tool-card bento-card" href="/tools/js-beautifier" data-category="dev" data-tool-id="js-beautifier">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code</span>
       </div>
       <h4>JavaScript Beautifier</h4>
       <p>Format minified JavaScript code cleanly.</p>
     </a><a class="tool-card bento-card" href="/tools/js-minifier" data-category="dev" data-tool-id="js-minifier">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code</span>
       </div>
       <h4>JavaScript Minifier</h4>
       <p>Compress JavaScript code to save bandwidth.</p>
     </a><a class="tool-card bento-card" href="/tools/html-beautifier" data-category="dev" data-tool-id="html-beautifier">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">html</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">html</span>
       </div>
       <h4>HTML Beautifier</h4>
       <p>Format unstructured HTML code.</p>
     </a><a class="tool-card bento-card" href="/tools/html-minifier" data-category="dev" data-tool-id="html-minifier">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">html</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">html</span>
       </div>
       <h4>HTML Minifier</h4>
       <p>Minify HTML to save space and load faster.</p>
     </a><a class="tool-card bento-card" href="/tools/regex-tester" data-category="dev" data-tool-id="regex-tester">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code</span>
       </div>
       <h4>Regex Tester</h4>
       <p>Test regular expressions against text data.</p>
     </a><a class="tool-card bento-card" href="/tools/uuid-generator" data-category="dev" data-tool-id="uuid-generator">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code</span>
       </div>
       <h4>UUID Generator</h4>
       <p>Generate secure Version 4 UUIDs instantly.</p>
     </a><a class="tool-card bento-card" href="/tools/hash-generator" data-category="dev" data-tool-id="hash-generator">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">fingerprint</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">fingerprint</span>
       </div>
       <h4>Hash Generator</h4>
       <p>Generate MD5, SHA-1, SHA-256, and SHA-512 hashes.</p>
     </a><a class="tool-card bento-card" href="/tools/password-generator" data-category="dev" data-tool-id="password-generator">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">text_fields</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">text_fields</span>
       </div>
       <h4>Password Generator</h4>
       <p>Create secure, highly randomized passwords.</p>
     </a><a class="tool-card bento-card" href="/tools/color-converter" data-category="dev" data-tool-id="color-converter">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>Color Converter</h4>
       <p>Convert colors between HEX, RGB, HSL, and CMYK.</p>
     </a><a class="tool-card bento-card" href="/tools/css-gradient" data-category="dev" data-tool-id="css-gradient">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code_blocks</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code_blocks</span>
       </div>
       <h4>CSS Gradient Generator</h4>
       <p>Build and export CSS gradient code visually.</p>
     </a><a class="tool-card bento-card" href="/tools/box-shadow" data-category="dev" data-tool-id="box-shadow">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code</span>
       </div>
       <h4>Box Shadow Generator</h4>
       <p>Create CSS drop shadows with visual controls.</p>
     </a><a class="tool-card bento-card" href="/tools/border-radius" data-category="dev" data-tool-id="border-radius">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code</span>
       </div>
       <h4>Border Radius Generator</h4>
       <p>Generate complex CSS border-radius shapes.</p>
     </a><a class="tool-card bento-card" href="/tools/css-clamp" data-category="dev" data-tool-id="css-clamp">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code_blocks</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code_blocks</span>
       </div>
       <h4>CSS Clamp Generator</h4>
       <p>Calculate fluid typography clamp() functions.</p>
     </a><a class="tool-card bento-card" href="/tools/flexbox-play" data-category="dev" data-tool-id="flexbox-play">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code</span>
       </div>
       <h4>Flexbox Playground</h4>
       <p>Learn and test CSS Flexbox layouts.</p>
     </a><a class="tool-card bento-card" href="/tools/css-grid" data-category="dev" data-tool-id="css-grid">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code_blocks</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code_blocks</span>
       </div>
       <h4>CSS Grid Generator</h4>
       <p>Design CSS grid layouts and export code.</p>
     </a><a class="tool-card bento-card" href="/tools/percentage-calculator" data-category="calc" data-tool-id="percentage-calculator">
       <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
       <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">calculate</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">calculate</span>
       </div>
       <h4>Percentage Calculator</h4>
       <p>Calculate percentages easily and accurately.</p>
     </a><a class="tool-card bento-card" href="/tools/discount-calculator" data-category="calc" data-tool-id="discount-calculator">
       <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
       <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">calculate</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">calculate</span>
       </div>
       <h4>Discount Calculator</h4>
       <p>Find out the final price after discount.</p>
     </a><a class="tool-card bento-card" href="/tools/profit-margin" data-category="calc" data-tool-id="profit-margin">
       <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
       <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">calculate</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">calculate</span>
       </div>
       <h4>Profit Margin Calculator</h4>
       <p>Calculate gross profit and margin percentages.</p>
     </a><a class="tool-card bento-card" href="/tools/vat-tax" data-category="calc" data-tool-id="vat-tax">
       <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
       <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">calculate</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">calculate</span>
       </div>
       <h4>VAT/Tax Calculator</h4>
       <p>Add or remove VAT/Tax amounts from a price.</p>
     </a><a class="tool-card bento-card" href="/tools/loan-emi" data-category="calc" data-tool-id="loan-emi">
       <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
       <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">calculate</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">calculate</span>
       </div>
       <h4>Loan EMI Calculator</h4>
       <p>Calculate your monthly loan payments.</p>
     </a><a class="tool-card bento-card" href="/tools/date-diff" data-category="calc" data-tool-id="date-diff">
       <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
       <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">calculate</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">calculate</span>
       </div>
       <h4>Date Difference Calculator</h4>
       <p>Calculate the total days between two dates.</p>
     </a><a class="tool-card bento-card" href="/tools/age-calculator" data-category="calc" data-tool-id="age-calculator">
       <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
       <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">calculate</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">calculate</span>
       </div>
       <h4>Age Calculator</h4>
       <p>Calculate your exact age in years, months, and days.</p>
     </a><a class="tool-card bento-card" href="/tools/time-duration" data-category="calc" data-tool-id="time-duration">
       <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
       <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">calculate</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">calculate</span>
       </div>
       <h4>Time Duration Calculator</h4>
       <p>Find the duration between two times.</p>
     </a><a class="tool-card bento-card" href="/tools/unit-converter" data-category="calc" data-tool-id="unit-converter">
       <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
       <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>Unit Converter</h4>
       <p>Convert length, weight, area, and temperature values.</p>
     </a><a class="tool-card bento-card" href="/tools/invoice-generator" data-category="calc" data-tool-id="invoice-generator">
       <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
       <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">calculate</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">calculate</span>
       </div>
       <h4>Invoice Generator</h4>
       <p>Create and generate fully functional invoice PDFs.</p>
     </a><a class="tool-card bento-card" href="/tools/sql-formatter" data-category="dev" data-tool-id="sql-formatter">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">code</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">code</span>
       </div>
       <h4>SQL Formatter</h4>
       <p>Format and beautify SQL queries.</p>
     </a><a class="tool-card bento-card" href="/tools/lorem-ipsum" data-category="text" data-tool-id="lorem-ipsum">
       <span class="card-category-badge" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background-color: rgba(234, 179, 8, 0.12);">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">build</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">build</span>
       </div>
       <h4>Lorem Ipsum Generator</h4>
       <p>Generate dummy text for your projects.</p>
     </a><a class="tool-card bento-card" href="/tools/og-previewer" data-category="seo" data-tool-id="og-previewer">
       <span class="card-category-badge" style="color: #34D399; border-color: rgba(52, 211, 153, 0.3); background-color: rgba(52, 211, 153, 0.12);">SEO</span>
       <div class="icon-box" style="color: #34D399; background-color: rgba(52, 211, 153, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">search</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">search</span>
       </div>
       <h4>Open Graph Previewer</h4>
       <p>Preview how your website looks on social media.</p>
     </a><a class="tool-card bento-card" href="/tools/json-to-csv" data-category="dev" data-tool-id="json-to-csv">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>JSON to CSV Converter</h4>
       <p>Convert JSON data to CSV format.</p>
     </a><a class="tool-card bento-card" href="/tools/image-to-base64" data-category="image" data-tool-id="image-to-base64">
       <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
       <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
-        <span class="material-symbols-outlined text-[24px]">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h4>Image to Base64</h4>
       <p>Convert image files into Base64 strings.</p>
@@ -922,41 +820,33 @@
     </div>
   </main>
   
-<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop">
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
-    <!-- Brand / Copyright -->
-    <div class="col-span-1 md:col-span-2">
-      <div class="text-xl font-bold text-white mb-4">
-        100ToolCrate
-      </div>
-      <p class="text-on-surface-variant max-w-xs text-sm">
-        Precision built utilities for the modern web. Always free, always private.
-      </p>
-      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
+<footer class="site-footer">
+  <div class="footer-wrapper">
+    <div class="footer-brand">
+      <h3>100ToolCrate</h3>
+      <p>Precision built utilities for the modern web. Always free, always private.</p>
+      <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted);">
         © 2026 100ToolCrate.
       </div>
     </div>
-    <!-- Links -->
-    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
-      <div class="flex flex-col gap-3">
-        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
-      </div>
-      <div class="flex flex-col gap-3">
-        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
-      </div>
+    <div class="footer-col">
+      <h4>Alternatives</h4>
+      <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+      <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+      <a href="/alternatives/10015-io-alternative">10015.io</a>
+      <a href="/alternatives/tinywow-alternative">TinyWow</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal & Info</h4>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/disclaimer">Disclaimer</a>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-clean-v19" defer></script>
+<script src="/assets/js/main.js?v=2026-07-22-pure-css-v20" defer></script>
 
 </body>
 </html>

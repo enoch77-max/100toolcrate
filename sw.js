@@ -1,5 +1,5 @@
-const CACHE_NAME = '100toolcrate-v19-clean';
-const ASSET_VERSION = '2026-07-21-stitch-clean-v19';
+const CACHE_NAME = '100toolcrate-v20';
+const ASSET_VERSION = '2026-07-22-pure-css-v20';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -17,7 +17,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  // Network First for HTML and CSS to guarantee fresh styling on domain
+  // Network First for HTML and CSS to guarantee instant fresh layout on domain
   if (event.request.mode === 'navigate' || url.pathname.endsWith('.css') || url.pathname.endsWith('.js') || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(event.request)
