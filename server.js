@@ -164,7 +164,7 @@ function sendHtmlFile(req, res, filePath, status = 200) {
     });
 }
 
-app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1y', immutable: true, etag: true }));
+app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: isProduction ? '1d' : 0, etag: true }));
 app.get('/tools/:page', (req, res, next) => {
     const page = req.params.page;
     if (!/^[a-z0-9-]+$/.test(page)) return next();
@@ -518,7 +518,7 @@ app.get('*', (req, res) => {
         const adsenseScript = ADSENSE_CLIENT_ID
             ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}" crossorigin="anonymous"></script>`
             : '';
-        sendHtmlContent(res, `<!DOCTYPE html>
+        sendHtmlContent(req, res, `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>404 - Page Not Found | 100ToolCrate</title>
 ${adsenseScript}

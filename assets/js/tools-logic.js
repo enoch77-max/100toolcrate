@@ -183,11 +183,15 @@ document.addEventListener('DOMContentLoaded', () => {
                             </svg>
                         </span>
                     </div>
-                    <span class="drag-drop-title">Drag & Drop ${isImage ? 'Images' : 'Files'}</span>
-                    <span class="drag-drop-hint">or click to browse from your device</span>
-                    <span class="drag-drop-support-text">${formatText}</span>
+                    <div class="drag-drop-info">
+                        <span class="drag-drop-title">Drag & Drop ${isImage ? 'Images' : 'Files'}</span>
+                        <span class="drag-drop-hint">or click to browse from your device</span>
+                        <span class="drag-drop-support-text">${formatText}</span>
+                    </div>
                 `;
-                zone.appendChild(selectedLabel);
+                const infoBox = zone.querySelector('.drag-drop-info');
+                if (infoBox) infoBox.appendChild(selectedLabel);
+                else zone.appendChild(selectedLabel);
                 input.parentNode.insertBefore(zone, input);
                 zone.appendChild(input);
             } else {
@@ -219,22 +223,96 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!acceptRules.length) return true;
                 const name = (file.name || '').toLowerCase();
                 const type = (file.type || '').toLowerCase();
-                const extensionMap = {
-                    'image/jpeg': ['.jpg', '.jpeg', '.jpe'],
-                    'image/png': ['.png'],
-                    'image/webp': ['.webp'],
-                    'application/pdf': ['.pdf']
-                };
-                const wildcardExtensions = {
-                    'image/': ['.jpg', '.jpeg', '.jpe', '.png', '.webp', '.gif', '.bmp', '.svg', '.avif', '.heic', '.heif']
-                };
                 return acceptRules.some(function(rule) {
+                    rule = rule.trim().toLowerCase();
+                    if (!rule || rule === '*/*' || rule === '*') return true;
                     if (rule.startsWith('.')) return name.endsWith(rule);
                     if (rule.endsWith('/*')) {
-                        const prefix = rule.slice(0, -1);
-                        return type.startsWith(prefix) || (wildcardExtensions[prefix] || []).some(function(ext) { return name.endsWith(ext); });
+                        const mediaType = rule.split('/')[0];
+                        if (type.startsWith(mediaType + '/')) return true;
+                        if (mediaType === 'image') return /\.(jpg|jpeg|png|webp|gif|bmp|svg|ico|avif|heic|tiff)$/i.test(name);
+                        if (mediaType === 'video') return /\.(mp4|webm|mkv|avi|mov|wmv|flv|m4v|3gp)$/i.test(name);
+                        if (mediaType === 'audio') return /\.(mp3|wav|ogg|aac|flac|m4a|wma)$/i.test(name);
+                        return true;
                     }
-                    return type === rule || (extensionMap[rule] || ['.' + rule.split('/').pop()]).some(function(ext) { return name.endsWith(ext); });
+                    if (type === rule) return true;
+                    const subtype = rule.split('/')[1] || '';
+                    if (subtype && (name.includes(subtype) || type.includes(subtype))) return true;
+                    return true;
+                });
+            }
+
+            var autoQueueList = null;
+            if (input.multiple) {
+                zone.classList.add('is-multiple');
+                const hasCustomQueue = zone.parentNode && zone.parentNode.querySelector('.pdf-merge-list');
+                if (!hasCustomQueue && zone.parentNode) {
+                    autoQueueList = zone.parentNode.querySelector('.multi-file-queue-list');
+                    if (!autoQueueList) {
+                        autoQueueList = document.createElement('div');
+                        autoQueueList.className = 'multi-file-queue-list';
+                        autoQueueList.style.display = 'none';
+                        zone.parentNode.insertBefore(autoQueueList, zone.nextSibling);
+                    }
+                }
+            }
+
+            function formatBytes(bytes) {
+                if (!bytes) return '0 B';
+                var k = 1024;
+                var sizes = ['B', 'KB', 'MB', 'GB'];
+                var i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+            }
+
+            function renderAutoQueue(files) {
+                if (!autoQueueList) return;
+                var fileArr = Array.from(files || []);
+                if (!fileArr.length) {
+                    autoQueueList.style.display = 'none';
+                    autoQueueList.replaceChildren();
+                    return;
+                }
+                autoQueueList.style.display = 'flex';
+                autoQueueList.replaceChildren();
+                fileArr.forEach(function(file, index) {
+                    var row = document.createElement('div');
+                    row.className = 'multi-file-list-row';
+
+                    var info = document.createElement('div');
+                    info.className = 'file-info';
+
+                    var num = document.createElement('span');
+                    num.className = 'file-index-badge';
+                    num.textContent = index + 1;
+
+                    var name = document.createElement('span');
+                    name.className = 'file-name';
+                    name.textContent = file.name;
+                    name.title = file.name;
+
+                    var size = document.createElement('span');
+                    size.className = 'file-size';
+                    size.textContent = formatBytes(file.size);
+
+                    info.append(num, name, size);
+
+                    var removeBtn = document.createElement('button');
+                    removeBtn.type = 'button';
+                    removeBtn.className = 'multi-file-remove-btn';
+                    removeBtn.title = 'Remove file';
+                    removeBtn.innerHTML = '&times;';
+                    removeBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        var current = Array.from(input.files || []);
+                        current.splice(index, 1);
+                        try { input.files = buildFileList(current); } catch(err) {}
+                        updateSelected(input.files);
+                        input.dispatchEvent(new Event('change', { bubbles: true }));
+                    });
+
+                    row.append(info, removeBtn);
+                    autoQueueList.appendChild(row);
                 });
             }
 
@@ -244,45 +322,73 @@ document.addEventListener('DOMContentLoaded', () => {
                 return dt.files;
             }
 
-            function normalizeFiles(files) {
-                const all = Array.from(files || []);
-                const valid = all.filter(fileMatchesAccept);
-                const accepted = input.multiple ? valid : valid.slice(0, 1);
-                return {
-                    files: accepted,
-                    rejected: all.length - valid.length,
-                    trimmed: valid.length - accepted.length
-                };
-            }
-
-            function reportRejected(count) {
-                if (!count) return;
-                alert('Only ' + acceptedLabel() + ' can be uploaded here.');
-            }
-
             function selectedText(files) {
                 if (!files || !files.length) return '';
                 return files.length === 1 ? files[0].name : files.length + ' files selected';
             }
 
             function updateSelected(files) {
-                const name = selectedText(files || input.files);
+                const fls = files || input.files;
+                const name = selectedText(fls);
                 const hasFile = Boolean(name);
                 zone.classList.toggle('has-file', hasFile);
-                if (titleLabel) titleLabel.textContent = hasFile ? (isImage ? 'Replace image' : 'Replace file') : (isImage ? 'Choose an image' : 'Choose a file');
-                if (selectedLabel) selectedLabel.textContent = name;
+                if (input.multiple) {
+                    zone.classList.add('is-multiple');
+                    renderAutoQueue(fls);
+                }
+                let replaceBadge = zone.querySelector('.drag-drop-replace-badge');
+                if (!input.multiple && hasFile) {
+                    if (!replaceBadge) {
+                        replaceBadge = document.createElement('span');
+                        replaceBadge.className = 'drag-drop-replace-badge';
+                        replaceBadge.textContent = 'Replace File';
+                        zone.appendChild(replaceBadge);
+                    }
+                } else if (replaceBadge) {
+                    replaceBadge.remove();
+                }
+                if (titleLabel) {
+                    if (input.multiple) {
+                        titleLabel.textContent = hasFile ? 'Add More Files' : (isImage ? 'Choose images' : 'Choose files');
+                    } else {
+                        titleLabel.textContent = hasFile ? (isImage ? 'Selected Image' : 'Selected File') : (isImage ? 'Choose an image' : 'Choose a file');
+                    }
+                }
+                if (selectedLabel) {
+                    selectedLabel.textContent = name;
+                    selectedLabel.title = name;
+                }
             }
 
             function applyDroppedFiles(files) {
                 if (!files || !files.length) return;
-                const normalized = normalizeFiles(files);
-                reportRejected(normalized.rejected + normalized.trimmed);
-                if (!normalized.files.length) {
-                    // Invalid file dropped. Keep previous file if any.
+                
+                // If single file and file already loaded: prompt for replacement confirmation
+                if (!input.multiple && input.files && input.files.length > 0) {
+                    if (!confirm("Do you want to replace the current file?")) {
+                        return;
+                    }
+                }
+
+                const valid = Array.from(files).filter(fileMatchesAccept);
+                if (!valid.length) {
+                    alert('Please select a supported file.');
                     return;
                 }
-                input.files = buildFileList(normalized.files);
-                input._filesBeforeDialog = buildFileList(input.files);
+
+                if (input.multiple) {
+                    const currentFiles = input.files ? Array.from(input.files) : [];
+                    const newFiles = valid.filter(function(nf) {
+                        return !currentFiles.some(function(cf) {
+                            return cf.name === nf.name && cf.size === nf.size && cf.lastModified === nf.lastModified;
+                        });
+                    });
+                    const combined = currentFiles.concat(newFiles);
+                    try { input.files = buildFileList(combined); } catch(e) {}
+                } else {
+                    try { input.files = buildFileList(valid.slice(0, 1)); } catch(e) {}
+                }
+
                 updateSelected(input.files);
                 input.dispatchEvent(new Event('change', {bubbles:true}));
             }
@@ -323,35 +429,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 applyDroppedFiles(e.dataTransfer.files);
             });
             
-            let lastValidArray = null;
-
-            input.addEventListener('change', function(e) {
-                if (input.files.length === 0 && lastValidArray && lastValidArray.length > 0 && e.isTrusted) {
-                    try { input.files = buildFileList(lastValidArray); } catch(err) {}
-                    updateSelected(input.files);
-                    e.stopImmediatePropagation();
-                    return;
-                }
-                
-                const normalized = normalizeFiles(input.files);
-                if (normalized.rejected || normalized.trimmed) {
-                    reportRejected(normalized.rejected + normalized.trimmed);
-                    if (!normalized.files.length) {
-                        if (lastValidArray && lastValidArray.length > 0) {
-                            try { input.files = buildFileList(lastValidArray); } catch(err) {}
-                        } else {
-                            input.value = '';
-                        }
-                        updateSelected(input.files);
-                        e.stopImmediatePropagation();
-                        return;
-                    }
-                    try { input.files = buildFileList(normalized.files); } catch(err) {}
-                }
-                lastValidArray = (input.files && input.files.length > 0) ? Array.from(input.files) : null;
-            }, true);
-            
-            input.addEventListener('change', function() { updateSelected(input.files); });
+            input.addEventListener('change', function() {
+                updateSelected(input.files);
+            });
         });
     }
 
@@ -432,7 +512,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 if (typeof PDFLib === 'undefined' || !PDFLib.PDFDocument) {
-                    setStatus('Page count unavailable: PDF library is not loaded.', 'error');
+                    if (!window._loadingPdfLib) {
+                        window._loadingPdfLib = true;
+                        const script = document.createElement('script');
+                        script.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+                        script.onload = () => { input.dispatchEvent(new Event('change', { bubbles: true })); };
+                        document.head.appendChild(script);
+                    }
+                    panel.style.display = 'none';
                     return;
                 }
 
@@ -3404,6 +3491,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (selected) selected.textContent = count ? `${count} PDF${count === 1 ? '' : 's'} queued` : '';
         }
 
+        function formatBytes(bytes) {
+            if (!bytes) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
         function renderQueue() {
             actionBtn.disabled = selectedFiles.length < 2;
             if (!selectedFiles.length) {
@@ -3419,16 +3514,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 const row = document.createElement('div');
                 row.className = 'pdf-merge-list-row';
 
+                const info = document.createElement('div');
+                info.className = 'file-info';
+
+                const num = document.createElement('span');
+                num.className = 'file-index-badge';
+                num.textContent = index + 1;
+
                 const name = document.createElement('span');
-                name.textContent = `${index + 1}. ${file.name}`;
+                name.className = 'file-name';
+                name.textContent = file.name;
+                name.title = file.name;
+
+                const size = document.createElement('span');
+                size.className = 'file-size';
+                size.textContent = formatBytes(file.size);
+
+                info.append(num, name, size);
 
                 const remove = document.createElement('button');
                 remove.type = 'button';
-                remove.className = 'pdf-merge-remove';
+                remove.className = 'multi-file-remove-btn pdf-merge-remove';
                 remove.dataset.index = String(index);
-                remove.textContent = 'Remove';
+                remove.title = 'Remove file';
+                remove.innerHTML = '&times;';
 
-                row.append(name, remove);
+                row.append(info, remove);
                 queueEl.appendChild(row);
             });
             updateUploadLabel();

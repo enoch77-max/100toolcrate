@@ -4,7 +4,10 @@ description: "Stop getting your photos cropped awkwardly by Instagram and Twitte
 date: "2026-06-06"
 author: "Max"
 category: "Image Tools"
+image: "/assets/blog/resize_images_blog.jpg"
 ---
+
+![Resizing Images for Social Media](/assets/blog/resize_images_blog.jpg)
 
 We've all been there: you take a beautiful landscape photo, attempt to set it as your Twitter header or Instagram profile picture, and the platform automatically crops out the most important part of the image.
 

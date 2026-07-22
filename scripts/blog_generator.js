@@ -22,6 +22,22 @@ const indexTemplate = fs.readFileSync(indexTemplatePath, 'utf8');
 
 const posts = [];
 
+function getCategoryChipClass(cat) {
+  const c = (cat || '').toLowerCase();
+  if (c.includes('dev') || c.includes('code') || c.includes('api')) return 'chip-cyan';
+  if (c.includes('design') || c.includes('ui') || c.includes('pdf')) return 'chip-violet';
+  if (c.includes('tutorial') || c.includes('guide') || c.includes('text')) return 'chip-rose';
+  return 'chip-emerald'; // SEO, Performance, default
+}
+
+function getCategoryGradient(cat) {
+  const c = (cat || '').toLowerCase();
+  if (c.includes('dev') || c.includes('code')) return 'linear-gradient(135deg, #0f172a 0%, #06b6d4 100%)';
+  if (c.includes('design') || c.includes('pdf')) return 'linear-gradient(135deg, #0f172a 0%, #8b5cf6 100%)';
+  if (c.includes('tutorial') || c.includes('text')) return 'linear-gradient(135deg, #0f172a 0%, #fb7185 100%)';
+  return 'linear-gradient(135deg, #0f172a 0%, #10b981 100%)';
+}
+
 fs.readdirSync(postsDir).forEach(file => {
   if (file.endsWith('.md')) {
     const filePath = path.join(postsDir, file);
@@ -34,6 +50,11 @@ fs.readdirSync(postsDir).forEach(file => {
     const slug = file.replace('.md', '');
     const outPath = path.join(outDir, `${slug}.html`);
     const date = parsed.attributes.date || new Date().toISOString().split('T')[0];
+    const category = parsed.attributes.category || 'SEO & Web';
+
+    // Extract first image if present
+    const imageMatch = content.match(/!\[.*?\]\((.*?)\)/);
+    const image = parsed.attributes.image || (imageMatch ? imageMatch[1] : null);
     
     // Build the post HTML
     let finalHtml = postTemplate
@@ -52,7 +73,9 @@ fs.readdirSync(postsDir).forEach(file => {
       description: parsed.attributes.description,
       slug: slug,
       date: date,
-      category: parsed.attributes.category || 'SEO'
+      category: category,
+      author: parsed.attributes.author || 'Max',
+      image: image
     });
   }
 });
@@ -60,27 +83,86 @@ fs.readdirSync(postsDir).forEach(file => {
 // Sort posts by date descending
 posts.sort((a, b) => new Date(b.date) - new Date(a.date));
 
-// Generate the Blog Home Page (index.html)
-let postsHtml = '';
-posts.forEach(post => {
-  postsHtml += `
-    <article class="blog-card">
-      <div class="blog-card-content">
-        <span class="blog-category">${post.category}</span>
-        <h2 class="blog-title"><a href="/blog/${post.slug}.html">${post.title}</a></h2>
-        <p class="blog-excerpt">${post.description}</p>
-        <div class="blog-meta">
-          <span class="blog-date">${post.date}</span>
-          <a href="/blog/${post.slug}.html" class="read-more">Read Article &rarr;</a>
-        </div>
+// Build Featured Hero (Most Recent Post)
+let featuredHeroHtml = '';
+if (posts.length > 0) {
+  const heroPost = posts[0];
+  const chipClass = getCategoryChipClass(heroPost.category);
+  const bgStyle = heroPost.image
+    ? `background-image: url('${heroPost.image}');`
+    : `background: ${getCategoryGradient(heroPost.category)};`;
+
+  featuredHeroHtml = `
+    <a href="/blog/${heroPost.slug}.html" class="blog-featured-hero">
+      <div class="blog-hero-image-wrap">
+        <div class="blog-hero-image" style="${bgStyle}"></div>
+        <div class="blog-hero-overlay"></div>
       </div>
-    </article>
+      <div class="blog-hero-content">
+        <div class="blog-chip-row">
+          <span class="blog-chip ${chipClass}">FEATURED</span>
+          <span class="blog-date-text">${heroPost.date}</span>
+        </div>
+        <h1 class="blog-hero-title">${heroPost.title}</h1>
+        <p class="blog-hero-excerpt">${heroPost.description}</p>
+        <span class="blog-hero-link">
+          Read Article <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+        </span>
+      </div>
+    </a>
+  `;
+}
+
+// Build Unique Categories Filter Pills
+const categoriesSet = new Set(['all']);
+posts.forEach(p => categoriesSet.add(p.category));
+
+let categoryPillsHtml = '';
+categoriesSet.forEach(cat => {
+  const label = cat === 'all' ? 'All Posts' : cat;
+  const activeClass = cat === 'all' ? 'active' : '';
+  categoryPillsHtml += `
+    <button class="blog-filter-btn ${activeClass}" data-category="${cat}">${label}</button>
   `;
 });
 
-const finalIndexHtml = indexTemplate.replace(/{{POSTS_LIST}}/g, postsHtml || '<p>No posts published yet.</p>');
+// Build 3-column Grid for Remaining Posts (or all posts)
+let postsGridHtml = '';
+const gridPosts = posts.length > 1 ? posts.slice(1) : posts;
+
+gridPosts.forEach(post => {
+  const chipClass = getCategoryChipClass(post.category);
+  const bgStyle = post.image
+    ? `background-image: url('${post.image}');`
+    : `background: ${getCategoryGradient(post.category)};`;
+
+  postsGridHtml += `
+    <a href="/blog/${post.slug}.html" class="blog-card-item" data-category="${post.category}">
+      <div class="blog-card-thumb-wrap">
+        <div class="blog-card-thumb" style="${bgStyle}"></div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-card-top-row">
+          <span class="blog-chip ${chipClass}">${post.category}</span>
+          <span class="blog-date-text">${post.date}</span>
+        </div>
+        <h3 class="blog-card-item-title">${post.title}</h3>
+        <p class="blog-card-item-excerpt">${post.description}</p>
+        <span class="blog-card-read-link">
+          Read More <span class="material-symbols-outlined" style="font-size: 16px; margin-left: 4px;">north_east</span>
+        </span>
+      </div>
+    </a>
+  `;
+});
+
+let finalIndexHtml = indexTemplate
+  .replace(/{{FEATURED_POST_HERO}}/g, featuredHeroHtml)
+  .replace(/{{CATEGORY_PILLS}}/g, categoryPillsHtml)
+  .replace(/{{POSTS_LIST}}/g, postsGridHtml || '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No articles published yet.</p>');
+
 fs.writeFileSync(path.join(outDir, 'index.html'), finalIndexHtml);
-console.log('Generated: blog/index.html');
+console.log('Generated: blog/index.html with modern Stitch design!');
 
 // Append to sitemap.xml
 const sitemapPath = path.resolve(__dirname, '../sitemap.xml');

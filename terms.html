@@ -7,19 +7,22 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
+<link rel="api-catalog" href="/.well-known/api-catalog">
+<link rel="service-doc" href="/docs/api.md">
 <meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-22-pure-css-v20">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-22-v76-sidebar-opacity-blur">
 
-<script src="/assets/js/theme.js?v=2026-07-22-pure-css-v20"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-22-pure-css-v20" defer></script>
+<script src="/assets/js/theme.js?v=2026-07-22-v76-sidebar-opacity-blur"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-22-v76-sidebar-opacity-blur" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Terms of Service - 100ToolCrate</title>
+  <meta name="description" content="Terms of Service for 100ToolCrate - 100% Free, Private, Client-Side Web Utilities.">
   <link rel="canonical" href="https://100toolcrate.com/terms">
 </head>
 <body>
@@ -27,9 +30,6 @@
 <nav class="site-nav">
   <div class="nav-wrapper">
     <div class="nav-brand-group">
-      <button class="menu-toggle" aria-label="Toggle navigation">
-        <span class="material-symbols-outlined">menu</span>
-      </button>
       <a href="/" class="logo-text">
         100ToolCrate
       </a>
@@ -54,49 +54,243 @@
       <a href="/blog/index.html">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
+    </div>
+
+    <div class="nav-actions">
       <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-toggle-btn">
         <span class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
+      </button>
+      <button class="menu-toggle" aria-label="Open sidebar navigation">
+        <span class="material-symbols-outlined">menu</span>
       </button>
     </div>
   </div>
 </nav>
 
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar Drawer -->
+<aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Site navigation sidebar">
+  <div class="sidebar-header">
+    <a href="/" class="logo-text" style="font-size: 1.15rem;">100ToolCrate</a>
+    <button class="sidebar-close-btn" id="sidebarClose" aria-label="Close sidebar">
+      <span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+    </button>
+  </div>
+  <div class="sidebar-content">
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <div class="sidebar-section-title">Navigation</div>
+      <a href="/" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">home</span>
+        Home
+      </a>
+      <a href="/tools.html" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">star</span>
+        Popular
+      </a>
+      <a href="/blog/index.html" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">article</span>
+        Blog
+      </a>
+      <a href="/about" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">info</span>
+        About
+      </a>
+      <a href="/contact" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">mail</span>
+        Contact
+      </a>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-title">Categories</div>
+
+      <a href="/tools.html" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#F8FAFC;flex-shrink:0;"></span>
+        All Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">107</span>
+      </a>
+      <a href="/tools?cat=image" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#8B5CF6;flex-shrink:0;"></span>
+        Image Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">22</span>
+      </a>
+      <a href="/tools?cat=dev" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#06B6D4;flex-shrink:0;"></span>
+        Dev Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">22</span>
+      </a>
+      <a href="/tools?cat=pdf" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#FB7185;flex-shrink:0;"></span>
+        PDF Utilities
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">21</span>
+      </a>
+      <a href="/tools?cat=text" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#EAB308;flex-shrink:0;"></span>
+        Text Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">18</span>
+      </a>
+      <a href="/tools?cat=calc" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#FBBF24;flex-shrink:0;"></span>
+        Calculators
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">10</span>
+      </a>
+      <a href="/tools?cat=qr" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#818CF8;flex-shrink:0;"></span>
+        QR Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">9</span>
+      </a>
+      <a href="/tools?cat=seo" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#34D399;flex-shrink:0;"></span>
+        SEO Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">5</span>
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <a href="/privacy-policy" class="sidebar-sublink">
+        <span class="material-symbols-outlined" style="font-size: 18px;">policy</span>
+        Privacy Policy
+      </a>
+      <a href="/terms" class="sidebar-sublink">
+        <span class="material-symbols-outlined" style="font-size: 18px;">gavel</span>
+        Terms of Service
+      </a>
+      <a href="/disclaimer" class="sidebar-sublink">
+        <span class="material-symbols-outlined" style="font-size: 18px;">warning</span>
+        Disclaimer
+      </a>
+    </nav>
+  </div>
+</aside>
+
   <main class="main-content">
-    <div class="tool-page-container">
-      <h1 style="font-size: 2rem; font-weight: 900; margin-bottom: 1.25rem; color: var(--text-color);">Terms of Service</h1>
-      <div style="color: var(--text-muted); line-height: 1.7;">
-        <p>100ToolCrate utilities are provided free of charge for personal and professional use.</p>
+    <div class="tool-page-container" style="padding-top: 2rem; padding-bottom: 3.5rem;">
+      <div style="margin-bottom: 1.25rem;">
+        <a id="nav-back-btn" class="nav-back-btn" href="/" aria-label="Go back to parent page" style="display: none;">
+          <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
+          <span class="back-text">Back</span>
+        </a>
+      </div>
+      <h1 style="font-size: 2.25rem; font-weight: 900; margin-bottom: 1.75rem; color: var(--text-color); letter-spacing: -0.02em;">Terms of Service</h1>
+      <div style="color: var(--text-muted); line-height: 1.75;">
+        
+<div class="static-page-content" style="max-width: 900px; margin: 0 auto;">
+  <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;"><em>Last Updated: June 2026</em></p>
+
+  <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
+    Welcome to <strong>100ToolCrate</strong>. By accessing or using our website located at <a href="https://100toolcrate.com" style="color: var(--primary);">https://100toolcrate.com</a> and its suite of browser utilities, you agree to be bound by these Terms of Service. If you do not agree to all terms, please refrain from using our platform.
+  </p>
+
+  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">1. Use License & Intellectual Property</h2>
+  <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
+    Permission is granted to temporarily access and utilize the tools on 100ToolCrate for personal, educational, non-commercial, or commercial purposes. All branding, design assets, original web code, and interface layouts remain the intellectual property of 100ToolCrate.
+  </p>
+
+  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">2. Acceptable Use Policy</h2>
+  <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
+    You agree to use 100ToolCrate only for lawful purposes. You must not:
+  </p>
+  <ul style="padding-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-muted); line-height: 1.8;">
+    <li style="margin-bottom: 0.4rem;">Attempt to decompile, reverse engineer, or exploit malicious code into the web utilities.</li>
+    <li style="margin-bottom: 0.4rem;">Use automated scrapers or bots to disrupt platform availability or overwhelm client connections.</li>
+    <li style="margin-bottom: 0.4rem;">Utilize tools to process illegal content, infringe third-party copyrights, or generate malicious payloads.</li>
+  </ul>
+
+  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">3. Client Execution & User Responsibilities</h2>
+  <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
+    All calculations, file conversions, code formatting, and transformations run locally in your browser workspace. You maintain full responsibility for backing up your original source files and verifying the output generated by our converters and tools prior to production deployment.
+  </p>
+
+  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">4. Limitation of Liability</h2>
+  <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
+    In no event shall 100ToolCrate or its operators be liable for any direct, indirect, incidental, consequential, or special damages arising out of the use of or inability to use the utilities on this website.
+  </p>
+
+  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">5. Changes to Terms</h2>
+  <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
+    We reserve the right to revise or modify these Terms of Service at any time without prior notice. Continued use of 100ToolCrate following updates constitutes full acceptance of the updated terms.
+  </p>
+</div>
+
       </div>
     </div>
   </main>
   
 <footer class="site-footer">
-  <div class="footer-wrapper">
-    <div class="footer-brand">
-      <h3>100ToolCrate</h3>
-      <p>Precision built utilities for the modern web. Always free, always private.</p>
-      <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted);">
-        © 2026 100ToolCrate.
+  <div class="footer-container">
+    <div class="footer-features-row">
+      <div class="footer-feature-item">
+        <div class="feature-icon" style="color: #8B5CF6;">
+          <span class="material-symbols-outlined">auto_fix_high</span>
+        </div>
+        <div class="feature-title">100% Free</div>
+        <div class="feature-sub">No hidden fees ever.</div>
+      </div>
+      <div class="footer-feature-item">
+        <div class="feature-icon" style="color: #06B6D4;">
+          <span class="material-symbols-outlined">shield_lock</span>
+        </div>
+        <div class="feature-title">Privacy First</div>
+        <div class="feature-sub">Files deleted locally.</div>
+      </div>
+      <div class="footer-feature-item">
+        <div class="feature-icon" style="color: #F43F5E;">
+          <span class="material-symbols-outlined">no_accounts</span>
+        </div>
+        <div class="feature-title">No Registration</div>
+        <div class="feature-sub">Start using instantly.</div>
+      </div>
+      <div class="footer-feature-item">
+        <div class="feature-icon" style="color: #EAB308;">
+          <span class="material-symbols-outlined">bolt</span>
+        </div>
+        <div class="feature-title">Lightning Fast</div>
+        <div class="feature-sub">Client-side processing.</div>
       </div>
     </div>
-    <div class="footer-col">
-      <h4>Alternatives</h4>
-      <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
-      <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
-      <a href="/alternatives/10015-io-alternative">10015.io</a>
-      <a href="/alternatives/tinywow-alternative">TinyWow</a>
-    </div>
-    <div class="footer-col">
-      <h4>Legal & Info</h4>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/privacy-policy">Privacy Policy</a>
-      <a href="/terms">Terms of Service</a>
-      <a href="/disclaimer">Disclaimer</a>
+
+    <div class="footer-line-divider"></div>
+
+    <div class="footer-main-row">
+      <div class="footer-brand-side">
+        <h3 class="footer-brand-name">100ToolCrate</h3>
+        <p class="footer-brand-desc">
+          Precision built utilities for the modern web.<br>
+          Always free, always private.
+        </p>
+        <div class="footer-brand-copyright">
+          © 2026 100ToolCrate.
+        </div>
+      </div>
+
+      <div class="footer-columns-side">
+        <div class="footer-nav-col">
+          <span class="footer-col-heading">NAVIGATION</span>
+          <a href="/">Home</a>
+          <a href="/tools.html">All Tools</a>
+          <a href="/blog/index.html">Blog</a>
+          <a href="/about">About Us</a>
+          <a href="/contact">Contact Us</a>
+        </div>
+        <div class="footer-nav-col">
+          <span class="footer-col-heading">ALTERNATIVES</span>
+          <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+          <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+          <a href="/alternatives/10015-io-alternative">10015.io</a>
+          <a href="/alternatives/tinywow-alternative">TinyWow</a>
+        </div>
+        <div class="footer-nav-col">
+          <span class="footer-col-heading">PLATFORM</span>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/disclaimer">Disclaimer</a>
+        </div>
+      </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-22-pure-css-v20" defer></script>
+<script src="/assets/js/main.js?v=2026-07-22-v76-sidebar-opacity-blur" defer></script>
 
 </body>
 </html>

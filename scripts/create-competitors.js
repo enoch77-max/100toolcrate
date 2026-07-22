@@ -9,7 +9,7 @@ const competitors = [
   { slug: 'duplichecker-alternative', name: 'DupliChecker', category: 'Text & SEO Tools', targetKeyword: 'DupliChecker alternative' }
 ];
 
-const ASSET_VERSION = '2026-06-01-logo-fix';
+const ASSET_VERSION = '2026-07-22-v32-blog-hub-back-fix';
 
 const head = `
 <meta charset="UTF-8">
@@ -19,8 +19,13 @@ const head = `
 <script src="/assets/js/theme.js?v=${ASSET_VERSION}"></script>
 `;
 
-const header = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8').split('</header>')[0].split('<body>')[1] + '</header>';
-const footer = '<footer class="footer">' + fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8').split('<footer class="footer">')[1].split('</body>')[0];
+const indexHtml = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
+const header = indexHtml.includes('<nav class="site-nav">')
+  ? '<nav class="site-nav">' + indexHtml.split('<nav class="site-nav">')[1].split('</nav>')[0] + '</nav>'
+  : '';
+const footer = indexHtml.includes('<footer class="site-footer">')
+  ? '<footer class="site-footer">' + indexHtml.split('<footer class="site-footer">')[1].split('</footer>')[0] + '</footer>\n<script src="/assets/js/main.js?v=${ASSET_VERSION}" defer></script>'
+  : '';
 
 competitors.forEach(comp => {
   const seoTitle = `Best ${comp.name} Alternative (Free Browser Tools) - 100ToolCrate`;
@@ -59,15 +64,15 @@ competitors.forEach(comp => {
         <section style="margin-bottom: 3rem;">
             <h2>Why Choose 100ToolCrate over ${comp.name}?</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
-                <div class="card" style="padding: 1.5rem; background: var(--bg-card); border-radius: 8px;">
+                <div class="card" style="padding: 1.5rem; background: var(--card-bg); border-radius: 8px;">
                     <h3 style="color: var(--primary);">1. 100% Client-Side Processing</h3>
                     <p>100ToolCrate tools process selected files, pasted text, code, and calculator inputs in your browser. Tool content is not uploaded to our server.</p>
                 </div>
-                <div class="card" style="padding: 1.5rem; background: var(--bg-card); border-radius: 8px;">
+                <div class="card" style="padding: 1.5rem; background: var(--card-bg); border-radius: 8px;">
                     <h3 style="color: var(--primary);">2. Absolutely No Limits</h3>
                     <p>Tired of "You have reached your free daily limit"? 100ToolCrate has absolutely zero paywalls, premium tiers, or arbitrary limits on how many files you can process.</p>
                 </div>
-                <div class="card" style="padding: 1.5rem; background: var(--bg-card); border-radius: 8px;">
+                <div class="card" style="padding: 1.5rem; background: var(--card-bg); border-radius: 8px;">
                     <h3 style="color: var(--primary);">3. Lightning Fast Speed</h3>
                     <p>Because tool content is handled in the browser, many tools respond immediately after you select a file or enter text.</p>
                 </div>
@@ -77,31 +82,31 @@ competitors.forEach(comp => {
         <section style="margin-bottom: 3rem;">
             <h2>Feature Comparison: 100ToolCrate vs ${comp.name}</h2>
             <div style="overflow-x: auto;">
-                <table style="width: 100%; border-collapse: collapse; text-align: left; background: var(--bg-card); border-radius: 8px; overflow: hidden;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; background: var(--card-bg); border-radius: 8px; overflow: hidden;">
                     <thead>
-                        <tr style="background: var(--bg-header, rgba(0,0,0,0.05)); border-bottom: 2px solid var(--border-color);">
+                        <tr style="background: var(--header-bg, rgba(0,0,0,0.05)); border-bottom: 2px solid var(--card-border);">
                             <th style="padding: 1rem;">Feature</th>
                             <th style="padding: 1rem; color: var(--primary);">100ToolCrate</th>
                             <th style="padding: 1rem;">${comp.name}</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr style="border-bottom: 1px solid var(--border-color);">
+                        <tr style="border-bottom: 1px solid var(--card-border);">
                             <td style="padding: 1rem;"><strong>Price</strong></td>
                             <td style="padding: 1rem; font-weight: bold; color: #10b981;">100% Free Forever</td>
                             <td style="padding: 1rem;">Freemium / Paid Plans</td>
                         </tr>
-                        <tr style="border-bottom: 1px solid var(--border-color);">
+                        <tr style="border-bottom: 1px solid var(--card-border);">
                             <td style="padding: 1rem;"><strong>Privacy</strong></td>
                             <td style="padding: 1rem; font-weight: bold; color: #10b981;">Tool content processed in browser</td>
                             <td style="padding: 1rem;">Varies by tool and plan</td>
                         </tr>
-                        <tr style="border-bottom: 1px solid var(--border-color);">
+                        <tr style="border-bottom: 1px solid var(--card-border);">
                             <td style="padding: 1rem;"><strong>Account Required</strong></td>
                             <td style="padding: 1rem; font-weight: bold; color: #10b981;">No</td>
                             <td style="padding: 1rem;">Often required for pro tools</td>
                         </tr>
-                        <tr style="border-bottom: 1px solid var(--border-color);">
+                        <tr style="border-bottom: 1px solid var(--card-border);">
                             <td style="padding: 1rem;"><strong>Daily Limits</strong></td>
                             <td style="padding: 1rem; font-weight: bold; color: #10b981;">Unlimited</td>
                             <td style="padding: 1rem;">Restricted for free users</td>

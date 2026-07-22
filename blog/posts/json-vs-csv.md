@@ -4,7 +4,10 @@ description: "Understand the key differences between JSON and CSV data formats, 
 date: "2026-06-05"
 author: "Max"
 category: "Dev Tools"
+image: "/assets/blog/json_vs_csv_blog.jpg"
 ---
+
+![JSON vs CSV](/assets/blog/json_vs_csv_blog.jpg)
 
 If you work with data, APIs, or web development, you are almost certainly dealing with **JSON** (JavaScript Object Notation) and **CSV** (Comma-Separated Values).
 

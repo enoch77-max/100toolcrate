@@ -8,16 +8,18 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
+<link rel="api-catalog" href="/.well-known/api-catalog">
+<link rel="service-doc" href="/docs/api.md">
 <meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-22-pure-css-v20">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-22-v76-sidebar-opacity-blur">
 
-<script src="/assets/js/theme.js?v=2026-07-22-pure-css-v20"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-22-pure-css-v20" defer></script>
+<script src="/assets/js/theme.js?v=2026-07-22-v76-sidebar-opacity-blur"></script>
+<script src="/assets/js/webmcp.js?v=2026-07-22-v76-sidebar-opacity-blur" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Free Online PDF Text Extractor - Extract Text from PDF</title>
@@ -55,9 +57,6 @@
 <nav class="site-nav">
   <div class="nav-wrapper">
     <div class="nav-brand-group">
-      <button class="menu-toggle" aria-label="Toggle navigation">
-        <span class="material-symbols-outlined">menu</span>
-      </button>
       <a href="/" class="logo-text">
         100ToolCrate
       </a>
@@ -82,26 +81,133 @@
       <a href="/blog/index.html">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
+    </div>
+
+    <div class="nav-actions">
       <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-toggle-btn">
         <span class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
+      </button>
+      <button class="menu-toggle" aria-label="Open sidebar navigation">
+        <span class="material-symbols-outlined">menu</span>
       </button>
     </div>
   </div>
 </nav>
 
-  <main class="main-content">
-    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-      <a href="/">&larr; Back to Home</a>
-      <span>/</span>
-      <a href="/tools.html">Tools</a>
-      <span>/</span>
-      <span style="color: var(--text-color); font-weight: 600;">PDF Text Extractor</span>
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar Drawer -->
+<aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Site navigation sidebar">
+  <div class="sidebar-header">
+    <a href="/" class="logo-text" style="font-size: 1.15rem;">100ToolCrate</a>
+    <button class="sidebar-close-btn" id="sidebarClose" aria-label="Close sidebar">
+      <span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+    </button>
+  </div>
+  <div class="sidebar-content">
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <div class="sidebar-section-title">Navigation</div>
+      <a href="/" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">home</span>
+        Home
+      </a>
+      <a href="/tools.html" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">star</span>
+        Popular
+      </a>
+      <a href="/blog/index.html" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">article</span>
+        Blog
+      </a>
+      <a href="/about" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">info</span>
+        About
+      </a>
+      <a href="/contact" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">mail</span>
+        Contact
+      </a>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section-title">Categories</div>
+
+      <a href="/tools.html" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#F8FAFC;flex-shrink:0;"></span>
+        All Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">107</span>
+      </a>
+      <a href="/tools?cat=image" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#8B5CF6;flex-shrink:0;"></span>
+        Image Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">22</span>
+      </a>
+      <a href="/tools?cat=dev" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#06B6D4;flex-shrink:0;"></span>
+        Dev Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">22</span>
+      </a>
+      <a href="/tools?cat=pdf" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#FB7185;flex-shrink:0;"></span>
+        PDF Utilities
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">21</span>
+      </a>
+      <a href="/tools?cat=text" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#EAB308;flex-shrink:0;"></span>
+        Text Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">18</span>
+      </a>
+      <a href="/tools?cat=calc" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#FBBF24;flex-shrink:0;"></span>
+        Calculators
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">10</span>
+      </a>
+      <a href="/tools?cat=qr" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#818CF8;flex-shrink:0;"></span>
+        QR Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">9</span>
+      </a>
+      <a href="/tools?cat=seo" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#34D399;flex-shrink:0;"></span>
+        SEO Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">5</span>
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <a href="/privacy-policy" class="sidebar-sublink">
+        <span class="material-symbols-outlined" style="font-size: 18px;">policy</span>
+        Privacy Policy
+      </a>
+      <a href="/terms" class="sidebar-sublink">
+        <span class="material-symbols-outlined" style="font-size: 18px;">gavel</span>
+        Terms of Service
+      </a>
+      <a href="/disclaimer" class="sidebar-sublink">
+        <span class="material-symbols-outlined" style="font-size: 18px;">warning</span>
+        Disclaimer
+      </a>
     </nav>
+  </div>
+</aside>
+
+  <main class="main-content">
+    <div style="max-width: 1280px; margin: 0 auto 1.25rem; padding: 0 1rem;">
+      <a id="nav-back-btn" class="nav-back-btn" href="/" aria-label="Go back to parent page" style="display: none;">
+        <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
+        <span class="back-text">Back</span>
+      </a>
+    </div>
     <article class="tool-page-container">
-      <div style="margin-bottom: 0.75rem;">
-        <span class="card-category-badge" style="position: relative; top: 0; right: 0; display: inline-block;">PDF</span>
+      <div style="margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.75rem;">
+        <span class="card-category-badge" style="position: relative; top: 0; right: 0; display: inline-block; color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       </div>
-      <h1 class="tool-header-title">PDF Text Extractor</h1>
+      <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.6rem;">
+        <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12); width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <span class="material-symbols-outlined" style="font-size: 28px;">description</span>
+        </div>
+        <h1 class="tool-header-title" style="margin-bottom: 0;">PDF Text Extractor</h1>
+      </div>
       <p class="tool-header-desc">Extract plain text content from a PDF document.</p>
       <div id="tool-app-container" class="tool-workspace" data-tool-id="pdf-text-extractor" data-category="PDF" data-title="PDF Text Extractor" data-ui-template="tool-ui-2026-05-26-current">
          <p style="color: var(--text-muted);">Loading tool workspace...</p>
@@ -132,28 +238,28 @@
         <a class="tool-card bento-card" href="/tools/jpg-to-pdf" data-category="pdf" data-tool-id="jpg-to-pdf">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">photo_library</span>
       </div>
       <h4>JPG to PDF</h4>
       <p>Convert a JPG image to a PDF file.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-to-images" data-category="pdf" data-tool-id="pdf-to-images">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">perm_media</span>
       </div>
       <h4>PDF to Images</h4>
       <p>Extract all pages of a PDF into separate images.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-rotator" data-category="pdf" data-tool-id="pdf-rotator">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">rotate_right</span>
       </div>
       <h4>PDF Page Rotator</h4>
       <p>Rotate PDF pages permanently.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-reorder" data-category="pdf" data-tool-id="pdf-reorder">
       <span class="card-category-badge" style="color: #FB7185; border-color: rgba(251, 113, 133, 0.3); background-color: rgba(251, 113, 133, 0.12);">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
-        <span class="material-symbols-outlined" style="font-size: 26px;">description</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">reorder</span>
       </div>
       <h4>PDF Page Reorder</h4>
       <p>Change the order of pages within a PDF.</p>
@@ -164,33 +270,80 @@
   </main>
   
 <footer class="site-footer">
-  <div class="footer-wrapper">
-    <div class="footer-brand">
-      <h3>100ToolCrate</h3>
-      <p>Precision built utilities for the modern web. Always free, always private.</p>
-      <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted);">
-        © 2026 100ToolCrate.
+  <div class="footer-container">
+    <div class="footer-features-row">
+      <div class="footer-feature-item">
+        <div class="feature-icon" style="color: #8B5CF6;">
+          <span class="material-symbols-outlined">auto_fix_high</span>
+        </div>
+        <div class="feature-title">100% Free</div>
+        <div class="feature-sub">No hidden fees ever.</div>
+      </div>
+      <div class="footer-feature-item">
+        <div class="feature-icon" style="color: #06B6D4;">
+          <span class="material-symbols-outlined">shield_lock</span>
+        </div>
+        <div class="feature-title">Privacy First</div>
+        <div class="feature-sub">Files deleted locally.</div>
+      </div>
+      <div class="footer-feature-item">
+        <div class="feature-icon" style="color: #F43F5E;">
+          <span class="material-symbols-outlined">no_accounts</span>
+        </div>
+        <div class="feature-title">No Registration</div>
+        <div class="feature-sub">Start using instantly.</div>
+      </div>
+      <div class="footer-feature-item">
+        <div class="feature-icon" style="color: #EAB308;">
+          <span class="material-symbols-outlined">bolt</span>
+        </div>
+        <div class="feature-title">Lightning Fast</div>
+        <div class="feature-sub">Client-side processing.</div>
       </div>
     </div>
-    <div class="footer-col">
-      <h4>Alternatives</h4>
-      <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
-      <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
-      <a href="/alternatives/10015-io-alternative">10015.io</a>
-      <a href="/alternatives/tinywow-alternative">TinyWow</a>
-    </div>
-    <div class="footer-col">
-      <h4>Legal & Info</h4>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/privacy-policy">Privacy Policy</a>
-      <a href="/terms">Terms of Service</a>
-      <a href="/disclaimer">Disclaimer</a>
+
+    <div class="footer-line-divider"></div>
+
+    <div class="footer-main-row">
+      <div class="footer-brand-side">
+        <h3 class="footer-brand-name">100ToolCrate</h3>
+        <p class="footer-brand-desc">
+          Precision built utilities for the modern web.<br>
+          Always free, always private.
+        </p>
+        <div class="footer-brand-copyright">
+          © 2026 100ToolCrate.
+        </div>
+      </div>
+
+      <div class="footer-columns-side">
+        <div class="footer-nav-col">
+          <span class="footer-col-heading">NAVIGATION</span>
+          <a href="/">Home</a>
+          <a href="/tools.html">All Tools</a>
+          <a href="/blog/index.html">Blog</a>
+          <a href="/about">About Us</a>
+          <a href="/contact">Contact Us</a>
+        </div>
+        <div class="footer-nav-col">
+          <span class="footer-col-heading">ALTERNATIVES</span>
+          <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+          <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+          <a href="/alternatives/10015-io-alternative">10015.io</a>
+          <a href="/alternatives/tinywow-alternative">TinyWow</a>
+        </div>
+        <div class="footer-nav-col">
+          <span class="footer-col-heading">PLATFORM</span>
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/disclaimer">Disclaimer</a>
+        </div>
+      </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-22-pure-css-v20" defer></script>
+<script src="/assets/js/main.js?v=2026-07-22-v76-sidebar-opacity-blur" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-22-pure-css-v20" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-07-22-v76-sidebar-opacity-blur" defer></script>
 </body>
 </html>

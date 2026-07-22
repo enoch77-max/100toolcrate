@@ -42,3 +42,36 @@ Apply codebase cleanup, frontend development best practices, and performance opt
     - Logo positioned to the right of the hamburger menu.
     - Theme toggle icon included in the layout.
     - NO account, pro, or API options present.
+
+## Follow-up — 2026-07-22T08:42:59Z
+
+Comprehensive audit and logical verification of the 100ToolCrate codebase. Verify all category filtering, Back button navigation stack, theme toggling across blog and tool pages, Material Symbols rendering, and responsive layouts across Desktop, Tablet, and Mobile.
+
+Working directory: d:\Websites\100toolcrate-main
+Integrity mode: development
+
+## Requirements
+
+### R1. Manual Semantic Logic Verification
+- Manually review all interactive JS logic in `assets/js/main.js`, `generator.js`, and `assets/js/search.js`.
+- Confirm that the Back button navigation stack (`sessionStorage`) operates deterministically across all multi-page navigation paths without infinite loops.
+- Verify that top-level hub pages (`/`, `/tools.html`, `/blog/index.html`, `/about`, `/contact`) never render a Back button.
+
+### R2. Theme System & Styling Audit
+- Verify that Dark Mode and Light Mode (`[data-theme="light"]`) apply cleanly to all pages, including blog articles and main blog index.
+- Confirm zero occurrences of hardcoded dark background/white text classes (`bg-background`, `text-on-background`, `text-white`) overriding light mode on content pages.
+
+### R3. Responsive Layout & Icon Alignment
+- Ensure category filter pills are displayed fluidly on Desktop/Tablet and in a compact 2-column grid on Mobile.
+- Verify that all 107 tool cards display dedicated Material Symbols icons matching category colors with zero text overflow/ligature glitches.
+
+## Acceptance Criteria
+
+### Automated Tests & Build
+- [ ] `npm run build` runs cleanly and regenerates all HTML pages without errors.
+- [ ] All 107 tool pages build with valid asset hashes and Service Worker cache registration.
+
+### UI & Navigation
+- [ ] Top-level hub pages (`/`, `/tools.html`, `/blog/index.html`, `/about`, `/contact`) hide the Back button completely.
+- [ ] Tool-to-tool suggestive link navigation updates the Back button to point back to the origin page without looping.
+- [ ] Light and Dark mode toggle seamlessly across all tool and blog pages with high-contrast text and readable backgrounds.

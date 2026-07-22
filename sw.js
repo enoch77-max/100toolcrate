@@ -1,5 +1,5 @@
-const CACHE_NAME = '100toolcrate-v20';
-const ASSET_VERSION = '2026-07-22-pure-css-v20';
+const CACHE_NAME = '100toolcrate-v76';
+const ASSET_VERSION = '2026-07-22-v41-search-bar-overhaul';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

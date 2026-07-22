@@ -4,7 +4,10 @@ description: "Discover how a simple 150-character meta description can drastical
 date: "2026-06-03"
 author: "Max"
 category: "SEO Tools"
+image: "/assets/blog/meta_desc_blog.jpg"
 ---
+
+![Strong Meta Descriptions](/assets/blog/meta_desc_blog.jpg)
 
 When you search for a term on Google, you are presented with a list of blue links. Beneath each blue link is a short paragraph of text. That paragraph is the **Meta Description**.
 

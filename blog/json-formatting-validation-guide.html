@@ -1,51 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html class="dark" lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/assets/favicon.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
+  <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0B0E14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-      try {
-          tailwind.config = {
-              darkMode: "class",
-              theme: {
-                  extend: {
-                      "colors": {
-                          "surface-dim": "#0B0E14",
-                          "on-secondary": "#c3c6d1",
-                          "surface-variant": "#1A1C1E",
-                          "on-surface-variant": "#94A3B8",
-                          "primary": "#F8FAFC",
-                          "glass-bg": "rgba(15, 23, 42, 0.75)",
-                          "electric-violet": "#8B5CF6",
-                          "cyber-cyan": "#06B6D4",
-                          "soft-rose": "#FB7185",
-                          "surface-container": "#0B0E14",
-                          "surface-container-high": "#1E293B",
-                          "background": "#0B0E14",
-                          "on-background": "#F8FAFC",
-                          "on-surface": "#F8FAFC"
-                      },
-                      "spacing": {
-                          "margin-desktop": "40px",
-                          "margin-mobile": "16px",
-                          "gutter": "24px",
-                          "container-max": "1280px"
-                      }
-                  }
-              }
-          };
-      } catch (_e) {}
-  </script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=2026-07-21-stitch-csp-eval">
-  <script src="/assets/js/theme.js?v=2026-07-21-stitch-csp-eval"></script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=2026-07-22-v73-blog-redesign">
+  <script src="/assets/js/theme.js?v=2026-07-22-v73-blog-redesign"></script>
 
   <title>Developer Cheat Sheet: Formatting, Validating, and Minifying JSON for Production - 100ToolCrate Blog</title>
   <meta name="description" content="Master JSON data handling with practical tips on syntax validation, payload minification, and debugging complex nested API structures.">
@@ -58,162 +25,166 @@
   <meta name="twitter:title" content="Developer Cheat Sheet: Formatting, Validating, and Minifying JSON for Production">
   <meta name="twitter:description" content="Master JSON data handling with practical tips on syntax validation, payload minification, and debugging complex nested API structures.">
   <link rel="canonical" href="https://100toolcrate.com/blog/json-formatting-validation-guide.html">
-  <style>
-    .blog-post-container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 6rem 1.5rem 4rem;
-    }
-    .blog-post-header {
-      margin-bottom: 3rem;
-      text-align: center;
-    }
-    .blog-post-title {
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: var(--text-color);
-      margin-bottom: 1rem;
-      line-height: 1.2;
-    }
-    .blog-post-meta {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-    }
-    .blog-post-content {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      color: var(--text-color);
-    }
-    .blog-post-content h2 {
-      font-size: 1.75rem;
-      margin-top: 2.5rem;
-      margin-bottom: 1rem;
-      color: var(--text-color);
-    }
-    .blog-post-content h3 {
-      font-size: 1.4rem;
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
-      color: var(--text-color);
-    }
-    .blog-post-content p {
-      margin-bottom: 1.5rem;
-    }
-    .blog-post-content a {
-      color: var(--cyber-cyan);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .blog-post-content a:hover {
-      text-decoration: underline;
-    }
-    .blog-post-content ul, .blog-post-content ol {
-      margin-bottom: 1.5rem;
-      padding-left: 1.5rem;
-    }
-    .blog-post-content li {
-      margin-bottom: 0.5rem;
-    }
-    .blog-post-content blockquote {
-      border-left: 4px solid var(--electric-violet);
-      padding-left: 1rem;
-      color: var(--text-muted);
-      font-style: italic;
-      margin: 1.5rem 0;
-      background: var(--card-bg);
-      padding: 1rem;
-      border-radius: 8px;
-    }
-    .blog-post-content img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 12px;
-      margin: 2rem 0;
-    }
-    .back-to-blog {
-      display: inline-block;
-      margin-top: 3rem;
-      padding: 0.75rem 1.5rem;
-      background: var(--card-bg);
-      color: var(--text-color);
-      text-decoration: none;
-      border-radius: 9999px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      transition: all 0.2s;
-    }
-    .back-to-blog:hover {
-      border-color: var(--cyber-cyan);
-      color: var(--cyber-cyan);
-    }
-  </style>
 </head>
-<body class="bg-background text-on-background font-body-md antialiased selection:bg-electric-violet/30 selection:text-white min-h-screen flex flex-col">
-  
-<nav class="fixed top-0 w-full z-50 backdrop-blur-xl bg-glass-bg border-b border-white/5">
-  <div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-    <!-- Far Left: Hamburger Menu Toggle + Logo -->
-    <div class="flex items-center gap-3">
-      <button class="menu-toggle p-2 text-white flex items-center justify-center rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle navigation">
-        <span class="material-symbols-outlined text-[24px]">menu</span>
-      </button>
-      <a href="/" class="flex items-center text-decoration-none">
-        <span class="text-headline-md font-headline-md font-bold text-white tracking-tighter text-xl md:text-2xl">
-          100ToolCrate
-        </span>
-      </a>
-    </div>
-
-    <!-- Navigation Links -->
-    <div class="nav-links hidden md:flex items-center gap-6">
-      <div class="flex gap-6 items-center">
-        <a href="/" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Home</a>
-        <div class="dropdown relative group">
-          <a href="/tools.html" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium flex items-center gap-1">
-            Categories <span class="material-symbols-outlined text-[16px]">expand_more</span>
-          </a>
-          <div class="dropdown-content hidden group-hover:block absolute top-full left-0 bg-surface-container-high border border-white/10 rounded-xl p-2 min-w-[180px] shadow-2xl z-50">
-            <a href="/tools?cat=image" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Image Tools</a>
-            <a href="/tools?cat=pdf" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">PDF Tools</a>
-            <a href="/tools?cat=text" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Text Tools</a>
-            <a href="/tools?cat=seo" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">SEO Tools</a>
-            <a href="/tools?cat=qr" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">QR Tools</a>
-            <a href="/tools?cat=dev" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Dev Tools</a>
-            <a href="/tools?cat=calc" class="block px-3 py-2 text-sm text-on-surface-variant hover:text-white hover:bg-white/5 rounded-lg">Calculators</a>
-          </div>
-        </div>
-        <a href="/blog/index.html" class="text-white border-b-2 border-electric-violet pb-0.5 text-sm font-medium">Blog</a>
-        <a href="/about" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">About</a>
-        <a href="/contact" class="text-on-surface-variant hover:text-white transition-colors duration-200 px-2 py-1 rounded text-sm font-medium">Contact</a>
+<body class="site-body">
+  <nav class="site-nav">
+    <div class="nav-wrapper">
+      <div class="nav-brand-group">
+        <a href="/" class="logo-text">100ToolCrate</a>
       </div>
 
-      <!-- Far Right Actions: Theme Toggle Icon -->
-      <div class="flex items-center gap-4 text-white">
-        <button id="themeToggle" aria-label="Toggle Dark Mode" class="hover:bg-white/5 transition-colors duration-200 p-2 rounded-full flex items-center justify-center text-white">
-          <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/tools.html">Popular</a>
+        <div class="nav-dropdown">
+          <span class="nav-dropdown-trigger">
+            Categories <span class="material-symbols-outlined" style="font-size: 18px;">expand_more</span>
+          </span>
+          <div class="nav-dropdown-content">
+            <a href="/tools?cat=image">Image Tools</a>
+            <a href="/tools?cat=pdf">PDF Tools</a>
+            <a href="/tools?cat=text">Text Tools</a>
+            <a href="/tools?cat=seo">SEO Tools</a>
+            <a href="/tools?cat=qr">QR Tools</a>
+            <a href="/tools?cat=dev">Dev Tools</a>
+            <a href="/tools?cat=calc">Calculators</a>
+          </div>
+        </div>
+        <a href="/blog/index.html" class="active">Blog</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="headerSearchBtn" aria-label="Open search dialog" class="theme-toggle-btn" onclick="window.location.href='/tools.html'">
+          <span class="material-symbols-outlined" style="font-size: 20px;">search</span>
+        </button>
+        <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-toggle-btn">
+          <span class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
+        </button>
+        <button class="menu-toggle" aria-label="Open sidebar navigation">
+          <span class="material-symbols-outlined">menu</span>
         </button>
       </div>
     </div>
-  </div>
-</nav>
+  </nav>
 
-<main class="blog-post-container flex-grow">
-  <article>
-    <header class="blog-post-header">
-      <h1 class="blog-post-title">Developer Cheat Sheet: Formatting, Validating, and Minifying JSON for Production</h1>
-      <div class="blog-post-meta">
-        <span>By Max</span>
-        <span>•</span>
-        <span>2026-07-21</span>
-      </div>
-    </header>
-    
-    <div class="blog-post-content">
-      <p><img src="/assets/blog/json_developer_blog.png" alt="JSON Developer Guide"></p>
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Drawer -->
+  <aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Site navigation sidebar">
+    <div class="sidebar-header">
+      <a href="/" class="logo-text" style="font-size: 1.15rem;">100ToolCrate</a>
+      <button class="sidebar-close-btn" id="sidebarClose" aria-label="Close sidebar">
+        <span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+      </button>
+    </div>
+    <div class="sidebar-content">
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="sidebar-section-title">Navigation</div>
+        <a href="/" class="sidebar-link">
+          <span class="material-symbols-outlined" style="font-size: 20px;">home</span>
+          Home
+        </a>
+        <a href="/tools.html" class="sidebar-link">
+          <span class="material-symbols-outlined" style="font-size: 20px;">star</span>
+          Popular
+        </a>
+        <a href="/blog/index.html" class="sidebar-link">
+          <span class="material-symbols-outlined" style="font-size: 20px;">article</span>
+          Blog
+        </a>
+        <a href="/about" class="sidebar-link">
+          <span class="material-symbols-outlined" style="font-size: 20px;">info</span>
+          About
+        </a>
+        <a href="/contact" class="sidebar-link">
+          <span class="material-symbols-outlined" style="font-size: 20px;">mail</span>
+          Contact
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section-title">Categories</div>
+
+        <a href="/tools.html" class="sidebar-sublink">
+          <span style="width:8px;height:8px;border-radius:50%;background:#F8FAFC;flex-shrink:0;"></span>
+          All Tools
+          <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">107</span>
+        </a>
+        <a href="/tools?cat=image" class="sidebar-sublink">
+          <span style="width:8px;height:8px;border-radius:50%;background:#8B5CF6;flex-shrink:0;"></span>
+          Image Tools
+          <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">22</span>
+        </a>
+        <a href="/tools?cat=dev" class="sidebar-sublink">
+          <span style="width:8px;height:8px;border-radius:50%;background:#06B6D4;flex-shrink:0;"></span>
+          Dev Tools
+          <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">22</span>
+        </a>
+        <a href="/tools?cat=pdf" class="sidebar-sublink">
+          <span style="width:8px;height:8px;border-radius:50%;background:#FB7185;flex-shrink:0;"></span>
+          PDF Utilities
+          <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">21</span>
+        </a>
+        <a href="/tools?cat=text" class="sidebar-sublink">
+          <span style="width:8px;height:8px;border-radius:50%;background:#EAB308;flex-shrink:0;"></span>
+          Text Tools
+          <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">18</span>
+        </a>
+        <a href="/tools?cat=calc" class="sidebar-sublink">
+          <span style="width:8px;height:8px;border-radius:50%;background:#FBBF24;flex-shrink:0;"></span>
+          Calculators
+          <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">10</span>
+        </a>
+        <a href="/tools?cat=qr" class="sidebar-sublink">
+          <span style="width:8px;height:8px;border-radius:50%;background:#818CF8;flex-shrink:0;"></span>
+          QR Tools
+          <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">9</span>
+        </a>
+        <a href="/tools?cat=seo" class="sidebar-sublink">
+          <span style="width:8px;height:8px;border-radius:50%;background:#34D399;flex-shrink:0;"></span>
+          SEO Tools
+          <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">5</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <a href="/privacy-policy" class="sidebar-sublink">
+          <span class="material-symbols-outlined" style="font-size: 18px;">policy</span>
+          Privacy Policy
+        </a>
+        <a href="/terms" class="sidebar-sublink">
+          <span class="material-symbols-outlined" style="font-size: 18px;">gavel</span>
+          Terms of Service
+        </a>
+        <a href="/disclaimer" class="sidebar-sublink">
+          <span class="material-symbols-outlined" style="font-size: 18px;">warning</span>
+          Disclaimer
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="blog-post-container">
+    <div style="margin-bottom: 1.5rem;">
+      <a id="nav-back-btn" class="nav-back-btn" href="/blog/index.html" aria-label="Go back to blog index">
+        <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
+        <span class="back-text">Back to Articles</span>
+      </a>
+    </div>
+    <article>
+      <header class="blog-post-header">
+        <h1 class="blog-post-title">Developer Cheat Sheet: Formatting, Validating, and Minifying JSON for Production</h1>
+        <div class="blog-post-meta">
+          <span>By Max</span>
+          <span>•</span>
+          <span>2026-07-21</span>
+        </div>
+      </header>
+      
+      <div class="blog-post-content">
+        <p><img src="/assets/blog/json_developer_blog.png" alt="JSON Developer Guide"></p>
 <p>JavaScript Object Notation (JSON) is the undisputed lingua franca of web APIs, configuration files, and modern web application state. </p>
 <p>Despite its simplicity, a single missing comma, trailing quotation mark, or unescaped character can crash a production deployment or break an entire API endpoint integration.</p>
 <p>In this practical guide, we&#39;ll review essential strategies for formatting, validating, and minifying JSON data to optimize both developer workflow and application runtime performance.</p>
@@ -280,48 +251,79 @@
 </tbody></table>
 <p>By integrating instant browser-based validation and formatting into your daily workflow, you can prevent preventable deployment bugs and speed up development cycles.</p>
 
+      </div>
+    </article>
+    
+    <div style="margin-top: 3rem;">
+      <a href="/blog/index.html" class="back-to-blog">&larr; Back to all articles</a>
     </div>
-  </article>
-  
-  <div style="text-align: center;">
-    <a href="/blog/index.html" class="back-to-blog">&larr; Back to all articles</a>
-  </div>
-</main>
+  </main>
 
-<footer class="bg-surface-dim border-t border-white/5 w-full py-16 px-margin-mobile md:px-margin-desktop mt-auto">
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
-    <!-- Brand / Copyright -->
-    <div class="col-span-1 md:col-span-2">
-      <div class="text-xl font-bold text-white mb-4">
-        100ToolCrate
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-features-row">
+        <div class="footer-feature-item">
+          <span class="material-symbols-outlined feature-icon" style="color: #8B5CF6;">bolt</span>
+          <span class="feature-title">100% Free</span>
+          <span class="feature-sub">No hidden subscriptions</span>
+        </div>
+        <div class="footer-feature-item">
+          <span class="material-symbols-outlined feature-icon" style="color: #06B6D4;">shield</span>
+          <span class="feature-title">Privacy First</span>
+          <span class="feature-sub">Client-side execution</span>
+        </div>
+        <div class="footer-feature-item">
+          <span class="material-symbols-outlined feature-icon" style="color: #F43F5E;">verified_user</span>
+          <span class="feature-title">No Registration</span>
+          <span class="feature-sub">Instant access to tools</span>
+        </div>
+        <div class="footer-feature-item">
+          <span class="material-symbols-outlined feature-icon" style="color: #EAB308;">speed</span>
+          <span class="feature-title">Lightning Fast</span>
+          <span class="feature-sub">Optimized performance</span>
+        </div>
       </div>
-      <p class="text-on-surface-variant max-w-xs text-sm">
-        Precision built utilities for the modern web. Always free, always private.
-      </p>
-      <div class="mt-8 text-xs text-on-surface-variant opacity-50">
-        © 2026 100ToolCrate.
+
+      <div class="footer-line-divider"></div>
+
+      <div class="footer-main-row">
+        <div class="footer-brand-side">
+          <span class="footer-brand-name">100ToolCrate</span>
+          <p class="footer-brand-desc">
+            Precision built utilities for the modern web. Over 100+ high performance online tools for developers, designers, and digital creators.
+          </p>
+          <span class="footer-brand-copyright">© 2026 100ToolCrate.</span>
+        </div>
+
+        <div class="footer-columns-side">
+          <div class="footer-nav-col">
+            <span class="footer-col-heading">NAVIGATION</span>
+            <a href="/">Home</a>
+            <a href="/tools.html">All Tools</a>
+            <a href="/blog/index.html">Blog</a>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+          </div>
+
+          <div class="footer-nav-col">
+            <span class="footer-col-heading">ALTERNATIVES</span>
+            <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+            <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+            <a href="/alternatives/10015-io-alternative">10015.io</a>
+            <a href="/alternatives/tinywow-alternative">TinyWow</a>
+          </div>
+
+          <div class="footer-nav-col">
+            <span class="footer-col-heading">PLATFORM</span>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/disclaimer">Disclaimer</a>
+          </div>
+        </div>
       </div>
     </div>
-    <!-- Links -->
-    <div class="col-span-1 md:col-span-2 flex justify-start md:justify-end gap-10 flex-wrap items-start">
-      <div class="flex flex-col gap-3">
-        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Alternatives</span>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/ilovepdf-alternative">iLovePDF</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/10015-io-alternative">10015.io</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/alternatives/tinywow-alternative">TinyWow</a>
-      </div>
-      <div class="flex flex-col gap-3">
-        <span class="text-white font-semibold text-xs mb-1 uppercase tracking-widest opacity-50">Legal & Info</span>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/about">About</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/contact">Contact</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/privacy-policy">Privacy Policy</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/terms">Terms of Service</a>
-        <a class="text-on-surface-variant hover:text-white transition-colors text-sm" href="/disclaimer">Disclaimer</a>
-      </div>
-    </div>
-  </div>
-</footer>
-<script src="/assets/js/main.js?v=2026-07-21-stitch-csp-eval" defer></script>
+  </footer>
+
+  <script src="/assets/js/main.js?v=2026-07-22-v73-blog-redesign" defer></script>
 </body>
 </html>

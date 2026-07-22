@@ -4,7 +4,10 @@ description: "Ensure your financial records and personal documents remain secure
 date: "2026-06-04"
 author: "Max"
 category: "PDF Tools"
+image: "/assets/blog/protect_pdf_blog.jpg"
 ---
+
+![Protect PDF Passwords](/assets/blog/protect_pdf_blog.jpg)
 
 Sending sensitive documents over the internet is always a risk. Whether you are emailing financial statements to your accountant, sharing a legal contract, or backing up personal medical records to the cloud, standard PDFs offer absolutely zero security.
 

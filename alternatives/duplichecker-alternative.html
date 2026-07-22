@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/assets/favicon.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-06-01-logo-fix">
-<script src="/assets/js/theme.js?v=2026-06-01-logo-fix"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-22-v32-blog-hub-back-fix">
+<script src="/assets/js/theme.js?v=2026-07-22-v32-blog-hub-back-fix"></script>
 
   <title>Best DupliChecker Alternative (Free Browser Tools) - 100ToolCrate</title>
   <meta name="description" content="Looking for a free alternative to DupliChecker? 100ToolCrate offers 100+ browser-based tools with local tool-content processing and no premium limits.">
@@ -24,26 +24,24 @@
   </script>
 </head>
 <body>
-  
-  
-<header class="header">
-  <div class="container navbar">
-    <div class="nav-left">
-      <button class="menu-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-      <a href="/" class="logo text-decoration-none">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <img src="/assets/logo.png" alt="100ToolCrate Logo" style="height: 3rem; width: auto; filter: drop-shadow(0 0 8px rgba(0,229,255,0.4)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
-          <span style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; white-space: nowrap; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            100ToolCrate
-          </span>
-        </div>
+  <nav class="site-nav">
+  <div class="nav-wrapper">
+    <div class="nav-brand-group">
+      <button class="menu-toggle" aria-label="Toggle navigation">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+      <a href="/" class="logo-text">
+        100ToolCrate
       </a>
     </div>
-    <nav class="nav-links">
-      <a href="/">Home</a>
-      <div class="dropdown">
-        <a href="/tools.html" class="dropbtn">Categories <svg fill="none" class="dropdown-icon" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></a>
-        <div class="dropdown-content">
+
+    <div class="nav-links">
+      <a href="/" class="active">Home</a>
+      <div class="nav-dropdown">
+        <span class="nav-dropdown-trigger">
+          Categories <span class="material-symbols-outlined" style="font-size: 18px;">expand_more</span>
+        </span>
+        <div class="nav-dropdown-content">
           <a href="/tools?cat=image">Image Tools</a>
           <a href="/tools?cat=pdf">PDF Tools</a>
           <a href="/tools?cat=text">Text Tools</a>
@@ -56,14 +54,12 @@
       <a href="/blog/index.html">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-btn">
-        <svg fill="none" class="w-5 h-5" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+      <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-toggle-btn">
+        <span class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
       </button>
     </div>
   </div>
-</header>
+</nav>
   <main class="container py-4 content-box" style="margin-top: 1rem;">
     <div style="margin-bottom: 1rem;">
         <a href="/" class="back-btn">&larr; Back to Tools</a>
@@ -76,15 +72,15 @@
         <section style="margin-bottom: 3rem;">
             <h2>Why Choose 100ToolCrate over DupliChecker?</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
-                <div class="card" style="padding: 1.5rem; background: var(--bg-card); border-radius: 8px;">
+                <div class="card" style="padding: 1.5rem; background: var(--card-bg); border-radius: 8px;">
                     <h3 style="color: var(--primary);">1. 100% Client-Side Processing</h3>
                     <p>100ToolCrate tools process selected files, pasted text, code, and calculator inputs in your browser. Tool content is not uploaded to our server.</p>
                 </div>
-                <div class="card" style="padding: 1.5rem; background: var(--bg-card); border-radius: 8px;">
+                <div class="card" style="padding: 1.5rem; background: var(--card-bg); border-radius: 8px;">
                     <h3 style="color: var(--primary);">2. Absolutely No Limits</h3>
                     <p>Tired of "You have reached your free daily limit"? 100ToolCrate has absolutely zero paywalls, premium tiers, or arbitrary limits on how many files you can process.</p>
                 </div>
-                <div class="card" style="padding: 1.5rem; background: var(--bg-card); border-radius: 8px;">
+                <div class="card" style="padding: 1.5rem; background: var(--card-bg); border-radius: 8px;">
                     <h3 style="color: var(--primary);">3. Lightning Fast Speed</h3>
                     <p>Because tool content is handled in the browser, many tools respond immediately after you select a file or enter text.</p>
                 </div>
@@ -94,31 +90,31 @@
         <section style="margin-bottom: 3rem;">
             <h2>Feature Comparison: 100ToolCrate vs DupliChecker</h2>
             <div style="overflow-x: auto;">
-                <table style="width: 100%; border-collapse: collapse; text-align: left; background: var(--bg-card); border-radius: 8px; overflow: hidden;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; background: var(--card-bg); border-radius: 8px; overflow: hidden;">
                     <thead>
-                        <tr style="background: var(--bg-header, rgba(0,0,0,0.05)); border-bottom: 2px solid var(--border-color);">
+                        <tr style="background: var(--header-bg, rgba(0,0,0,0.05)); border-bottom: 2px solid var(--card-border);">
                             <th style="padding: 1rem;">Feature</th>
                             <th style="padding: 1rem; color: var(--primary);">100ToolCrate</th>
                             <th style="padding: 1rem;">DupliChecker</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr style="border-bottom: 1px solid var(--border-color);">
+                        <tr style="border-bottom: 1px solid var(--card-border);">
                             <td style="padding: 1rem;"><strong>Price</strong></td>
                             <td style="padding: 1rem; font-weight: bold; color: #10b981;">100% Free Forever</td>
                             <td style="padding: 1rem;">Freemium / Paid Plans</td>
                         </tr>
-                        <tr style="border-bottom: 1px solid var(--border-color);">
+                        <tr style="border-bottom: 1px solid var(--card-border);">
                             <td style="padding: 1rem;"><strong>Privacy</strong></td>
                             <td style="padding: 1rem; font-weight: bold; color: #10b981;">Tool content processed in browser</td>
                             <td style="padding: 1rem;">Varies by tool and plan</td>
                         </tr>
-                        <tr style="border-bottom: 1px solid var(--border-color);">
+                        <tr style="border-bottom: 1px solid var(--card-border);">
                             <td style="padding: 1rem;"><strong>Account Required</strong></td>
                             <td style="padding: 1rem; font-weight: bold; color: #10b981;">No</td>
                             <td style="padding: 1rem;">Often required for pro tools</td>
                         </tr>
-                        <tr style="border-bottom: 1px solid var(--border-color);">
+                        <tr style="border-bottom: 1px solid var(--card-border);">
                             <td style="padding: 1rem;"><strong>Daily Limits</strong></td>
                             <td style="padding: 1rem; font-weight: bold; color: #10b981;">Unlimited</td>
                             <td style="padding: 1rem;">Restricted for free users</td>
@@ -135,86 +131,32 @@
         </section>
     </article>
   </main>
-  <footer class="footer">
-  <div class="container footer-content">
+  <footer class="site-footer">
+  <div class="footer-wrapper">
     <div class="footer-brand">
-       <h3>100ToolCrate</h3>
-       <p>100 Free Online Tools in One Place - 100ToolCrate</p>
+      <h3>100ToolCrate</h3>
+      <p>Precision built utilities for the modern web. Always free, always private.</p>
+      <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted);">
+        © 2026 100ToolCrate.
+      </div>
     </div>
-    <div class="footer-column">
-       <h4>Alternatives</h4>
-       <a href="/alternatives/smallseotools-alternative">SmallSEOTools Alternative</a>
-       <a href="/alternatives/ilovepdf-alternative">iLovePDF Alternative</a>
-       <a href="/alternatives/10015-io-alternative">10015.io Alternative</a>
-       <a href="/alternatives/tinywow-alternative">TinyWow Alternative</a>
-       <a href="/alternatives/duplichecker-alternative">DupliChecker Alternative</a>
+    <div class="footer-col">
+      <h4>Alternatives</h4>
+      <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
+      <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
+      <a href="/alternatives/10015-io-alternative">10015.io</a>
+      <a href="/alternatives/tinywow-alternative">TinyWow</a>
     </div>
-    <div class="footer-column">
-       <h4>Legal & Info</h4>
-       <a href="/about">About</a>
-       <a href="/contact">Contact</a>
-       <a href="/privacy-policy">Privacy Policy</a>
-       <a href="/terms">Terms of Service</a>
-       <a href="/disclaimer">Disclaimer</a>
+    <div class="footer-col">
+      <h4>Legal & Info</h4>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/disclaimer">Disclaimer</a>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-06-08-compressor-cards" defer></script>
-
-  <script src="/assets/js/search.js?v=2026-06-08-compressor-cards" defer></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const popBtn = document.getElementById('most-popular-btn');
-        if (popBtn) {
-            popBtn.addEventListener('click', () => {
-                fetch('/api/top-tools')
-                    .then(r => r.json())
-                    .then(data => {
-                        const topIds = data.topTools || [];
-                        const container = document.getElementById('featured-tools');
-                        const cards = Array.from(container.querySelectorAll('.tool-card'));
-
-                        let foundAny = false;
-                        cards.forEach(card => card.style.display = 'none');
-
-                        topIds.forEach(id => {
-                            const matchingCard = cards.find(c => c.getAttribute('data-tool-id') === id);
-                            if (matchingCard) {
-                                matchingCard.style.display = 'flex';
-                                container.appendChild(matchingCard);
-                                foundAny = true;
-                            }
-                        });
-
-                        if (!foundAny && topIds.length === 0) {
-                            alert("Not enough usage data yet! Try opening some tools first.");
-                            cards.forEach((card, index) => {
-                                if (index < 16) card.style.display = 'flex';
-                            });
-                        } else {
-                           document.getElementById('featured-tools').scrollIntoView({behavior: 'smooth'});
-                        }
-                    })
-                    .catch(e => console.error(e));
-            });
-        }
-
-        const shuffleBtn = document.getElementById('shuffle-btn');
-        if (shuffleBtn) {
-            shuffleBtn.addEventListener('click', () => {
-                const container = document.getElementById('featured-tools');
-                const cards = Array.from(container.querySelectorAll('.tool-card'));
-                for (let i = cards.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    container.appendChild(cards[j]);
-                    [cards[i], cards[j]] = [cards[j], cards[i]];
-                }
-                cards.forEach(card => { card.style.display = 'flex'; });
-                container.scrollIntoView({ behavior: 'smooth' });
-            });
-        }
-    });
-  </script>
-
+<script src="/assets/js/main.js?v=${ASSET_VERSION}" defer></script>
 </body>
 </html>

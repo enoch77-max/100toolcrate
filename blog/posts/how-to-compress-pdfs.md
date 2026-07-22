@@ -4,7 +4,10 @@ description: "Learn how to significantly reduce your PDF file size without sacri
 date: "2026-06-07"
 author: "Max"
 category: "PDF Tools"
+image: "/assets/blog/compress_pdf_blog.jpg"
 ---
+
+![Compress PDFs](/assets/blog/compress_pdf_blog.jpg)
 
 When applying for jobs, submitting documents to government portals, or simply trying to email a large presentation, you've likely encountered the dreaded **"File Size Too Large"** error. 
 
