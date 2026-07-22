@@ -32,7 +32,7 @@ function getMixedToolsData(data) {
 
 const mixedToolsData = getMixedToolsData(toolsData);
 const SITE_LAST_UPDATED = '2026-06-06';
-const ASSET_VERSION = '2026-07-22-v76-sidebar-opacity-blur';
+const ASSET_VERSION = '2026-07-22-v77-web3forms-contact';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
 const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
 const adsenseScript = ADSENSE_CLIENT_ID
