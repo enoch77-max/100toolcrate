@@ -1,7 +1,0 @@
----
-title: "How to Write Meta Descriptions That Boost Click-Through Rates"
-description: "Master the art of writing compelling, high-converting meta descriptions that rank higher on Google and drive organic search traffic."
-date: "2026-06-03"
-author: "Max"
-category: "SEO Tools"
----

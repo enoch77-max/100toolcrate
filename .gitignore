@@ -1,9 +1,24 @@
+# Dependencies
 node_modules/
+
+# Build and Output
 build/
 dist/
 coverage/
+
+# OS and Environment
 .DS_Store
 *.log
 .env*
 !.env.example
 service-account.json
+
+# Design Exports & Mockups
+stitch_100toolcrate_modern_redesign/
+
+# Agent, Tool, and Temporary Scratch Files
+.agents/
+.commandcode/
+.openclaude/
+.well-known/
+scratch/
