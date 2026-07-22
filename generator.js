@@ -32,7 +32,7 @@ function getMixedToolsData(data) {
 
 const mixedToolsData = getMixedToolsData(toolsData);
 const SITE_LAST_UPDATED = '2026-06-06';
-const ASSET_VERSION = '2026-07-22-v77-web3forms-contact';
+const ASSET_VERSION = '2026-07-22-v78-sitemap-canonical-fix';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
 const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
 const adsenseScript = ADSENSE_CLIENT_ID
@@ -456,7 +456,7 @@ function getToolHtml(t, index) {
   const iconName = getMaterialIconName(t.title, t.cat, t.id);
 
   return `
-    <a class="tool-card bento-card" href="/tools/${escapeHtml(t.id)}" data-category="${escapeHtml(t.cat.toLowerCase())}" data-tool-id="${escapeHtml(t.id)}">
+    <a class="tool-card bento-card" href="/tools/${escapeHtml(t.id)}.html" data-category="${escapeHtml(t.cat.toLowerCase())}" data-tool-id="${escapeHtml(t.id)}">
       <span class="card-category-badge" style="color: ${c.text}; border-color: ${c.border}; background-color: ${c.bg};">${escapeHtml(t.cat.toUpperCase())}</span>
       <div class="icon-box" style="color: ${c.text}; background-color: ${c.bg};">
         <span class="material-symbols-outlined" style="font-size: 26px;">${iconName}</span>
@@ -478,12 +478,12 @@ const toolTemplate = `
   <meta property="og:title" content="{{seoTitle}}">
   <meta property="og:description" content="{{seoDesc}}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://100toolcrate.com/tools/{{id}}">
+  <meta property="og:url" content="https://100toolcrate.com/tools/{{id}}.html">
   <meta property="og:site_name" content="100ToolCrate">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{seoTitle}}">
   <meta name="twitter:description" content="{{seoDesc}}">
-  <link rel="canonical" href="https://100toolcrate.com/tools/{{id}}">
+  <link rel="canonical" href="https://100toolcrate.com/tools/{{id}}.html">
   <script type="application/ld+json">
   {{schemas}}
   </script>
@@ -621,7 +621,7 @@ toolsData.forEach(tool => {
       "description": tool.seoDesc,
       "applicationCategory": "UtilityApplication",
       "operatingSystem": "All",
-      "url": `https://100toolcrate.com/tools/${tool.id}`,
+      "url": `https://100toolcrate.com/tools/${tool.id}.html`,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     }
   ];
@@ -639,7 +639,7 @@ function writePage(filename, title, content) {
   ${head}
   <title>${escapeHtml(title)} - 100ToolCrate</title>
   <meta name="description" content="${escapeHtml(title)} for 100ToolCrate - 100% Free, Private, Client-Side Web Utilities.">
-  <link rel="canonical" href="https://100toolcrate.com/${cleanPath}">
+  <link rel="canonical" href="https://100toolcrate.com/${filename}">
 </head>
 <body>
   ${header}
@@ -1336,4 +1336,49 @@ const searchJsCode = `document.addEventListener('DOMContentLoaded', () => {
 
 fs.writeFileSync(path.join(process.cwd(), 'assets/js/search.js'), searchJsCode);
 
-process.stdout.write('Site generated successfully with pure standalone CSS layout!\n');
+// Generate sitemap.xml with exact canonical URLs ending in .html to eliminate 301 redirects
+function generateSitemap() {
+  const currentDate = new Date().toISOString().split('T')[0];
+  let sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/tools.html</loc><changefreq>weekly</changefreq><priority>0.9</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/privacy-policy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/disclaimer.html</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${currentDate}</lastmod></url>\n`;
+
+  const alternatives = [
+    'smallseotools-alternative.html',
+    'ilovepdf-alternative.html',
+    '10015-io-alternative.html',
+    'tinywow-alternative.html',
+    'duplichecker-alternative.html'
+  ];
+  alternatives.forEach(alt => {
+    sitemap += `  <url><loc>https://100toolcrate.com/alternatives/${alt}</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  });
+
+  toolsData.forEach(tool => {
+    sitemap += `  <url><loc>https://100toolcrate.com/tools/${tool.id}.html</loc><changefreq>monthly</changefreq><priority>0.7</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  });
+
+  sitemap += `  <url><loc>https://100toolcrate.com/blog/index.html</loc><changefreq>weekly</changefreq><priority>0.9</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  
+  // Blog posts
+  const blogPostsDir = path.join(process.cwd(), 'blog', 'posts');
+  if (fs.existsSync(blogPostsDir)) {
+    const files = fs.readdirSync(blogPostsDir).filter(f => f.endsWith('.md'));
+    files.forEach(file => {
+      const slug = file.replace('.md', '');
+      sitemap += `  <url><loc>https://100toolcrate.com/blog/${slug}.html</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${currentDate}</lastmod></url>\n`;
+    });
+  }
+
+  sitemap += `</urlset>\n`;
+  fs.writeFileSync(path.join(process.cwd(), 'sitemap.xml'), sitemap, 'utf8');
+}
+
+generateSitemap();
+
+process.stdout.write('Site generated successfully with pure standalone CSS layout and accurate sitemap.xml!\n');

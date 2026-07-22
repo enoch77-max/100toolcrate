@@ -13,6 +13,12 @@ coverage/
 !.env.example
 service-account.json
 
+# User Files & Spreadsheets
+[Ff]iles/
+*.xlsx
+*.xls
+*.csv
+
 # Design Exports & Mockups
 stitch_100toolcrate_modern_redesign/
 
