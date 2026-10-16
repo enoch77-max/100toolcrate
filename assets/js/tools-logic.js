@@ -39,6 +39,182 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // -------------------------------------------------------------
+    // Unified Inline Toast Notification System (Zero Native Modals)
+    // -------------------------------------------------------------
+    let toastContainer = null;
+    function showToast(message, type = 'error', duration = 4000) {
+        if (!toastContainer) {
+            toastContainer = document.querySelector('.toast-container');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.className = 'toast-container';
+                document.body.appendChild(toastContainer);
+            }
+        }
+
+        const toast = document.createElement('div');
+        toast.className = 'toast-banner toast-' + type;
+        toast.setAttribute('role', 'alert');
+        toast.setAttribute('aria-live', 'assertive');
+
+        let iconSvg = '';
+        if (type === 'success') {
+            iconSvg = '<svg class="toast-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
+        } else if (type === 'warning') {
+            iconSvg = '<svg class="toast-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>';
+        } else if (type === 'info') {
+            iconSvg = '<svg class="toast-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+        } else {
+            // error
+            iconSvg = '<svg class="toast-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+        }
+
+        toast.innerHTML = iconSvg + '<div class="toast-message">' + escapeHtml(message) + '</div><button class="toast-close" type="button" aria-label="Close notification">&times;</button>';
+
+        const closeBtn = toast.querySelector('.toast-close');
+        let timer = null;
+
+        function dismiss() {
+            if (timer) clearTimeout(timer);
+            toast.classList.remove('toast-show');
+            toast.classList.add('toast-hiding');
+            setTimeout(() => {
+                if (toast.parentNode) toast.parentNode.removeChild(toast);
+            }, 260);
+        }
+
+        closeBtn.addEventListener('click', dismiss);
+        toastContainer.appendChild(toast);
+
+        requestAnimationFrame(() => {
+            toast.classList.add('toast-show');
+        });
+
+        if (duration > 0) {
+            timer = setTimeout(dismiss, duration);
+        }
+    }
+
+    // Bulletproof override of window.alert to guarantee 0 popup modals
+    window.alert = function(msg) {
+        showToast(msg, 'warning');
+    };
+
+    // -------------------------------------------------------------
+    // Unified Resilient External Library Loader & Fallback CDN Map
+    // -------------------------------------------------------------
+    const LIB_REGISTRY = {
+        pdfLib: {
+            check: () => typeof window.PDFLib !== 'undefined',
+            urls: [
+                'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.9/dist/pdf-lib.min.js',
+                'https://unpkg.com/pdf-lib@1.17.9/dist/pdf-lib.min.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.9/pdf-lib.min.js'
+            ]
+        },
+        pdfjs: {
+            check: () => typeof window.pdfjsLib !== 'undefined',
+            urls: [
+                'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+                'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'
+            ],
+            init: () => {
+                if (window.pdfjsLib && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+                    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+                }
+            }
+        },
+        qrcode: {
+            check: () => typeof window.QRCode !== 'undefined',
+            urls: [
+                'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'
+            ]
+        },
+        jszip: {
+            check: () => typeof window.JSZip !== 'undefined',
+            urls: [
+                'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+                'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'
+            ]
+        },
+        pdfEncrypt: {
+            check: () => typeof window.PDFEncrypt !== 'undefined',
+            urls: [
+                'https://cdn.jsdelivr.net/npm/@pdfsmaller/pdf-encrypt@1/dist/pdf-encrypt.umd.js',
+                'https://unpkg.com/@pdfsmaller/pdf-encrypt@1/dist/pdf-encrypt.umd.js'
+            ]
+        },
+        jsQR: {
+            check: () => typeof window.jsQR !== 'undefined',
+            urls: [
+                'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js',
+                'https://unpkg.com/jsqr@1.4.0/dist/jsQR.min.js'
+            ]
+        }
+    };
+
+    const TOOL_LIBRARIES = {
+        'text-to-pdf': ['pdfLib'],
+        'pdf-counter': ['pdfLib'],
+        'pdf-merger': ['pdfLib'],
+        'pdf-splitter': ['pdfLib'],
+        'pdf-compressor': ['pdfLib'],
+        'images-to-pdf': ['pdfLib'],
+        'jpg-to-pdf': ['pdfLib'],
+        'pdf-to-images': ['pdfjs'],
+        'pdf-rotator': ['pdfLib'],
+        'pdf-reorder': ['pdfLib'],
+        'pdf-extractor': ['pdfLib'],
+        'pdf-metadata-viewer': ['pdfLib'],
+        'pdf-metadata-remover': ['pdfLib'],
+        'add-page-numbers': ['pdfLib'],
+        'pdf-lock': ['pdfLib', 'pdfEncrypt'],
+        'pdf-unlock': ['pdfLib'],
+        'pdf-text-extractor': ['pdfjs'],
+        'pdf-form-filler': ['pdfLib'],
+        'pdf-signature': ['pdfLib'],
+        'pdf-watermark': ['pdfLib'],
+        'pdf-to-zip': ['pdfjs', 'jszip'],
+        'qr-generator': ['qrcode'],
+        'wifi-qr': ['qrcode'],
+        'vcard-qr': ['qrcode'],
+        'qr-scanner': ['jsQR'],
+        'qr-label-maker': ['qrcode']
+    };
+
+    async function ensureLibrary(key) {
+        const entry = LIB_REGISTRY[key];
+        if (!entry) return;
+        if (entry.check()) {
+            if (entry.init) entry.init();
+            return;
+        }
+        for (const url of entry.urls) {
+            try {
+                await loadExternalScript(url);
+                if (entry.check()) {
+                    if (entry.init) entry.init();
+                    return;
+                }
+            } catch (e) {
+                console.warn('Fallback: Error loading ' + key + ' from ' + url, e);
+            }
+        }
+        throw new Error('Failed to load library: ' + key);
+    }
+
+    async function ensureLibraries(keys) {
+        if (!keys || !keys.length) return;
+        for (const key of keys) {
+            await ensureLibrary(key);
+        }
+    }
+
+
     // Central tool logic dispatcher
     const ToolHandlers = {
         'image-compressor': renderImageCompressor,
@@ -372,7 +548,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const valid = Array.from(files).filter(fileMatchesAccept);
                 if (!valid.length) {
-                    alert('Please select a supported file.');
+                    showToast('Please select a supported file.', "warning");
                     return;
                 }
 
@@ -542,26 +718,45 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (ToolHandlers[toolId]) {
-        container.innerHTML = ''; // clear loading
-        try {
-            ToolHandlers[toolId](container);
+    (async () => {
+        const requiredLibs = TOOL_LIBRARIES[toolId] || [];
+        if (requiredLibs.length > 0) {
+            container.innerHTML = `
+                <div style="padding: 3rem 1rem; text-align: center; color: var(--text-muted);">
+                    <div style="display:inline-block; width:36px; height:36px; border:3px solid var(--border-light, rgba(255,255,255,0.1)); border-top-color:var(--primary, #06b6d4); border-radius:50%; animation: toolSpin 0.8s linear infinite;"></div>
+                    <p style="margin-top:1rem; font-size: 0.95rem;">Initializing tool engine...</p>
+                    <style>@keyframes toolSpin { to { transform: rotate(360deg); } }</style>
+                </div>
+            `;
+            try {
+                await ensureLibraries(requiredLibs);
+            } catch (libErr) {
+                console.error('Failed to load libraries for tool:', toolId, libErr);
+                showToast('Unable to load required engine components. Please check your connection and refresh.', 'error');
+            }
+        }
+
+        if (ToolHandlers[toolId]) {
+            container.innerHTML = ''; // clear loading
+            try {
+                ToolHandlers[toolId](container);
+                enableDragDrop(container);
+                setupPdfPageCounters(container);
+                fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: toolId }) }).catch(() => {});
+            } catch (err) {
+                console.error('Tool error:', err);
+                container.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);"><p style="font-size:1.125rem;margin-bottom:0.5rem;">Something went wrong loading this tool.</p><p>Please try refreshing the page.</p></div>';
+            }
+        } else {
+            const cat = container.getAttribute('data-category') || 'Unknown';
+            const title = container.getAttribute('data-title') || 'Tool';
+            container.innerHTML = ''; // clear loading
+            renderGenericTool(container, toolId, title, cat);
             enableDragDrop(container);
             setupPdfPageCounters(container);
             fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: toolId }) }).catch(() => {});
-        } catch (err) {
-            console.error('Tool error:', err);
-            container.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);"><p style="font-size:1.125rem;margin-bottom:0.5rem;">Something went wrong loading this tool.</p><p>Please try refreshing the page.</p></div>';
         }
-    } else {
-        const cat = container.getAttribute('data-category') || 'Unknown';
-        const title = container.getAttribute('data-title') || 'Tool';
-        container.innerHTML = ''; // clear loading
-        renderGenericTool(container, toolId, title, cat);
-        enableDragDrop(container);
-        setupPdfPageCounters(container);
-        fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: toolId }) }).catch(() => {});
-    }
+    })();
 
     function renderGenericTool(el, id, title, cat) {
         let defaultPrompt = 'Upload a file or enter text to process...';
@@ -597,30 +792,37 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui">
                 <input type="file" id="imgIpt" accept="image/*" class="search-bar">
-                <div id="preview" class="mt-4" style="display:none;text-align:center;"><img style="max-width:100%;max-height:200px;border-radius:0.5rem;"></div>
-                <div id="fileStats" style="display:none;gap:0.5rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:0.25rem;font-size:0.85rem;color:var(--text-muted);">
+                <div id="preview" class="mt-4" style="display:none;text-align:center;">
+                    <img style="max-width:100%;max-height:220px;border-radius:0.5rem;box-shadow:var(--shadow-sm);background:repeating-conic-gradient(rgba(128,128,128,0.15) 0% 25%, transparent 0% 50%) 50% / 16px 16px;">
+                </div>
+                <div id="fileStats" style="display:none;gap:0.75rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:0.5rem;font-size:0.875rem;color:var(--text-muted);">
                     <span id="originalSize">Original: -</span>
-                    <span aria-hidden="true">|</span>
-                    <span id="estimatedSize">Estimated compressed: -</span>
+                    <span aria-hidden="true">•</span>
+                    <span id="estimatedSize">Compressed: -</span>
                 </div>
-                <div id="qualityRow" style="display:none;justify-content:center;align-items:center;gap:10px;margin-top:1rem;">
-                    <label>Quality:</label>
-                    <input type="range" id="quality" min="0.1" max="1" step="0.1" value="0.7" style="width:auto;max-width:200px;">
-                    <span id="qualityVal" style="font-size:0.85rem;color:var(--text-muted);">70%</span>
+                <div id="qualityRow" style="display:none;justify-content:center;align-items:center;gap:12px;margin-top:1rem;flex-wrap:wrap;">
+                    <label style="font-weight:600;">Compression Quality:</label>
+                    <input type="range" id="quality" min="0.1" max="1" step="0.05" value="0.75" style="width:160px;">
+                    <span id="qualityVal" style="font-size:0.9rem;font-weight:600;color:var(--primary);min-width:40px;">75%</span>
                 </div>
-                <button class="btn primary-btn mt-4" id="compressBtn" style="display:none;">Compress Image</button>
+                <div class="text-center mt-4">
+                    <button class="btn primary-btn" id="compressBtn" style="display:none;">Compress Image</button>
+                </div>
                 <div id="output" class="mt-4"></div>
             </div>
         `;
         let compressorFile = null;
         let compressorImage = null;
         let compressedImageDataUrl = null;
+        let outputExt = 'jpg';
+
         function formatBytes(bytes) {
             if (!Number.isFinite(bytes) || bytes < 0) return '-';
             if (bytes < 1024) return bytes + ' B';
             if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(bytes < 100 * 1024 ? 1 : 0) + ' KB';
             return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
         }
+
         function renderCompressedPreview(showResult) {
             const stats = document.getElementById('fileStats');
             const originalSize = document.getElementById('originalSize');
@@ -635,40 +837,77 @@ document.addEventListener('DOMContentLoaded', () => {
             stats.style.display = 'flex';
             originalSize.textContent = 'Original: ' + formatBytes(compressorFile.size);
             if (!compressorImage) {
-                estimatedSize.textContent = 'Estimated compressed: calculating...';
+                estimatedSize.textContent = 'Compressed: calculating...';
                 return;
             }
+
             const quality = parseFloat(document.getElementById('quality').value);
             const canvas = document.createElement('canvas');
             canvas.width = compressorImage.naturalWidth || compressorImage.width;
             canvas.height = compressorImage.naturalHeight || compressorImage.height;
             const ctx = canvas.getContext('2d');
+
+            const fileType = (compressorFile.type || '').toLowerCase();
+            const isPng = fileType === 'image/png';
+            const isWebp = fileType === 'image/webp';
+
+            let outMime = 'image/jpeg';
+            outputExt = 'jpg';
+
+            if (isPng) {
+                // If compressing PNG with high quality, or preserving alpha transparency via WebP
+                if (quality >= 0.95) {
+                    outMime = 'image/png';
+                    outputExt = 'png';
+                } else {
+                    // Modern browsers lossily compress with alpha channel preservation using WebP!
+                    outMime = 'image/webp';
+                    outputExt = 'webp';
+                }
+            } else if (isWebp) {
+                outMime = 'image/webp';
+                outputExt = 'webp';
+            } else {
+                // JPEG: fill white background first to avoid any black edges
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+
             ctx.drawImage(compressorImage, 0, 0);
-            compressedImageDataUrl = canvas.toDataURL('image/jpeg', quality);
+            compressedImageDataUrl = canvas.toDataURL(outMime, quality);
+
             const compressedBytes = Math.round(compressedImageDataUrl.length * 0.75);
-            const origKB = Math.max(1, Math.round(compressorFile.size / 1024));
-            const newKB = Math.round(compressedBytes / 1024);
+            const origBytes = compressorFile.size;
+            const pct = Math.max(0, Math.round((1 - compressedBytes / origBytes) * 100));
+
             preview.style.display = 'block';
             preview.querySelector('img').src = compressedImageDataUrl;
-            estimatedSize.textContent = 'Compressed: ' + formatBytes(compressedBytes);
+            estimatedSize.textContent = 'Compressed (' + outputExt.toUpperCase() + '): ' + formatBytes(compressedBytes);
+
             if (showResult) {
                 output.innerHTML = `
-                    <div class="image-compressor-result">
-                        <p style="margin:0.25rem 0;font-size:0.85rem;color:var(--text-muted);">${origKB} KB -> ${newKB} KB (${Math.round((1 - newKB/origKB) * 100)}% smaller)</p>
-                        <div class="image-compressor-actions">
-                            <a href="${compressedImageDataUrl}" download="compressed.jpg" class="btn primary-btn">Download Compressed JPG</a>
-                            <button class="btn" id="chooseAnother" style="background:var(--card-bg);color:var(--text-muted);border:1px solid var(--border);">Choose Another</button>
+                    <div class="image-compressor-result" style="text-align:center;padding:1rem;background:var(--card-bg);border:1px solid var(--border-light);border-radius:12px;">
+                        <p style="margin:0.25rem 0 0.75rem 0;font-size:0.9rem;color:var(--text-muted);">
+                            ${formatBytes(origBytes)} &rarr; ${formatBytes(compressedBytes)} (${pct}% smaller)
+                        </p>
+                        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                            <a href="${compressedImageDataUrl}" download="compressed.${outputExt}" class="btn primary-btn">
+                                Download Compressed ${outputExt.toUpperCase()}
+                            </a>
+                            <button class="btn" id="chooseAnother" style="background:var(--bg-subtle);color:var(--text-color);border:1px solid var(--border-light);">
+                                Choose Another
+                            </button>
                         </div>
                     </div>
                 `;
                 document.getElementById('chooseAnother').addEventListener('click', resetImageCompressor);
             }
         }
+
         function resetImageCompressor() {
             document.getElementById('preview').style.display = 'none';
             document.getElementById('preview').querySelector('img').removeAttribute('src');
             document.getElementById('output').innerHTML = '';
-            // uploadLabel removed
             document.getElementById('qualityRow').style.display = 'none';
             document.getElementById('compressBtn').style.display = 'none';
             document.getElementById('imgIpt').value = '';
@@ -677,6 +916,7 @@ document.addEventListener('DOMContentLoaded', () => {
             compressedImageDataUrl = null;
             renderCompressedPreview(false);
         }
+
         document.getElementById('imgIpt').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
@@ -689,7 +929,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const p = document.getElementById('preview');
                 p.style.display = 'block';
                 p.querySelector('img').src = ev.target.result;
-                // uploadLabel removed
                 document.getElementById('qualityRow').style.display = 'flex';
                 document.getElementById('compressBtn').style.display = 'inline-flex';
                 const img = new Image();
@@ -701,18 +940,19 @@ document.addEventListener('DOMContentLoaded', () => {
             };
             reader.readAsDataURL(file);
         });
+
         document.getElementById('quality').addEventListener('input', (e) => {
             document.getElementById('qualityVal').textContent = Math.round(e.target.value * 100) + '%';
             document.getElementById('output').innerHTML = '';
             renderCompressedPreview(false);
         });
+
         document.getElementById('compressBtn').addEventListener('click', () => {
-            if (!compressorFile) return alert('Please upload an image');
+            if (!compressorFile) return showToast('Please upload an image first.', 'warning');
             renderCompressedPreview(true);
         });
     }
 
-    // 2. Image Resizer
     function renderImageResizer(el) {
         el.innerHTML = `
             <div class="tool-ui">
@@ -791,10 +1031,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.getElementById('resizeBtn').addEventListener('click', () => {
-            if (!sourceImage) return alert('Please upload an image');
+            if (!sourceImage) return showToast('Please upload an image', "warning");
             const w = parseInt(widthInput.value);
             const h = parseInt(heightInput.value);
-            if (!w || !h) return alert('Enter valid width and height');
+            if (!w || !h) return showToast('Enter valid width and height', "warning");
             renderResizedPreview(true);
         });
     }
@@ -822,7 +1062,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('convertBtn').addEventListener('click', () => {
              const file = document.getElementById('imgIpt').files[0];
-            if (!file) return alert('Please upload a JPG');
+            if (!file) return showToast('Please upload a JPG', "warning");
             const reader = new FileReader();
             reader.onload = (e) => {
                 const img = new Image();
@@ -843,106 +1083,407 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Word Counter
     function renderWordCounter(el) {
         el.innerHTML = `
-            <div class="tool-ui">
-                <textarea id="txt" rows="6" placeholder="Paste your text here..."></textarea>
-                <div style="display:flex; justify-content:space-around; margin-top:1rem; font-weight:bold;">
-                    <div>Words: <span id="wCount">0</span></div>
-                    <div>Chars: <span id="cCount">0</span></div>
+            <div class="tool-ui text-center">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                    <button class="btn" id="loadSampleText" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                        Load Sample Article
+                    </button>
+                    <button class="btn" id="clearText" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                        Clear
+                    </button>
+                </div>
+                <textarea id="txt" rows="8" class="search-bar" placeholder="Type or paste your text here..." style="width:100%; border-radius:0.5rem; resize:vertical; font-size:0.95rem; line-height:1.5;"></textarea>
+                
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-top:1.25rem;">
+                    <div class="stat-box" style="background:var(--card-bg); padding:1rem; border-radius:10px; border:1px solid var(--border-light);">
+                        <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">WORDS</div>
+                        <div id="wCount" style="font-size:1.75rem; font-weight:800; color:var(--primary); margin-top:4px;">0</div>
+                    </div>
+                    <div class="stat-box" style="background:var(--card-bg); padding:1rem; border-radius:10px; border:1px solid var(--border-light);">
+                        <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">CHARACTERS</div>
+                        <div id="cCount" style="font-size:1.75rem; font-weight:800; color:var(--text-color); margin-top:4px;">0</div>
+                    </div>
+                    <div class="stat-box" style="background:var(--card-bg); padding:1rem; border-radius:10px; border:1px solid var(--border-light);">
+                        <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">NO SPACES</div>
+                        <div id="cNoSpaces" style="font-size:1.75rem; font-weight:800; color:var(--text-color); margin-top:4px;">0</div>
+                    </div>
+                    <div class="stat-box" style="background:var(--card-bg); padding:1rem; border-radius:10px; border:1px solid var(--border-light);">
+                        <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">SENTENCES</div>
+                        <div id="sCount" style="font-size:1.75rem; font-weight:800; color:var(--text-color); margin-top:4px;">0</div>
+                    </div>
+                    <div class="stat-box" style="background:var(--card-bg); padding:1rem; border-radius:10px; border:1px solid var(--border-light);">
+                        <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">PARAGRAPHS</div>
+                        <div id="pCount" style="font-size:1.75rem; font-weight:800; color:var(--text-color); margin-top:4px;">0</div>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:center; gap:20px; margin-top:1.25rem; flex-wrap:wrap; font-size:0.9rem; color:var(--text-muted);">
+                    <span>📖 Reading Time: <strong id="readTime" style="color:var(--text-color);">0 sec</strong></span>
+                    <span>🎙️ Speaking Time: <strong id="speakTime" style="color:var(--text-color);">0 sec</strong></span>
                 </div>
             </div>
         `;
-        document.getElementById('txt').addEventListener('input', (e) => {
-            const val = e.target.value;
-            const words = val.trim().split(/\s+/).filter(x => x.length > 0).length;
+
+        const sample = "The digital era demands high-performance tools that respect user privacy. When developers and designers build modern applications, every millisecond counts. In-browser processing eliminates round-trips to remote servers, preventing sensitive document leaks and minimizing latency.\n\nWith 100ToolCrate, users enjoy instant local file operations without installation, telemetry, or recurring subscriptions. Privacy and speed go hand-in-hand.";
+
+        function updateStats() {
+            const text = document.getElementById('txt').value;
+            const words = (text.trim().match(/\S+/g) || []).length;
+            const chars = text.length;
+            const charsNoSpace = text.replace(/\s/g, '').length;
+            const sentences = (text.match(/[^.!?]+[.!?]+(\s|$)/g) || (text.trim() ? [text] : [])).length;
+            const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0).length;
+
             document.getElementById('wCount').textContent = words;
-            document.getElementById('cCount').textContent = val.length;
+            document.getElementById('cCount').textContent = chars;
+            document.getElementById('cNoSpaces').textContent = charsNoSpace;
+            document.getElementById('sCount').textContent = text.trim() ? sentences : 0;
+            document.getElementById('pCount').textContent = paragraphs;
+
+            const readMin = words / 200;
+            const speakMin = words / 130;
+
+            document.getElementById('readTime').textContent = readMin < 1 ? Math.round(readMin * 60) + ' sec' : Math.ceil(readMin) + ' min';
+            document.getElementById('speakTime').textContent = speakMin < 1 ? Math.round(speakMin * 60) + ' sec' : Math.ceil(speakMin) + ' min';
+        }
+
+        document.getElementById('txt').addEventListener('input', updateStats);
+
+        document.getElementById('loadSampleText').addEventListener('click', () => {
+            document.getElementById('txt').value = sample;
+            updateStats();
+        });
+
+        document.getElementById('clearText').addEventListener('click', () => {
+            document.getElementById('txt').value = '';
+            updateStats();
         });
     }
 
     // 5. QR Code Generator
     function renderQrGenerator(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <input type="text" id="qrText" placeholder="Enter URL or text">
-                <button class="btn primary-btn" id="generateQrBtn">Generate</button>
-                <div id="qrcode" style="margin-top:1rem; display:flex; justify-content:center;"></div>
+            <div class="tool-ui text-center" style="max-width:440px; margin:0 auto;">
+                <input type="text" id="qrText" placeholder="Enter text or URL here..." class="search-bar mb-3" style="width:100%;">
+                
+                <div style="display:flex;gap:12px;justify-content:center;margin-bottom:1rem;flex-wrap:wrap;">
+                    <div>
+                        <label style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">Size:</label><br>
+                        <select id="qrSize" class="search-bar mt-1" style="width:auto;">
+                            <option value="180">Small (180px)</option>
+                            <option value="256" selected>Medium (256px)</option>
+                            <option value="360">Large (360px)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">QR Color:</label><br>
+                        <input type="color" id="qrColorDark" value="#000000" style="height:38px;width:54px;border:none;border-radius:6px;cursor:pointer;margin-top:4px;">
+                    </div>
+                    <div>
+                        <label style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">Background:</label><br>
+                        <input type="color" id="qrColorLight" value="#ffffff" style="height:38px;width:54px;border:none;border-radius:6px;cursor:pointer;margin-top:4px;">
+                    </div>
+                </div>
+
+                <button class="btn primary-btn" id="generateQrBtn" style="width:100%;">Generate QR Code</button>
+                
+                <div id="qrcodeWrap" style="margin-top:1.5rem;display:none;flex-direction:column;align-items:center;">
+                    <div id="qrcode" style="padding:1rem;background:#ffffff;border-radius:12px;box-shadow:var(--shadow-sm);display:inline-block;"></div>
+                    <button class="btn mt-3" id="downloadQrBtn" style="background:var(--bg-subtle);color:var(--text-color);border:1px solid var(--border-light);font-size:0.85rem;">
+                        Download PNG
+                    </button>
+                </div>
             </div>
         `;
-        document.getElementById('generateQrBtn').addEventListener('click', () => {
-            const text = document.getElementById('qrText').value;
-            if(!text) return;
-            const qrContainer = document.getElementById('qrcode');
-            qrContainer.innerHTML = '';
-            new QRCode(qrContainer, {
-                text: text,
-                width: 256,
-                height: 256
-            });
+        document.getElementById('generateQrBtn').addEventListener('click', async () => {
+            const text = document.getElementById('qrText').value.trim();
+            if (!text) return showToast('Please enter text or a URL to generate a QR code.', 'warning');
+
+            try {
+                await ensureLibraries(['qrcode']);
+                const qrContainer = document.getElementById('qrcode');
+                qrContainer.innerHTML = '';
+                const size = parseInt(document.getElementById('qrSize').value, 10);
+                const colorDark = document.getElementById('qrColorDark').value;
+                const colorLight = document.getElementById('qrColorLight').value;
+
+                new window.QRCode(qrContainer, {
+                    text: text,
+                    width: size,
+                    height: size,
+                    colorDark: colorDark,
+                    colorLight: colorLight,
+                    correctLevel: window.QRCode.CorrectLevel.H
+                });
+
+                document.getElementById('qrcodeWrap').style.display = 'flex';
+                showToast('QR code generated successfully!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to generate QR code: ' + err.message, 'error');
+            }
+        });
+
+        document.getElementById('downloadQrBtn').addEventListener('click', () => {
+            const qrCanvas = document.querySelector('#qrcode canvas');
+            const qrImg = document.querySelector('#qrcode img');
+            let dataUrl = '';
+            if (qrCanvas) {
+                dataUrl = qrCanvas.toDataURL('image/png');
+            } else if (qrImg) {
+                dataUrl = qrImg.src;
+            }
+            if (!dataUrl) return showToast('No QR code generated yet.', 'warning');
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = 'qrcode.png';
+            a.click();
         });
     }
 
-    // 5.5. WiFi QR Code
     function renderWifiQr(el) {
         el.innerHTML = `
             <div class="tool-ui text-center" style="max-width: 400px; margin: 0 auto;">
-                <input type="text" id="wifiSsid" placeholder="Network Name (SSID)" class="search-bar mb-2">
-                <input type="password" id="wifiPass" placeholder="Password" class="search-bar mb-2">
-                <select id="wifiEnc" class="search-bar mb-4" style="appearance: none;">
-                    <option value="WPA">WPA/WPA2</option>
+                <input type="text" id="wifiSsid" placeholder="Network Name (SSID)" class="search-bar mb-2" style="width:100%;">
+                <input type="password" id="wifiPass" placeholder="Wi-Fi Password" class="search-bar mb-2" style="width:100%;">
+                <select id="wifiEnc" class="search-bar mb-3" style="width:100%;">
+                    <option value="WPA">WPA / WPA2 / WPA3</option>
                     <option value="WEP">WEP</option>
-                    <option value="nopass">None</option>
+                    <option value="nopass">None (Open Network)</option>
                 </select>
                 <button class="btn primary-btn" id="generateWifiQrBtn" style="width:100%">Generate Wi-Fi QR</button>
-                <div id="qrcode-wifi" style="margin-top:1rem; display:flex; justify-content:center;"></div>
+                <div id="qrcodeWrap" style="margin-top:1.5rem; display:none; flex-direction:column; align-items:center;">
+                    <div id="qrcode-wifi" style="padding:1rem;background:#ffffff;border-radius:12px;box-shadow:var(--shadow-sm);display:inline-block;"></div>
+                    <button class="btn mt-3" id="downloadWifiQrBtn" style="background:var(--bg-subtle);color:var(--text-color);border:1px solid var(--border-light);font-size:0.85rem;">
+                        Download PNG
+                    </button>
+                </div>
             </div>
         `;
-        document.getElementById('generateWifiQrBtn').addEventListener('click', () => {
-            const ssid = document.getElementById('wifiSsid').value;
+        document.getElementById('generateWifiQrBtn').addEventListener('click', async () => {
+            const ssid = document.getElementById('wifiSsid').value.trim();
             const pass = document.getElementById('wifiPass').value;
             const enc = document.getElementById('wifiEnc').value;
-            if(!ssid) return alert("SSID is required");
-            const escWifi = s => s.replace(/([\\;,:"'])/g, '$1');
-            const format = `WIFI:T:${enc};S:${escWifi(ssid)};P:${escWifi(pass)};;`;
-            const qrContainer = document.getElementById('qrcode-wifi');
-            qrContainer.innerHTML = '';
-            new QRCode(qrContainer, { text: format, width: 256, height: 256 });
+            if (!ssid) return showToast('Network name (SSID) is required.', 'warning');
+
+            try {
+                await ensureLibraries(['qrcode']);
+                const esc = s => (s || '').replace(/([\\;,:"'])/g, '\\$1');
+                const format = `WIFI:T:${enc};S:${esc(ssid)};P:${esc(pass)};;`;
+                const qrContainer = document.getElementById('qrcode-wifi');
+                qrContainer.innerHTML = '';
+
+                new window.QRCode(qrContainer, {
+                    text: format,
+                    width: 256,
+                    height: 256,
+                    correctLevel: window.QRCode.CorrectLevel.H
+                });
+
+                document.getElementById('qrcodeWrap').style.display = 'flex';
+                showToast('Wi-Fi QR code ready! Scan with your smartphone camera to connect.', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to generate Wi-Fi QR: ' + err.message, 'error');
+            }
+        });
+
+        document.getElementById('downloadWifiQrBtn').addEventListener('click', () => {
+            const cvs = document.querySelector('#qrcode-wifi canvas');
+            const img = document.querySelector('#qrcode-wifi img');
+            const dataUrl = cvs ? cvs.toDataURL('image/png') : (img ? img.src : '');
+            if (!dataUrl) return;
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = 'wifi_qrcode.png';
+            a.click();
         });
     }
 
-    // 6. JSON Formatter
     function renderJsonFormatter(el) {
-         el.innerHTML = `
+        el.innerHTML = `
             <div class="tool-ui">
-                <textarea id="jsonInput" rows="6" placeholder="Paste minified or ugly JSON..."></textarea>
-                <button class="btn primary-btn mt-4" id="formatBtn">Format JSON</button>
-                <textarea id="jsonOutput" rows="8" readonly class="mt-4"></textarea>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:10px;">
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn" id="loadSampleJson" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Load Sample
+                        </button>
+                        <button class="btn" id="clearJson" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Clear
+                        </button>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <label style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Indent:</label>
+                        <select id="jsonIndent" class="search-bar" style="width:auto; padding:0.3rem 0.6rem; font-size:0.85rem;">
+                            <option value="2" selected>2 Spaces</option>
+                            <option value="4">4 Spaces</option>
+                            <option value="tab">Tab</option>
+                        </select>
+                    </div>
+                </div>
+                <textarea id="jsonInput" class="search-bar" rows="8" placeholder="Paste unformatted JSON here..." style="width:100%; font-family:monospace; font-size:0.875rem;"></textarea>
+                <div class="mt-4 text-center" style="display:flex; justify-content:center; gap:10px;">
+                    <button class="btn primary-btn" id="formatJsonBtn">Beautify JSON</button>
+                    <button class="btn" id="minifyJsonBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light);">Minify</button>
+                </div>
+                <div id="jsonOutputWrap" style="display:none; margin-top:1.5rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                        <span id="jsonStats" style="font-size:0.85rem; color:var(--text-muted);"></span>
+                        <button class="btn" id="copyJsonBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Copy JSON
+                        </button>
+                    </div>
+                    <textarea id="jsonOutput" class="search-bar" rows="12" readonly style="width:100%; font-family:monospace; font-size:0.875rem; background:var(--card-bg);"></textarea>
+                </div>
             </div>
         `;
-        document.getElementById('formatBtn').addEventListener('click', () => {
+
+        const sample = JSON.stringify({
+            app: "100ToolCrate",
+            version: "2.4.0",
+            features: ["Offline First", "Zero Data Leaks", "Instant Processing"],
+            stats: { totalTools: 107, activeUsers: 45000, rating: 4.9 },
+            settings: { theme: "dark", autoSave: true, telemetry: false }
+        });
+
+        function getIndent() {
+            const val = document.getElementById('jsonIndent').value;
+            return val === 'tab' ? '\t' : parseInt(val, 10);
+        }
+
+        document.getElementById('formatJsonBtn').addEventListener('click', () => {
+            const raw = document.getElementById('jsonInput').value.trim();
+            if (!raw) return showToast('Please enter JSON text.', 'warning');
             try {
-                const parsed = JSON.parse(document.getElementById('jsonInput').value);
-                document.getElementById('jsonOutput').value = JSON.stringify(parsed, null, 4);
+                const parsed = JSON.parse(raw);
+                const indent = getIndent();
+                const formatted = JSON.stringify(parsed, null, indent);
+                document.getElementById('jsonOutput').value = formatted;
+                document.getElementById('jsonOutputWrap').style.display = 'block';
+                const keys = typeof parsed === 'object' && parsed !== null ? Object.keys(parsed).length : 1;
+                document.getElementById('jsonStats').textContent = `Valid JSON • ${keys} root key(s) • ${formatted.length} bytes`;
+                showToast('JSON beautified successfully!', 'success');
             } catch (err) {
-                alert('Invalid JSON');
+                showToast('Invalid JSON: ' + err.message, 'error');
             }
+        });
+
+        document.getElementById('minifyJsonBtn').addEventListener('click', () => {
+            const raw = document.getElementById('jsonInput').value.trim();
+            if (!raw) return showToast('Please enter JSON text.', 'warning');
+            try {
+                const parsed = JSON.parse(raw);
+                const min = JSON.stringify(parsed);
+                document.getElementById('jsonOutput').value = min;
+                document.getElementById('jsonOutputWrap').style.display = 'block';
+                document.getElementById('jsonStats').textContent = `Minified • ${min.length} bytes`;
+                showToast('JSON minified!', 'success');
+            } catch (err) {
+                showToast('Invalid JSON: ' + err.message, 'error');
+            }
+        });
+
+        document.getElementById('loadSampleJson').addEventListener('click', () => {
+            document.getElementById('jsonInput').value = sample;
+            document.getElementById('formatJsonBtn').click();
+        });
+
+        document.getElementById('clearJson').addEventListener('click', () => {
+            document.getElementById('jsonInput').value = '';
+            document.getElementById('jsonOutput').value = '';
+            document.getElementById('jsonOutputWrap').style.display = 'none';
+        });
+
+        document.getElementById('copyJsonBtn').addEventListener('click', () => {
+            const out = document.getElementById('jsonOutput').value;
+            if (!out) return;
+            navigator.clipboard.writeText(out).then(() => {
+                showToast('JSON copied to clipboard!', 'success');
+            });
         });
     }
 
     // 7. Percentage Calculator
     function renderPercentageCalculator(el) {
         el.innerHTML = `
-            <div class="tool-ui">
-                <p>What is <input type="number" id="p1" style="width:80px; display:inline;"> % of <input type="number" id="v1" style="width:100px; display:inline;"> ?</p>
-                <button class="btn primary-btn" id="calcBtn">Calculate</button>
-                <div id="res" class="mt-4 font-bold" style="font-size:1.5rem;"></div>
+            <div class="tool-ui text-center" style="max-width:560px; margin:0 auto;">
+                <div style="display:flex; flex-direction:column; gap:1.25rem; text-align:left;">
+                    <!-- Card 1 -->
+                    <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem;">
+                        <p style="font-weight:700; font-size:0.95rem; margin-bottom:0.75rem; color:var(--text-color);">What is X% of Y?</p>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <input type="number" id="p1_pct" class="search-bar" style="width:100px;" placeholder="e.g. 15" value="15">
+                            <span style="font-weight:700; color:var(--text-muted);">% of</span>
+                            <input type="number" id="p1_val" class="search-bar" style="width:140px;" placeholder="e.g. 250" value="250">
+                            <span style="font-weight:700; color:var(--text-muted);">=</span>
+                            <strong id="p1_res" style="font-size:1.25rem; color:var(--primary); min-width:60px;">37.5</strong>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem;">
+                        <p style="font-weight:700; font-size:0.95rem; margin-bottom:0.75rem; color:var(--text-color);">X is what % of Y?</p>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <input type="number" id="p2_part" class="search-bar" style="width:120px;" placeholder="e.g. 45" value="45">
+                            <span style="font-weight:700; color:var(--text-muted);">is what % of</span>
+                            <input type="number" id="p2_total" class="search-bar" style="width:120px;" placeholder="e.g. 180" value="180">
+                            <span style="font-weight:700; color:var(--text-muted);">=</span>
+                            <strong id="p2_res" style="font-size:1.25rem; color:var(--primary); min-width:60px;">25%</strong>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem;">
+                        <p style="font-weight:700; font-size:0.95rem; margin-bottom:0.75rem; color:var(--text-color);">Percentage Increase / Decrease</p>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span style="font-size:0.85rem; color:var(--text-muted);">From:</span>
+                            <input type="number" id="p3_v1" class="search-bar" style="width:110px;" placeholder="e.g. 100" value="100">
+                            <span style="font-size:0.85rem; color:var(--text-muted);">To:</span>
+                            <input type="number" id="p3_v2" class="search-bar" style="width:110px;" placeholder="e.g. 135" value="135">
+                            <span style="font-weight:700; color:var(--text-muted);">=</span>
+                            <strong id="p3_res" style="font-size:1.25rem; color:#10b981; min-width:80px;">+35%</strong>
+                        </div>
+                    </div>
+                </div>
             </div>
         `;
-        document.getElementById('calcBtn').addEventListener('click', () => {
-            const p = parseFloat(document.getElementById('p1').value);
-            const v = parseFloat(document.getElementById('v1').value);
-            if(isNaN(p) || isNaN(v)) return;
-            document.getElementById('res').innerText = `Result: ${(p / 100) * v}`;
-        });
+
+        function calcP1() {
+            const pct = parseFloat(document.getElementById('p1_pct').value);
+            const val = parseFloat(document.getElementById('p1_val').value);
+            const res = document.getElementById('p1_res');
+            if (isNaN(pct) || isNaN(val)) { res.textContent = '-'; return; }
+            res.textContent = parseFloat(((pct / 100) * val).toFixed(4));
+        }
+
+        function calcP2() {
+            const part = parseFloat(document.getElementById('p2_part').value);
+            const total = parseFloat(document.getElementById('p2_total').value);
+            const res = document.getElementById('p2_res');
+            if (isNaN(part) || isNaN(total) || total === 0) { res.textContent = '-'; return; }
+            res.textContent = parseFloat(((part / total) * 100).toFixed(2)) + '%';
+        }
+
+        function calcP3() {
+            const v1 = parseFloat(document.getElementById('p3_v1').value);
+            const v2 = parseFloat(document.getElementById('p3_v2').value);
+            const res = document.getElementById('p3_res');
+            if (isNaN(v1) || isNaN(v2) || v1 === 0) { res.textContent = '-'; return; }
+            const diff = v2 - v1;
+            const pct = (diff / v1) * 100;
+            const sign = pct > 0 ? '+' : '';
+            res.textContent = sign + parseFloat(pct.toFixed(2)) + '%';
+            res.style.color = pct >= 0 ? '#10b981' : '#ef4444';
+        }
+
+        document.getElementById('p1_pct').addEventListener('input', calcP1);
+        document.getElementById('p1_val').addEventListener('input', calcP1);
+        document.getElementById('p2_part').addEventListener('input', calcP2);
+        document.getElementById('p2_total').addEventListener('input', calcP2);
+        document.getElementById('p3_v1').addEventListener('input', calcP3);
+        document.getElementById('p3_v2').addEventListener('input', calcP3);
+
+        calcP1(); calcP2(); calcP3();
     }
 
     // 8. Color Picker
@@ -989,44 +1530,320 @@ document.addEventListener('DOMContentLoaded', () => {
     // 9. Case Converter
     function renderCaseConverter(el) {
         el.innerHTML = `
-            <div class="tool-ui">
-                <textarea id="txt" rows="5" placeholder="Enter text..."></textarea>
-                <div class="mt-4" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-                    <button class="btn primary-btn" id="upperBtn">UPPERCASE</button>
-                    <button class="btn primary-btn" id="lowerBtn">lowercase</button>
-                    <button class="btn primary-btn" id="titleBtn">Title Case</button>
+            <div class="tool-ui text-center">
+                <textarea id="txtIn" rows="4" class="search-bar" placeholder="Type or paste your text here to transform cases instantly..." style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
+                
+                <div id="statsRow" style="display:flex; justify-content:center; gap:16px; margin:0.75rem 0 1.25rem 0; font-size:0.85rem; color:var(--text-muted); flex-wrap:wrap;">
+                    <span>Characters: <strong id="charCount" style="color:var(--text-color);">0</strong></span>
+                    <span>No Spaces: <strong id="charNoSpaceCount" style="color:var(--text-color);">0</strong></span>
+                    <span>Words: <strong id="wordCount" style="color:var(--text-color);">0</strong></span>
+                </div>
+
+                <div id="casesGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem; text-align:left;">
+                    <div class="case-card" style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; padding:0.875rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--text-muted);">UPPERCASE</span>
+                            <button class="btn copy-case-btn" data-target="upperCase" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.75rem; padding:0.25rem 0.6rem;">Copy</button>
+                        </div>
+                        <div id="upperCase" style="font-family:monospace; font-size:0.9rem; word-break:break-all; min-height:24px;"></div>
+                    </div>
+
+                    <div class="case-card" style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; padding:0.875rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--text-muted);">lowercase</span>
+                            <button class="btn copy-case-btn" data-target="lowerCase" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.75rem; padding:0.25rem 0.6rem;">Copy</button>
+                        </div>
+                        <div id="lowerCase" style="font-family:monospace; font-size:0.9rem; word-break:break-all; min-height:24px;"></div>
+                    </div>
+
+                    <div class="case-card" style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; padding:0.875rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--text-muted);">Title Case</span>
+                            <button class="btn copy-case-btn" data-target="titleCase" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.75rem; padding:0.25rem 0.6rem;">Copy</button>
+                        </div>
+                        <div id="titleCase" style="font-family:monospace; font-size:0.9rem; word-break:break-all; min-height:24px;"></div>
+                    </div>
+
+                    <div class="case-card" style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; padding:0.875rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--text-muted);">Sentence case</span>
+                            <button class="btn copy-case-btn" data-target="sentenceCase" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.75rem; padding:0.25rem 0.6rem;">Copy</button>
+                        </div>
+                        <div id="sentenceCase" style="font-family:monospace; font-size:0.9rem; word-break:break-all; min-height:24px;"></div>
+                    </div>
+
+                    <div class="case-card" style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; padding:0.875rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--text-muted);">camelCase</span>
+                            <button class="btn copy-case-btn" data-target="camelCase" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.75rem; padding:0.25rem 0.6rem;">Copy</button>
+                        </div>
+                        <div id="camelCase" style="font-family:monospace; font-size:0.9rem; word-break:break-all; min-height:24px;"></div>
+                    </div>
+
+                    <div class="case-card" style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; padding:0.875rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--text-muted);">snake_case</span>
+                            <button class="btn copy-case-btn" data-target="snakeCase" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.75rem; padding:0.25rem 0.6rem;">Copy</button>
+                        </div>
+                        <div id="snakeCase" style="font-family:monospace; font-size:0.9rem; word-break:break-all; min-height:24px;"></div>
+                    </div>
+
+                    <div class="case-card" style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; padding:0.875rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--text-muted);">kebab-case</span>
+                            <button class="btn copy-case-btn" data-target="kebabCase" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.75rem; padding:0.25rem 0.6rem;">Copy</button>
+                        </div>
+                        <div id="kebabCase" style="font-family:monospace; font-size:0.9rem; word-break:break-all; min-height:24px;"></div>
+                    </div>
+
+                    <div class="case-card" style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; padding:0.875rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--text-muted);">CONSTANT_CASE</span>
+                            <button class="btn copy-case-btn" data-target="constantCase" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.75rem; padding:0.25rem 0.6rem;">Copy</button>
+                        </div>
+                        <div id="constantCase" style="font-family:monospace; font-size:0.9rem; word-break:break-all; min-height:24px;"></div>
+                    </div>
+
+                    <div class="case-card" style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; padding:0.875rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--text-muted);">PascalCase</span>
+                            <button class="btn copy-case-btn" data-target="pascalCase" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.75rem; padding:0.25rem 0.6rem;">Copy</button>
+                        </div>
+                        <div id="pascalCase" style="font-family:monospace; font-size:0.9rem; word-break:break-all; min-height:24px;"></div>
+                    </div>
+
+                    <div class="case-card" style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; padding:0.875rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--text-muted);">dot.case</span>
+                            <button class="btn copy-case-btn" data-target="dotCase" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.75rem; padding:0.25rem 0.6rem;">Copy</button>
+                        </div>
+                        <div id="dotCase" style="font-family:monospace; font-size:0.9rem; word-break:break-all; min-height:24px;"></div>
+                    </div>
                 </div>
             </div>
         `;
-        const txt = document.getElementById('txt');
-        document.getElementById('upperBtn').onclick = () => txt.value = txt.value.toUpperCase();
-        document.getElementById('lowerBtn').onclick = () => txt.value = txt.value.toLowerCase();
-        document.getElementById('titleBtn').onclick = () => {
-            txt.value = txt.value.toLowerCase().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-        };
+
+        function words(str) {
+            return (str.match(/[A-Za-z0-9]+|[\u00C0-\u024F]+/g) || []);
+        }
+
+        function updateCases() {
+            const raw = document.getElementById('txtIn').value;
+            document.getElementById('charCount').textContent = raw.length;
+            document.getElementById('charNoSpaceCount').textContent = raw.replace(/\s/g, '').length;
+            const wList = words(raw);
+            document.getElementById('wordCount').textContent = wList.length;
+
+            if (!raw.trim()) {
+                ['upperCase','lowerCase','titleCase','sentenceCase','camelCase','snakeCase','kebabCase','constantCase','pascalCase','dotCase'].forEach(id => {
+                    document.getElementById(id).textContent = '';
+                });
+                return;
+            }
+
+            document.getElementById('upperCase').textContent = raw.toUpperCase();
+            document.getElementById('lowerCase').textContent = raw.toLowerCase();
+
+            // Title Case
+            document.getElementById('titleCase').textContent = raw.toLowerCase().replace(/(^|\s)\w/g, m => m.toUpperCase());
+
+            // Sentence case
+            document.getElementById('sentenceCase').textContent = raw.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g, (m, p1, p2) => p1 + p2.toUpperCase());
+
+            // camelCase
+            document.getElementById('camelCase').textContent = wList.map((w, i) => i === 0 ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');
+
+            // snake_case
+            document.getElementById('snakeCase').textContent = wList.map(w => w.toLowerCase()).join('_');
+
+            // kebab-case
+            document.getElementById('kebabCase').textContent = wList.map(w => w.toLowerCase()).join('-');
+
+            // CONSTANT_CASE
+            document.getElementById('constantCase').textContent = wList.map(w => w.toUpperCase()).join('_');
+
+            // PascalCase
+            document.getElementById('pascalCase').textContent = wList.map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');
+
+            // dot.case
+            document.getElementById('dotCase').textContent = wList.map(w => w.toLowerCase()).join('.');
+        }
+
+        document.getElementById('txtIn').addEventListener('input', updateCases);
+
+        document.querySelectorAll('.copy-case-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.dataset.target).textContent;
+                if (!target) return showToast('Please enter text first.', 'warning');
+                navigator.clipboard.writeText(target).then(() => showToast('Copied to clipboard!', 'success'));
+            });
+        });
     }
 
     // 10. Password Generator
     function renderPasswordGenerator(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <div style="font-size:2rem; font-weight:bold; margin-bottom:1rem; padding:1rem; background:var(--bg-color); border:1px dashed var(--border); word-break:break-all; overflow-wrap:anywhere;" id="pwdOut">
-                    ...
+            <div class="tool-ui" style="max-width:640px; margin:0 auto;">
+                <!-- Password Output Box -->
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.5rem; text-align:center;">
+                    <div id="pwdOut" style="font-size:1.6rem; font-family:monospace; font-weight:700; color:var(--primary-color); word-break:break-all; padding:0.75rem 1rem; background:var(--bg-color); border:1px solid var(--border-light); border-radius:8px; margin-bottom:1rem; min-height:3.5rem; display:flex; align-items:center; justify-content:center;">
+                        ...
+                    </div>
+                    
+                    <!-- Strength Meter -->
+                    <div style="margin-bottom:1.25rem; text-align:left;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem; font-size:0.85rem;">
+                            <span style="font-weight:600; color:var(--text-muted);">Password Strength:</span>
+                            <span id="pwdStrengthLabel" style="font-weight:700; font-size:0.85rem;">Evaluating...</span>
+                        </div>
+                        <div style="height:8px; width:100%; background:var(--bg-subtle); border-radius:4px; overflow:hidden;">
+                            <div id="pwdStrengthBar" style="height:100%; width:0%; transition:width 0.3s ease, background-color 0.3s ease; border-radius:4px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                        <button class="btn primary-btn" id="genPwdBtn" style="padding:0.5rem 1.25rem;">
+                            Generate Password
+                        </button>
+                        <button class="btn" id="copyPwdBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.9rem; padding:0.5rem 1.25rem;">
+                            Copy Password
+                        </button>
+                    </div>
                 </div>
-                Length: <input type="number" id="len" value="16" min="8" max="64" style="width:80px">
-                <button class="btn primary-btn mt-4" id="genBtn">Generate Password</button>
+
+                <!-- Controls & Options Card -->
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm);">
+                    <!-- Length Slider -->
+                    <div style="margin-bottom:1.25rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                            <label for="pwdLengthRange" style="font-weight:600; font-size:0.9rem;">Password Length:</label>
+                            <span id="pwdLengthVal" style="font-weight:700; font-size:1.1rem; color:var(--primary-color); font-family:monospace; background:var(--bg-subtle); padding:0.2rem 0.6rem; border-radius:6px;">16</span>
+                        </div>
+                        <input type="range" id="pwdLengthRange" min="6" max="64" value="16" style="width:100%; cursor:pointer; accent-color:var(--primary-color);">
+                    </div>
+
+                    <!-- Character Set Toggles -->
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                        <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer;">
+                            <input type="checkbox" id="pwdUpper" checked style="cursor:pointer; accent-color:var(--primary-color);">
+                            <span>Uppercase (A-Z)</span>
+                        </label>
+                        <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer;">
+                            <input type="checkbox" id="pwdLower" checked style="cursor:pointer; accent-color:var(--primary-color);">
+                            <span>Lowercase (a-z)</span>
+                        </label>
+                        <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer;">
+                            <input type="checkbox" id="pwdNum" checked style="cursor:pointer; accent-color:var(--primary-color);">
+                            <span>Numbers (0-9)</span>
+                        </label>
+                        <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.85rem; cursor:pointer;">
+                            <input type="checkbox" id="pwdSym" checked style="cursor:pointer; accent-color:var(--primary-color);">
+                            <span>Symbols (!@#$%)</span>
+                        </label>
+                    </div>
+                </div>
             </div>
         `;
-        function generatePassword() {
-            const len = parseInt(document.getElementById('len').value) || 16;
-            const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=";
-            const randomValues = new Uint32Array(len);
-            crypto.getRandomValues(randomValues);
-            let p = "";
-            for (let i = 0; i < len; i++) p += chars[randomValues[i] % chars.length];
-            document.getElementById('pwdOut').innerText = p;
+
+        const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const LOWER = 'abcdefghijklmnopqrstuvwxyz';
+        const NUM = '0123456789';
+        const SYM = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+        function evaluateStrength(pwd, poolSize) {
+            const len = pwd.length;
+            const entropy = poolSize > 0 ? Math.round(len * Math.log2(poolSize)) : 0;
+            const bar = document.getElementById('pwdStrengthBar');
+            const label = document.getElementById('pwdStrengthLabel');
+
+            if (entropy < 40) {
+                bar.style.width = '25%';
+                bar.style.backgroundColor = '#ef4444';
+                label.textContent = `Weak (${entropy} bits)`;
+                label.style.color = '#ef4444';
+            } else if (entropy < 65) {
+                bar.style.width = '50%';
+                bar.style.backgroundColor = '#f59e0b';
+                label.textContent = `Fair (${entropy} bits)`;
+                label.style.color = '#f59e0b';
+            } else if (entropy < 85) {
+                bar.style.width = '75%';
+                bar.style.backgroundColor = '#10b981';
+                label.textContent = `Strong (${entropy} bits)`;
+                label.style.color = '#10b981';
+            } else {
+                bar.style.width = '100%';
+                bar.style.backgroundColor = '#059669';
+                label.textContent = `Very Strong (${entropy} bits)`;
+                label.style.color = '#059669';
+            }
         }
-        document.getElementById('genBtn').onclick = generatePassword;
+
+        function generatePassword() {
+            const len = parseInt(document.getElementById('pwdLengthRange').value, 10) || 16;
+            const hasUpper = document.getElementById('pwdUpper').checked;
+            const hasLower = document.getElementById('pwdLower').checked;
+            const hasNum = document.getElementById('pwdNum').checked;
+            const hasSym = document.getElementById('pwdSym').checked;
+
+            let charPool = '';
+            const requiredChars = [];
+            let poolSize = 0;
+
+            if (hasUpper) { charPool += UPPER; poolSize += UPPER.length; requiredChars.push(UPPER[cryptoGetRandomInt(UPPER.length)]); }
+            if (hasLower) { charPool += LOWER; poolSize += LOWER.length; requiredChars.push(LOWER[cryptoGetRandomInt(LOWER.length)]); }
+            if (hasNum) { charPool += NUM; poolSize += NUM.length; requiredChars.push(NUM[cryptoGetRandomInt(NUM.length)]); }
+            if (hasSym) { charPool += SYM; poolSize += SYM.length; requiredChars.push(SYM[cryptoGetRandomInt(SYM.length)]); }
+
+            if (!charPool) {
+                document.getElementById('pwdUpper').checked = true;
+                return generatePassword();
+            }
+
+            const pwdArr = [...requiredChars];
+            while (pwdArr.length < len) {
+                pwdArr.push(charPool[cryptoGetRandomInt(charPool.length)]);
+            }
+
+            // Fisher-Yates cryptographically secure shuffle
+            for (let i = pwdArr.length - 1; i > 0; i--) {
+                const j = cryptoGetRandomInt(i + 1);
+                const temp = pwdArr[i];
+                pwdArr[i] = pwdArr[j];
+                pwdArr[j] = temp;
+            }
+
+            const finalPwd = pwdArr.join('');
+            document.getElementById('pwdOut').textContent = finalPwd;
+            evaluateStrength(finalPwd, poolSize);
+        }
+
+        function cryptoGetRandomInt(max) {
+            const arr = new Uint32Array(1);
+            crypto.getRandomValues(arr);
+            return arr[0] % max;
+        }
+
+        document.getElementById('pwdLengthRange').addEventListener('input', (e) => {
+            document.getElementById('pwdLengthVal').textContent = e.target.value;
+            generatePassword();
+        });
+
+        ['pwdUpper', 'pwdLower', 'pwdNum', 'pwdSym'].forEach(id => {
+            document.getElementById(id).addEventListener('change', generatePassword);
+        });
+
+        document.getElementById('genPwdBtn').addEventListener('click', generatePassword);
+
+        document.getElementById('copyPwdBtn').addEventListener('click', () => {
+            const pwd = document.getElementById('pwdOut').textContent.trim();
+            if (!pwd || pwd === '...') return;
+            navigator.clipboard.writeText(pwd).then(() => {
+                showToast('Password copied to clipboard!', 'success');
+            });
+        });
+
         generatePassword();
     }
 
@@ -1034,7 +1851,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderTextToPdf(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
-                <textarea id="pdfTextInput" class="search-bar" rows="10" placeholder="Enter text to convert to PDF..." style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
+                <textarea id="pdfTextInput" class="search-bar" rows="10" placeholder="Enter or paste text to convert to PDF..." style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
                 <div class="mt-4" style="display:flex; justify-content:center; gap: 10px;">
                      <button class="btn primary-btn" id="generatePdfBtn">Convert to PDF</button>
                 </div>
@@ -1043,13 +1860,18 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         document.getElementById('generatePdfBtn').addEventListener('click', async () => {
             const text = document.getElementById('pdfTextInput').value;
-            if (!text) return alert('Please enter some text');
+            if (!text.trim()) return showToast('Please enter some text to convert to PDF.', 'warning');
+
+            const btn = document.getElementById('generatePdfBtn');
+            btn.disabled = true;
+            btn.textContent = 'Generating PDF...';
 
             try {
-                const { PDFDocument, StandardFonts, rgb } = PDFLib;
+                await ensureLibraries(['pdfLib']);
+                const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
                 const pdfDoc = await PDFDocument.create();
                 const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-                const fontSize = 12;
+                const fontSize = 11;
                 const margin = 50;
                 const lineHeight = 16;
 
@@ -1058,17 +1880,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 let cursorY = height - margin;
 
                 const textLines = text.split('\n');
-
                 for (const paragraph of textLines) {
                      const words = paragraph.split(' ');
                      let line = '';
                      for (const word of words) {
-                          const testLine = line + word + ' ';
+                          const testLine = line ? (line + ' ' + word) : word;
                           const w = font.widthOfTextAtSize(testLine, fontSize);
                           if (w > width - margin * 2) {
-                               page.drawText(line, { x: margin, y: cursorY, size: fontSize, font: font });
+                               page.drawText(line, { x: margin, y: cursorY, size: fontSize, font: font, color: rgb(0.1, 0.1, 0.1) });
                                cursorY -= lineHeight;
-                               line = word + ' ';
+                               line = word;
                                if (cursorY < margin) {
                                     page = pdfDoc.addPage();
                                     cursorY = height - margin;
@@ -1077,9 +1898,9 @@ document.addEventListener('DOMContentLoaded', () => {
                                line = testLine;
                           }
                      }
-                     if (line.trim().length > 0 || paragraph === '') {
-                         if (line.trim().length > 0) {
-                             page.drawText(line, { x: margin, y: cursorY, size: fontSize, font: font });
+                     if (line.length > 0 || paragraph === '') {
+                         if (line.length > 0) {
+                             page.drawText(line, { x: margin, y: cursorY, size: fontSize, font: font, color: rgb(0.1, 0.1, 0.1) });
                          }
                          cursorY -= lineHeight;
                          if (cursorY < margin) {
@@ -1094,17 +1915,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 const url = URL.createObjectURL(blob);
 
                 document.getElementById('pdfDownloadLink').innerHTML = `
-                    <div class="pdf-page-count" style="display:block;margin-bottom:0.75rem;"><div class="pdf-page-count-total">Pages: ${pdfDoc.getPageCount()}</div></div>
+                    <div class="pdf-page-count" style="display:block;margin-bottom:0.75rem;"><div class="pdf-page-count-total">Total Pages: ${pdfDoc.getPageCount()}</div></div>
                     <a href="${url}" download="document.pdf" class="btn primary-btn" style="background:#10b981; border-color:#10b981;">Download PDF</a>
                 `;
+                showToast('PDF generated successfully!', 'success');
             } catch (err) {
                 console.error(err);
-                alert('Error generating PDF.');
+                showToast('Error generating PDF: ' + (err.message || 'Unknown error'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Convert to PDF';
             }
         });
     }
 
-    // --- Global File Size Validation Safety Guard ---
     function renderCharacterCounter(el) {
         el.innerHTML = `
             <div class="tool-ui">
@@ -1225,27 +2049,101 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderJsonValidator(el) {
-         el.innerHTML = `
-            <div class="tool-ui">
-                <textarea id="jsonInput" class="search-bar" rows="6" placeholder="Paste JSON here..." style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
-                <div class="mt-4 text-center">
-                    <button class="btn primary-btn" id="actionBtn">Validate JSON</button>
+        el.innerHTML = `
+            <div class="tool-ui text-center">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:10px;">
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn" id="loadValid" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Load Valid Sample
+                        </button>
+                        <button class="btn" id="loadInvalid" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Load Invalid Sample
+                        </button>
+                    </div>
+                    <button class="btn" id="clearVal" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                        Clear
+                    </button>
                 </div>
-                <div id="jsonOutput" class="mt-4 p-4 text-center" style="font-weight:bold; border-radius:0.5rem;"></div>
+                <textarea id="tIn" class="search-bar" style="width:100%; font-family:monospace; font-size:0.875rem;" rows="8" placeholder="Paste JSON here to validate syntax..."></textarea>
+                <div class="mt-4">
+                    <button class="btn primary-btn" id="actionBtn">Validate JSON Syntax</button>
+                </div>
+                <div id="res" class="mt-4" style="display:none; text-align:left;"></div>
             </div>
         `;
-        document.getElementById('actionBtn').addEventListener('click', () => {
-            const out = document.getElementById('jsonOutput');
-            try {
-                JSON.parse(document.getElementById('jsonInput').value);
-                out.textContent = "Valid JSON";
-                out.style.backgroundColor = "#d1fae5";
-                out.style.color = "#065f46";
-            } catch (err) {
-                out.textContent = "Invalid JSON: " + err.message;
-                out.style.backgroundColor = "#fee2e2";
-                out.style.color = "#991b1b";
+
+        function locateError(jsonStr, errMessage) {
+            // Check for position in error message: "at position 42"
+            const posMatch = errMessage.match(/position\s+(\d+)/i);
+            if (posMatch) {
+                const pos = parseInt(posMatch[1], 10);
+                const lines = jsonStr.slice(0, pos).split('\n');
+                const line = lines.length;
+                const col = lines[lines.length - 1].length + 1;
+                return { line, col, pos };
             }
+            // Check for line / col in error message: "line 4 column 5"
+            const lineColMatch = errMessage.match(/line\s+(\d+)\s+column\s+(\d+)/i);
+            if (lineColMatch) {
+                return { line: parseInt(lineColMatch[1], 10), col: parseInt(lineColMatch[2], 10) };
+            }
+            return null;
+        }
+
+        document.getElementById('actionBtn').addEventListener('click', () => {
+            const val = document.getElementById('tIn').value.trim();
+            const res = document.getElementById('res');
+            res.style.display = 'block';
+
+            if (!val) {
+                res.innerHTML = '<div style="padding:1rem;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);border-radius:10px;color:var(--text-color);"><strong style="color:#f59e0b;">Warning:</strong> Input is empty. Please paste JSON content.</div>';
+                return;
+            }
+
+            try {
+                const parsed = JSON.parse(val);
+                const keys = typeof parsed === 'object' && parsed !== null ? (Array.isArray(parsed) ? parsed.length + ' array items' : Object.keys(parsed).length + ' root keys') : 'Primitive value';
+                res.innerHTML = `
+                    <div style="padding:1rem 1.25rem; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); border-radius:12px; color:var(--text-color);">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <svg style="width:20px;height:20px;color:#10b981;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            <strong style="color:#10b981;font-size:1.05rem;">Valid JSON Document</strong>
+                        </div>
+                        <p style="margin-top:0.5rem;font-size:0.875rem;color:var(--text-muted);">Structure: ${keys} • Size: ${val.length} bytes</p>
+                    </div>
+                `;
+                showToast('JSON is valid!', 'success');
+            } catch (e) {
+                const loc = locateError(val, e.message);
+                let locText = loc ? `Line ${loc.line}, Column ${loc.col}` : 'Position undetermined';
+                res.innerHTML = `
+                    <div style="padding:1.25rem; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.35); border-radius:12px; color:var(--text-color);">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <svg style="width:20px;height:20px;color:#ef4444;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <strong style="color:#ef4444;font-size:1.05rem;">Syntax Error: ${escapeHtml(locText)}</strong>
+                        </div>
+                        <p style="margin-top:0.5rem;font-size:0.9rem;font-family:monospace;background:var(--bg-color);padding:0.5rem 0.75rem;border-radius:6px;border:1px solid var(--border-light);">
+                            ${escapeHtml(e.message)}
+                        </p>
+                    </div>
+                `;
+                showToast('JSON Syntax Error at ' + locText, 'error');
+            }
+        });
+
+        document.getElementById('loadValid').addEventListener('click', () => {
+            document.getElementById('tIn').value = '{\n  "status": "success",\n  "code": 200,\n  "data": {\n    "id": 101,\n    "name": "Production Server",\n    "tags": ["web", "edge"]\n  }\n}';
+            document.getElementById('actionBtn').click();
+        });
+
+        document.getElementById('loadInvalid').addEventListener('click', () => {
+            document.getElementById('tIn').value = '{\n  "status": "error",\n  "code": 500,\n  "data": {\n    "id": 101,\n    "trailingComma": true,\n  }\n}';
+            document.getElementById('actionBtn').click();
+        });
+
+        document.getElementById('clearVal').addEventListener('click', () => {
+            document.getElementById('tIn').value = '';
+            document.getElementById('res').style.display = 'none';
         });
     }
 
@@ -1264,7 +2162,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const parsed = JSON.parse(document.getElementById('jsonInput').value);
                 document.getElementById('jsonOutput').value = JSON.stringify(parsed);
             } catch (err) {
-                alert('Invalid JSON');
+                showToast('Invalid JSON', "warning");
             }
         });
     }
@@ -1312,7 +2210,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('decBtn').addEventListener('click', () => {
              try {
                 document.getElementById('txtOut').value = decodeURIComponent(document.getElementById('txtIn').value);
-             } catch(e) { console.error(e); alert("Invalid URL encoding. The file may be corrupt or invalid."); }
+             } catch(e) { console.error(e); showToast("Invalid URL encoding. The file may be corrupt or invalid.", "warning"); }
         });
     }
 
@@ -1341,6 +2239,137 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function md5(str) {
+        function safeAdd(x, y) {
+            const lsw = (x & 0xffff) + (y & 0xffff);
+            const msw = (x >> 16) + (y >> 16) + (lsw >> 16);
+            return (msw << 16) | (lsw & 0xffff);
+        }
+        function bitRol(num, cnt) {
+            return (num << cnt) | (num >>> (32 - cnt));
+        }
+        function md5cmn(q, a, b, x, s, t) {
+            return safeAdd(bitRol(safeAdd(safeAdd(a, q), safeAdd(x, t)), s), b);
+        }
+        function md5ff(a, b, c, d, x, s, t) {
+            return md5cmn((b & c) | (~b & d), a, b, x, s, t);
+        }
+        function md5gg(a, b, c, d, x, s, t) {
+            return md5cmn((b & d) | (c & ~d), a, b, x, s, t);
+        }
+        function md5hh(a, b, c, d, x, s, t) {
+            return md5cmn(b ^ c ^ d, a, b, x, s, t);
+        }
+        function md5ii(a, b, c, d, x, s, t) {
+            return md5cmn(c ^ (b | ~d), a, b, x, s, t);
+        }
+
+        const utf8Bytes = new TextEncoder().encode(str);
+        const nWords = (((utf8Bytes.length + 8) >>> 6) + 1) * 16;
+        const words = new Int32Array(nWords);
+        for (let i = 0; i < utf8Bytes.length; i++) {
+            words[i >>> 2] |= utf8Bytes[i] << ((i % 4) * 8);
+        }
+        words[utf8Bytes.length >>> 2] |= 0x80 << ((utf8Bytes.length % 4) * 8);
+        const bitLen = utf8Bytes.length * 8;
+        words[nWords - 2] = bitLen & 0xffffffff;
+        words[nWords - 1] = Math.floor(bitLen / 0x100000000);
+
+        let a = 1732584193, b = -271733879, c = -1732584194, d = 271733878;
+
+        for (let i = 0; i < nWords; i += 16) {
+            const olda = a, oldb = b, oldc = c, oldd = d;
+            a = md5ff(a, b, c, d, words[i], 7, -680876936);
+            d = md5ff(d, a, b, c, words[i + 1], 12, -389564586);
+            c = md5ff(c, d, a, b, words[i + 2], 17, 606105819);
+            b = md5ff(b, c, d, a, words[i + 3], 22, -1044525330);
+            a = md5ff(a, b, c, d, words[i + 4], 7, -176418897);
+            d = md5ff(d, a, b, c, words[i + 5], 12, 1200080426);
+            c = md5ff(c, d, a, b, words[i + 6], 17, -1473231341);
+            b = md5ff(b, c, d, a, words[i + 7], 22, -45705983);
+            a = md5ff(a, b, c, d, words[i + 8], 7, 1770035416);
+            d = md5ff(d, a, b, c, words[i + 9], 12, -1958414417);
+            c = md5ff(c, d, a, b, words[i + 10], 17, -42063);
+            b = md5ff(b, c, d, a, words[i + 11], 22, -1990404162);
+            a = md5ff(a, b, c, d, words[i + 12], 7, 1804603682);
+            d = md5ff(d, a, b, c, words[i + 13], 12, -40341101);
+            c = md5ff(c, d, a, b, words[i + 14], 17, -1502002290);
+            b = md5ff(b, c, d, a, words[i + 15], 22, 1236535329);
+
+            a = md5gg(a, b, c, d, words[i + 1], 5, -165796510);
+            d = md5gg(d, a, b, c, words[i + 6], 9, -1069501632);
+            c = md5gg(c, d, a, b, words[i + 11], 14, 643717713);
+            b = md5gg(b, c, d, a, words[i], 20, -373897302);
+            a = md5gg(a, b, c, d, words[i + 5], 5, -701558691);
+            d = md5gg(d, a, b, c, words[i + 10], 9, 38016083);
+            c = md5gg(c, d, a, b, words[i + 15], 14, -660478335);
+            b = md5gg(b, c, d, a, words[i + 4], 20, -405537848);
+            a = md5gg(a, b, c, d, words[i + 9], 5, 568446438);
+            d = md5gg(d, a, b, c, words[i + 14], 9, -1019803690);
+            c = md5gg(c, d, a, b, words[i + 3], 14, -187363961);
+            b = md5gg(b, c, d, a, words[i + 8], 20, 1163531501);
+            a = md5gg(a, b, c, d, words[i + 13], 5, -1444681467);
+            d = md5gg(d, a, b, c, words[i + 2], 9, -51403784);
+            c = md5gg(c, d, a, b, words[i + 7], 14, 1735328473);
+            b = md5gg(b, c, d, a, words[i + 12], 20, -1926607734);
+
+            a = md5hh(a, b, c, d, words[i + 5], 4, -378558);
+            d = md5hh(d, a, b, c, words[i + 8], 11, -2022574463);
+            c = md5hh(c, d, a, b, words[i + 11], 16, 1839030562);
+            b = md5hh(b, c, d, a, words[i + 14], 23, -35309556);
+            a = md5hh(a, b, c, d, words[i + 1], 4, -1530992060);
+            d = md5hh(d, a, b, c, words[i + 4], 11, 1272893353);
+            c = md5hh(c, d, a, b, words[i + 7], 16, -155497632);
+            b = md5hh(b, c, d, a, words[i + 10], 23, -1094730640);
+            a = md5hh(a, b, c, d, words[i + 13], 4, 681279174);
+            d = md5hh(d, a, b, c, words[i], 11, -358537222);
+            c = md5hh(c, d, a, b, words[i + 3], 16, -722521979);
+            b = md5hh(b, c, d, a, words[i + 6], 23, 76029189);
+            a = md5hh(a, b, c, d, words[i + 9], 4, -640364487);
+            d = md5hh(d, a, b, c, words[i + 12], 11, -421815835);
+            c = md5hh(c, d, a, b, words[i + 15], 16, 530742520);
+            b = md5hh(b, c, d, a, words[i + 2], 23, -995338651);
+
+            a = md5ii(a, b, c, d, words[i], 6, -198630844);
+            d = md5ii(d, a, b, c, words[i + 7], 10, 1126891415);
+            c = md5ii(c, d, a, b, words[i + 14], 15, -1416354905);
+            b = md5ii(b, c, d, a, words[i + 5], 21, -57434055);
+            a = md5ii(a, b, c, d, words[i + 12], 6, 1700485571);
+            d = md5ii(d, a, b, c, words[i + 3], 10, -1894986606);
+            c = md5ii(c, d, a, b, words[i + 10], 15, -1051523);
+            b = md5ii(b, c, d, a, words[i + 1], 21, -2054922799);
+            a = md5ii(a, b, c, d, words[i + 8], 6, 1873313359);
+            d = md5ii(d, a, b, c, words[i + 15], 10, -30611744);
+            c = md5ii(c, d, a, b, words[i + 6], 15, -1560198380);
+            b = md5ii(b, c, d, a, words[i + 13], 21, 1309151649);
+            a = md5ii(a, b, c, d, words[i + 4], 6, -145523070);
+            d = md5ii(d, a, b, c, words[i + 11], 10, -1120210379);
+            c = md5ii(c, d, a, b, words[i + 2], 15, 718787259);
+            b = md5ii(b, c, d, a, words[i + 9], 21, -343485551);
+
+            a = safeAdd(a, olda);
+            b = safeAdd(b, oldb);
+            c = safeAdd(c, oldc);
+            d = safeAdd(d, oldd);
+        }
+
+        return [a, b, c, d].map(val => {
+            let h = '';
+            for (let i = 0; i < 4; i++) {
+                h += ((val >> (i * 8)) & 0xff).toString(16).padStart(2, '0');
+            }
+            return h;
+        }).join('');
+    }
+
+    async function sha512(message) {
+        const msgBuffer = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest('SHA-512', msgBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        return hashHex;
+    }
+
     async function sha256(message) {
         const msgBuffer = new TextEncoder().encode(message);
         const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
@@ -1360,109 +2389,362 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderHashGenerator(el) {
         el.innerHTML = `
             <div class="tool-ui">
-                <textarea id="txtIn" rows="3" class="search-bar" placeholder="Enter text to hash..." style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
-                <div class="mt-4" style="display:flex; justify-content:center; gap: 10px;">
-                    <button class="btn primary-btn" id="sha256Btn">SHA-256</button>
-                    <button class="btn primary-btn" id="sha1Btn">SHA-1</button>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                    <label style="font-weight:600; font-size:0.95rem;">Input Text / Data:</label>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn" id="loadSampleHashBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.35rem 0.75rem;">Sample</button>
+                        <button class="btn" id="clearHashBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.35rem 0.75rem;">Clear</button>
+                    </div>
                 </div>
-                <textarea id="txtOut" rows="2" class="search-bar mt-4" placeholder="Hash result..." readonly style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
+                <textarea id="hashInput" rows="4" class="search-bar" placeholder="Type or paste any text to calculate MD5, SHA-1, SHA-256, and SHA-512 hashes in parallel..." style="width:100%; border-radius:0.5rem; resize:vertical; font-family:monospace;"></textarea>
+                
+                <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+                    <!-- MD5 -->
+                    <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:8px; padding:1rem; box-shadow:var(--shadow-sm);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--primary-color); letter-spacing:0.5px;">MD5 (RFC 1321 &bull; 128-bit)</span>
+                            <button class="btn copy-hash-btn" data-target="outMd5" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.3rem 0.7rem; border-radius:6px; cursor:pointer;">
+                                Copy MD5
+                            </button>
+                        </div>
+                        <input type="text" id="outMd5" class="search-bar" readonly placeholder="Waiting for input..." style="width:100%; font-family:monospace; font-size:0.85rem; background:var(--bg-color);">
+                    </div>
+
+                    <!-- SHA-1 -->
+                    <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:8px; padding:1rem; box-shadow:var(--shadow-sm);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--primary-color); letter-spacing:0.5px;">SHA-1 (160-bit)</span>
+                            <button class="btn copy-hash-btn" data-target="outSha1" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.3rem 0.7rem; border-radius:6px; cursor:pointer;">
+                                Copy SHA-1
+                            </button>
+                        </div>
+                        <input type="text" id="outSha1" class="search-bar" readonly placeholder="Waiting for input..." style="width:100%; font-family:monospace; font-size:0.85rem; background:var(--bg-color);">
+                    </div>
+
+                    <!-- SHA-256 -->
+                    <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:8px; padding:1rem; box-shadow:var(--shadow-sm);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--primary-color); letter-spacing:0.5px;">SHA-256 (256-bit)</span>
+                            <button class="btn copy-hash-btn" data-target="outSha256" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.3rem 0.7rem; border-radius:6px; cursor:pointer;">
+                                Copy SHA-256
+                            </button>
+                        </div>
+                        <input type="text" id="outSha256" class="search-bar" readonly placeholder="Waiting for input..." style="width:100%; font-family:monospace; font-size:0.85rem; background:var(--bg-color);">
+                    </div>
+
+                    <!-- SHA-512 -->
+                    <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:8px; padding:1rem; box-shadow:var(--shadow-sm);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span style="font-weight:700; font-size:0.85rem; color:var(--primary-color); letter-spacing:0.5px;">SHA-512 (512-bit)</span>
+                            <button class="btn copy-hash-btn" data-target="outSha512" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.3rem 0.7rem; border-radius:6px; cursor:pointer;">
+                                Copy SHA-512
+                            </button>
+                        </div>
+                        <input type="text" id="outSha512" class="search-bar" readonly placeholder="Waiting for input..." style="width:100%; font-family:monospace; font-size:0.85rem; background:var(--bg-color);">
+                    </div>
+                </div>
             </div>
         `;
-        document.getElementById('sha256Btn').addEventListener('click', async () => {
-             const hash = await sha256(document.getElementById('txtIn').value);
-             document.getElementById('txtOut').value = hash;
+
+        let computeNonce = 0;
+        async function computeAllHashes() {
+            const currentNonce = ++computeNonce;
+            const text = document.getElementById('hashInput').value;
+            if (!text) {
+                document.getElementById('outMd5').value = '';
+                document.getElementById('outSha1').value = '';
+                document.getElementById('outSha256').value = '';
+                document.getElementById('outSha512').value = '';
+                return;
+            }
+
+            try {
+                const [hMd5, hSha1, hSha256, hSha512] = await Promise.all([
+                    Promise.resolve(md5(text)),
+                    sha1(text),
+                    sha256(text),
+                    sha512(text)
+                ]);
+                if (currentNonce !== computeNonce) return; // Prevent race conditions
+                document.getElementById('outMd5').value = hMd5;
+                document.getElementById('outSha1').value = hSha1;
+                document.getElementById('outSha256').value = hSha256;
+                document.getElementById('outSha512').value = hSha512;
+            } catch (err) {
+                console.error('Hash calculation error:', err);
+            }
+        }
+
+        document.getElementById('hashInput').addEventListener('input', computeAllHashes);
+        
+        document.querySelectorAll('.copy-hash-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-target');
+                const val = document.getElementById(targetId).value;
+                if (!val) {
+                    showToast('Nothing to copy yet. Enter text above!', 'warning');
+                    return;
+                }
+                navigator.clipboard.writeText(val).then(() => {
+                    const algoName = btn.textContent.replace('Copy ', '').trim();
+                    showToast(`${algoName} copied to clipboard!`, 'success');
+                });
+            });
         });
-        document.getElementById('sha1Btn').addEventListener('click', async () => {
-             const hash = await sha1(document.getElementById('txtIn').value);
-             document.getElementById('txtOut').value = hash;
+
+        document.getElementById('loadSampleHashBtn').addEventListener('click', () => {
+            document.getElementById('hashInput').value = '100ToolCrate - High performance browser tools';
+            computeAllHashes();
         });
+
+        document.getElementById('clearHashBtn').addEventListener('click', () => {
+            document.getElementById('hashInput').value = '';
+            computeAllHashes();
+            document.getElementById('hashInput').focus();
+        });
+
+        // Initialize with default sample
+        document.getElementById('hashInput').value = 'The quick brown fox jumps over the lazy dog';
+        computeAllHashes();
     }
 
     function renderUuidGenerator(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <div style="font-size:1.5rem; font-family:monospace; margin-bottom:1rem; padding:1rem; background:var(--bg-color); border:1px dashed var(--border);" id="uuidOut">
-                    ...
+            <div class="tool-ui" style="max-width:680px; margin:0 auto;">
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.5rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:1rem;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <label for="uuidCount" style="font-size:0.85rem; font-weight:600; color:var(--text-color);">Bulk Count:</label>
+                            <select id="uuidCount" class="search-bar" style="width:auto; padding:0.35rem 0.75rem; font-size:0.85rem;">
+                                <option value="1" selected>1 UUID</option>
+                                <option value="5">5 UUIDs</option>
+                                <option value="10">10 UUIDs</option>
+                                <option value="25">25 UUIDs</option>
+                                <option value="50">50 UUIDs</option>
+                            </select>
+                        </div>
+                        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer; color:var(--text-color);">
+                            <input type="checkbox" id="uuidUpper" style="cursor:pointer; accent-color:var(--primary-color);">
+                            <span>Uppercase (A-F)</span>
+                        </label>
+                    </div>
+
+                    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                        <button class="btn primary-btn" id="genUuidBtn" style="padding:0.5rem 1.25rem;">
+                            Generate UUIDs
+                        </button>
+                        <button class="btn" id="copyUuidBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.9rem; padding:0.5rem 1.25rem;">
+                            Copy to Clipboard
+                        </button>
+                    </div>
                 </div>
-                <button class="btn primary-btn" id="genBtn">Generate UUID v4</button>
+
+                <div style="position:relative;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                        <span style="font-size:0.8rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;" id="uuidCountBadge">Generated (1):</span>
+                        <span style="font-size:0.75rem; color:var(--text-muted);">RFC 4122 v4 (CSPRNG)</span>
+                    </div>
+                    <textarea id="uuidOut" class="search-bar" rows="5" readonly style="width:100%; font-family:monospace; font-size:0.95rem; line-height:1.6; resize:vertical; background:var(--bg-color); border-radius:8px; padding:0.85rem;"></textarea>
+                </div>
             </div>
         `;
-        function generateUUID() {
-             const bytes = new Uint8Array(16);
-             crypto.getRandomValues(bytes);
-             bytes[6] = (bytes[6] & 0x0f) | 0x40; // version 4
-             bytes[8] = (bytes[8] & 0x3f) | 0x80; // variant 1
-             const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
-             return hex.slice(0,8) + '-' + hex.slice(8,12) + '-' + hex.slice(12,16) + '-' + hex.slice(16,20) + '-' + hex.slice(20);
+
+        function generateUUID(upper) {
+            const bytes = new Uint8Array(16);
+            crypto.getRandomValues(bytes);
+            bytes[6] = (bytes[6] & 0x0f) | 0x40; // version 4
+            bytes[8] = (bytes[8] & 0x3f) | 0x80; // variant 1
+            const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+            const uuid = hex.slice(0,8) + '-' + hex.slice(8,12) + '-' + hex.slice(12,16) + '-' + hex.slice(16,20) + '-' + hex.slice(20);
+            return upper ? uuid.toUpperCase() : uuid.toLowerCase();
         }
-        document.getElementById('genBtn').addEventListener('click', () => {
-            document.getElementById('uuidOut').innerText = generateUUID();
+
+        function runGeneration() {
+            const count = parseInt(document.getElementById('uuidCount').value, 10) || 1;
+            const upper = document.getElementById('uuidUpper').checked;
+            const list = [];
+            for (let i = 0; i < count; i++) {
+                list.push(generateUUID(upper));
+            }
+            const outEl = document.getElementById('uuidOut');
+            outEl.value = list.join('\n');
+            outEl.rows = Math.min(Math.max(count, 3), 12);
+            document.getElementById('uuidCountBadge').textContent = `Generated (${count}):`;
+        }
+
+        document.getElementById('genUuidBtn').addEventListener('click', runGeneration);
+        document.getElementById('uuidCount').addEventListener('change', runGeneration);
+        document.getElementById('uuidUpper').addEventListener('change', runGeneration);
+
+        document.getElementById('copyUuidBtn').addEventListener('click', () => {
+            const val = document.getElementById('uuidOut').value;
+            if (!val) return;
+            navigator.clipboard.writeText(val).then(() => {
+                const count = parseInt(document.getElementById('uuidCount').value, 10) || 1;
+                showToast(count === 1 ? 'UUID copied to clipboard!' : `${count} UUIDs copied to clipboard!`, 'success');
+            });
         });
-        document.getElementById('genBtn').click();
+
+        runGeneration();
     }
 
     function renderDiscountCalculator(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <div style="display:flex; flex-direction:column; gap:1rem; max-width:300px; margin:0 auto;">
-                    <input type="number" id="price" class="search-bar" placeholder="Original Price ($)">
-                    <input type="number" id="discount" class="search-bar" placeholder="Discount (%)">
-                    <button class="btn primary-btn" id="calcBtn">Calculate Discount</button>
-                    <div id="res" class="mt-4 p-4" style="background:var(--card-bg); border-radius:0.5rem;">
-                        <div>Amount Saved: <strong id="saved">$0.00</strong></div>
-                        <div style="font-size:1.25rem;">Final Price: <strong id="final">$0.00</strong></div>
+            <div class="tool-ui text-center" style="max-width:420px; margin:0 auto;">
+                <div style="display:flex; flex-direction:column; gap:1rem; text-align:left;">
+                    <div>
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Original Price ($)</label>
+                        <input type="number" id="origPrice" class="search-bar w-full" placeholder="e.g. 120" value="120" min="0" step="any">
+                    </div>
+                    <div>
+                        <div style="display:flex; justify-content:space-between;">
+                            <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Discount Rate</label>
+                            <span id="discLabel" style="font-weight:700; color:var(--primary); font-size:0.85rem;">25%</span>
+                        </div>
+                        <input type="range" id="discRange" min="0" max="100" value="25" style="width:100%; margin:4px 0;">
+                        <input type="number" id="discInput" class="search-bar w-full mt-1" placeholder="Discount %" value="25" min="0" max="100" step="any">
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Additional Sales Tax (%)</label>
+                        <input type="number" id="taxRate" class="search-bar w-full" placeholder="Optional e.g. 8" value="0" min="0" step="any">
+                    </div>
+
+                    <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; margin-top:0.5rem;">
+                        <div style="font-size:0.9rem; color:var(--text-muted);">Final Payable Price</div>
+                        <div id="finalPrice" style="font-size:2rem; font-weight:800; color:var(--primary); margin:4px 0 0.75rem 0;">$90.00</div>
+                        <div style="display:flex; justify-content:space-between; font-size:0.85rem; border-top:1px solid var(--border-light); padding-top:0.75rem;">
+                            <span>Total Savings:</span>
+                            <strong id="totalSavings" style="color:#10b981;">$30.00 (25%)</strong>
+                        </div>
                     </div>
                 </div>
             </div>
         `;
-        document.getElementById('calcBtn').addEventListener('click', () => {
-             const p = parseFloat(document.getElementById('price').value);
-             const d = parseFloat(document.getElementById('discount').value);
-             if(!p || isNaN(d)) return;
-             const saved = (p * d) / 100;
-             const final = p - saved;
-             document.getElementById('saved').innerText = '$' + saved.toFixed(2);
-             document.getElementById('final').innerText = '$' + final.toFixed(2);
+
+        function calc() {
+            const p = parseFloat(document.getElementById('origPrice').value) || 0;
+            const d = parseFloat(document.getElementById('discInput').value) || 0;
+            const t = parseFloat(document.getElementById('taxRate').value) || 0;
+
+            const discounted = Math.max(0, p * (1 - d / 100));
+            const tax = discounted * (t / 100);
+            const finalP = discounted + tax;
+            const savings = Math.max(0, p - discounted);
+
+            document.getElementById('finalPrice').textContent = '$' + finalP.toFixed(2);
+            document.getElementById('totalSavings').textContent = '$' + savings.toFixed(2) + ' (' + d + '%)';
+            document.getElementById('discLabel').textContent = d + '%';
+        }
+
+        document.getElementById('discRange').addEventListener('input', (e) => {
+            document.getElementById('discInput').value = e.target.value;
+            calc();
         });
+
+        document.getElementById('discInput').addEventListener('input', (e) => {
+            document.getElementById('discRange').value = e.target.value;
+            calc();
+        });
+
+        document.getElementById('origPrice').addEventListener('input', calc);
+        document.getElementById('taxRate').addEventListener('input', calc);
+
+        calc();
     }
 
     function renderVatTax(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <div style="display:flex; flex-direction:column; gap:1rem; max-width:300px; margin:0 auto;">
-                    <input type="number" id="price" class="search-bar" placeholder="Price">
-                    <input type="number" id="vat" class="search-bar" placeholder="VAT/Tax (%)">
-                    <div style="display:flex; gap:10px;">
-                       <button class="btn primary-btn" id="addVatBtn" style="flex:1">Add VAT</button>
-                       <button class="btn secondary-btn" id="remVatBtn" style="flex:1; background:none; border:1px solid var(--border); color:var(--text-color);">Remove VAT</button>
+            <div class="tool-ui text-center" style="max-width:440px; margin:0 auto;">
+                <div style="display:flex; flex-direction:column; gap:1rem; text-align:left;">
+                    <div style="display:flex; gap:10px; justify-content:center;">
+                        <button class="btn vat-mode-btn" data-mode="add" style="flex:1; background:var(--primary); color:#fff; border:none; padding:0.5rem; font-size:0.85rem; font-weight:600;">Add Tax</button>
+                        <button class="btn vat-mode-btn" data-mode="extract" style="flex:1; background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); padding:0.5rem; font-size:0.85rem;">Extract Tax</button>
                     </div>
-                    <div id="res" class="mt-4 p-4" style="background:var(--card-bg); border-radius:0.5rem;">
-                        <div>Net Price: <strong id="net">0.00</strong></div>
-                        <div>VAT Amount: <strong id="vatAmt">0.00</strong></div>
-                        <div style="font-size:1.25rem;">Gross Price: <strong id="gross">0.00</strong></div>
+
+                    <div>
+                        <label id="amountLabel" style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Net Amount ($)</label>
+                        <input type="number" id="amt" class="search-bar w-full" placeholder="e.g. 500" value="500" min="0" step="any">
+                    </div>
+
+                    <div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                            <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">VAT / Tax Rate (%)</label>
+                            <div style="display:flex; gap:6px;">
+                                <button class="btn vat-preset" data-rate="5" style="padding:1px 6px; font-size:0.75rem; background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light);">5%</button>
+                                <button class="btn vat-preset" data-rate="10" style="padding:1px 6px; font-size:0.75rem; background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light);">10%</button>
+                                <button class="btn vat-preset" data-rate="20" style="padding:1px 6px; font-size:0.75rem; background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light);">20%</button>
+                            </div>
+                        </div>
+                        <input type="number" id="taxRate" class="search-bar w-full" placeholder="e.g. 20" value="20" min="0" step="any">
+                    </div>
+
+                    <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.6rem; font-size:0.9rem;">
+                            <span style="color:var(--text-muted);">Net Amount:</span>
+                            <strong id="outNet">$500.00</strong>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.6rem; font-size:0.9rem;">
+                            <span style="color:var(--text-muted);">Tax Amount:</span>
+                            <strong id="outTax" style="color:var(--primary);">$100.00</strong>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border-light); padding-top:0.75rem; font-size:1.15rem;">
+                            <span>Gross (Total):</span>
+                            <strong id="outGross" style="color:#10b981;">$600.00</strong>
+                        </div>
                     </div>
                 </div>
             </div>
         `;
-        document.getElementById('addVatBtn').addEventListener('click', () => {
-             const p = parseFloat(document.getElementById('price').value);
-             const v = parseFloat(document.getElementById('vat').value);
-             if(!p || isNaN(v)) return;
-             const vatAmt = (p * v) / 100;
-             document.getElementById('net').innerText = p.toFixed(2);
-             document.getElementById('vatAmt').innerText = vatAmt.toFixed(2);
-             document.getElementById('gross').innerText = (p + vatAmt).toFixed(2);
+
+        let mode = 'add';
+
+        function calc() {
+            const amt = parseFloat(document.getElementById('amt').value) || 0;
+            const r = parseFloat(document.getElementById('taxRate').value) || 0;
+
+            let net = 0, tax = 0, gross = 0;
+            if (mode === 'add') {
+                net = amt;
+                tax = net * (r / 100);
+                gross = net + tax;
+            } else {
+                gross = amt;
+                net = gross / (1 + r / 100);
+                tax = gross - net;
+            }
+
+            document.getElementById('outNet').textContent = '$' + net.toFixed(2);
+            document.getElementById('outTax').textContent = '$' + tax.toFixed(2);
+            document.getElementById('outGross').textContent = '$' + gross.toFixed(2);
+        }
+
+        document.getElementById('amt').addEventListener('input', calc);
+        document.getElementById('taxRate').addEventListener('input', calc);
+
+        document.querySelectorAll('.vat-mode-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                mode = btn.dataset.mode;
+                document.querySelectorAll('.vat-mode-btn').forEach(b => {
+                    b.style.background = 'var(--bg-subtle)';
+                    b.style.color = 'var(--text-color)';
+                    b.style.border = '1px solid var(--border-light)';
+                });
+                btn.style.background = 'var(--primary)';
+                btn.style.color = '#fff';
+                btn.style.border = 'none';
+                document.getElementById('amountLabel').textContent = mode === 'add' ? 'Net Amount ($)' : 'Gross Amount ($)';
+                calc();
+            });
         });
-        document.getElementById('remVatBtn').addEventListener('click', () => {
-             const gp = parseFloat(document.getElementById('price').value);
-             const v = parseFloat(document.getElementById('vat').value);
-             if(!gp || isNaN(v)) return;
-             const net = gp / (1 + (v/100));
-             const vatAmt = gp - net;
-             document.getElementById('net').innerText = net.toFixed(2);
-             document.getElementById('vatAmt').innerText = vatAmt.toFixed(2);
-             document.getElementById('gross').innerText = gp.toFixed(2);
+
+        document.querySelectorAll('.vat-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('taxRate').value = btn.dataset.rate;
+                calc();
+            });
         });
+
+        calc();
     }
 
     function renderDateDiff(el) {
@@ -1470,106 +2752,190 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="tool-ui text-center">
                 <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:1rem;">
                     <div style="text-align:left;">
-                        <label>Start Date</label><br>
+                        <label style="font-size:0.875rem;color:var(--text-muted);font-weight:600;">Start Date</label><br>
                         <input type="date" id="d1" class="search-bar">
                     </div>
                     <div style="text-align:left;">
-                        <label>End Date</label><br>
+                        <label style="font-size:0.875rem;color:var(--text-muted);font-weight:600;">End Date</label><br>
                         <input type="date" id="d2" class="search-bar">
                     </div>
                 </div>
                 <button class="btn primary-btn mt-4" id="calcBtn">Calculate Difference</button>
-                <div id="res" class="mt-4 p-4 font-bold" style="background:var(--card-bg); border-radius:0.5rem; font-size:1.2rem;"></div>
+                <div id="res" class="mt-4 p-4 font-bold" style="background:var(--card-bg); border-radius:0.75rem; border:1px solid var(--border-light); font-size:1.2rem; display:none;"></div>
             </div>
         `;
         document.getElementById('calcBtn').addEventListener('click', () => {
-             const d1 = new Date(document.getElementById('d1').value);
-             const d2 = new Date(document.getElementById('d2').value);
-             if(isNaN(d1) || isNaN(d2)) return alert("Select dates");
-             const diffTime = Math.abs(d2 - d1);
-             const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-             document.getElementById('res').innerText = diffDays + " Days";
+            const v1 = document.getElementById('d1').value;
+            const v2 = document.getElementById('d2').value;
+            if (!v1 || !v2) return showToast('Please select both start and end dates.', 'warning');
+
+            const [y1, m1, day1] = v1.split('-').map(Number);
+            const [y2, m2, day2] = v2.split('-').map(Number);
+
+            const utc1 = Date.UTC(y1, m1 - 1, day1);
+            const utc2 = Date.UTC(y2, m2 - 1, day2);
+
+            const msPerDay = 1000 * 60 * 60 * 24;
+            const diffDays = Math.round(Math.abs(utc2 - utc1) / msPerDay);
+
+            const res = document.getElementById('res');
+            res.style.display = 'block';
+            res.innerText = diffDays + (diffDays === 1 ? ' Day' : ' Days');
         });
     }
 
     function renderAgeCalculator(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <div style="max-width:300px; margin:0 auto; text-align:left;">
-                    <label>Birth Date</label><br>
-                    <input type="date" id="dob" class="search-bar w-full">
+            <div class="tool-ui text-center" style="max-width:440px; margin:0 auto;">
+                <div style="text-align:left; margin-bottom:1.25rem;">
+                    <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Date of Birth</label>
+                    <input type="date" id="dob" class="search-bar w-full mt-1">
                 </div>
-                <button class="btn primary-btn mt-4" id="calcBtn">Calculate Age</button>
-                <div id="res" class="mt-4 p-4 font-bold" style="background:var(--card-bg); border-radius:0.5rem; font-size:1.2rem;"></div>
+
+                <div id="resCard" style="display:none; background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; text-align:left;">
+                    <div style="font-size:0.85rem; color:var(--text-muted);">Exact Age</div>
+                    <div id="mainAge" style="font-size:1.6rem; font-weight:800; color:var(--primary); margin:4px 0 1rem 0;"></div>
+                    
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; border-top:1px solid var(--border-light); padding-top:0.75rem; font-size:0.85rem;">
+                        <div>Total Days Lived: <strong id="totalDays" style="color:var(--text-color);"></strong></div>
+                        <div>Next Birthday in: <strong id="nextBday" style="color:#10b981;"></strong></div>
+                    </div>
+                </div>
             </div>
         `;
-        document.getElementById('calcBtn').addEventListener('click', () => {
-             const dob = new Date(document.getElementById('dob').value);
-             if(isNaN(dob)) return alert("Select birth date");
-             const diff_ms = Date.now() - dob.getTime();
-             const age_dt = new Date(diff_ms);
-             const years = Math.abs(age_dt.getUTCFullYear() - 1970);
-             const months = age_dt.getUTCMonth();
-             const days = age_dt.getUTCDate() - 1;
-             document.getElementById('res').innerText = `${years} Years, ${months} Months, ${days} Days`;
-        });
+
+        function calc() {
+            const val = document.getElementById('dob').value;
+            const resCard = document.getElementById('resCard');
+            if (!val) { resCard.style.display = 'none'; return; }
+
+            const [y, m, d] = val.split('-').map(Number);
+            const birthDate = new Date(y, m - 1, d);
+            const today = new Date();
+
+            if (birthDate > today) {
+                resCard.style.display = 'block';
+                document.getElementById('mainAge').textContent = 'Date is in the future!';
+                document.getElementById('totalDays').textContent = '-';
+                document.getElementById('nextBday').textContent = '-';
+                return;
+            }
+
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+
+            if (days < 0) {
+                months--;
+                const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            const diffTime = Math.abs(today - birthDate);
+            const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+            // Next birthday countdown
+            let nextBday = new Date(today.getFullYear(), m - 1, d);
+            if (nextBday < today) nextBday = new Date(today.getFullYear() + 1, m - 1, d);
+            const daysToBday = Math.ceil((nextBday - today) / (1000 * 60 * 60 * 24));
+
+            resCard.style.display = 'block';
+            document.getElementById('mainAge').textContent = `${years} Years, ${months} Months, ${days} Days`;
+            document.getElementById('totalDays').textContent = totalDays.toLocaleString() + ' days';
+            document.getElementById('nextBday').textContent = daysToBday + (daysToBday === 1 ? ' day' : ' days');
+        }
+
+        // Default to 25 years ago today
+        const def = new Date();
+        def.setFullYear(def.getFullYear() - 25);
+        document.getElementById('dob').value = def.toISOString().split('T')[0];
+
+        document.getElementById('dob').addEventListener('input', calc);
+        calc();
     }
 
     function renderTimeDuration(el) {
         el.innerHTML = `
-             <div class="tool-ui text-center">
-                <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:1rem;">
-                    <div style="text-align:left;">
-                        <label>Start Time</label><br>
-                        <input type="time" id="t1" class="search-bar">
+            <div class="tool-ui text-center" style="max-width:440px; margin:0 auto;">
+                <div style="display:flex; gap:12px; justify-content:center; margin-bottom:1.25rem;">
+                    <div style="flex:1; text-align:left;">
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Start Time</label>
+                        <input type="time" id="t1" class="search-bar w-full mt-1" value="09:00">
                     </div>
-                    <div style="text-align:left;">
-                        <label>End Time</label><br>
-                        <input type="time" id="t2" class="search-bar">
+                    <div style="flex:1; text-align:left;">
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">End Time</label>
+                        <input type="time" id="t2" class="search-bar w-full mt-1" value="17:30">
                     </div>
                 </div>
-                <button class="btn primary-btn mt-4" id="calcBtn">Calculate Duration</button>
-                <div id="res" class="mt-4 p-4 font-bold" style="background:var(--card-bg); border-radius:0.5rem; font-size:1.2rem;"></div>
+
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; text-align:center;">
+                    <div style="font-size:0.85rem; color:var(--text-muted);">Total Duration</div>
+                    <div id="durationRes" style="font-size:1.75rem; font-weight:800; color:var(--primary); margin:4px 0 0.5rem 0;">8 Hours, 30 Minutes</div>
+                    <div style="font-size:0.85rem; color:var(--text-muted);">Total: <strong id="totalMins" style="color:var(--text-color);">510 minutes</strong> (30,600 seconds)</div>
+                </div>
             </div>
         `;
-        document.getElementById('calcBtn').addEventListener('click', () => {
-             const t1 = document.getElementById('t1').value;
-             const t2 = document.getElementById('t2').value;
-             if(!t1 || !t2) return alert("Select times");
-             const [h1, m1] = t1.split(':').map(Number);
-             const [h2, m2] = t2.split(':').map(Number);
-             let diffMins = (h2 * 60 + m2) - (h1 * 60 + m1);
-             if(diffMins < 0) diffMins += 24 * 60;
-             const hrs = Math.floor(diffMins / 60);
-             const mins = diffMins % 60;
-             document.getElementById('res').innerText = `${hrs} Hours, ${mins} Minutes`;
-        });
+
+        function calc() {
+            const t1 = document.getElementById('t1').value;
+            const t2 = document.getElementById('t2').value;
+            if (!t1 || !t2) return;
+
+            const [h1, m1] = t1.split(':').map(Number);
+            const [h2, m2] = t2.split(':').map(Number);
+
+            let diffMinutes = (h2 * 60 + m2) - (h1 * 60 + m1);
+            if (diffMinutes < 0) diffMinutes += 24 * 60; // overnight wrap
+
+            const hrs = Math.floor(diffMinutes / 60);
+            const mins = diffMinutes % 60;
+
+            document.getElementById('durationRes').textContent = `${hrs} Hour${hrs === 1 ? '' : 's'}, ${mins} Minute${mins === 1 ? '' : 's'}`;
+            document.getElementById('totalMins').textContent = `${diffMinutes.toLocaleString()} minutes`;
+        }
+
+        document.getElementById('t1').addEventListener('input', calc);
+        document.getElementById('t2').addEventListener('input', calc);
+        calc();
     }
 
     function renderFindReplaceText(el) {
         el.innerHTML = `
             <div class="tool-ui">
-                <textarea id="txtIn" rows="5" class="search-bar" placeholder="Paste text here..." style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
-                <div class="mt-4" style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <input type="text" id="findTxt" class="search-bar" placeholder="Find..." style="flex:1;">
-                    <input type="text" id="replTxt" class="search-bar" placeholder="Replace with..." style="flex:1;">
-                    <label style="display:flex; align-items:center; gap:5px;"><input type="checkbox" id="matchCase"> Match Case</label>
+                <textarea id="txtIn" rows="6" class="search-bar" placeholder="Paste your text here..." style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
+                <div class="mt-4" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                    <input type="text" id="findTxt" class="search-bar" placeholder="Find text..." style="flex:1;min-width:140px;">
+                    <input type="text" id="replTxt" class="search-bar" placeholder="Replace with..." style="flex:1;min-width:140px;">
+                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer; user-select:none;">
+                        <input type="checkbox" id="matchCase"> Match Case
+                    </label>
                 </div>
                 <div class="mt-4 text-center">
                     <button class="btn primary-btn" id="actionBtn">Replace All</button>
                 </div>
-                <textarea id="txtOut" rows="5" class="search-bar mt-4" placeholder="Result..." readonly style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
+                <textarea id="txtOut" rows="6" class="search-bar mt-4" placeholder="Modified text will appear here..." readonly style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
             </div>
         `;
         document.getElementById('actionBtn').addEventListener('click', () => {
-             const text = document.getElementById('txtIn').value;
-             const find = document.getElementById('findTxt').value;
-             const repl = document.getElementById('replTxt').value;
-             if(!find) return;
-             const flags = document.getElementById('matchCase').checked ? 'g' : 'gi';
-             const escapedFind = find.replace(/[.*+?^${}()|[\]\\]/g, '$&');
-             const regex = new RegExp(escapedFind, flags);
-             document.getElementById('txtOut').value = text.replace(regex, repl);
+            const text = document.getElementById('txtIn').value;
+            const find = document.getElementById('findTxt').value;
+            const repl = document.getElementById('replTxt').value;
+            if (!find) return showToast('Please enter text to find.', 'warning');
+
+            try {
+                const flags = document.getElementById('matchCase').checked ? 'g' : 'gi';
+                // Escape special regex characters properly with a literal backslash before the match
+                const escapedFind = find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const regex = new RegExp(escapedFind, flags);
+                document.getElementById('txtOut').value = text.replace(regex, repl);
+            } catch (err) {
+                console.error(err);
+                showToast('Error executing find & replace: ' + err.message, 'error');
+            }
         });
     }
 
@@ -1604,176 +2970,451 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderProfitMargin(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <div style="display:flex; flex-direction:column; gap:1rem; max-width:300px; margin:0 auto;">
-                    <input type="number" id="cost" class="search-bar" placeholder="Cost ($)">
-                    <input type="number" id="revenue" class="search-bar" placeholder="Revenue ($)">
-                    <button class="btn primary-btn" id="calcBtn">Calculate</button>
-                    <div id="res" class="mt-4 p-4" style="background:var(--card-bg); border-radius:0.5rem;">
-                        <div>Gross Profit: <strong id="gp">$0.00</strong></div>
-                        <div style="font-size:1.25rem;">Margin: <strong id="margin">0.00%</strong></div>
+            <div class="tool-ui text-center" style="max-width:440px; margin:0 auto;">
+                <div style="display:flex; flex-direction:column; gap:1rem; text-align:left;">
+                    <div>
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Cost of Goods Sold (COGS) ($)</label>
+                        <input type="number" id="cost" class="search-bar w-full" placeholder="e.g. 60" value="60" min="0" step="any">
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Selling Price ($)</label>
+                        <input type="number" id="revenue" class="search-bar w-full" placeholder="e.g. 100" value="100" min="0" step="any">
+                    </div>
+
+                    <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; margin-top:0.5rem;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                            <span style="font-size:0.9rem; color:var(--text-muted);">Gross Profit:</span>
+                            <strong id="grossProfit" style="font-size:1.5rem; color:#10b981;">$40.00</strong>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; font-size:0.9rem; border-top:1px solid var(--border-light); padding:0.6rem 0;">
+                            <span>Profit Margin:</span>
+                            <strong id="profitMargin" style="color:var(--primary);">40.00%</strong>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; font-size:0.9rem; border-top:1px solid var(--border-light); padding-top:0.6rem;">
+                            <span>Markup:</span>
+                            <strong id="markup" style="color:var(--text-color);">66.67%</strong>
+                        </div>
                     </div>
                 </div>
             </div>
         `;
-        document.getElementById('calcBtn').addEventListener('click', () => {
-             const c = parseFloat(document.getElementById('cost').value);
-             const r = parseFloat(document.getElementById('revenue').value);
-             if(isNaN(c) || isNaN(r)) return;
-             const p = r - c;
-             const m = r > 0 ? (p / r) * 100 : 0;
-             document.getElementById('gp').innerText = '$' + p.toFixed(2);
-             document.getElementById('margin').innerText = m.toFixed(2) + '%';
-        });
+
+        function calc() {
+            const cost = parseFloat(document.getElementById('cost').value);
+            const rev = parseFloat(document.getElementById('revenue').value);
+            const gp = document.getElementById('grossProfit');
+            const pm = document.getElementById('profitMargin');
+            const mu = document.getElementById('markup');
+
+            if (isNaN(cost) || isNaN(rev)) {
+                gp.textContent = '$0.00'; pm.textContent = '0.00%'; mu.textContent = '0.00%';
+                return;
+            }
+
+            const profit = rev - cost;
+            const margin = rev > 0 ? (profit / rev) * 100 : 0;
+            const markup = cost > 0 ? (profit / cost) * 100 : 0;
+
+            gp.textContent = '$' + profit.toFixed(2);
+            gp.style.color = profit >= 0 ? '#10b981' : '#ef4444';
+            pm.textContent = margin.toFixed(2) + '%';
+            mu.textContent = markup.toFixed(2) + '%';
+        }
+
+        document.getElementById('cost').addEventListener('input', calc);
+        document.getElementById('revenue').addEventListener('input', calc);
+        calc();
     }
 
     function renderLoanEmi(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
-                <div style="display:flex; flex-direction:column; gap:1rem; max-width:300px; margin:0 auto;">
-                    <input type="number" id="amount" class="search-bar" placeholder="Loan Amount ($)">
-                    <input type="number" id="rate" class="search-bar" placeholder="Interest Rate (% p.a.)">
-                    <input type="number" id="months" class="search-bar" placeholder="Tenure (Months)">
+                <div style="display:flex; flex-direction:column; gap:1rem; max-width:320px; margin:0 auto;">
+                    <div style="text-align:left;">
+                        <label style="font-size:0.875rem;color:var(--text-muted);font-weight:600;">Loan Amount ($)</label>
+                        <input type="number" id="amount" class="search-bar w-full" placeholder="e.g. 25000" min="1" step="any">
+                    </div>
+                    <div style="text-align:left;">
+                        <label style="font-size:0.875rem;color:var(--text-muted);font-weight:600;">Annual Interest Rate (%)</label>
+                        <input type="number" id="rate" class="search-bar w-full" placeholder="e.g. 5.5 (0 for interest-free)" min="0" step="any">
+                    </div>
+                    <div style="text-align:left;">
+                        <label style="font-size:0.875rem;color:var(--text-muted);font-weight:600;">Tenure (Months)</label>
+                        <input type="number" id="months" class="search-bar w-full" placeholder="e.g. 36" min="1" step="1">
+                    </div>
                     <button class="btn primary-btn" id="calcBtn">Calculate EMI</button>
-                    <div id="res" class="mt-4 p-4" style="background:var(--card-bg); border-radius:0.5rem;">
-                        <div style="font-size:1.25rem;">Monthly EMI: <strong id="emi">$0.00</strong></div>
-                        <div class="mt-2 text-sm text-muted">Total Interest: <span id="intM">0.00</span></div>
-                        <div class="text-sm text-muted">Total Payment: <span id="totM">0.00</span></div>
+                    <div id="res" class="mt-4 p-4" style="background:var(--card-bg); border-radius:0.75rem; border:1px solid var(--border-light);">
+                        <div style="font-size:1.25rem;">Monthly EMI: <strong id="emi" style="color:var(--primary);">$0.00</strong></div>
+                        <div class="mt-2 text-sm text-muted">Total Interest: <span id="intM" style="color:var(--text-color);">$0.00</span></div>
+                        <div class="text-sm text-muted">Total Payment: <span id="totM" style="color:var(--text-color);">$0.00</span></div>
                     </div>
                 </div>
             </div>
         `;
         document.getElementById('calcBtn').addEventListener('click', () => {
-             const P = parseFloat(document.getElementById('amount').value);
-             const r = parseFloat(document.getElementById('rate').value);
-             const n = parseFloat(document.getElementById('months').value);
-             if(!P || !r || !n) return;
-             const R = r / 12 / 100;
-             const E = P * R * Math.pow(1 + R, n) / (Math.pow(1 + R, n) - 1);
-             const Total = E * n;
-             const Int = Total - P;
-             document.getElementById('emi').innerText = '$' + E.toFixed(2);
-             document.getElementById('intM').innerText = '$' + Int.toFixed(2);
-             document.getElementById('totM').innerText = '$' + Total.toFixed(2);
+            const P = parseFloat(document.getElementById('amount').value);
+            const r = parseFloat(document.getElementById('rate').value);
+            const n = parseFloat(document.getElementById('months').value);
+
+            if (isNaN(P) || P <= 0) return showToast('Please enter a valid loan amount greater than 0.', 'warning');
+            if (isNaN(r) || r < 0) return showToast('Please enter a valid non-negative interest rate (0% or higher).', 'warning');
+            if (isNaN(n) || n <= 0) return showToast('Please enter a valid tenure in months (at least 1 month).', 'warning');
+
+            let E, Total, Int;
+            if (r === 0) {
+                // 0% promotional or interest-free loan
+                E = P / n;
+                Total = P;
+                Int = 0;
+            } else {
+                const R = r / 12 / 100;
+                const factor = Math.pow(1 + R, n);
+                E = (P * R * factor) / (factor - 1);
+                Total = E * n;
+                Int = Total - P;
+            }
+
+            document.getElementById('emi').innerText = '$' + E.toFixed(2);
+            document.getElementById('intM').innerText = '$' + Int.toFixed(2);
+            document.getElementById('totM').innerText = '$' + Total.toFixed(2);
         });
     }
 
     function renderUnitConverter(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <div style="display:flex; flex-direction:column; gap:1rem; max-width:400px; margin:0 auto;">
-                    <select id="type" class="search-bar">
-                        <option value="length">Length</option>
-                        <option value="weight">Weight</option>
-                        <option value="temp">Temperature</option>
-                    </select>
-                    <div style="display:flex; gap:10px;">
-                        <input type="number" id="valIn" class="search-bar" style="flex:1" value="1">
-                        <select id="uIn" class="search-bar" style="flex:1">
-                            <option value="m">Meters</option>
-                            <option value="km">Kilometers</option>
-                            <option value="mi">Miles</option>
-                            <option value="ft">Feet</option>
-                        </select>
-                    </div>
-                    <div style="font-weight:bold;">=</div>
-                    <div style="display:flex; gap:10px;">
-                        <input type="text" id="valOut" class="search-bar" style="flex:1" readonly>
-                        <select id="uOut" class="search-bar" style="flex:1">
-                            <option value="m">Meters</option>
-                            <option value="km">Kilometers</option>
-                            <option value="mi">Miles</option>
-                            <option value="ft">Feet</option>
-                        </select>
-                    </div>
-                    <button class="btn primary-btn mt-2" id="convertBtn">Convert</button>
+            <div class="tool-ui text-center" style="max-width:540px; margin:0 auto;">
+                <!-- Category Tabs -->
+                <div id="unitTabs" style="display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; margin-bottom:1.25rem; scrollbar-width:none;">
+                    <button class="btn unit-tab active" data-cat="length" style="padding:0.4rem 0.8rem; font-size:0.85rem; border-radius:9999px;">Length</button>
+                    <button class="btn unit-tab" data-cat="weight" style="padding:0.4rem 0.8rem; font-size:0.85rem; border-radius:9999px;">Weight</button>
+                    <button class="btn unit-tab" data-cat="temp" style="padding:0.4rem 0.8rem; font-size:0.85rem; border-radius:9999px;">Temperature</button>
+                    <button class="btn unit-tab" data-cat="area" style="padding:0.4rem 0.8rem; font-size:0.85rem; border-radius:9999px;">Area</button>
+                    <button class="btn unit-tab" data-cat="volume" style="padding:0.4rem 0.8rem; font-size:0.85rem; border-radius:9999px;">Volume</button>
+                    <button class="btn unit-tab" data-cat="speed" style="padding:0.4rem 0.8rem; font-size:0.85rem; border-radius:9999px;">Speed</button>
+                    <button class="btn unit-tab" data-cat="storage" style="padding:0.4rem 0.8rem; font-size:0.85rem; border-radius:9999px;">Digital Storage</button>
                 </div>
+
+                <div style="display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center;">
+                    <div>
+                        <input type="number" id="valA" class="search-bar w-full" value="1" step="any">
+                        <select id="unitA" class="search-bar w-full mt-2"></select>
+                    </div>
+                    <span style="font-size:1.5rem; color:var(--text-muted); font-weight:700;">=</span>
+                    <div>
+                        <input type="number" id="valB" class="search-bar w-full" step="any">
+                        <select id="unitB" class="search-bar w-full mt-2"></select>
+                    </div>
+                </div>
+
+                <div id="formulaNote" style="margin-top:1.25rem; font-size:0.85rem; color:var(--text-muted);"></div>
             </div>
         `;
 
-        const typeEl = document.getElementById('type');
-        const uIn = document.getElementById('uIn');
-        const uOut = document.getElementById('uOut');
-
-        const units = {
-            length: {m:1, km:1000, mi:1609.344, ft:0.3048},
-            weight: {kg:1, g:0.001, lb:0.453592, oz:0.0283495},
-            temp: {c:1, f:1, k:1} // specialized
+        const UNIT_DATA = {
+            length: {
+                units: { m: 1, km: 1000, cm: 0.01, mm: 0.001, mi: 1609.344, yd: 0.9144, ft: 0.3048, in: 0.0254 },
+                labels: { m: 'Meters (m)', km: 'Kilometers (km)', cm: 'Centimeters (cm)', mm: 'Millimeters (mm)', mi: 'Miles (mi)', yd: 'Yards (yd)', ft: 'Feet (ft)', in: 'Inches (in)' }
+            },
+            weight: {
+                units: { kg: 1, g: 0.001, mg: 0.000001, lb: 0.45359237, oz: 0.028349523, t: 1000 },
+                labels: { kg: 'Kilograms (kg)', g: 'Grams (g)', mg: 'Milligrams (mg)', lb: 'Pounds (lb)', oz: 'Ounces (oz)', t: 'Metric Tons (t)' }
+            },
+            temp: {
+                custom: true,
+                labels: { c: 'Celsius (°C)', f: 'Fahrenheit (°F)', k: 'Kelvin (K)' }
+            },
+            area: {
+                units: { sqm: 1, sqkm: 1000000, sqft: 0.092903, sqin: 0.00064516, ac: 4046.856, ha: 10000 },
+                labels: { sqm: 'Square Meters (m²)', sqkm: 'Square Kilometers (km²)', sqft: 'Square Feet (ft²)', sqin: 'Square Inches (in²)', ac: 'Acres (ac)', ha: 'Hectares (ha)' }
+            },
+            volume: {
+                units: { l: 1, ml: 0.001, m3: 1000, gal: 3.78541, pt: 0.473176, fl_oz: 0.0295735 },
+                labels: { l: 'Liters (L)', ml: 'Milliliters (mL)', m3: 'Cubic Meters (m³)', gal: 'US Gallons (gal)', pt: 'US Pints (pt)', fl_oz: 'Fluid Ounces (fl oz)' }
+            },
+            speed: {
+                units: { mps: 1, kmh: 0.277778, mph: 0.44704, knot: 0.514444 },
+                labels: { mps: 'Meters/sec (m/s)', kmh: 'Km/hour (km/h)', mph: 'Miles/hour (mph)', knot: 'Knots' }
+            },
+            storage: {
+                units: { b: 1, kb: 1024, mb: 1048576, gb: 1073741824, tb: 1099511627776 },
+                labels: { b: 'Bytes (B)', kb: 'Kilobytes (KB)', mb: 'Megabytes (MB)', gb: 'Gigabytes (GB)', tb: 'Terabytes (TB)' }
+            }
         };
 
-        typeEl.addEventListener('change', () => {
-            const t = typeEl.value;
-            uIn.innerHTML = ''; uOut.innerHTML = '';
-            for(let k in units[t]) {
-                uIn.add(new Option(k, k));
-                uOut.add(new Option(k, k));
-            }
-        });
+        let currentCat = 'length';
 
-        document.getElementById('convertBtn').addEventListener('click', () => {
-            const t = typeEl.value;
-            const v = parseFloat(document.getElementById('valIn').value);
-            const inU = uIn.value;
-            const outU = uOut.value;
-            if(isNaN(v)) return;
+        function loadCategory(cat) {
+            currentCat = cat;
+            const data = UNIT_DATA[cat];
+            const selA = document.getElementById('unitA');
+            const selB = document.getElementById('unitB');
+            selA.innerHTML = '';
+            selB.innerHTML = '';
 
-            if(t === 'temp') {
-                let c = v;
-                if(inU === 'f') c = (v - 32) * 5/9;
-                else if(inU === 'k') c = v - 273.15;
+            const keys = Object.keys(data.labels);
+            keys.forEach((k, idx) => {
+                const optA = document.createElement('option');
+                optA.value = k; optA.textContent = data.labels[k];
+                const optB = document.createElement('option');
+                optB.value = k; optB.textContent = data.labels[k];
+                selA.appendChild(optA);
+                selB.appendChild(optB);
+            });
 
-                let res = c;
-                if(outU === 'f') res = (c * 9/5) + 32;
-                else if(outU === 'k') res = c + 273.15;
-                document.getElementById('valOut').value = res.toFixed(4);
+            if (keys.length > 1) selB.selectedIndex = 1;
+            convertAtoB();
+        }
+
+        function convertTemp(val, from, to) {
+            let c = val;
+            if (from === 'f') c = (val - 32) * (5/9);
+            else if (from === 'k') c = val - 273.15;
+
+            if (to === 'c') return c;
+            if (to === 'f') return (c * (9/5)) + 32;
+            if (to === 'k') return c + 273.15;
+            return c;
+        }
+
+        function convertAtoB() {
+            const vA = parseFloat(document.getElementById('valA').value);
+            const uA = document.getElementById('unitA').value;
+            const uB = document.getElementById('unitB').value;
+            if (isNaN(vA)) { document.getElementById('valB').value = ''; return; }
+
+            let vB = 0;
+            if (currentCat === 'temp') {
+                vB = convertTemp(vA, uA, uB);
             } else {
-                const std = v * units[t][inU];
-                const res = std / units[t][outU];
-                document.getElementById('valOut').value = res.toPrecision(6);
+                const factorA = UNIT_DATA[currentCat].units[uA];
+                const factorB = UNIT_DATA[currentCat].units[uB];
+                vB = (vA * factorA) / factorB;
             }
+
+            document.getElementById('valB').value = parseFloat(vB.toFixed(6));
+            document.getElementById('formulaNote').textContent = `1 ${UNIT_DATA[currentCat].labels[uA]} = ${parseFloat((convertTemp ? 0 : 0) || 0) ? '' : ''}`;
+        }
+
+        function convertBtoA() {
+            const vB = parseFloat(document.getElementById('valB').value);
+            const uA = document.getElementById('unitA').value;
+            const uB = document.getElementById('unitB').value;
+            if (isNaN(vB)) { document.getElementById('valA').value = ''; return; }
+
+            let vA = 0;
+            if (currentCat === 'temp') {
+                vA = convertTemp(vB, uB, uA);
+            } else {
+                const factorA = UNIT_DATA[currentCat].units[uA];
+                const factorB = UNIT_DATA[currentCat].units[uB];
+                vA = (vB * factorB) / factorA;
+            }
+
+            document.getElementById('valA').value = parseFloat(vA.toFixed(6));
+        }
+
+        document.getElementById('valA').addEventListener('input', convertAtoB);
+        document.getElementById('valB').addEventListener('input', convertBtoA);
+        document.getElementById('unitA').addEventListener('change', convertAtoB);
+        document.getElementById('unitB').addEventListener('change', convertAtoB);
+
+        document.querySelectorAll('.unit-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.unit-tab').forEach(t => {
+                    t.style.background = 'var(--bg-subtle)';
+                    t.style.color = 'var(--text-color)';
+                    t.style.border = '1px solid var(--border-light)';
+                });
+                tab.style.background = 'var(--primary)';
+                tab.style.color = '#fff';
+                tab.style.border = 'none';
+                loadCategory(tab.dataset.cat);
+            });
         });
+
+        // Initialize active tab styling
+        const firstTab = document.querySelector('.unit-tab');
+        if (firstTab) {
+            firstTab.style.background = 'var(--primary)';
+            firstTab.style.color = '#fff';
+            firstTab.style.border = 'none';
+        }
+        loadCategory('length');
     }
 
     function renderMetaTitleChecker(el) {
-         el.innerHTML = `
-            <div class="tool-ui">
-                <input type="text" id="titleIn" class="search-bar" placeholder="Enter SEO Title..." style="width:100%; font-size:1.2rem;">
-                <div class="mt-4" style="display:flex; justify-content:space-between; align-items:center;">
-                    <div>Characters: <strong id="cCount">0</strong> / 60</div>
-                    <div id="status" style="font-weight:bold; padding:0.5rem 1rem; border-radius:0.5rem;">Good</div>
+        el.innerHTML = `
+            <div class="tool-ui text-center" style="max-width:680px; margin:0 auto;">
+                <input type="text" id="tIn" class="search-bar" style="width:100%" placeholder="Type your webpage title here..." value="Free Online PDF & Developer Tools | 100ToolCrate">
+                <input type="text" id="urlIn" class="search-bar mt-2" style="width:100%" placeholder="Target URL (e.g. https://100toolcrate.com/)" value="https://100toolcrate.com/">
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin:1rem 0 0.5rem 0; flex-wrap:wrap; gap:8px;">
+                    <div style="display:flex; gap:12px; font-size:0.875rem;">
+                        <span>Characters: <strong id="tCount">0</strong> / 60</span>
+                        <span>Pixel Width: <strong id="pxWidth">0</strong> / 600 px</span>
+                    </div>
+                    <span id="titleStatus" style="font-size:0.8rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:9999px;"></span>
+                </div>
+
+                <div style="width:100%; height:8px; background:var(--bg-subtle); border-radius:4px; overflow:hidden; margin-bottom:1.5rem;">
+                    <div id="pixelBar" style="height:100%; width:0%; background:#10b981; transition:width 0.2s ease, background 0.2s ease;"></div>
+                </div>
+
+                <div style="display:flex; justify-content:center; gap:8px; margin-bottom:1rem;">
+                    <button class="btn view-toggle-btn" id="viewDesktop" style="background:var(--primary); color:#fff; border:none; font-size:0.85rem; padding:0.35rem 0.8rem;">Desktop SERP View</button>
+                    <button class="btn view-toggle-btn" id="viewMobile" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.35rem 0.8rem;">Mobile SERP View</button>
+                </div>
+
+                <!-- Google SERP Visual Preview Card -->
+                <div id="serpContainer" style="background:#ffffff; border-radius:12px; padding:1.25rem; text-align:left; box-shadow:var(--shadow-sm); border:1px solid #e2e8f0; color:#202124; font-family:Arial, sans-serif;">
+                    <div id="serpUrlRow" style="font-size:12px; color:#202124; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
+                        <span style="width:16px;height:16px;border-radius:50%;background:#e8eaed;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;">🌐</span>
+                        <span id="serpUrl" style="color:#202124;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">https://100toolcrate.com</span>
+                    </div>
+                    <div id="serpTitle" style="color:#1a0dab; font-size:20px; line-height:1.3; cursor:pointer; text-decoration:none; word-break:break-word; max-width:600px;">
+                        Free Online PDF & Developer Tools | 100ToolCrate
+                    </div>
+                    <div style="color:#4d5156; font-size:14px; line-height:1.4; margin-top:4px;">
+                        Fast, private, and 100% free client-side developer utilities and document processors running offline in your browser.
+                    </div>
                 </div>
             </div>
         `;
-        document.getElementById('titleIn').addEventListener('input', (e) => {
-             const len = e.target.value.length;
-             document.getElementById('cCount').innerText = len;
-             const stat = document.getElementById('status');
-             if(len === 0) { stat.innerText = 'Empty'; stat.style.backgroundColor = 'transparent'; stat.style.color = 'var(--text-color)'; }
-             else if(len <= 50) { stat.innerText = 'Too Short (Aim for 50-60)'; stat.style.backgroundColor = '#fef3c7'; stat.style.color = '#b45309'; }
-             else if(len <= 60) { stat.innerText = 'Perfect Length'; stat.style.backgroundColor = '#d1fae5'; stat.style.color = '#065f46'; }
-             else { stat.innerText = 'Too Long (Max 60)'; stat.style.backgroundColor = '#fee2e2'; stat.style.color = '#991b1b'; }
+
+        // Canvas for measuring pixel width accurately with Arial 20px (Google Desktop title font)
+        const measureCanvas = document.createElement('canvas');
+        const measureCtx = measureCanvas.getContext('2d');
+        measureCtx.font = '20px Arial';
+
+        function updateTitle() {
+            const val = document.getElementById('tIn').value || 'Untitled Document';
+            const url = document.getElementById('urlIn').value || 'https://example.com';
+            const len = val.length;
+            const px = Math.round(measureCtx.measureText(val).width);
+
+            document.getElementById('tCount').textContent = len;
+            document.getElementById('pxWidth').textContent = px;
+            document.getElementById('serpUrl').textContent = url;
+            document.getElementById('serpTitle').textContent = val;
+
+            const bar = document.getElementById('pixelBar');
+            const status = document.getElementById('titleStatus');
+            const pct = Math.min(100, Math.round((px / 600) * 100));
+            bar.style.width = pct + '%';
+
+            if (px > 600 || len > 60) {
+                bar.style.background = '#ef4444';
+                status.textContent = 'Too Long (Truncated)';
+                status.style.background = 'rgba(239, 68, 68, 0.12)';
+                status.style.color = '#ef4444';
+                document.getElementById('serpTitle').style.textOverflow = 'ellipsis';
+            } else if (px < 280 || len < 30) {
+                bar.style.background = '#f59e0b';
+                status.textContent = 'Too Short';
+                status.style.background = 'rgba(245, 158, 11, 0.12)';
+                status.style.color = '#f59e0b';
+            } else {
+                bar.style.background = '#10b981';
+                status.textContent = 'Optimal Length';
+                status.style.background = 'rgba(16, 185, 129, 0.12)';
+                status.style.color = '#10b981';
+            }
+        }
+
+        document.getElementById('tIn').addEventListener('input', updateTitle);
+        document.getElementById('urlIn').addEventListener('input', updateTitle);
+
+        document.getElementById('viewDesktop').addEventListener('click', () => {
+            document.getElementById('serpContainer').style.maxWidth = '100%';
+            document.getElementById('serpTitle').style.maxWidth = '600px';
+            document.getElementById('viewDesktop').style.background = 'var(--primary)';
+            document.getElementById('viewDesktop').style.color = '#fff';
+            document.getElementById('viewMobile').style.background = 'var(--bg-subtle)';
+            document.getElementById('viewMobile').style.color = 'var(--text-color)';
         });
+
+        document.getElementById('viewMobile').addEventListener('click', () => {
+            document.getElementById('serpContainer').style.maxWidth = '375px';
+            document.getElementById('serpContainer').style.margin = '0 auto';
+            document.getElementById('serpTitle').style.maxWidth = '340px';
+            document.getElementById('viewMobile').style.background = 'var(--primary)';
+            document.getElementById('viewMobile').style.color = '#fff';
+            document.getElementById('viewDesktop').style.background = 'var(--bg-subtle)';
+            document.getElementById('viewDesktop').style.color = 'var(--text-color)';
+        });
+
+        updateTitle();
     }
 
     function renderMetaDescChecker(el) {
-         el.innerHTML = `
-            <div class="tool-ui">
-                <textarea id="descIn" rows="4" class="search-bar" placeholder="Enter Meta Description..." style="width:100%; font-size:1.1rem; resize:vertical;"></textarea>
-                <div class="mt-4" style="display:flex; justify-content:space-between; align-items:center;">
-                    <div>Characters: <strong id="cCount">0</strong> / 160</div>
-                    <div id="status" style="font-weight:bold; padding:0.5rem 1rem; border-radius:0.5rem;">Good</div>
+        el.innerHTML = `
+            <div class="tool-ui text-center" style="max-width:680px; margin:0 auto;">
+                <textarea id="tIn" class="search-bar" rows="4" style="width:100%" placeholder="Type your meta description here...">Compress images, convert documents, format code, and calculate finances with 100% free client-side web tools. Private, fast, and no installation required.</textarea>
+                
+                <div style="display:flex; justify-content:space-between; align-items:center; margin:1rem 0 0.5rem 0; flex-wrap:wrap; gap:8px;">
+                    <div style="display:flex; gap:12px; font-size:0.875rem;">
+                        <span>Characters: <strong id="tCount">0</strong> / 160</span>
+                        <span>Pixel Width: <strong id="pxWidth">0</strong> / 960 px</span>
+                    </div>
+                    <span id="descStatus" style="font-size:0.8rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:9999px;"></span>
+                </div>
+
+                <div style="width:100%; height:8px; background:var(--bg-subtle); border-radius:4px; overflow:hidden; margin-bottom:1.5rem;">
+                    <div id="descBar" style="height:100%; width:0%; background:#10b981; transition:width 0.2s ease;"></div>
+                </div>
+
+                <!-- Google SERP Card -->
+                <div id="serpContainer" style="background:#ffffff; border-radius:12px; padding:1.25rem; text-align:left; box-shadow:var(--shadow-sm); border:1px solid #e2e8f0; color:#202124; font-family:Arial, sans-serif;">
+                    <div style="font-size:12px; color:#202124; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
+                        <span style="width:16px;height:16px;border-radius:50%;background:#e8eaed;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;">🌐</span>
+                        <span>https://100toolcrate.com</span>
+                    </div>
+                    <div style="color:#1a0dab; font-size:20px; line-height:1.3; cursor:pointer;">
+                        100ToolCrate: Free Developer & Document Utilities
+                    </div>
+                    <div id="serpDesc" style="color:#4d5156; font-size:14px; line-height:1.4; margin-top:4px; word-break:break-word;"></div>
                 </div>
             </div>
         `;
-        document.getElementById('descIn').addEventListener('input', (e) => {
-             const len = e.target.value.length;
-             document.getElementById('cCount').innerText = len;
-             const stat = document.getElementById('status');
-             if(len === 0) { stat.innerText = 'Empty'; stat.style.backgroundColor = 'transparent'; stat.style.color = 'var(--text-color)'; }
-             else if(len <= 120) { stat.innerText = 'Too Short (Aim for 120-160)'; stat.style.backgroundColor = '#fef3c7'; stat.style.color = '#b45309'; }
-             else if(len <= 160) { stat.innerText = 'Perfect Length'; stat.style.backgroundColor = '#d1fae5'; stat.style.color = '#065f46'; }
-             else { stat.innerText = 'Too Long (Max 160)'; stat.style.backgroundColor = '#fee2e2'; stat.style.color = '#991b1b'; }
-        });
+
+        const measureCanvas = document.createElement('canvas');
+        const measureCtx = measureCanvas.getContext('2d');
+        measureCtx.font = '14px Arial';
+
+        function updateDesc() {
+            const val = document.getElementById('tIn').value || '';
+            const len = val.length;
+            const px = Math.round(measureCtx.measureText(val).width);
+
+            document.getElementById('tCount').textContent = len;
+            document.getElementById('pxWidth').textContent = px;
+            document.getElementById('serpDesc').textContent = val;
+
+            const bar = document.getElementById('descBar');
+            const status = document.getElementById('descStatus');
+            const pct = Math.min(100, Math.round((px / 960) * 100));
+            bar.style.width = pct + '%';
+
+            if (px > 960 || len > 160) {
+                bar.style.background = '#ef4444';
+                status.textContent = 'Too Long (Will Truncate)';
+                status.style.background = 'rgba(239, 68, 68, 0.12)';
+                status.style.color = '#ef4444';
+            } else if (len < 80) {
+                bar.style.background = '#f59e0b';
+                status.textContent = 'Too Short';
+                status.style.background = 'rgba(245, 158, 11, 0.12)';
+                status.style.color = '#f59e0b';
+            } else {
+                bar.style.background = '#10b981';
+                status.textContent = 'Optimal Length (120-160 chars)';
+                status.style.background = 'rgba(16, 185, 129, 0.12)';
+                status.style.color = '#10b981';
+            }
+        }
+
+        document.getElementById('tIn').addEventListener('input', updateDesc);
+        updateDesc();
     }
 
     function renderKeywordDensity(el) {
@@ -1819,23 +3460,131 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderWhatsappLink(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <div style="max-width:400px; margin:0 auto; display:flex; flex-direction:column; gap:1rem;">
-                    <input type="text" id="phone" class="search-bar" placeholder="Phone Number (e.g. 1234567890)">
-                    <textarea id="msg" class="search-bar" rows="3" placeholder="Pre-filled Message"></textarea>
-                    <button class="btn primary-btn" id="genBtn">Create Link</button>
-                    <input type="text" id="out" class="search-bar" readonly placeholder="Result URL...">
-                    <a id="testLink" href="#" target="_blank" class="btn primary-btn mt-2" style="background:#25D366; border-color:#25D366;">Test Link</a>
+            <div class="tool-ui" style="max-width:560px; margin:0 auto;">
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.5rem; box-shadow:var(--shadow-sm); margin-bottom:1.5rem;">
+                    <div style="margin-bottom:1rem;">
+                        <label for="phone" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.35rem;">
+                            Phone Number (with Country Code):
+                        </label>
+                        <input type="tel" id="phone" class="search-bar" placeholder="+1 (555) 019-2834 or +44 7911 123456" style="width:100%; border-radius:6px;">
+                        <div id="phoneSanitizedHint" style="font-size:0.8rem; color:var(--text-muted); margin-top:0.35rem; font-family:monospace;">
+                            Sanitized for WhatsApp: <span id="sanitizedDisplay" style="color:var(--primary-color); font-weight:600;">None</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:1.25rem;">
+                        <label for="msg" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.35rem;">
+                            Pre-filled Message (Optional):
+                        </label>
+                        <textarea id="msg" class="search-bar" rows="3" placeholder="Hello! I am reaching out from your website..." style="width:100%; border-radius:6px; resize:vertical;"></textarea>
+                    </div>
+
+                    <div style="margin-bottom:1.25rem;">
+                        <label for="out" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.35rem;">
+                            Generated WhatsApp Link:
+                        </label>
+                        <input type="text" id="out" class="search-bar" readonly placeholder="https://wa.me/..." style="width:100%; font-family:monospace; font-size:0.85rem; border-radius:6px; background:var(--bg-color);">
+                    </div>
+
+                    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                        <button class="btn" id="copyWaLinkBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.9rem; padding:0.5rem 1.25rem; border-radius:6px; cursor:pointer;">
+                            Copy Link
+                        </button>
+                        <a id="testLink" href="#" target="_blank" rel="noopener noreferrer" class="btn primary-btn" style="background:#25D366; border-color:#25D366; color:#ffffff; font-size:0.9rem; padding:0.5rem 1.25rem; border-radius:6px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                            <span>Open in WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Live QR Code Preview Card -->
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.5rem; box-shadow:var(--shadow-sm); text-align:center;">
+                    <div style="font-size:0.85rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:1rem;">
+                        Live WhatsApp QR Code
+                    </div>
+                    <div id="waQrCodeContainer" style="display:inline-block; padding:1rem; background:#ffffff; border-radius:12px; box-shadow:var(--shadow-sm); min-width:180px; min-height:180px;">
+                        <div id="waQrCode"></div>
+                    </div>
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.75rem;">
+                        Scan with your phone camera to start a direct WhatsApp chat instantly.
+                    </p>
                 </div>
             </div>
         `;
-        document.getElementById('genBtn').addEventListener('click', () => {
-             const p = document.getElementById('phone').value.replace(/[^0-9]/g, '');
-             const msg = encodeURIComponent(document.getElementById('msg').value);
-             const url = `https://wa.me/${p}?text=${msg}`;
-             document.getElementById('out').value = url;
-             document.getElementById('testLink').href = url;
+
+        function sanitizePhone(raw) {
+            if (!raw) return '';
+            let cleaned = raw.trim().replace(/[\s\(\)\-\.]+/g, '');
+            if (cleaned.startsWith('00')) cleaned = cleaned.slice(2);
+            cleaned = cleaned.replace(/[^0-9]/g, '');
+            cleaned = cleaned.replace(/^0+/, '');
+            return cleaned;
+        }
+
+        let qrTimer = null;
+        async function updateWhatsapp() {
+            const rawPhone = document.getElementById('phone').value;
+            const clean = sanitizePhone(rawPhone);
+            const msg = document.getElementById('msg').value.trim();
+
+            const display = document.getElementById('sanitizedDisplay');
+            if (clean) {
+                display.textContent = `+${clean}`;
+            } else {
+                display.textContent = 'None (please enter number)';
+            }
+
+            const url = clean ? `https://wa.me/${clean}${msg ? `?text=${encodeURIComponent(msg)}` : ''}` : '';
+            document.getElementById('out').value = url;
+            const testBtn = document.getElementById('testLink');
+            if (url) {
+                testBtn.href = url;
+                testBtn.style.pointerEvents = 'auto';
+                testBtn.style.opacity = '1';
+            } else {
+                testBtn.href = '#';
+                testBtn.style.pointerEvents = 'none';
+                testBtn.style.opacity = '0.5';
+            }
+
+            if (qrTimer) clearTimeout(qrTimer);
+            qrTimer = setTimeout(async () => {
+                const qrTarget = url || 'https://wa.me/';
+                try {
+                    await ensureLibraries(['qrcode']);
+                    const qrEl = document.getElementById('waQrCode');
+                    if (!qrEl) return;
+                    qrEl.innerHTML = '';
+                    new window.QRCode(qrEl, {
+                        text: qrTarget,
+                        width: 180,
+                        height: 180,
+                        colorDark: '#0B0E14',
+                        colorLight: '#ffffff',
+                        correctLevel: window.QRCode.CorrectLevel.M
+                    });
+                } catch (e) {
+                    console.error('Failed to generate WhatsApp QR code:', e);
+                }
+            }, 150);
+        }
+
+        document.getElementById('phone').addEventListener('input', updateWhatsapp);
+        document.getElementById('msg').addEventListener('input', updateWhatsapp);
+
+        document.getElementById('copyWaLinkBtn').addEventListener('click', () => {
+            const link = document.getElementById('out').value;
+            if (!link) {
+                showToast('Please enter a phone number first.', 'warning');
+                return;
+            }
+            navigator.clipboard.writeText(link).then(() => {
+                showToast('WhatsApp link copied to clipboard!', 'success');
+            });
         });
+
+        document.getElementById('phone').value = '15550192834';
+        document.getElementById('msg').value = 'Hi! Reaching out regarding your services.';
+        updateWhatsapp();
     }
 
     function renderMailtoLink(el) {
@@ -1884,112 +3633,356 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderPdfCounter(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
-                <input type="file" id="pdfFile" accept="application/pdf" class="search-bar">
-                <button class="btn primary-btn mt-4" id="countBtn">Count Pages</button>
-                <div id="res" class="mt-4 p-4 font-bold" style="background:var(--card-bg); border-radius:0.5rem; font-size:1.5rem; display:none;"></div>
+                <input type="file" id="pdfFileInput" accept="application/pdf" class="search-bar" multiple>
+                <div id="counterResults" class="mt-4" style="display:none; max-width:500px; margin:1rem auto 0 auto;"></div>
             </div>
         `;
-        document.getElementById('countBtn').addEventListener('click', async () => {
-             const file = document.getElementById('pdfFile').files[0];
-             if(!file) return alert("Select a PDF");
-             try {
-                 const { PDFDocument } = PDFLib;
-                 const arr = await file.arrayBuffer();
-                 const pdfDoc = await PDFDocument.load(arr);
-                 const count = pdfDoc.getPageCount();
-                 const resEl = document.getElementById('res');
-                 resEl.style.display = 'block';
-                 resEl.innerText = count + " Pages";
-             } catch(e) { console.error(e); alert("Error reading PDF. The file may be corrupt or invalid."); }
+        document.getElementById('pdfFileInput').addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            const resEl = document.getElementById('counterResults');
+            resEl.style.display = 'block';
+            resEl.innerHTML = '<p style="color:var(--text-muted);">Counting pages...</p>';
+
+            try {
+                await ensureLibraries(['pdfLib']);
+                let totalPages = 0;
+                let html = '<div style="background:var(--card-bg);border:1px solid var(--border-light);border-radius:12px;padding:1rem;text-align:left;">';
+                for (const file of files) {
+                    try {
+                        const buf = await file.arrayBuffer();
+                        const doc = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+                        const count = doc.getPageCount();
+                        totalPages += count;
+                        html += `<div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border-light);font-size:0.9rem;">
+                            <span style="font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:320px;">${escapeHtml(file.name)}</span>
+                            <strong style="color:var(--primary);margin-left:1rem;">${count} pages</strong>
+                        </div>`;
+                    } catch (err) {
+                        html += `<div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border-light);color:#ef4444;font-size:0.9rem;">
+                            <span>${escapeHtml(file.name)}</span>
+                            <span>Error reading PDF</span>
+                        </div>`;
+                    }
+                }
+                html += `<div style="display:flex;justify-content:space-between;padding-top:0.75rem;font-size:1.1rem;font-weight:700;">
+                    <span>Total Pages:</span>
+                    <span style="color:var(--primary);">${totalPages}</span>
+                </div></div>`;
+                resEl.innerHTML = html;
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to count PDF pages: ' + err.message, 'error');
+            }
         });
     }
 
     function renderVcardQr(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
-                <div style="max-width:400px; margin:0 auto; display:flex; flex-direction:column; gap:1rem;">
-                    <input type="text" id="fn" class="search-bar" placeholder="Full Name">
-                    <input type="text" id="org" class="search-bar" placeholder="Company/Organization">
+                <div style="max-width:400px; margin:0 auto; display:flex; flex-direction:column; gap:0.75rem;">
+                    <input type="text" id="fn" class="search-bar" placeholder="Full Name *">
+                    <input type="text" id="org" class="search-bar" placeholder="Company / Organization">
                     <input type="text" id="tel" class="search-bar" placeholder="Phone Number">
                     <input type="email" id="em" class="search-bar" placeholder="Email Address">
                     <input type="text" id="url" class="search-bar" placeholder="Website URL">
-                    <button class="btn primary-btn" id="genBtn">Generate vCard QR</button>
-                    <div id="qr" style="margin-top:1rem; display:flex; justify-content:center; padding:1rem; background:white; border-radius:0.5rem; display:none;"></div>
+                    <button class="btn primary-btn mt-2" id="genBtn">Generate vCard QR</button>
+                    <div id="qrWrap" style="margin-top:1.5rem; display:none; flex-direction:column; align-items:center;">
+                        <div id="qr" style="padding:1rem;background:#ffffff;border-radius:12px;box-shadow:var(--shadow-sm);display:inline-block;"></div>
+                        <button class="btn mt-3" id="downloadVcardBtn" style="background:var(--bg-subtle);color:var(--text-color);border:1px solid var(--border-light);font-size:0.85rem;">
+                            Download PNG
+                        </button>
+                    </div>
                 </div>
             </div>
         `;
-        document.getElementById('genBtn').addEventListener('click', () => {
-            const fn = document.getElementById('fn').value;
-            const org = document.getElementById('org').value;
-            const tel = document.getElementById('tel').value;
-            const em = document.getElementById('em').value;
-            const url = document.getElementById('url').value;
-            if(!fn) return alert("Name is required");
+        document.getElementById('genBtn').addEventListener('click', async () => {
+            const fn = document.getElementById('fn').value.trim();
+            const org = document.getElementById('org').value.trim();
+            const tel = document.getElementById('tel').value.trim();
+            const em = document.getElementById('em').value.trim();
+            const url = document.getElementById('url').value.trim();
+            if (!fn) return showToast('Full Name is required for vCard.', 'warning');
 
-            const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${fn}\nORG:${org}\nTEL:${tel}\nEMAIL:${em}\nURL:${url}\nEND:VCARD`;
+            try {
+                await ensureLibraries(['qrcode']);
+                const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${fn}\nORG:${org}\nTEL:${tel}\nEMAIL:${em}\nURL:${url}\nEND:VCARD`;
+                const qrContainer = document.getElementById('qr');
+                qrContainer.innerHTML = '';
 
-            const qrContainer = document.getElementById('qr');
-            qrContainer.innerHTML = '';
-            qrContainer.style.display = 'flex';
-            new QRCode(qrContainer, { text: vcard, width: 250, height: 250 });
+                new window.QRCode(qrContainer, {
+                    text: vcard,
+                    width: 250,
+                    height: 250,
+                    correctLevel: window.QRCode.CorrectLevel.M
+                });
+
+                document.getElementById('qrWrap').style.display = 'flex';
+                showToast('Contact vCard QR code generated!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to generate vCard QR: ' + err.message, 'error');
+            }
+        });
+
+        document.getElementById('downloadVcardBtn').addEventListener('click', () => {
+            const cvs = document.querySelector('#qr canvas');
+            const img = document.querySelector('#qr img');
+            const dataUrl = cvs ? cvs.toDataURL('image/png') : (img ? img.src : '');
+            if (!dataUrl) return;
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = 'contact_vcard_qr.png';
+            a.click();
         });
     }
 
     function renderCssBeautifier(el) {
         el.innerHTML = `
             <div class="tool-ui">
-                <textarea id="inTxt" class="search-bar" rows="8" placeholder="Paste minified CSS..."></textarea>
-                <div class="mt-4 text-center">
-                    <button class="btn primary-btn" id="formatBtn">Format CSS</button>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:10px;">
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn" id="loadSampleCss" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Load Sample CSS
+                        </button>
+                        <button class="btn" id="clearCss" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Clear
+                        </button>
+                    </div>
+                    <select id="cssIndent" class="search-bar" style="width:auto; padding:0.3rem 0.6rem; font-size:0.85rem;">
+                        <option value="2" selected>2 Spaces</option>
+                        <option value="4">4 Spaces</option>
+                    </select>
                 </div>
-                <textarea id="outTxt" class="search-bar mt-4" rows="8" placeholder="Formatted CSS..." readonly></textarea>
+                <textarea id="tIn" class="search-bar" style="width:100%; font-family:monospace; font-size:0.875rem;" rows="8" placeholder="Paste unformatted or minified CSS here..."></textarea>
+                <div class="mt-4 text-center">
+                    <button class="btn primary-btn" id="actionBtn">Beautify CSS</button>
+                </div>
+                <div id="cssOutWrap" style="display:none; margin-top:1.5rem;">
+                    <div style="display:flex; justify-content:flex-end; margin-bottom:0.5rem;">
+                        <button class="btn" id="copyCssBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Copy CSS
+                        </button>
+                    </div>
+                    <textarea id="tOut" class="search-bar" style="width:100%; font-family:monospace; font-size:0.875rem; background:var(--card-bg);" rows="12" readonly></textarea>
+                </div>
             </div>
         `;
-        document.getElementById('formatBtn').addEventListener('click', () => {
-             let css = document.getElementById('inTxt').value;
-             css = css.replace(/\s*([{}|;:,])\s*/g, "$1");
-             css = css.replace(/;/g, ";\n    ");
-             css = css.replace(/\{/g, " {\n    ");
-             css = css.replace(/\}/g, "\n}\n\n");
-             css = css.replace(/\n    \n/g, "\n");
-             document.getElementById('outTxt').value = css.trim();
+
+        const sample = '.btn{display:inline-flex;align-items:center;padding:0.75rem 1.5rem;background:#06b6d4;color:#fff;border-radius:8px;font-weight:600;transition:all .2s ease}.btn:hover{background:#0891b2;transform:translateY(-1px)}.card{background:rgba(30,41,59,.45);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(16px)}';
+
+        function beautifyCss(css, indentSize) {
+            const indent = ' '.repeat(indentSize);
+            let s = css.replace(/\s+/g, ' ')
+                       .replace(/\s*{\s*/g, ' {\n')
+                       .replace(/;\s*/g, ';\n')
+                       .replace(/\s*}\s*/g, '\n}\n\n')
+                       .trim();
+            const lines = s.split('\n');
+            let depth = 0;
+            return lines.map(line => {
+                line = line.trim();
+                if (!line) return '';
+                if (line.endsWith('}')) depth = Math.max(0, depth - 1);
+                const res = indent.repeat(depth) + line;
+                if (line.endsWith('{')) depth++;
+                return res;
+            }).filter(Boolean).join('\n');
+        }
+
+        document.getElementById('actionBtn').addEventListener('click', () => {
+            const raw = document.getElementById('tIn').value;
+            if (!raw.trim()) return showToast('Please enter CSS to beautify.', 'warning');
+            const indent = parseInt(document.getElementById('cssIndent').value, 10);
+            const res = beautifyCss(raw, indent);
+            document.getElementById('tOut').value = res;
+            document.getElementById('cssOutWrap').style.display = 'block';
+            showToast('CSS beautified successfully!', 'success');
+        });
+
+        document.getElementById('loadSampleCss').addEventListener('click', () => {
+            document.getElementById('tIn').value = sample;
+            document.getElementById('actionBtn').click();
+        });
+
+        document.getElementById('clearCss').addEventListener('click', () => {
+            document.getElementById('tIn').value = '';
+            document.getElementById('tOut').value = '';
+            document.getElementById('cssOutWrap').style.display = 'none';
+        });
+
+        document.getElementById('copyCssBtn').addEventListener('click', () => {
+            const out = document.getElementById('tOut').value;
+            if (!out) return;
+            navigator.clipboard.writeText(out).then(() => showToast('CSS copied to clipboard!', 'success'));
         });
     }
 
     function renderJsBeautifier(el) {
         el.innerHTML = `
             <div class="tool-ui">
-                <textarea id="inTxt" class="search-bar" rows="8" placeholder="Paste minified JS..."></textarea>
-                <div class="mt-4 text-center">
-                    <button class="btn primary-btn" id="formatBtn">Format Basic JS</button>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:10px;">
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn" id="loadSampleJs" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Load Sample JS
+                        </button>
+                        <button class="btn" id="clearJs" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Clear
+                        </button>
+                    </div>
+                    <select id="jsIndent" class="search-bar" style="width:auto; padding:0.3rem 0.6rem; font-size:0.85rem;">
+                        <option value="2">2 Spaces</option>
+                        <option value="4" selected>4 Spaces</option>
+                    </select>
                 </div>
-                <textarea id="outTxt" class="search-bar mt-4" rows="8" placeholder="Formatted JS..." readonly></textarea>
+                <textarea id="tIn" class="search-bar" style="width:100%; font-family:monospace; font-size:0.875rem;" rows="8" placeholder="Paste unformatted or minified JavaScript here..."></textarea>
+                <div class="mt-4 text-center">
+                    <button class="btn primary-btn" id="actionBtn">Beautify JavaScript</button>
+                </div>
+                <div id="jsOutWrap" style="display:none; margin-top:1.5rem;">
+                    <div style="display:flex; justify-content:flex-end; margin-bottom:0.5rem;">
+                        <button class="btn" id="copyJsBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Copy JavaScript
+                        </button>
+                    </div>
+                    <textarea id="tOut" class="search-bar" style="width:100%; font-family:monospace; font-size:0.875rem; background:var(--card-bg);" rows="12" readonly></textarea>
+                </div>
             </div>
         `;
-        document.getElementById('formatBtn').addEventListener('click', () => {
-             let js = document.getElementById('inTxt').value;
-             js = js.replace(/\s*([{}|;:,])\s*/g, "$1");
-             js = js.replace(/;/g, ";\n");
-             js = js.replace(/\{/g, " {\n    ");
-             js = js.replace(/\}/g, "\n}\n");
-             document.getElementById('outTxt').value = js.trim();
+
+        const sample = 'function calculateMetric(items,taxRate){let total=0;for(let i=0;i<items.length;i++){total+=items[i].price*items[i].qty;}const tax=total*(taxRate/100);return{subtotal:total,tax:tax,grandTotal:total+tax};}';
+
+        function beautifyJs(code, indentSize) {
+            const indent = ' '.repeat(indentSize);
+            let s = code.replace(/\s*{\s*/g, ' {\n')
+                        .replace(/;\s*/g, ';\n')
+                        .replace(/\s*}\s*/g, '\n}\n')
+                        .replace(/\n\s*\n/g, '\n');
+            const lines = s.split('\n');
+            let depth = 0;
+            return lines.map(line => {
+                line = line.trim();
+                if (!line) return '';
+                if (line.startsWith('}')) depth = Math.max(0, depth - 1);
+                const res = indent.repeat(depth) + line;
+                if (line.endsWith('{')) depth++;
+                return res;
+            }).filter(Boolean).join('\n');
+        }
+
+        document.getElementById('actionBtn').addEventListener('click', () => {
+            const raw = document.getElementById('tIn').value;
+            if (!raw.trim()) return showToast('Please enter JavaScript code.', 'warning');
+            const indent = parseInt(document.getElementById('jsIndent').value, 10);
+            const res = beautifyJs(raw, indent);
+            document.getElementById('tOut').value = res;
+            document.getElementById('jsOutWrap').style.display = 'block';
+            showToast('JavaScript beautified successfully!', 'success');
+        });
+
+        document.getElementById('loadSampleJs').addEventListener('click', () => {
+            document.getElementById('tIn').value = sample;
+            document.getElementById('actionBtn').click();
+        });
+
+        document.getElementById('clearJs').addEventListener('click', () => {
+            document.getElementById('tIn').value = '';
+            document.getElementById('tOut').value = '';
+            document.getElementById('jsOutWrap').style.display = 'none';
+        });
+
+        document.getElementById('copyJsBtn').addEventListener('click', () => {
+            const out = document.getElementById('tOut').value;
+            if (!out) return;
+            navigator.clipboard.writeText(out).then(() => showToast('JavaScript copied to clipboard!', 'success'));
         });
     }
 
     function renderHtmlBeautifier(el) {
         el.innerHTML = `
             <div class="tool-ui">
-                <textarea id="inTxt" class="search-bar" rows="8" placeholder="Paste minified HTML..."></textarea>
-                <div class="mt-4 text-center">
-                    <button class="btn primary-btn" id="formatBtn">Format HTML</button>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:10px;">
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn" id="loadSampleHtml" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Load Sample HTML
+                        </button>
+                        <button class="btn" id="clearHtml" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Clear
+                        </button>
+                    </div>
+                    <select id="htmlIndent" class="search-bar" style="width:auto; padding:0.3rem 0.6rem; font-size:0.85rem;">
+                        <option value="2" selected>2 Spaces</option>
+                        <option value="4">4 Spaces</option>
+                    </select>
                 </div>
-                <textarea id="outTxt" class="search-bar mt-4" rows="8" placeholder="Formatted HTML..." readonly></textarea>
+                <textarea id="tIn" class="search-bar" style="width:100%; font-family:monospace; font-size:0.875rem;" rows="8" placeholder="Paste unformatted or minified HTML here..."></textarea>
+                <div class="mt-4 text-center">
+                    <button class="btn primary-btn" id="actionBtn">Beautify HTML</button>
+                </div>
+                <div id="htmlOutWrap" style="display:none; margin-top:1.5rem;">
+                    <div style="display:flex; justify-content:flex-end; margin-bottom:0.5rem;">
+                        <button class="btn" id="copyHtmlBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Copy HTML
+                        </button>
+                    </div>
+                    <textarea id="tOut" class="search-bar" style="width:100%; font-family:monospace; font-size:0.875rem; background:var(--card-bg);" rows="12" readonly></textarea>
+                </div>
             </div>
         `;
-        document.getElementById('formatBtn').addEventListener('click', () => {
-             let html = document.getElementById('inTxt').value;
-             html = html.replace(/>\s*</g, ">\n<");
-             document.getElementById('outTxt').value = html.trim();
+
+        const sample = '<div class="hero"><header><h1>Welcome to 100ToolCrate</h1><p class="subtitle">Free, private, local developer tools</p></header><main><section class="features"><ul><li>Offline First</li><li>Instant Speed</li><li>Zero Trackers</li></ul></section></main></div>';
+
+        function beautifyHtml(html, indentSize) {
+            const indent = ' '.repeat(indentSize);
+            const voidTags = ['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr','!doctype'];
+            let s = html.replace(/>\s*</g, '>\n<').trim();
+            const lines = s.split('\n');
+            let depth = 0;
+
+            return lines.map(line => {
+                line = line.trim();
+                if (!line) return '';
+                const isClosing = /^<\/[a-z0-9]+/i.test(line);
+                const isOpening = /^<[a-z0-9]+/i.test(line);
+                const isSelfClosing = /\/>$/.test(line);
+                const tagNameMatch = line.match(/^<\/?([a-z0-9!]+)/i);
+                const tagName = tagNameMatch ? tagNameMatch[1].toLowerCase() : '';
+                const isVoid = voidTags.includes(tagName);
+
+                if (isClosing) depth = Math.max(0, depth - 1);
+                const res = indent.repeat(depth) + line;
+                if (isOpening && !isClosing && !isSelfClosing && !isVoid) {
+                    depth++;
+                }
+                return res;
+            }).join('\n');
+        }
+
+        document.getElementById('actionBtn').addEventListener('click', () => {
+            const raw = document.getElementById('tIn').value;
+            if (!raw.trim()) return showToast('Please enter HTML markup.', 'warning');
+            const indent = parseInt(document.getElementById('htmlIndent').value, 10);
+            const res = beautifyHtml(raw, indent);
+            document.getElementById('tOut').value = res;
+            document.getElementById('htmlOutWrap').style.display = 'block';
+            showToast('HTML beautified successfully!', 'success');
+        });
+
+        document.getElementById('loadSampleHtml').addEventListener('click', () => {
+            document.getElementById('tIn').value = sample;
+            document.getElementById('actionBtn').click();
+        });
+
+        document.getElementById('clearHtml').addEventListener('click', () => {
+            document.getElementById('tIn').value = '';
+            document.getElementById('tOut').value = '';
+            document.getElementById('htmlOutWrap').style.display = 'none';
+        });
+
+        document.getElementById('copyHtmlBtn').addEventListener('click', () => {
+            const out = document.getElementById('tOut').value;
+            if (!out) return;
+            navigator.clipboard.writeText(out).then(() => showToast('HTML copied to clipboard!', 'success'));
         });
     }
 
@@ -2017,7 +4010,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('convertBtn').addEventListener('click', () => {
             const file = document.getElementById('inFile').files[0];
-            if (!file) return alert('Select a PNG file');
+            if (!file) return showToast('Select a PNG file', "warning");
             const reader = new FileReader();
             reader.onload = (e) => {
                 const img = new Image();
@@ -2062,7 +4055,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('convertBtn').addEventListener('click', () => {
             const file = document.getElementById('inFile').files[0];
-            if (!file) return alert('Select an image');
+            if (!file) return showToast('Select an image', "warning");
             const reader = new FileReader();
             reader.onload = (e) => {
                 const img = new Image();
@@ -2105,7 +4098,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('convertBtn').addEventListener('click', () => {
             const file = document.getElementById('inFile').files[0];
-            if (!file) return alert('Select a WebP file');
+            if (!file) return showToast('Select a WebP file', "warning");
             const reader = new FileReader();
             reader.onload = (e) => {
                 const img = new Image();
@@ -2130,14 +4123,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function createLiveCrop(container, imgSrc, options = {}) {
         const { circular = false, aspectRatio = null, outputSize = null } = options;
         container.innerHTML = `
-            <div class="live-crop-wrap" style="position:relative;display:inline-block;max-width:100%;max-height:500px;overflow:hidden;border-radius:0.5rem;user-select:none;">
-                <img class="crop-img" src="${imgSrc}" style="display:block;max-width:100%;max-height:500px;">
+            <div class="live-crop-wrap" style="position:relative;display:inline-block;max-width:100%;max-height:500px;overflow:hidden;border-radius:0.5rem;user-select:none;touch-action:none;">
+                <img class="crop-img" src="${imgSrc}" style="display:block;max-width:100%;max-height:500px;pointer-events:none;">
                 <div class="crop-overlay" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></div>
-                <div class="crop-box" style="position:absolute;border:2px dashed #fff;cursor:move;z-index:2;${circular ? 'border-radius:50%;' : ''}">
-                    <div class="crop-handle nw" style="position:absolute;width:12px;height:12px;background:#fff;border:2px solid #4f46e5;border-radius:50%;top:-6px;left:-6px;cursor:nw-resize;z-index:3;"></div>
-                    <div class="crop-handle ne" style="position:absolute;width:12px;height:12px;background:#fff;border:2px solid #4f46e5;border-radius:50%;top:-6px;right:-6px;cursor:ne-resize;z-index:3;"></div>
-                    <div class="crop-handle sw" style="position:absolute;width:12px;height:12px;background:#fff;border:2px solid #4f46e5;border-radius:50%;bottom:-6px;left:-6px;cursor:sw-resize;z-index:3;"></div>
-                    <div class="crop-handle se" style="position:absolute;width:12px;height:12px;background:#fff;border:2px solid #4f46e5;border-radius:50%;bottom:-6px;right:-6px;cursor:se-resize;z-index:3;"></div>
+                <div class="crop-box" style="position:absolute;border:2px dashed #fff;cursor:move;z-index:2;touch-action:none;${circular ? 'border-radius:50%;' : ''}">
+                    <div class="crop-handle nw" style="position:absolute;width:24px;height:24px;background:#fff;border:3px solid #4f46e5;border-radius:50%;top:-12px;left:-12px;cursor:nw-resize;z-index:3;touch-action:none;"></div>
+                    <div class="crop-handle ne" style="position:absolute;width:24px;height:24px;background:#fff;border:3px solid #4f46e5;border-radius:50%;top:-12px;right:-12px;cursor:ne-resize;z-index:3;touch-action:none;"></div>
+                    <div class="crop-handle sw" style="position:absolute;width:24px;height:24px;background:#fff;border:3px solid #4f46e5;border-radius:50%;bottom:-12px;left:-12px;cursor:sw-resize;z-index:3;touch-action:none;"></div>
+                    <div class="crop-handle se" style="position:absolute;width:24px;height:24px;background:#fff;border:3px solid #4f46e5;border-radius:50%;bottom:-12px;right:-12px;cursor:se-resize;z-index:3;touch-action:none;"></div>
                 </div>
             </div>
             <div style="margin-top:1rem;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
@@ -2153,8 +4146,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const confirmBtn = container.querySelector('.crop-confirm');
 
         function initCrop() {
-            const iw = img.clientWidth;
-            const ih = img.clientHeight;
+            const iw = img.clientWidth || img.naturalWidth || 300;
+            const ih = img.clientHeight || img.naturalHeight || 300;
             img.style.width = iw + 'px';
             img.style.height = ih + 'px';
             wrap.style.width = iw + 'px';
@@ -2174,10 +4167,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 box.style.top = cy + 'px';
                 box.style.width = cw + 'px';
                 box.style.height = ch + 'px';
-                const scaleX = img.naturalWidth / iw;
-                const scaleY = img.naturalHeight / ih;
-                dimsLabel.textContent = Math.round(cw * scaleX) + ' \u00d7 ' + Math.round(ch * scaleY) + ' px';
-                // Overlay with cutout
+                const scaleX = (img.naturalWidth || iw) / iw;
+                const scaleY = (img.naturalHeight || ih) / ih;
+                dimsLabel.textContent = Math.round(cw * scaleX) + ' × ' + Math.round(ch * scaleY) + ' px';
+
                 const cvs = document.createElement('canvas');
                 cvs.width = iw; cvs.height = ih;
                 const c = cvs.getContext('2d');
@@ -2195,83 +4188,116 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             updateBox();
 
-            // Drag / resize
-            let dragging = false, resizing = null, startX, startY, startCX, startCY, startCW, startCH;
-            var minSize = 30;
+            let dragging = false, resizing = null, startX = 0, startY = 0, startCX = 0, startCY = 0, startCW = 0, startCH = 0;
+            const minSize = 30;
 
-            function onDown(e, handle) {
+            function onPointerDown(e, handle) {
                 e.preventDefault();
-                var ev = e.touches ? e.touches[0] : e;
-                var rect = wrap.getBoundingClientRect();
-                startX = ev.clientX - rect.left;
-                startY = ev.clientY - rect.top;
+                e.stopPropagation();
+                const rect = wrap.getBoundingClientRect();
+                startX = e.clientX - rect.left;
+                startY = e.clientY - rect.top;
                 startCX = cx; startCY = cy; startCW = cw; startCH = ch;
                 resizing = handle || null;
                 dragging = !handle;
+                try { e.target.setPointerCapture(e.pointerId); } catch (_) {}
             }
-            box.addEventListener('mousedown', function(e) { if (!e.target.classList.contains('crop-handle')) onDown(e); });
-            box.addEventListener('touchstart', function(e) { if (!e.target.classList.contains('crop-handle')) onDown(e); }, {passive:false});
-            container.querySelectorAll('.crop-handle').forEach(function(h) {
-                var dir = h.classList.contains('nw') ? 'nw' : h.classList.contains('ne') ? 'ne' : h.classList.contains('sw') ? 'sw' : 'se';
-                h.addEventListener('mousedown', function(e) { onDown(e, dir); });
-                h.addEventListener('touchstart', function(e) { onDown(e, dir); }, {passive:false});
+
+            box.addEventListener('pointerdown', (e) => {
+                if (!e.target.classList.contains('crop-handle')) {
+                    onPointerDown(e);
+                }
             });
 
-            function onMove(e) {
+            container.querySelectorAll('.crop-handle').forEach((h) => {
+                const dir = h.classList.contains('nw') ? 'nw' : h.classList.contains('ne') ? 'ne' : h.classList.contains('sw') ? 'sw' : 'se';
+                h.addEventListener('pointerdown', (e) => onPointerDown(e, dir));
+            });
+
+            function onPointerMove(e) {
                 if (!dragging && !resizing) return;
                 e.preventDefault();
-                var ev = e.touches ? e.touches[0] : e;
-                var rect = wrap.getBoundingClientRect();
-                var mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
-                var dx = mx - startX, dy = my - startY;
+                const rect = wrap.getBoundingClientRect();
+                const mx = e.clientX - rect.left;
+                const my = e.clientY - rect.top;
+                const dx = mx - startX;
+                const dy = my - startY;
+
                 if (dragging) {
                     cx = Math.max(0, Math.min(iw - cw, startCX + dx));
                     cy = Math.max(0, Math.min(ih - ch, startCY + dy));
-                } else {
-                    var ncx = startCX, ncy = startCY, ncw = startCW, nch = startCH;
-                    if (resizing.indexOf('e') >= 0) ncw = Math.max(minSize, Math.min(iw - startCX, startCW + dx));
-                    if (resizing.indexOf('w') >= 0) { ncx = Math.max(0, startCX + dx); ncw = Math.max(minSize, startCW - dx); }
-                    if (resizing.indexOf('s') >= 0) nch = Math.max(minSize, Math.min(ih - startCY, startCH + dy));
-                    if (resizing.indexOf('n') >= 0) { ncy = Math.max(0, startCY + dy); nch = Math.max(minSize, startCH - dy); }
+                } else if (resizing) {
+                    let ncx = startCX, ncy = startCY, ncw = startCW, nch = startCH;
+                    if (resizing.includes('e')) ncw = Math.max(minSize, Math.min(iw - startCX, startCW + dx));
+                    if (resizing.includes('w')) {
+                        const maxW = startCX + startCW;
+                        ncw = Math.max(minSize, Math.min(maxW, startCW - dx));
+                        ncx = startCX + (startCW - ncw);
+                    }
+                    if (resizing.includes('s')) nch = Math.max(minSize, Math.min(ih - startCY, startCH + dy));
+                    if (resizing.includes('n')) {
+                        const maxH = startCY + startCH;
+                        nch = Math.max(minSize, Math.min(maxH, startCH - dy));
+                        ncy = startCY + (startCH - nch);
+                    }
                     if (aspectRatio) {
-                        if (resizing.indexOf('e') >= 0 || resizing.indexOf('w') >= 0) nch = ncw / aspectRatio;
+                        if (resizing.includes('e') || resizing.includes('w')) nch = ncw / aspectRatio;
                         else ncw = nch * aspectRatio;
                     }
                     cx = ncx; cy = ncy; cw = ncw; ch = nch;
                 }
                 updateBox();
             }
-            document.addEventListener('mousemove', onMove);
-            document.addEventListener('touchmove', onMove, {passive:false});
 
-            function onUp() { dragging = false; resizing = null; }
-            document.addEventListener('mouseup', onUp);
-            document.addEventListener('touchend', onUp);
+            function onPointerUp(e) {
+                dragging = false;
+                resizing = null;
+                try { if (e && e.target && e.target.releasePointerCapture) e.target.releasePointerCapture(e.pointerId); } catch (_) {}
+            }
 
-            confirmBtn.addEventListener('click', function() {
-                var scaleX = img.naturalWidth / iw, scaleY = img.naturalHeight / ih;
-                var sx = cx * scaleX, sy = cy * scaleY, sw = cw * scaleX, sh = ch * scaleY;
-                var outW = outputSize || Math.round(sw);
-                var outH = outputSize ? (aspectRatio ? Math.round(outputSize / aspectRatio) : outputSize) : Math.round(sh);
-                var cvs = document.createElement('canvas');
-                cvs.width = outW; cvs.height = outH;
-                var ctx = cvs.getContext('2d');
+            window.addEventListener('pointermove', onPointerMove);
+            window.addEventListener('pointerup', onPointerUp);
+            window.addEventListener('pointercancel', onPointerUp);
+
+            confirmBtn.onclick = () => {
+                const scaleX = (img.naturalWidth || iw) / iw;
+                const scaleY = (img.naturalHeight || ih) / ih;
+                const sx = Math.round(cx * scaleX);
+                const sy = Math.round(cy * scaleY);
+                const sw = Math.round(cw * scaleX);
+                const sh = Math.round(ch * scaleY);
+
+                const outCanvas = document.createElement('canvas');
+                const finalW = outputSize ? outputSize.width : sw;
+                const finalH = outputSize ? outputSize.height : sh;
+                outCanvas.width = finalW;
+                outCanvas.height = finalH;
+                const outCtx = outCanvas.getContext('2d');
+
                 if (circular) {
-                    ctx.beginPath();
-                    ctx.ellipse(outW/2, outH/2, outW/2, outH/2, 0, 0, Math.PI * 2);
-                    ctx.clip();
+                    outCtx.beginPath();
+                    outCtx.ellipse(finalW / 2, finalH / 2, finalW / 2, finalH / 2, 0, 0, Math.PI * 2);
+                    outCtx.clip();
                 }
-                ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
-                var url = cvs.toDataURL(circular ? 'image/png' : 'image/jpeg', 0.92);
-                var r = container.querySelector('.crop-result');
-                if (!r) {
-                    r = container.appendChild(document.createElement('div'));
-                    r.className = 'crop-result';
+
+                outCtx.drawImage(img, sx, sy, sw, sh, 0, 0, finalW, finalH);
+                const croppedDataUrl = outCanvas.toDataURL('image/png');
+
+                if (typeof options.onCrop === 'function') {
+                    options.onCrop(croppedDataUrl, outCanvas);
+                } else {
+                    const resultDiv = container.querySelector('.crop-result') || document.createElement('div');
+                    resultDiv.className = 'crop-result mt-4 text-center';
+                    resultDiv.innerHTML = `
+                        <p style="font-weight:600;margin-bottom:0.5rem;color:var(--text-color);">Cropped Preview (${finalW} × ${finalH}):</p>
+                        <img src="${croppedDataUrl}" style="max-width:100%;max-height:260px;border-radius:${circular ? '50%' : '0.5rem'};box-shadow:var(--shadow-sm);"><br>
+                        <a href="${croppedDataUrl}" download="cropped.png" class="btn primary-btn mt-3">Download Cropped Image</a>
+                    `;
+                    if (!container.querySelector('.crop-result')) {
+                        container.appendChild(resultDiv);
+                    }
                 }
-                r.style.cssText = 'margin-top:1.5rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;';
-                r.innerHTML = '<img src="' + url + '" style="max-width:100%;max-height:200px;' + (circular ? 'border-radius:50%;' : 'border-radius:0.5rem;') + '"><a href="' + url + '" download="' + (circular ? 'profile_pic.png' : 'cropped.jpg') + '" class="btn primary-btn">Download</a>';
-                r.scrollIntoView({behavior:'smooth'});
-            });
+            };
         }
 
         if (img.complete) initCrop();
@@ -2342,7 +4368,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('convertBtn').addEventListener('click', () => {
             const file = document.getElementById('inFile').files[0];
-            if (!file) return alert('Select an image');
+            if (!file) return showToast('Select an image', "warning");
             const reader = new FileReader();
             reader.onload = (e) => {
                 const img = new Image();
@@ -2419,7 +4445,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const flip = (horiz) => {
             const file = document.getElementById('inFile').files[0];
-            if (!file) return alert('Select an image');
+            if (!file) return showToast('Select an image', "warning");
             const reader = new FileReader();
             reader.onload = (e) => {
                 const img = new Image();
@@ -2559,7 +4585,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('wTxt').addEventListener('input', () => renderWatermark(false));
         document.getElementById('convertBtn').addEventListener('click', () => {
-            if (!sourceImage) return alert('Select an image');
+            if (!sourceImage) return showToast('Select an image', "warning");
             renderWatermark(true);
         });
     }
@@ -2588,7 +4614,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('convertBtn').addEventListener('click', () => {
             const file = document.getElementById('inFile').files[0];
-            if (!file) return alert('Select an image');
+            if (!file) return showToast('Select an image', "warning");
             const reader = new FileReader();
             reader.onload = (e) => {
                 const img = new Image();
@@ -2687,7 +4713,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('blurAmt').addEventListener('input', () => renderBlurredImage(false));
         document.getElementById('actionBtn').addEventListener('click', () => {
-            if(!sourceImage) return alert('Select image');
+            if(!sourceImage) return showToast('Select image', "warning");
             renderBlurredImage(true);
         });
     }
@@ -2741,7 +4767,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('pixSize').addEventListener('input', () => renderPixelatedImage(false));
         document.getElementById('actionBtn').addEventListener('click', () => {
-            if(!sourceImage) return alert('Select image');
+            if(!sourceImage) return showToast('Select image', "warning");
             renderPixelatedImage(true);
         });
     }
@@ -2770,7 +4796,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('actionBtn').addEventListener('click', () => {
             const file = document.getElementById('inFile').files[0];
-            if(!file) return alert('Select image');
+            if(!file) return showToast('Select image', "warning");
             const reader = new FileReader();
             reader.onload = (e) => {
                 const img = new Image();
@@ -2840,7 +4866,7 @@ document.addEventListener('DOMContentLoaded', () => {
             reader.readAsDataURL(file);
         });
         document.getElementById('actionBtn').addEventListener('click', () => {
-            if(!sourceImage) return alert('Select image');
+            if(!sourceImage) return showToast('Select image', "warning");
             renderGrayscalePreview(true);
         });
     }
@@ -2893,7 +4919,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('bgColor').addEventListener('input', () => renderBackgroundPreview(false));
         document.getElementById('actionBtn').addEventListener('click', () => {
-            if(!sourceImage) return alert('Select image');
+            if(!sourceImage) return showToast('Select image', "warning");
             renderBackgroundPreview(true);
         });
     }
@@ -2902,13 +4928,13 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui">
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <textarea id="t1" class="search-bar" rows="6" style="flex:1" placeholder="Original text"></textarea>
-                    <textarea id="t2" class="search-bar" rows="6" style="flex:1" placeholder="Changed text"></textarea>
+                    <textarea id="t1" class="search-bar" rows="6" style="flex:1;min-width:260px;" placeholder="Original text"></textarea>
+                    <textarea id="t2" class="search-bar" rows="6" style="flex:1;min-width:260px;" placeholder="Changed text"></textarea>
                 </div>
                 <div class="mt-4 text-center">
                     <button class="btn primary-btn" id="actionBtn">Compare Lines</button>
                 </div>
-                <div id="res" class="mt-4 p-4 text-left" style="background:var(--card-bg); border-radius:0.5rem; font-family:monospace; line-height:1.5; word-break:break-word; overflow-wrap:break-word; max-width:100%; overflow-x:auto;"></div>
+                <div id="res" class="mt-4 p-4 text-left" style="background:var(--card-bg); border-radius:0.5rem; border:1px solid var(--border-light); font-family:monospace; line-height:1.5; word-break:break-word; overflow-wrap:break-word; max-width:100%; overflow-x:auto;"></div>
             </div>
         `;
         document.getElementById('actionBtn').addEventListener('click', () => {
@@ -2916,17 +4942,21 @@ document.addEventListener('DOMContentLoaded', () => {
             const lines2 = document.getElementById('t2').value.split('\n');
             let html = '';
             const max = Math.max(lines1.length, lines2.length);
-            for(let i=0; i<max; i++) {
-                const l1 = lines1[i] || '';
-                const l2 = lines2[i] || '';
-                if(l1 === l2) {
-                    html += `<div>${l1}</div>`;
+            for (let i = 0; i < max; i++) {
+                const l1 = lines1[i] !== undefined ? lines1[i] : null;
+                const l2 = lines2[i] !== undefined ? lines2[i] : null;
+                if (l1 === l2) {
+                    html += `<div style="padding:1px 4px;">${escapeHtml(l1 ?? '')}</div>`;
                 } else {
-                    if(l1) html += `<div style="color:#b91c1c; background:#fee2e2;">- ${l1}</div>`;
-                    if(l2) html += `<div style="color:#047857; background:#d1fae5;">+ ${l2}</div>`;
+                    if (l1 !== null) {
+                        html += `<div style="color:#ef4444; background:rgba(239, 68, 68, 0.12); padding:2px 4px; border-radius:4px; margin:1px 0;">- ${escapeHtml(l1)}</div>`;
+                    }
+                    if (l2 !== null) {
+                        html += `<div style="color:#10b981; background:rgba(16, 185, 129, 0.12); padding:2px 4px; border-radius:4px; margin:1px 0;">+ ${escapeHtml(l2)}</div>`;
+                    }
                 }
             }
-            document.getElementById('res').innerHTML = html;
+            document.getElementById('res').innerHTML = html || '<span class="text-muted">No text provided to compare.</span>';
         });
     }
 
@@ -3011,303 +5041,927 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui">
                 <div style="display:flex; gap:10px; align-items:center;">
-                    <span style="font-size:1.5rem">/</span>
-                    <input type="text" id="reg" class="search-bar" style="flex:1" placeholder="pattern (e.g. [a-z]+)">
-                    <span style="font-size:1.5rem">/</span>
-                    <input type="text" id="flags" class="search-bar" style="width:60px" placeholder="gi" value="gi">
+                    <span style="font-size:1.5rem;font-weight:700;color:var(--text-muted);">/</span>
+                    <input type="text" id="reg" class="search-bar" style="flex:1" placeholder="pattern (e.g. [a-z0-9]+)">
+                    <span style="font-size:1.5rem;font-weight:700;color:var(--text-muted);">/</span>
+                    <input type="text" id="flags" class="search-bar" style="width:70px" placeholder="gi" value="gi">
                 </div>
                 <textarea id="txt" class="search-bar mt-4" style="width:100%" rows="4" placeholder="Test string here..."></textarea>
                 <div class="mt-4 text-center">
                     <button class="btn primary-btn" id="testBtn">Test Regex</button>
                 </div>
-                <div id="res" class="mt-4 p-4 text-left" style="background:var(--card-bg); border-radius:0.5rem; word-break:break-all; min-height:50px;"></div>
+                <div id="res" class="mt-4 p-4 text-left" style="background:var(--card-bg); border-radius:0.5rem; border:1px solid var(--border-light); word-break:break-all; min-height:50px;"></div>
             </div>
         `;
         document.getElementById('testBtn').addEventListener('click', () => {
+            const pattern = document.getElementById('reg').value;
+            let flags = document.getElementById('flags').value || '';
+            const txt = document.getElementById('txt').value;
+
+            if (!pattern) return showToast('Please enter a regular expression pattern.', 'warning');
+
+            // Enforce 'g' flag so matchAll does not throw TypeError
+            if (!flags.includes('g')) flags += 'g';
+
             try {
-                const r = new RegExp(document.getElementById('reg').value, document.getElementById('flags').value);
-                const txt = document.getElementById('txt').value;
+                const r = new RegExp(pattern, flags);
                 const matches = [...txt.matchAll(r)];
-                if(!matches.length) {
-                    document.getElementById('res').innerHTML = '<span class="text-muted">No matches found.</span>';
+                const resEl = document.getElementById('res');
+                if (!matches.length) {
+                    resEl.innerHTML = '<span class="text-muted">No matches found.</span>';
                 } else {
-                    let html = `<strong>Found ${matches.length} match(es):</strong><ul>`;
-                    matches.forEach((m, i) => html += `<li>#${i+1}: <code>${m[0]}</code> (at index ${m.index})</li>`);
+                    let html = `<strong style="color:var(--primary);">Found ${matches.length} match(es):</strong><ul style="margin-top:0.5rem;padding-left:1.25rem;">`;
+                    matches.forEach((m, i) => {
+                        html += `<li style="margin-bottom:0.25rem;">#${i+1}: <code>${escapeHtml(m[0])}</code> <span class="text-muted" style="font-size:0.8rem;">(at index ${m.index})</span></li>`;
+                    });
                     html += '</ul>';
-                    document.getElementById('res').innerHTML = html;
+                    resEl.innerHTML = html;
                 }
-            } catch(e) {
-                document.getElementById('res').innerHTML = `<span style="color:red">Invalid Regex: ${e.message}</span>`;
+            } catch (e) {
+                document.getElementById('res').innerHTML = `<span style="color:var(--tertiary, #ef4444);">Invalid Regex: ${escapeHtml(e.message)}</span>`;
             }
         });
     }
 
     function renderColorConverter(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <input type="color" id="picker" class="search-bar" value="#3b82f6" style="height:50px; width:100px;">
-                <input type="text" id="hex" class="search-bar mt-4" style="width:100%" placeholder="HEX (e.g. #3b82f6)">
-                <input type="text" id="rgbOut" class="search-bar mt-4" style="width:100%" readonly placeholder="RGB">
+            <div class="tool-ui text-center" style="max-width:540px; margin:0 auto;">
+                <div style="display:flex; justify-content:center; align-items:center; gap:1.25rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+                    <input type="color" id="nativePicker" value="#06b6d4" style="width:72px; height:72px; border:none; border-radius:12px; cursor:pointer; background:none;">
+                    <div id="swatchPreview" style="flex:1; min-width:180px; height:72px; border-radius:12px; background:#06b6d4; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-sm); border:1px solid var(--border-light);">
+                        <span id="contrastText" style="font-weight:700; font-size:1rem; color:#0b0e14;">#06b6d4</span>
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:0.75rem; text-align:left;">
+                    <div class="color-row" style="display:flex; align-items:center; gap:8px;">
+                        <span style="width:70px; font-weight:700; font-size:0.85rem; color:var(--text-muted);">HEX</span>
+                        <input type="text" id="hexVal" class="search-bar" style="flex:1;" value="#06b6d4">
+                        <button class="btn copy-color-btn" data-target="hexVal" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.4rem 0.75rem;">Copy</button>
+                    </div>
+                    <div class="color-row" style="display:flex; align-items:center; gap:8px;">
+                        <span style="width:70px; font-weight:700; font-size:0.85rem; color:var(--text-muted);">RGB</span>
+                        <input type="text" id="rgbVal" class="search-bar" style="flex:1;" value="rgb(6, 182, 212)">
+                        <button class="btn copy-color-btn" data-target="rgbVal" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.4rem 0.75rem;">Copy</button>
+                    </div>
+                    <div class="color-row" style="display:flex; align-items:center; gap:8px;">
+                        <span style="width:70px; font-weight:700; font-size:0.85rem; color:var(--text-muted);">HSL</span>
+                        <input type="text" id="hslVal" class="search-bar" style="flex:1;" value="hsl(189, 95%, 43%)">
+                        <button class="btn copy-color-btn" data-target="hslVal" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.4rem 0.75rem;">Copy</button>
+                    </div>
+                    <div class="color-row" style="display:flex; align-items:center; gap:8px;">
+                        <span style="width:70px; font-weight:700; font-size:0.85rem; color:var(--text-muted);">HSV</span>
+                        <input type="text" id="hsvVal" class="search-bar" style="flex:1;" value="hsv(189, 97%, 83%)">
+                        <button class="btn copy-color-btn" data-target="hsvVal" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.4rem 0.75rem;">Copy</button>
+                    </div>
+                    <div class="color-row" style="display:flex; align-items:center; gap:8px;">
+                        <span style="width:70px; font-weight:700; font-size:0.85rem; color:var(--text-muted);">CMYK</span>
+                        <input type="text" id="cmykVal" class="search-bar" style="flex:1;" value="cmyk(97%, 14%, 0%, 17%)">
+                        <button class="btn copy-color-btn" data-target="cmykVal" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.4rem 0.75rem;">Copy</button>
+                    </div>
+                    <div class="color-row" style="display:flex; align-items:center; gap:8px;">
+                        <span style="width:70px; font-weight:700; font-size:0.85rem; color:var(--text-muted);">OKLCH</span>
+                        <input type="text" id="oklchVal" class="search-bar" style="flex:1;" value="oklch(0.72 0.14 215)">
+                        <button class="btn copy-color-btn" data-target="oklchVal" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.4rem 0.75rem;">Copy</button>
+                    </div>
+                </div>
             </div>
         `;
-        const hexIn = document.getElementById('hex');
-        const picker = document.getElementById('picker');
-        const rgbOut = document.getElementById('rgbOut');
 
-        const updateFromHex = (h) => {
-            if(/^#[0-9A-Fa-f]{6}$/.test(h)) {
-                picker.value = h;
-                const r = parseInt(h.slice(1,3), 16);
-                const g = parseInt(h.slice(3,5), 16);
-                const b = parseInt(h.slice(5,7), 16);
-                rgbOut.value = `rgb(${r}, ${g}, ${b})`;
+        function hexToRgb(h) {
+            h = h.replace('#', '');
+            if (h.length === 3) h = h.split('').map(c => c + c).join('');
+            const num = parseInt(h, 16);
+            if (isNaN(num)) return null;
+            return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+        }
+
+        function rgbToHex(r, g, b) {
+            return '#' + [r, g, b].map(x => {
+                const hex = Math.max(0, Math.min(255, Math.round(x))).toString(16);
+                return hex.length === 1 ? '0' + hex : hex;
+            }).join('');
+        }
+
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+            if (max === min) {
+                h = s = 0;
+            } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch(max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
             }
-        };
-        hexIn.value = picker.value;
-        updateFromHex(picker.value);
+            return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+        }
 
-        picker.addEventListener('input', (e) => {
-            hexIn.value = e.target.value;
-            updateFromHex(e.target.value);
+        function rgbToHsv(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h, s, v = max;
+            const d = max - min;
+            s = max === 0 ? 0 : d / max;
+            if (max === min) {
+                h = 0;
+            } else {
+                switch(max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+            return { h: Math.round(h * 360), s: Math.round(s * 100), v: Math.round(v * 100) };
+        }
+
+        function rgbToCmyk(r, g, b) {
+            let c = 1 - (r / 255);
+            let m = 1 - (g / 255);
+            let y = 1 - (b / 255);
+            let k = Math.min(c, Math.min(m, y));
+            if (k === 1) return { c: 0, m: 0, y: 0, k: 100 };
+            c = Math.round(((c - k) / (1 - k)) * 100);
+            m = Math.round(((m - k) / (1 - k)) * 100);
+            y = Math.round(((y - k) / (1 - k)) * 100);
+            k = Math.round(k * 100);
+            return { c, m, y, k };
+        }
+
+        function rgbToOklch(r, g, b) {
+            // Linearize sRGB
+            const lin = c => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+            const lr = lin(r / 255);
+            const lg = lin(g / 255);
+            const lb = lin(b / 255);
+
+            const l_ = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+            const m_ = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+            const s_ = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+
+            const L = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
+            const a = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
+            const b_ = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
+
+            const C = Math.sqrt(a * a + b_ * b_);
+            let h = Math.atan2(b_, a) * (180 / Math.PI);
+            if (h < 0) h += 360;
+
+            return { l: L.toFixed(2), c: C.toFixed(2), h: Math.round(h) };
+        }
+
+        function updateAllFromRgb(r, g, b, source) {
+            const hex = rgbToHex(r, g, b);
+            const hsl = rgbToHsl(r, g, b);
+            const hsv = rgbToHsv(r, g, b);
+            const cmyk = rgbToCmyk(r, g, b);
+            const oklch = rgbToOklch(r, g, b);
+
+            if (source !== 'nativePicker') document.getElementById('nativePicker').value = hex;
+            if (source !== 'hexVal') document.getElementById('hexVal').value = hex;
+            if (source !== 'rgbVal') document.getElementById('rgbVal').value = `rgb(${r}, ${g}, ${b})`;
+            if (source !== 'hslVal') document.getElementById('hslVal').value = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
+            if (source !== 'hsvVal') document.getElementById('hsvVal').value = `hsv(${hsv.h}, ${hsv.s}%, ${hsv.v}%)`;
+            if (source !== 'cmykVal') document.getElementById('cmykVal').value = `cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
+            if (source !== 'oklchVal') document.getElementById('oklchVal').value = `oklch(${oklch.l} ${oklch.c} ${oklch.h})`;
+
+            const swatch = document.getElementById('swatchPreview');
+            swatch.style.background = hex;
+            const text = document.getElementById('contrastText');
+            text.textContent = hex;
+            // Contrast text calculation
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            text.style.color = lum > 140 ? '#0b0e14' : '#ffffff';
+        }
+
+        document.getElementById('nativePicker').addEventListener('input', (e) => {
+            const rgb = hexToRgb(e.target.value);
+            if (rgb) updateAllFromRgb(rgb.r, rgb.g, rgb.b, 'nativePicker');
         });
-        hexIn.addEventListener('input', (e) => updateFromHex(e.target.value));
+
+        document.getElementById('hexVal').addEventListener('input', (e) => {
+            const rgb = hexToRgb(e.target.value);
+            if (rgb) updateAllFromRgb(rgb.r, rgb.g, rgb.b, 'hexVal');
+        });
+
+        document.querySelectorAll('.copy-color-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.dataset.target;
+                const val = document.getElementById(id).value;
+                navigator.clipboard.writeText(val).then(() => {
+                    showToast(`Copied: ${val}`, 'success');
+                });
+            });
+        });
     }
 
     function renderCssGradient(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <div style="display:flex; justify-content:center; gap:10px; align-items:center;">
-                    <input type="color" id="c1" value="#ff0000" class="search-bar" style="height:40px; width:80px;">
-                    <input type="color" id="c2" value="#0000ff" class="search-bar" style="height:40px; width:80px;">
-                    <input type="number" id="deg" value="90" class="search-bar" style="width:80px;"> deg
+            <div class="tool-ui text-center" style="max-width:580px; margin:0 auto;">
+                <div style="margin-bottom:1.5rem;">
+                    <p style="font-weight:700; margin-bottom:0.5rem; color:var(--text-color); font-size:0.9rem;">Modern Presets</p>
+                    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                        <button class="btn grad-preset" data-colors="#06b6d4,#8b5cf6" data-angle="135" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.35rem 0.75rem;">Obsidian Cyber</button>
+                        <button class="btn grad-preset" data-colors="#8b5cf6,#ec4899" data-angle="90" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.35rem 0.75rem;">Hyper Violet</button>
+                        <button class="btn grad-preset" data-colors="#f97316,#fb7185" data-angle="45" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.35rem 0.75rem;">Sunset Ember</button>
+                        <button class="btn grad-preset" data-colors="#10b981,#06b6d4" data-angle="135" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.35rem 0.75rem;">Emerald Flux</button>
+                    </div>
                 </div>
-                <div id="preview" class="mt-4" style="height:150px; border-radius:0.5rem; background:linear-gradient(90deg, #ff0000, #0000ff);"></div>
-                <input type="text" id="out" class="search-bar mt-4" style="width:100%" readonly value="background: linear-gradient(90deg, #ff0000, #0000ff);">
+
+                <div id="gradPreview" style="height:160px; border-radius:12px; margin-bottom:1.5rem; box-shadow:var(--shadow-sm); border:1px solid var(--border-light);"></div>
+
+                <div style="display:flex; gap:12px; justify-content:center; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap;">
+                    <div>
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Type:</label>
+                        <select id="gradType" class="search-bar" style="width:auto; margin-left:6px;">
+                            <option value="linear" selected>Linear</option>
+                            <option value="radial">Radial</option>
+                        </select>
+                    </div>
+                    <div id="angleRow" style="display:flex; align-items:center; gap:8px;">
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Angle: <span id="degVal">135°</span></label>
+                        <input type="range" id="gradAngle" min="0" max="360" value="135" style="width:120px;">
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:16px; justify-content:center; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Color 1:</label>
+                        <input type="color" id="c1" value="#06b6d4" style="height:36px; width:48px; border:none; cursor:pointer;">
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Color 2:</label>
+                        <input type="color" id="c2" value="#8b5cf6" style="height:36px; width:48px; border:none; cursor:pointer;">
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px;">
+                    <input type="text" id="cssOut" class="search-bar" style="flex:1; font-family:monospace; font-size:0.85rem;" readonly>
+                    <button class="btn primary-btn" id="copyBtn">Copy CSS</button>
+                </div>
             </div>
         `;
-        const update = () => {
+
+        function updateGrad() {
+            const type = document.getElementById('gradType').value;
+            const angle = document.getElementById('gradAngle').value;
             const c1 = document.getElementById('c1').value;
             const c2 = document.getElementById('c2').value;
-            const deg = document.getElementById('deg').value;
-            const style = `linear-gradient(${deg}deg, ${c1}, ${c2})`;
-            document.getElementById('preview').style.background = style;
-            document.getElementById('out').value = `background: ${style};`;
-        };
-        ['c1', 'c2', 'deg'].forEach(id => document.getElementById(id).addEventListener('input', update));
+            document.getElementById('degVal').textContent = angle + '°';
+
+            let grad = '';
+            if (type === 'linear') {
+                grad = `linear-gradient(${angle}deg, ${c1}, ${c2})`;
+            } else {
+                grad = `radial-gradient(circle, ${c1}, ${c2})`;
+            }
+
+            document.getElementById('gradPreview').style.background = grad;
+            document.getElementById('cssOut').value = `background: ${grad};`;
+        }
+
+        ['gradType', 'gradAngle', 'c1', 'c2'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                document.getElementById('angleRow').style.display = document.getElementById('gradType').value === 'linear' ? 'flex' : 'none';
+                updateGrad();
+            });
+        });
+
+        document.querySelectorAll('.grad-preset').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const [c1, c2] = btn.dataset.colors.split(',');
+                document.getElementById('c1').value = c1;
+                document.getElementById('c2').value = c2;
+                document.getElementById('gradAngle').value = btn.dataset.angle;
+                document.getElementById('gradType').value = 'linear';
+                document.getElementById('angleRow').style.display = 'flex';
+                updateGrad();
+                showToast(`Applied ${btn.textContent}`, 'info');
+            });
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            const css = document.getElementById('cssOut').value;
+            navigator.clipboard.writeText(css).then(() => showToast('CSS gradient copied!', 'success'));
+        });
+
+        updateGrad();
     }
 
     function renderBoxShadow(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; text-align:left;">
-                    <label>X (<span id="lx">5</span>px)<input type="range" id="x" min="-50" max="50" value="5"></label>
-                    <label>Y (<span id="ly">5</span>px)<input type="range" id="y" min="-50" max="50" value="5"></label>
-                    <label>Blur (<span id="lb">15</span>px)<input type="range" id="b" min="0" max="100" value="15"></label>
-                    <label>Spread (<span id="ls">0</span>px)<input type="range" id="s" min="-50" max="50" value="0"></label>
-                    <label>Color <input type="color" id="c" value="#000000" class="search-bar" style="height:40px; padding:0;"></label>
-                    <label>Opacity (<span id="lo">0.3</span>)<input type="range" id="o" min="0" max="1" step="0.05" value="0.3"></label>
+            <div class="tool-ui text-center" style="max-width:580px; margin:0 auto;">
+                <div style="margin-bottom:1.5rem;">
+                    <p style="font-weight:700; margin-bottom:0.5rem; color:var(--text-color); font-size:0.9rem;">Modern Presets</p>
+                    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                        <button class="btn shadow-preset-btn" data-preset="subtle" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.35rem 0.75rem;">Subtle</button>
+                        <button class="btn shadow-preset-btn" data-preset="dual" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.35rem 0.75rem;">Dual Light</button>
+                        <button class="btn shadow-preset-btn" data-preset="elevated" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.35rem 0.75rem;">Elevated Float</button>
+                        <button class="btn shadow-preset-btn" data-preset="glow" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.35rem 0.75rem;">Cyber Glow</button>
+                        <button class="btn shadow-preset-btn" data-preset="inset" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; padding:0.35rem 0.75rem;">Inset Pill</button>
+                    </div>
                 </div>
-                <div id="preview" class="mt-4 mx-auto" style="width:150px; height:150px; background:white; border-radius:0.5rem; box-shadow:5px 5px 15px 0px rgba(0,0,0,0.3);"></div>
-                <input type="text" id="out" class="search-bar mt-4" style="width:100%" readonly value="box-shadow: 5px 5px 15px 0px rgba(0,0,0,0.3);">
+
+                <div id="previewArea" style="height:180px; display:flex; align-items:center; justify-content:center; background:var(--bg-subtle); border-radius:12px; margin-bottom:1.5rem; border:1px solid var(--border-light);">
+                    <div id="boxTarget" style="width:140px; height:90px; background:var(--card-bg); border-radius:12px; transition:box-shadow 0.15s ease; border:1px solid var(--border-light);"></div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; text-align:left; margin-bottom:1.5rem;">
+                    <div>
+                        <label style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Horizontal (X): <span id="xVal">0px</span></label>
+                        <input type="range" id="xOff" min="-50" max="50" value="0" class="w-full">
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Vertical (Y): <span id="yVal">10px</span></label>
+                        <input type="range" id="yOff" min="-50" max="50" value="10" class="w-full">
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Blur Radius: <span id="blurVal">25px</span></label>
+                        <input type="range" id="bRad" min="0" max="100" value="25" class="w-full">
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Spread: <span id="spreadVal">0px</span></label>
+                        <input type="range" id="sRad" min="-30" max="50" value="0" class="w-full">
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Opacity: <span id="opVal">25%</span></label>
+                        <input type="range" id="sOp" min="0" max="100" value="25" class="w-full">
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px; margin-top:1.2rem;">
+                        <input type="color" id="sCol" value="#000000" style="height:36px; width:48px; border:none; cursor:pointer;">
+                        <label style="font-size:0.85rem; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                            <input type="checkbox" id="isInset"> Inset Shadow
+                        </label>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px;">
+                    <input type="text" id="cssOut" class="search-bar" style="flex:1; font-family:monospace; font-size:0.85rem;" readonly>
+                    <button class="btn primary-btn" id="copyBtn">Copy CSS</button>
+                </div>
             </div>
         `;
-        const hexToRgba = (hex, alpha) => {
-            const r = parseInt(hex.slice(1,3), 16);
-            const g = parseInt(hex.slice(3,5), 16);
-            const b = parseInt(hex.slice(5,7), 16);
-            return `rgba(${r},${g},${b},${alpha})`;
+
+        function hexToRgba(hex, alpha) {
+            let c = hex.replace('#', '');
+            if (c.length === 3) c = c.split('').map(x => x + x).join('');
+            const num = parseInt(c, 16);
+            const r = (num >> 16) & 255;
+            const g = (num >> 8) & 255;
+            const b = num & 255;
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+
+        let customShadow = '';
+
+        function updateShadow() {
+            if (customShadow) {
+                document.getElementById('boxTarget').style.boxShadow = customShadow;
+                document.getElementById('cssOut').value = `box-shadow: ${customShadow};`;
+                return;
+            }
+            const x = document.getElementById('xOff').value;
+            const y = document.getElementById('yOff').value;
+            const b = document.getElementById('bRad').value;
+            const s = document.getElementById('sRad').value;
+            const op = document.getElementById('sOp').value / 100;
+            const col = document.getElementById('sCol').value;
+            const inset = document.getElementById('isInset').checked ? 'inset ' : '';
+
+            document.getElementById('xVal').textContent = x + 'px';
+            document.getElementById('yVal').textContent = y + 'px';
+            document.getElementById('blurVal').textContent = b + 'px';
+            document.getElementById('spreadVal').textContent = s + 'px';
+            document.getElementById('opVal').textContent = Math.round(op * 100) + '%';
+
+            const rgba = hexToRgba(col, op);
+            const shadow = `${inset}${x}px ${y}px ${b}px ${s}px ${rgba}`;
+            document.getElementById('boxTarget').style.boxShadow = shadow;
+            document.getElementById('cssOut').value = `box-shadow: ${shadow};`;
+        }
+
+        ['xOff','yOff','bRad','sRad','sOp','sCol','isInset'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                customShadow = '';
+                updateShadow();
+            });
+        });
+
+        const presets = {
+            subtle: '0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04)',
+            dual: '0 10px 25px -5px rgba(0, 0, 0, 0.25), 0 8px 10px -6px rgba(0, 0, 0, 0.2)',
+            elevated: '0 20px 40px -15px rgba(0, 0, 0, 0.35)',
+            glow: '0 0 25px rgba(6, 182, 212, 0.5), 0 0 10px rgba(139, 92, 246, 0.3)',
+            inset: 'inset 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 0 8px rgba(255, 255, 255, 0.05)'
         };
-        const update = () => {
-            const x = document.getElementById('x').value; document.getElementById('lx').innerText = x;
-            const y = document.getElementById('y').value; document.getElementById('ly').innerText = y;
-            const b = document.getElementById('b').value; document.getElementById('lb').innerText = b;
-            const s = document.getElementById('s').value; document.getElementById('ls').innerText = s;
-            const o = document.getElementById('o').value; document.getElementById('lo').innerText = o;
-            const c = document.getElementById('c').value;
-            const val = `${x}px ${y}px ${b}px ${s}px ${hexToRgba(c, o)}`;
-            document.getElementById('preview').style.boxShadow = val;
-            document.getElementById('out').value = `box-shadow: ${val};`;
-        };
-        ['x','y','b','s','o','c'].forEach(id => document.getElementById(id).addEventListener('input', update));
+
+        document.querySelectorAll('.shadow-preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.dataset.preset;
+                customShadow = presets[key];
+                updateShadow();
+                showToast(`Applied ${btn.textContent} preset`, 'info');
+            });
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            const css = document.getElementById('cssOut').value;
+            navigator.clipboard.writeText(css).then(() => showToast('CSS copied to clipboard!', 'success'));
+        });
+
+        updateShadow();
     }
 
     function renderBorderRadius(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; max-width:300px; margin:0 auto; gap:10px;">
-                    <input type="number" id="tl" value="0" class="search-bar" style="width:80px;">
-                    <input type="number" id="tr" value="0" class="search-bar" style="width:80px;">
-                    <input type="number" id="bl" value="0" class="search-bar" style="width:80px;">
-                    <input type="number" id="br" value="0" class="search-bar" style="width:80px;">
+            <div class="tool-ui" style="max-width:640px; margin:0 auto;">
+                <!-- Live Morphing Preview -->
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:2rem; box-shadow:var(--shadow-sm); margin-bottom:1.5rem; display:flex; justify-content:center; align-items:center; min-height:260px;">
+                    <div id="radiusPreview" style="width:180px; height:180px; background:linear-gradient(135deg, var(--primary-color), var(--secondary-color, #8B5CF6)); box-shadow:0 12px 24px rgba(0,0,0,0.15); transition:border-radius 0.1s ease; border:2px solid rgba(255,255,255,0.2);"></div>
                 </div>
-                <div class="mt-4 mx-auto" style="display:flex; justify-content:center; align-items:center;">
-                    <div id="preview" style="width:200px; height:200px; background:var(--primary-color); transition:0.2s;"></div>
+
+                <!-- Sliders Controls -->
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.5rem;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                                <label for="tl" style="font-size:0.85rem; font-weight:600;">Top-Left:</label>
+                                <span id="tlVal" style="font-size:0.85rem; font-weight:700; font-family:monospace; color:var(--primary-color);">20px</span>
+                            </div>
+                            <input type="range" id="tl" min="0" max="100" value="20" style="width:100%; accent-color:var(--primary-color); cursor:pointer;">
+                        </div>
+                        <div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                                <label for="tr" style="font-size:0.85rem; font-weight:600;">Top-Right:</label>
+                                <span id="trVal" style="font-size:0.85rem; font-weight:700; font-family:monospace; color:var(--primary-color);">20px</span>
+                            </div>
+                            <input type="range" id="tr" min="0" max="100" value="20" style="width:100%; accent-color:var(--primary-color); cursor:pointer;">
+                        </div>
+                        <div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                                <label for="bl" style="font-size:0.85rem; font-weight:600;">Bottom-Left:</label>
+                                <span id="blVal" style="font-size:0.85rem; font-weight:700; font-family:monospace; color:var(--primary-color);">20px</span>
+                            </div>
+                            <input type="range" id="bl" min="0" max="100" value="20" style="width:100%; accent-color:var(--primary-color); cursor:pointer;">
+                        </div>
+                        <div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                                <label for="br" style="font-size:0.85rem; font-weight:600;">Bottom-Right:</label>
+                                <span id="brVal" style="font-size:0.85rem; font-weight:700; font-family:monospace; color:var(--primary-color);">20px</span>
+                            </div>
+                            <input type="range" id="br" min="0" max="100" value="20" style="width:100%; accent-color:var(--primary-color); cursor:pointer;">
+                        </div>
+                    </div>
                 </div>
-                <input type="text" id="out" class="search-bar mt-4" style="width:100%" readonly value="border-radius: 0px;">
+
+                <!-- Generated CSS & Copy Button -->
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                        <span style="font-size:0.85rem; font-weight:600; color:var(--text-color);">CSS Output:</span>
+                        <button class="btn" id="copyRadiusCssBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.35rem 0.8rem; border-radius:6px; cursor:pointer;">
+                            Copy CSS
+                        </button>
+                    </div>
+                    <input type="text" id="radiusOut" class="search-bar" readonly style="width:100%; font-family:monospace; font-size:0.95rem; background:var(--bg-color); border-radius:6px;">
+                </div>
             </div>
         `;
-        const update = () => {
+
+        function updateRadius() {
             const tl = document.getElementById('tl').value || 0;
             const tr = document.getElementById('tr').value || 0;
-            const bl = document.getElementById('bl').value || 0;
             const br = document.getElementById('br').value || 0;
+            const bl = document.getElementById('bl').value || 0;
+
+            document.getElementById('tlVal').textContent = `${tl}px`;
+            document.getElementById('trVal').textContent = `${tr}px`;
+            document.getElementById('brVal').textContent = `${br}px`;
+            document.getElementById('blVal').textContent = `${bl}px`;
+
             const val = `${tl}px ${tr}px ${br}px ${bl}px`;
-            document.getElementById('preview').style.borderRadius = val;
-            document.getElementById('out').value = `border-radius: ${val};`;
-        };
-        ['tl','tr','bl','br'].forEach(id => document.getElementById(id).addEventListener('input', update));
+            document.getElementById('radiusPreview').style.borderRadius = val;
+            const css = `border-radius: ${val};`;
+            document.getElementById('radiusOut').value = css;
+        }
+
+        ['tl', 'tr', 'br', 'bl'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateRadius);
+        });
+
+        document.getElementById('copyRadiusCssBtn').addEventListener('click', () => {
+            const css = document.getElementById('radiusOut').value;
+            if (!css) return;
+            navigator.clipboard.writeText(css).then(() => {
+                showToast('Border-radius CSS copied to clipboard!', 'success');
+            });
+        });
+
+        updateRadius();
     }
 
     function renderCssClamp(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; text-align:left;">
-                    <label>Min Width (px) <input type="number" id="minW" value="320" class="search-bar"></label>
-                    <label>Max Width (px) <input type="number" id="maxW" value="1200" class="search-bar"></label>
-                    <label>Min Font (rem) <input type="number" id="minF" value="1" step="0.1" class="search-bar"></label>
-                    <label>Max Font (rem) <input type="number" id="maxF" value="2" step="0.1" class="search-bar"></label>
+            <div class="tool-ui" style="max-width:640px; margin:0 auto;">
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.5rem;">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                                <label for="minW" style="font-size:0.85rem; font-weight:600;">Min Viewport (px):</label>
+                                <span id="minWVal" style="font-size:0.85rem; font-weight:700; font-family:monospace; color:var(--primary-color);">320px</span>
+                            </div>
+                            <input type="range" id="minW" min="320" max="1920" step="10" value="320" style="width:100%; accent-color:var(--primary-color); cursor:pointer;">
+                        </div>
+                        <div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                                <label for="maxW" style="font-size:0.85rem; font-weight:600;">Max Viewport (px):</label>
+                                <span id="maxWVal" style="font-size:0.85rem; font-weight:700; font-family:monospace; color:var(--primary-color);">1200px</span>
+                            </div>
+                            <input type="range" id="maxW" min="320" max="2560" step="10" value="1200" style="width:100%; accent-color:var(--primary-color); cursor:pointer;">
+                        </div>
+                        <div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                                <label for="minF" style="font-size:0.85rem; font-weight:600;">Min Size (rem):</label>
+                                <span id="minFVal" style="font-size:0.85rem; font-weight:700; font-family:monospace; color:var(--primary-color);">1.0rem</span>
+                            </div>
+                            <input type="range" id="minF" min="0.5" max="4.0" step="0.1" value="1.0" style="width:100%; accent-color:var(--primary-color); cursor:pointer;">
+                        </div>
+                        <div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                                <label for="maxF" style="font-size:0.85rem; font-weight:600;">Max Size (rem):</label>
+                                <span id="maxFVal" style="font-size:0.85rem; font-weight:700; font-family:monospace; color:var(--primary-color);">2.5rem</span>
+                            </div>
+                            <input type="range" id="maxF" min="0.5" max="5.0" step="0.1" value="2.5" style="width:100%; accent-color:var(--primary-color); cursor:pointer;">
+                        </div>
+                    </div>
                 </div>
-                <button class="btn primary-btn mt-4" id="btn">Calculate</button>
-                <input type="text" id="out" class="search-bar mt-4" style="width:100%" readonly placeholder="clamp(...)">
+
+                <!-- Live Preview of Typography Scaling -->
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.5rem; box-shadow:var(--shadow-sm); margin-bottom:1.5rem; text-align:center;">
+                    <div style="font-size:0.8rem; font-weight:600; color:var(--text-muted); margin-bottom:0.75rem; text-transform:uppercase; letter-spacing:0.5px;">Live Scaling Typography Preview</div>
+                    <div id="clampPreviewText" style="font-weight:700; line-height:1.2; color:var(--text-color); transition:font-size 0.1s ease;">
+                        Fluid Typography in Motion
+                    </div>
+                </div>
+
+                <!-- Generated CSS & Copy Button -->
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                        <span style="font-size:0.85rem; font-weight:600; color:var(--text-color);">Generated CSS Clamp:</span>
+                        <button class="btn" id="copyClampCssBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.35rem 0.8rem; border-radius:6px; cursor:pointer;">
+                            Copy CSS
+                        </button>
+                    </div>
+                    <input type="text" id="clampOut" class="search-bar" readonly style="width:100%; font-family:monospace; font-size:0.95rem; background:var(--bg-color); border-radius:6px;">
+                </div>
             </div>
         `;
-        document.getElementById('btn').addEventListener('click', () => {
+
+        function updateClamp() {
             const minW = parseFloat(document.getElementById('minW').value);
             const maxW = parseFloat(document.getElementById('maxW').value);
             const minF = parseFloat(document.getElementById('minF').value);
             const maxF = parseFloat(document.getElementById('maxF').value);
 
-            const slope = (maxF - minF) / (maxW - minW);
+            document.getElementById('minWVal').textContent = `${minW}px`;
+            document.getElementById('maxWVal').textContent = `${maxW}px`;
+            document.getElementById('minFVal').textContent = `${minF.toFixed(1)}rem`;
+            document.getElementById('maxFVal').textContent = `${maxF.toFixed(1)}rem`;
+
+            const diffW = maxW - minW || 1;
+            const slope = (maxF - minF) / diffW;
             const yAxisIntersection = -minW * slope + minF;
             const vw = slope * 100;
 
-            document.getElementById('out').value = `font-size: clamp(${minF}rem, ${yAxisIntersection.toFixed(4)}rem + ${vw.toFixed(4)}vw, ${maxF}rem);`;
+            const clampRule = `font-size: clamp(${minF}rem, ${yAxisIntersection.toFixed(4)}rem + ${vw.toFixed(4)}vw, ${maxF}rem);`;
+            document.getElementById('clampOut').value = clampRule;
+
+            document.getElementById('clampPreviewText').style.fontSize = `clamp(${minF}rem, ${yAxisIntersection.toFixed(4)}rem + ${vw.toFixed(4)}vw, ${maxF}rem)`;
+        }
+
+        ['minW', 'maxW', 'minF', 'maxF'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateClamp);
         });
+
+        document.getElementById('copyClampCssBtn').addEventListener('click', () => {
+            const css = document.getElementById('clampOut').value;
+            if (!css) return;
+            navigator.clipboard.writeText(css).then(() => {
+                showToast('CSS Clamp copied to clipboard!', 'success');
+            });
+        });
+
+        updateClamp();
     }
 
     function renderFlexboxPlay(el) {
         el.innerHTML = `
             <div class="tool-ui">
-                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-                    <select id="dir" class="search-bar"><option value="row">row</option><option value="column">column</option></select>
-                    <select id="jc" class="search-bar"><option value="flex-start">flex-start</option><option value="center">center</option><option value="space-between">space-between</option></select>
-                    <select id="ai" class="search-bar"><option value="stretch">stretch</option><option value="center">center</option><option value="flex-start">flex-start</option></select>
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.5rem;">
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:12px; margin-bottom:1rem;">
+                        <label style="font-size:0.85rem; font-weight:600;">Direction:
+                            <select id="dir" class="search-bar mt-1" style="width:100%; padding:0.35rem 0.5rem; font-size:0.85rem;">
+                                <option value="row">row</option>
+                                <option value="row-reverse">row-reverse</option>
+                                <option value="column">column</option>
+                                <option value="column-reverse">column-reverse</option>
+                            </select>
+                        </label>
+                        <label style="font-size:0.85rem; font-weight:600;">Justify Content:
+                            <select id="jc" class="search-bar mt-1" style="width:100%; padding:0.35rem 0.5rem; font-size:0.85rem;">
+                                <option value="flex-start">flex-start</option>
+                                <option value="center">center</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="space-between">space-between</option>
+                                <option value="space-around">space-around</option>
+                                <option value="space-evenly">space-evenly</option>
+                            </select>
+                        </label>
+                        <label style="font-size:0.85rem; font-weight:600;">Align Items:
+                            <select id="ai" class="search-bar mt-1" style="width:100%; padding:0.35rem 0.5rem; font-size:0.85rem;">
+                                <option value="stretch">stretch</option>
+                                <option value="center">center</option>
+                                <option value="flex-start">flex-start</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="baseline">baseline</option>
+                            </select>
+                        </label>
+                        <label style="font-size:0.85rem; font-weight:600;">Flex Wrap:
+                            <select id="wrap" class="search-bar mt-1" style="width:100%; padding:0.35rem 0.5rem; font-size:0.85rem;">
+                                <option value="nowrap">nowrap</option>
+                                <option value="wrap">wrap</option>
+                                <option value="wrap-reverse">wrap-reverse</option>
+                            </select>
+                        </label>
+                        <label style="font-size:0.85rem; font-weight:600;">Gap (px): <span id="gapVal">12</span>
+                            <input type="range" id="gap" min="0" max="40" value="12" class="mt-1" style="width:100%; accent-color:var(--primary-color);">
+                        </label>
+                    </div>
                 </div>
-                <div id="preview" style="display:flex; flex-direction:row; justify-content:flex-start; align-items:stretch; background:var(--card-bg); height:200px; padding:10px; gap:10px;">
-                    <div style="background:var(--primary-color); color:#fff; padding:20px;">1</div>
-                    <div style="background:var(--primary-color); color:#fff; padding:20px;">2</div>
-                    <div style="background:var(--primary-color); color:#fff; padding:20px;">3</div>
+
+                <div style="margin-bottom:1.5rem;">
+                    <div style="font-size:0.85rem; font-weight:600; color:var(--text-muted); margin-bottom:0.5rem;">LIVE FLEXBOX PREVIEW:</div>
+                    <div id="preview" style="display:flex; flex-direction:row; justify-content:flex-start; align-items:stretch; flex-wrap:nowrap; gap:12px; background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; min-height:200px; padding:1.25rem;">
+                        <div style="background:var(--primary-color); color:#fff; padding:1.25rem; border-radius:8px; font-weight:700; min-width:60px; text-align:center; box-shadow:var(--shadow-sm);">1</div>
+                        <div style="background:var(--primary-color); color:#fff; padding:1.25rem; border-radius:8px; font-weight:700; min-width:60px; text-align:center; box-shadow:var(--shadow-sm);">2</div>
+                        <div style="background:var(--primary-color); color:#fff; padding:1.25rem; border-radius:8px; font-weight:700; min-width:60px; text-align:center; box-shadow:var(--shadow-sm);">3</div>
+                        <div style="background:var(--primary-color); color:#fff; padding:1.25rem; border-radius:8px; font-weight:700; min-width:60px; text-align:center; box-shadow:var(--shadow-sm);">4</div>
+                    </div>
+                </div>
+
+                <!-- Generated CSS Container -->
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                        <span style="font-size:0.85rem; font-weight:600; color:var(--text-color);">Generated CSS:</span>
+                        <button class="btn" id="copyFlexCssBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.35rem 0.8rem; border-radius:6px; cursor:pointer;">
+                            Copy CSS
+                        </button>
+                    </div>
+                    <textarea id="flexCssOut" class="search-bar" rows="6" readonly style="width:100%; font-family:monospace; font-size:0.88rem; background:var(--bg-color); border-radius:6px;"></textarea>
                 </div>
             </div>
         `;
-        const update = () => {
-            const p = document.getElementById('preview');
-            p.style.flexDirection = document.getElementById('dir').value;
-            p.style.justifyContent = document.getElementById('jc').value;
-            p.style.alignItems = document.getElementById('ai').value;
-        };
-        ['dir','jc','ai'].forEach(id => document.getElementById(id).addEventListener('change', update));
+
+        function updateFlex() {
+            const dir = document.getElementById('dir').value;
+            const jc = document.getElementById('jc').value;
+            const ai = document.getElementById('ai').value;
+            const wrap = document.getElementById('wrap').value;
+            const gap = document.getElementById('gap').value;
+
+            document.getElementById('gapVal').textContent = gap;
+
+            const preview = document.getElementById('preview');
+            preview.style.flexDirection = dir;
+            preview.style.justifyContent = jc;
+            preview.style.alignItems = ai;
+            preview.style.flexWrap = wrap;
+            preview.style.gap = `${gap}px`;
+
+            const css = `display: flex;\nflex-direction: ${dir};\njustify-content: ${jc};\nalign-items: ${ai};\nflex-wrap: ${wrap};\ngap: ${gap}px;`;
+            document.getElementById('flexCssOut').value = css;
+        }
+
+        ['dir', 'jc', 'ai', 'wrap'].forEach(id => {
+            document.getElementById(id).addEventListener('change', updateFlex);
+        });
+        document.getElementById('gap').addEventListener('input', updateFlex);
+
+        document.getElementById('copyFlexCssBtn').addEventListener('click', () => {
+            const css = document.getElementById('flexCssOut').value;
+            if (!css) return;
+            navigator.clipboard.writeText(css).then(() => {
+                showToast('Flexbox CSS copied to clipboard!', 'success');
+            });
+        });
+
+        updateFlex();
     }
 
     function renderCssGrid(el) {
         el.innerHTML = `
             <div class="tool-ui">
-                <div style="display:flex; gap:10px; margin-bottom:10px;">
-                    <label>Cols: <input type="number" id="cols" value="3" min="1" max="10" class="search-bar" style="width:60px"></label>
-                    <label>Gap: <input type="number" id="gap" value="10" class="search-bar" style="width:60px">px</label>
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.5rem;">
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:12px; margin-bottom:1rem;">
+                        <label style="font-size:0.85rem; font-weight:600;">Columns: <span id="colsVal">3</span>
+                            <input type="range" id="cols" min="1" max="6" value="3" class="mt-1" style="width:100%; accent-color:var(--primary-color);">
+                        </label>
+                        <label style="font-size:0.85rem; font-weight:600;">Rows: <span id="rowsVal">2</span>
+                            <input type="range" id="rows" min="1" max="4" value="2" class="mt-1" style="width:100%; accent-color:var(--primary-color);">
+                        </label>
+                        <label style="font-size:0.85rem; font-weight:600;">Gap (px): <span id="gapVal">16</span>
+                            <input type="range" id="gap" min="0" max="40" value="16" class="mt-1" style="width:100%; accent-color:var(--primary-color);">
+                        </label>
+                        <label style="font-size:0.85rem; font-weight:600;">Justify Items:
+                            <select id="ji" class="search-bar mt-1" style="width:100%; padding:0.35rem 0.5rem; font-size:0.85rem;">
+                                <option value="stretch">stretch</option>
+                                <option value="start">start</option>
+                                <option value="center">center</option>
+                                <option value="end">end</option>
+                            </select>
+                        </label>
+                        <label style="font-size:0.85rem; font-weight:600;">Align Items:
+                            <select id="ai" class="search-bar mt-1" style="width:100%; padding:0.35rem 0.5rem; font-size:0.85rem;">
+                                <option value="stretch">stretch</option>
+                                <option value="start">start</option>
+                                <option value="center">center</option>
+                                <option value="end">end</option>
+                            </select>
+                        </label>
+                    </div>
                 </div>
-                <div id="preview" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; background:var(--card-bg); padding:10px;">
-                    <div style="background:var(--primary-color); height:50px;"></div>
-                    <div style="background:var(--primary-color); height:50px;"></div>
-                    <div style="background:var(--primary-color); height:50px;"></div>
-                    <div style="background:var(--primary-color); height:50px;"></div>
-                    <div style="background:var(--primary-color); height:50px;"></div>
+
+                <div style="margin-bottom:1.5rem;">
+                    <div style="font-size:0.85rem; font-weight:600; color:var(--text-muted); margin-bottom:0.5rem;">LIVE GRID PREVIEW:</div>
+                    <div id="preview" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; min-height:180px;">
+                    </div>
+                </div>
+
+                <!-- Generated CSS Container -->
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                        <span style="font-size:0.85rem; font-weight:600; color:var(--text-color);">Generated CSS:</span>
+                        <button class="btn" id="copyGridCssBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.35rem 0.8rem; border-radius:6px; cursor:pointer;">
+                            Copy CSS
+                        </button>
+                    </div>
+                    <textarea id="gridCssOut" class="search-bar" rows="5" readonly style="width:100%; font-family:monospace; font-size:0.88rem; background:var(--bg-color); border-radius:6px;"></textarea>
                 </div>
             </div>
         `;
-        const update = () => {
-            const p = document.getElementById('preview');
-            p.style.gridTemplateColumns = `repeat(${document.getElementById('cols').value}, 1fr)`;
-            p.style.gap = document.getElementById('gap').value + 'px';
-        };
-        ['cols','gap'].forEach(id => document.getElementById(id).addEventListener('input', update));
+
+        function updateGrid() {
+            const cols = document.getElementById('cols').value;
+            const rows = document.getElementById('rows').value;
+            const gap = document.getElementById('gap').value;
+            const ji = document.getElementById('ji').value;
+            const ai = document.getElementById('ai').value;
+
+            document.getElementById('colsVal').textContent = cols;
+            document.getElementById('rowsVal').textContent = rows;
+            document.getElementById('gapVal').textContent = gap;
+
+            const preview = document.getElementById('preview');
+            preview.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+            preview.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+            preview.style.gap = `${gap}px`;
+            preview.style.justifyItems = ji;
+            preview.style.alignItems = ai;
+
+            // Generate preview items matching cols * rows
+            const totalItems = cols * rows;
+            preview.innerHTML = '';
+            for (let i = 1; i <= totalItems; i++) {
+                const item = document.createElement('div');
+                item.style.cssText = 'background:var(--primary-color); color:#fff; border-radius:8px; padding:1rem; font-weight:600; text-align:center; min-height:48px; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-sm);';
+                item.textContent = `Item ${i}`;
+                preview.appendChild(item);
+            }
+
+            const css = `display: grid;\ngrid-template-columns: repeat(${cols}, 1fr);\ngrid-template-rows: repeat(${rows}, 1fr);\ngap: ${gap}px;\njustify-items: ${ji};\nalign-items: ${ai};`;
+            document.getElementById('gridCssOut').value = css;
+        }
+
+        ['cols', 'rows', 'gap'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateGrid);
+        });
+        ['ji', 'ai'].forEach(id => {
+            document.getElementById(id).addEventListener('change', updateGrid);
+        });
+
+        document.getElementById('copyGridCssBtn').addEventListener('click', () => {
+            const css = document.getElementById('gridCssOut').value;
+            if (!css) return;
+            navigator.clipboard.writeText(css).then(() => {
+                showToast('Grid CSS copied to clipboard!', 'success');
+            });
+        });
+
+        updateGrid();
     }
 
     function renderQrScanner(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
-                <p>Upload a QR code image to decode it locally using <a href="https://github.com/cozmo/jsQR" target="_blank">jsQR</a> library natively without server.</p>
+                <p style="color:var(--text-muted);font-size:0.9rem;">Upload or drag-and-drop a QR code image to decode it locally in your browser.</p>
                 <input type="file" id="inFile" accept="image/*" class="search-bar mt-4">
                 <div id="qrPreview" class="mt-4" style="display:none;text-align:center;">
-                    <img alt="Selected QR code preview" style="max-width:100%;max-height:260px;">
-                    <p id="qrPreviewName" style="margin-top:0.5rem;font-size:0.85rem;color:var(--text-muted);word-break:break-all;"></p>
+                    <img alt="Selected QR code preview" style="max-width:100%;max-height:220px;border-radius:8px;box-shadow:var(--shadow-sm);">
                 </div>
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Decode QR</button>
+                    <button class="btn primary-btn" id="actionBtn">Decode QR Code</button>
                 </div>
-                <textarea id="res" class="search-bar mt-4" style="width:100%" rows="3" readonly placeholder="Decoded text will appear here..."></textarea>
+                <div id="resWrap" style="display:none;margin-top:1.5rem;max-width:500px;margin-left:auto;margin-right:auto;">
+                    <div style="display:flex;justify-content:flex-end;margin-bottom:0.5rem;">
+                        <button class="btn" id="copyDecodedBtn" style="background:var(--bg-subtle);color:var(--text-color);border:1px solid var(--border-light);font-size:0.85rem;padding:0.4rem 0.8rem;">
+                            Copy Decoded Text
+                        </button>
+                    </div>
+                    <textarea id="res" class="search-bar" style="width:100%;font-family:monospace;font-size:0.9rem;" rows="4" readonly></textarea>
+                </div>
             </div>
         `;
 
         const fileInput = document.getElementById('inFile');
         const preview = document.getElementById('qrPreview');
         const previewImg = preview.querySelector('img');
-        const previewName = document.getElementById('qrPreviewName');
-        let previewUrl = '';
+        const resWrap = document.getElementById('resWrap');
+        const resArea = document.getElementById('res');
 
         fileInput.addEventListener('change', () => {
             const file = fileInput.files[0];
-            if (previewUrl) {
-                URL.revokeObjectURL(previewUrl);
-                previewUrl = '';
-            }
-            document.getElementById('res').value = '';
+            resWrap.style.display = 'none';
+            resArea.value = '';
             if (!file) {
                 preview.style.display = 'none';
                 previewImg.removeAttribute('src');
-                previewName.textContent = '';
                 return;
             }
-            previewUrl = URL.createObjectURL(file);
-            previewImg.src = previewUrl;
-            previewName.textContent = file.name;
+            previewImg.src = URL.createObjectURL(file);
             preview.style.display = 'block';
         });
 
-        // Ensure jsQR logic is invoked when clicked
-        document.getElementById('actionBtn').addEventListener('click', () => {
-            const run = () => {
-                const file = fileInput.files[0];
-                if(!file) return alert('Select QR Image');
+        document.getElementById('actionBtn').addEventListener('click', async () => {
+            const file = fileInput.files[0];
+            if (!file) return showToast('Please select a QR code image first.', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Decoding...';
+
+            try {
+                await ensureLibraries(['jsQR']);
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     const img = new Image();
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
-                        canvas.width = img.width; canvas.height = img.height;
+                        canvas.width = img.width;
+                        canvas.height = img.height;
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0);
-                        const idata = ctx.getImageData(0,0,canvas.width,canvas.height);
-                        const code = jsQR(idata.data, idata.width, idata.height);
-                        if(code) {
-                            document.getElementById('res').value = code.data;
+                        const idata = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                        const code = window.jsQR(idata.data, idata.width, idata.height);
+                        if (code && code.data) {
+                            resArea.value = code.data;
+                            resWrap.style.display = 'block';
+                            showToast('QR code successfully decoded!', 'success');
                         } else {
-                            document.getElementById('res').value = "No QR code found in the image.";
+                            showToast('No QR code detected in the image. Try a clearer image.', 'warning');
                         }
+                        btn.disabled = false;
+                        btn.textContent = 'Decode QR Code';
+                    };
+                    img.onerror = () => {
+                        showToast('Error loading image.', 'error');
+                        btn.disabled = false;
+                        btn.textContent = 'Decode QR Code';
                     };
                     img.src = e.target.result;
-                }
+                };
                 reader.readAsDataURL(file);
-            };
-
-            if (typeof jsQR !== 'function') {
-                const s = document.createElement('script');
-                s.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";
-                s.onload = run;
-                document.head.appendChild(s);
-            } else {
-                run();
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to decode QR code: ' + err.message, 'error');
+                btn.disabled = false;
+                btn.textContent = 'Decode QR Code';
             }
+        });
+
+        document.getElementById('copyDecodedBtn').addEventListener('click', () => {
+            if (!resArea.value) return;
+            navigator.clipboard.writeText(resArea.value).then(() => {
+                showToast('Decoded text copied to clipboard!', 'success');
+            }).catch(() => {
+                resArea.select();
+                document.execCommand('copy');
+                showToast('Decoded text copied to clipboard!', 'success');
+            });
         });
     }
 
@@ -3340,29 +5994,83 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderQrLabelMaker(el) {
         el.innerHTML = `
-            <div class="tool-ui text-center">
-                <input type="text" id="tIn" class="search-bar" style="width:100%" placeholder="Text/URL for QR...">
-                <input type="text" id="tTitle" class="search-bar mt-4" style="width:100%" placeholder="Label Title (e.g. Scan Me!)">
+            <div class="tool-ui text-center" style="max-width:440px;margin:0 auto;">
+                <input type="text" id="tIn" class="search-bar" style="width:100%" placeholder="Target URL or text for QR code *">
+                <input type="text" id="tTitle" class="search-bar mt-3" style="width:100%" placeholder="Label Title (e.g. SCAN ME!)" value="SCAN ME!">
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Generate Label</button>
+                    <button class="btn primary-btn" id="actionBtn" style="width:100%;">Generate Label</button>
                 </div>
-                <div id="res" class="mt-4 p-4 mx-auto" style="width:250px; background:#fff; border:2px dashed #ccc; border-radius:10px; color:#000;">
-                    <h3 id="lTitle" style="margin-bottom:10px; font-weight:bold; font-size:1.2rem;">Title</h3>
-                    <div id="qrArea"></div>
+                
+                <div id="labelPreviewArea" style="display:none;margin-top:1.5rem;">
+                    <div id="res" class="p-4 mx-auto" style="width:240px;background:#ffffff;border:2px dashed #94a3b8;border-radius:12px;color:#0f172a;box-shadow:var(--shadow-sm);">
+                        <h3 id="lTitle" style="margin-bottom:12px;font-weight:700;font-size:1.2rem;letter-spacing:0.02em;">SCAN ME!</h3>
+                        <div id="qrArea" style="display:flex;justify-content:center;"></div>
+                        <p style="margin-top:10px;font-size:0.75rem;color:#64748b;font-weight:600;">100ToolCrate</p>
+                    </div>
+                    <div class="mt-4" style="display:flex;gap:10px;justify-content:center;">
+                        <button class="btn" id="printLabelBtn" style="background:var(--bg-subtle);color:var(--text-color);border:1px solid var(--border-light);">Print Label</button>
+                        <button class="btn primary-btn" id="downloadLabelBtn">Download PNG</button>
+                    </div>
                 </div>
-                <button class="btn mt-4" id="printLabelBtn">Print Page</button>
             </div>
         `;
+        document.getElementById('actionBtn').addEventListener('click', async () => {
+            const val = document.getElementById('tIn').value.trim();
+            const title = document.getElementById('tTitle').value.trim() || 'SCAN ME!';
+            if (!val) return showToast('Please enter a URL or text for the QR code.', 'warning');
+
+            try {
+                await ensureLibraries(['qrcode']);
+                document.getElementById('lTitle').innerText = title;
+                const qra = document.getElementById('qrArea');
+                qra.innerHTML = '';
+                new window.QRCode(qra, { text: val, width: 160, height: 160, correctLevel: window.QRCode.CorrectLevel.H });
+                document.getElementById('labelPreviewArea').style.display = 'block';
+                showToast('Label badge generated!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Failed to generate label: ' + err.message, 'error');
+            }
+        });
+
         document.getElementById('printLabelBtn').addEventListener('click', () => window.print());
-        document.getElementById('actionBtn').addEventListener('click', () => {
-            if(typeof QRCode === 'undefined') return alert('QRCode library not loaded.');
-            const val = document.getElementById('tIn').value;
-            const title = document.getElementById('tTitle').value || 'Scan Me';
-            if(!val) return;
-            document.getElementById('lTitle').innerText = title;
-            const qra = document.getElementById('qrArea');
-            qra.innerHTML = '';
-            new QRCode(qra, { text: val, width: 150, height: 150 });
+
+        document.getElementById('downloadLabelBtn').addEventListener('click', () => {
+            const qrCanvas = document.querySelector('#qrArea canvas');
+            const qrImg = document.querySelector('#qrArea img');
+            const title = document.getElementById('lTitle').innerText;
+
+            const c = document.createElement('canvas');
+            c.width = 400;
+            c.height = 480;
+            const ctx = c.getContext('2d');
+
+            ctx.fillStyle = '#ffffff';
+            ctx.roundRect ? ctx.roundRect(0, 0, c.width, c.height, 20) : ctx.rect(0, 0, c.width, c.height);
+            ctx.fill();
+
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 30px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(title, c.width / 2, 70);
+
+            const qrSrc = qrCanvas || qrImg;
+            if (qrSrc) {
+                ctx.drawImage(qrSrc, (c.width - 260) / 2, 110, 260, 260);
+            }
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = '600 16px sans-serif';
+            ctx.fillText('100ToolCrate', c.width / 2, 420);
+
+            const a = document.createElement('a');
+            a.href = c.toDataURL('image/png');
+            a.download = 'qr_label.png';
+            a.click();
         });
     }
 
@@ -3400,216 +6108,291 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderInvoiceGenerator(el) {
-        const today = new Date().toLocaleDateString();
         el.innerHTML = `
-            <div class="tool-ui">
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <input type="text" id="cName" class="search-bar" placeholder="Your Company Name" style="flex:1;min-width:140px;">
-                    <input type="text" id="cTo" class="search-bar" placeholder="Bill To..." style="flex:1;min-width:140px;">
-                </div>
-                <textarea id="items" class="search-bar mt-4" style="width:100%" rows="4" placeholder="Items (One per line: Item - $Price)"></textarea>
-                <div class="mt-4 text-center">
-                    <button class="btn primary-btn" id="actionBtn">Generate Printable Invoice</button>
-                </div>
-                <div id="invOut" class="mt-4 p-4 text-left" style="background:#fff; color:#000; display:none; border-radius:0.5rem; overflow-x:auto;">
-                    <div style="display:flex; justify-content:space-between; border-bottom:2px solid #ccc; padding-bottom:1rem; margin-bottom:1rem;">
-                        <h2 id="oName" style="margin:0; font-weight:bold; font-size:1.2rem;"></h2>
-                        <h2 style="margin:0; color:#666; font-size:1.2rem;">INVOICE</h2>
+            <div class="tool-ui" style="max-width:800px; margin:0 auto;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:10px;">
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn" id="loadSampleInvoice" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Load Sample Invoice
+                        </button>
+                        <button class="btn" id="clearInvoice" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Reset
+                        </button>
                     </div>
-                    <div style="margin-bottom:2rem;">
-                        <strong>Bill To:</strong>
-                        <div id="oTo"></div>
-                        <div style="margin-top:1rem;">Date: ${today}</div>
+                    <button class="btn primary-btn" id="printInvoiceBtn">
+                        🖨️ Print / Save as PDF
+                    </button>
+                </div>
+
+                <!-- Printable Invoice Sheet -->
+                <div id="invoiceSheet" style="background:#ffffff; color:#0f172a; border-radius:12px; padding:2rem; box-shadow:var(--shadow-sm); border:1px solid #e2e8f0; font-family:'Inter', sans-serif;">
+                    <!-- Invoice Header -->
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:2rem; flex-wrap:wrap; gap:1.5rem;">
+                        <div>
+                            <h2 style="font-size:1.75rem; font-weight:800; color:#0f172a; margin-bottom:0.25rem;">INVOICE</h2>
+                            <div style="display:flex; align-items:center; gap:6px; font-size:0.9rem; color:#64748b;">
+                                <span>Invoice #:</span>
+                                <input type="text" id="invNumber" value="INV-2026-001" style="border:1px dashed #cbd5e1; padding:2px 6px; font-size:0.85rem; border-radius:4px; font-weight:600; width:130px;">
+                            </div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:0.85rem; color:#64748b;">Date: <input type="date" id="invDate" style="border:1px solid #cbd5e1; border-radius:4px; padding:2px 6px; font-size:0.85rem;"></div>
+                            <div style="font-size:0.85rem; color:#64748b; margin-top:4px;">Due Date: <input type="date" id="invDueDate" style="border:1px solid #cbd5e1; border-radius:4px; padding:2px 6px; font-size:0.85rem;"></div>
+                        </div>
                     </div>
-                    <div style="overflow-x:auto;">
-                    <table style="width:100%; border-collapse:collapse; min-width:300px;">
-                        <thead><tr style="background:#eee; text-align:left;"><th style="padding:10px;">Description</th><th style="padding:10px; text-align:right;">Amount</th></tr></thead>
-                        <tbody id="oBody"></tbody>
-                        <tfoot><tr><th style="padding:10px; text-align:right;">Total</th><th id="oTotal" style="padding:10px; text-align:right; font-size:1.2rem;"></th></tr></tfoot>
+
+                    <!-- From & Bill To -->
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-bottom:2rem;">
+                        <div>
+                            <div style="font-size:0.75rem; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:4px;">Billed From</div>
+                            <input type="text" id="fromName" value="Acme Digital Studio" style="width:100%; border:none; font-weight:700; font-size:0.95rem; margin-bottom:2px;"><br>
+                            <input type="text" id="fromEmail" value="billing@acmestudio.com" style="width:100%; border:none; font-size:0.85rem; color:#64748b;"><br>
+                            <input type="text" id="fromAddress" value="742 Evergreen Terrace, San Francisco, CA" style="width:100%; border:none; font-size:0.85rem; color:#64748b;">
+                        </div>
+                        <div>
+                            <div style="font-size:0.75rem; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:4px;">Bill To Client</div>
+                            <input type="text" id="toName" value="Global Horizons Inc." style="width:100%; border:none; font-weight:700; font-size:0.95rem; margin-bottom:2px;"><br>
+                            <input type="text" id="toEmail" value="accounts@globalhorizons.com" style="width:100%; border:none; font-size:0.85rem; color:#64748b;"><br>
+                            <input type="text" id="toAddress" value="100 Enterprise Way, Suite 400, New York, NY" style="width:100%; border:none; font-size:0.85rem; color:#64748b;">
+                        </div>
+                    </div>
+
+                    <!-- Items Table -->
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:1.5rem;">
+                        <thead>
+                            <tr style="border-bottom:2px solid #e2e8f0; font-size:0.8rem; text-transform:uppercase; color:#64748b; text-align:left;">
+                                <th style="padding:0.6rem 0.5rem; width:45%;">Description</th>
+                                <th style="padding:0.6rem 0.5rem; width:15%; text-align:right;">Qty</th>
+                                <th style="padding:0.6rem 0.5rem; width:20%; text-align:right;">Price ($)</th>
+                                <th style="padding:0.6rem 0.5rem; width:15%; text-align:right;">Total ($)</th>
+                                <th style="width:5%;" class="no-print"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="lineItemsBody"></tbody>
                     </table>
+
+                    <button class="btn no-print" id="addLineItemBtn" style="background:#f1f5f9; color:#0f172a; border:1px dashed #cbd5e1; font-size:0.85rem; padding:0.4rem 0.8rem; margin-bottom:1.5rem;">
+                        + Add Line Item
+                    </button>
+
+                    <!-- Summary & Totals -->
+                    <div style="display:flex; justify-content:flex-end;">
+                        <div style="width:280px; font-size:0.9rem;">
+                            <div style="display:flex; justify-content:space-between; padding:0.4rem 0; color:#64748b;">
+                                <span>Subtotal:</span>
+                                <strong id="invSubtotal" style="color:#0f172a;">$0.00</strong>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:0.4rem 0; color:#64748b;">
+                                <span>Tax (%):</span>
+                                <input type="number" id="invTaxRate" value="10" min="0" max="100" style="width:60px; text-align:right; border:1px solid #cbd5e1; border-radius:4px; padding:2px 4px; font-size:0.85rem;">
+                            </div>
+                            <div style="display:flex; justify-content:space-between; padding:0.4rem 0; color:#64748b;">
+                                <span>Tax Amount:</span>
+                                <strong id="invTaxAmount" style="color:#0f172a;">$0.00</strong>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; padding:0.4rem 0; color:#64748b;">
+                                <span>Discount ($):</span>
+                                <input type="number" id="invDiscount" value="0" min="0" style="width:70px; text-align:right; border:1px solid #cbd5e1; border-radius:4px; padding:2px 4px; font-size:0.85rem;">
+                            </div>
+                            <div style="display:flex; justify-content:space-between; border-top:2px solid #0f172a; padding:0.75rem 0; font-size:1.2rem; font-weight:800; color:#0f172a; margin-top:0.5rem;">
+                                <span>Grand Total:</span>
+                                <span id="invGrandTotal">$0.00</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         `;
-        document.getElementById('actionBtn').addEventListener('click', () => {
-            const out = document.getElementById('invOut');
-            out.style.display = 'block';
-            document.getElementById('oName').innerText = document.getElementById('cName').value || 'Company Name';
-            document.getElementById('oTo').innerText = document.getElementById('cTo').value || 'Client Name';
 
-            const lines = document.getElementById('items').value.split('\n');
-            let tbody = '';
-            let total = 0;
-            lines.forEach(l => {
-                if(!l.trim()) return;
-                const parts = l.split('-');
-                const name = parts[0] ? parts[0].trim() : 'Item';
-                let price = 0;
-                if(parts.length > 1) {
-                    const pst = parts[parts.length-1].replace(/[^0-9.]/g, '');
-                    price = parseFloat(pst) || 0;
-                }
-                total += price;
-                tbody += `<tr><td style="padding:10px; border-bottom:1px solid #ccc;">${escapeHtml(name)}</td><td style="padding:10px; text-align:right; border-bottom:1px solid #ccc; white-space:nowrap;">$${price.toFixed(2)}</td></tr>`;
+        // Set today's date
+        const now = new Date();
+        document.getElementById('invDate').value = now.toISOString().split('T')[0];
+        const due = new Date(); due.setDate(due.getDate() + 14);
+        document.getElementById('invDueDate').value = due.toISOString().split('T')[0];
+
+        let lineItems = [
+            { desc: 'Web Application Design & Architecture', qty: 1, price: 2500 },
+            { desc: 'Full-Stack Performance Optimization & Remediation', qty: 25, price: 80 }
+        ];
+
+        function renderRows() {
+            const body = document.getElementById('lineItemsBody');
+            body.innerHTML = '';
+            lineItems.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.style.borderBottom = '1px solid #f1f5f9';
+                const total = (item.qty * item.price);
+                row.innerHTML = `
+                    <td style="padding:0.6rem 0.5rem;">
+                        <input type="text" class="item-desc" data-index="${index}" value="${escapeHtml(item.desc)}" style="width:100%; border:none; font-size:0.9rem; font-weight:500;">
+                    </td>
+                    <td style="padding:0.6rem 0.5rem; text-align:right;">
+                        <input type="number" class="item-qty" data-index="${index}" value="${item.qty}" min="1" style="width:60px; text-align:right; border:1px solid #cbd5e1; border-radius:4px; padding:2px 4px; font-size:0.85rem;">
+                    </td>
+                    <td style="padding:0.6rem 0.5rem; text-align:right;">
+                        <input type="number" class="item-price" data-index="${index}" value="${item.price}" min="0" step="any" style="width:80px; text-align:right; border:1px solid #cbd5e1; border-radius:4px; padding:2px 4px; font-size:0.85rem;">
+                    </td>
+                    <td style="padding:0.6rem 0.5rem; text-align:right; font-weight:700;">
+                        $${total.toFixed(2)}
+                    </td>
+                    <td style="padding:0.6rem 0.5rem; text-align:center;" class="no-print">
+                        <button class="btn-del-item" data-index="${index}" style="background:none; border:none; color:#ef4444; cursor:pointer; font-size:1.1rem; line-height:1;">&times;</button>
+                    </td>
+                `;
+                body.appendChild(row);
             });
-            document.getElementById('oBody').innerHTML = tbody;
-            document.getElementById('oTotal').innerText = '$' + total.toFixed(2);
-            setTimeout(() => window.print(), 500);
+            calcTotals();
+        }
+
+        function calcTotals() {
+            let subtotal = 0;
+            lineItems.forEach(item => {
+                subtotal += (item.qty * item.price);
+            });
+            const taxRate = parseFloat(document.getElementById('invTaxRate').value) || 0;
+            const discount = parseFloat(document.getElementById('invDiscount').value) || 0;
+
+            const taxAmt = subtotal * (taxRate / 100);
+            const grandTotal = Math.max(0, subtotal + taxAmt - discount);
+
+            document.getElementById('invSubtotal').textContent = '$' + subtotal.toFixed(2);
+            document.getElementById('invTaxAmount').textContent = '$' + taxAmt.toFixed(2);
+            document.getElementById('invGrandTotal').textContent = '$' + grandTotal.toFixed(2);
+        }
+
+        document.getElementById('lineItemsBody').addEventListener('input', (e) => {
+            const idx = parseInt(e.target.dataset.index, 10);
+            if (isNaN(idx)) return;
+            if (e.target.classList.contains('item-desc')) lineItems[idx].desc = e.target.value;
+            if (e.target.classList.contains('item-qty')) lineItems[idx].qty = parseFloat(e.target.value) || 0;
+            if (e.target.classList.contains('item-price')) lineItems[idx].price = parseFloat(e.target.value) || 0;
+            calcTotals();
         });
+
+        document.getElementById('lineItemsBody').addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-del-item');
+            if (!btn) return;
+            const idx = parseInt(btn.dataset.index, 10);
+            lineItems.splice(idx, 1);
+            renderRows();
+        });
+
+        document.getElementById('addLineItemBtn').addEventListener('click', () => {
+            lineItems.push({ desc: 'New Service Item', qty: 1, price: 100 });
+            renderRows();
+        });
+
+        document.getElementById('invTaxRate').addEventListener('input', calcTotals);
+        document.getElementById('invDiscount').addEventListener('input', calcTotals);
+
+        document.getElementById('printInvoiceBtn').addEventListener('click', () => {
+            window.print();
+        });
+
+        document.getElementById('loadSampleInvoice').addEventListener('click', () => {
+            lineItems = [
+                { desc: 'Cloud Infrastructure Setup & Security Audit', qty: 1, price: 3200 },
+                { desc: 'Frontend UI/UX Polish & Mobile Optimization', qty: 15, price: 120 },
+                { desc: 'Continuous Integration & Automated QA Suite', qty: 1, price: 950 }
+            ];
+            document.getElementById('invTaxRate').value = 8.5;
+            document.getElementById('invDiscount').value = 250;
+            renderRows();
+            showToast('Sample invoice loaded!', 'info');
+        });
+
+        document.getElementById('clearInvoice').addEventListener('click', () => {
+            lineItems = [{ desc: '', qty: 1, price: 0 }];
+            document.getElementById('invTaxRate').value = 0;
+            document.getElementById('invDiscount').value = 0;
+            renderRows();
+        });
+
+        renderRows();
     }
 
     function renderPdfMerger(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
-                <input type="file" id="inFile" accept="application/pdf" multiple class="search-bar">
-                <p class="text-sm mt-2 text-muted">Add PDFs one selection at a time. Output pages are normalized to A4 and scaled to fit.</p>
-                <div id="mergeQueue" class="pdf-merge-list" style="display:none;"></div>
+                <input type="file" id="inFile" accept="application/pdf" class="search-bar" multiple>
+                <div id="mergeQueue" class="pdf-merge-list mt-4" style="max-width:500px;margin:1rem auto 0 auto;"></div>
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn" disabled>Merge PDFs</button>
+                    <button class="btn primary-btn" id="actionBtn">Merge PDFs</button>
                 </div>
             </div>
         `;
+
         const input = document.getElementById('inFile');
-        const actionBtn = document.getElementById('actionBtn');
         const queueEl = document.getElementById('mergeQueue');
-        const selectedFiles = [];
-
-        input.getPdfPageCountFiles = () => selectedFiles.slice();
-
-        function fileKey(file) {
-            return [file.name, file.size, file.lastModified].join('|');
-        }
-
-        function updateUploadLabel() {
-            const zone = input.closest('.drag-drop-zone');
-            if (!zone) return;
-            const title = zone.querySelector('.drag-drop-title');
-            const selected = zone.querySelector('.drag-drop-selected');
-            const count = selectedFiles.length;
-            zone.classList.toggle('has-file', count > 0);
-            if (title) title.textContent = count ? 'Add another PDF' : 'Choose a file';
-            if (selected) selected.textContent = count ? `${count} PDF${count === 1 ? '' : 's'} queued` : '';
-        }
-
-        function formatBytes(bytes) {
-            if (!bytes) return '0 B';
-            const k = 1024;
-            const sizes = ['B', 'KB', 'MB', 'GB'];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
-        }
+        let selectedFiles = [];
 
         function renderQueue() {
-            actionBtn.disabled = selectedFiles.length < 2;
+            queueEl.innerHTML = '';
             if (!selectedFiles.length) {
                 queueEl.style.display = 'none';
-                queueEl.replaceChildren();
-                updateUploadLabel();
                 return;
             }
-
-            queueEl.style.display = 'grid';
-            queueEl.replaceChildren();
+            queueEl.style.display = 'block';
             selectedFiles.forEach((file, index) => {
                 const row = document.createElement('div');
-                row.className = 'pdf-merge-list-row';
-
-                const info = document.createElement('div');
-                info.className = 'file-info';
-
-                const num = document.createElement('span');
-                num.className = 'file-index-badge';
-                num.textContent = index + 1;
-
-                const name = document.createElement('span');
-                name.className = 'file-name';
-                name.textContent = file.name;
-                name.title = file.name;
-
-                const size = document.createElement('span');
-                size.className = 'file-size';
-                size.textContent = formatBytes(file.size);
-
-                info.append(num, name, size);
-
-                const remove = document.createElement('button');
-                remove.type = 'button';
-                remove.className = 'multi-file-remove-btn pdf-merge-remove';
-                remove.dataset.index = String(index);
-                remove.title = 'Remove file';
-                remove.innerHTML = '&times;';
-
-                row.append(info, remove);
+                row.className = 'multi-file-list-row';
+                row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0.75rem;margin-bottom:0.5rem;background:var(--card-bg);border:1px solid var(--border-light);border-radius:8px;';
+                row.innerHTML = `
+                    <div style="display:flex;align-items:center;gap:0.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                        <span style="width:20px;height:20px;border-radius:50%;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;">${index + 1}</span>
+                        <span style="font-size:0.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(file.name)}</span>
+                    </div>
+                    <button type="button" class="btn-remove" data-index="${index}" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.25rem;line-height:1;">&times;</button>
+                `;
                 queueEl.appendChild(row);
             });
-            updateUploadLabel();
-        }
-
-        function notifyPageCounter() {
-            input.dispatchEvent(new Event('change', { bubbles: true }));
         }
 
         input.addEventListener('change', () => {
-            const additions = Array.from(input.files || []).filter(file => {
-                return file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name));
-            });
-            additions.forEach(file => {
-                if (!selectedFiles.some(existing => fileKey(existing) === fileKey(file))) {
-                    selectedFiles.push(file);
-                }
-            });
+            const additions = Array.from(input.files || []).filter(f => f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)));
+            selectedFiles.push(...additions);
             renderQueue();
-            setTimeout(() => {
-                input.value = '';
-                updateUploadLabel();
-            }, 0);
+            input.value = '';
         });
 
-        queueEl.addEventListener('click', (event) => {
-            const removeBtn = event.target.closest('.pdf-merge-remove');
-            if (!removeBtn) return;
-            selectedFiles.splice(Number(removeBtn.dataset.index), 1);
+        queueEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-remove');
+            if (!btn) return;
+            const idx = parseInt(btn.dataset.index, 10);
+            selectedFiles.splice(idx, 1);
             renderQueue();
-            notifyPageCounter();
         });
 
         document.getElementById('actionBtn').addEventListener('click', async () => {
-            const files = selectedFiles.slice();
-            if(files.length < 2) return alert('Select at least 2 PDF files to merge.');
+            if (selectedFiles.length < 2) return showToast('Please select at least 2 PDF files to merge.', 'warning');
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Merging PDFs...';
 
-            if(typeof PDFLib === 'undefined') return alert('PDFLib is not loaded.');
             try {
-                const mergedPdf = await PDFLib.PDFDocument.create();
-                const A4_WIDTH = 595.28;
-                const A4_HEIGHT = 841.89;
-                for (const file of files) {
+                await ensureLibraries(['pdfLib']);
+                const mergedPdf = await window.PDFLib.PDFDocument.create();
+                for (const file of selectedFiles) {
                     const buf = await file.arrayBuffer();
-                    const pdf = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+                    const pdf = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
                     const pages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
-                    pages.forEach((page) => {
-                        const { width, height } = page.getSize();
-                        const scale = Math.min(A4_WIDTH / width, A4_HEIGHT / height);
-                        const x = (A4_WIDTH - width * scale) / 2;
-                        const y = (A4_HEIGHT - height * scale) / 2;
-                        page.scaleContent(scale, scale);
-                        if (typeof page.scaleAnnotations === 'function') {
-                            page.scaleAnnotations(scale, scale);
-                        }
-                        page.setSize(A4_WIDTH, A4_HEIGHT);
-                        page.translateContent(x, y);
-                        if (typeof page.translateAnnotations === 'function') {
-                            page.translateAnnotations(x, y);
-                        }
-                        mergedPdf.addPage(page);
-                    });
+                    pages.forEach(p => mergedPdf.addPage(p));
                 }
                 const pdfBytes = await mergedPdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url; a.download = 'merged.pdf';
+                a.href = url;
+                a.download = 'merged.pdf';
                 a.click();
-            } catch(e) { console.error(e); alert("Error merging PDFs. The file may be corrupt or invalid."); }
+                showToast('PDFs merged successfully!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('Error merging PDFs: ' + (e.message || 'File may be corrupt.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Merge PDFs';
+            }
         });
     }
 
@@ -3617,77 +6400,66 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
-                <div class="pdf-range-help">Type page numbers or ranges with commas, for example: <strong>1-3, 5</strong></div>
-                <input type="text" id="tRange" class="search-bar" placeholder="Example: 1-3, 5">
+                <div class="mt-2 text-sm text-muted">Enter page numbers or ranges separated by commas (e.g. <strong>1-3, 5</strong>):</div>
+                <input type="text" id="tRange" class="search-bar mt-2" placeholder="Example: 1-3, 5" style="max-width:320px;">
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Split PDF</button>
+                    <button class="btn primary-btn" id="actionBtn">Split & Download</button>
                 </div>
-                <div id="splitRes" class="pdf-result-panel" style="display:none;"></div>
+                <div id="splitRes" class="mt-4" style="display:none;"></div>
             </div>
         `;
 
-        function parsePageRange(rangeStr, pageCount) {
-            const parts = rangeStr.split(',').map(part => part.trim()).filter(Boolean);
-            if (!parts.length) throw new Error('Enter pages like 1-3, 5.');
-
-            const indices = [];
-            const seen = new Set();
+        function parseRange(str, max) {
+            const indices = new Set();
+            const parts = str.split(',').map(s => s.trim()).filter(Boolean);
+            if (!parts.length) throw new Error('Please enter page numbers or a range (e.g. 1-3, 5).');
             for (const part of parts) {
                 const match = part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
-                if (!match) throw new Error(`Invalid range "${part}". Use numbers like 1-3, 5.`);
-
-                const start = Number(match[1]);
-                const end = match[2] ? Number(match[2]) : start;
-                if (start < 1 || end < 1) throw new Error('Page numbers start at 1.');
-                if (start > end) throw new Error(`Invalid range "${part}". Start page must be before end page.`);
-                if (end > pageCount) throw new Error(`This PDF has ${pageCount} page${pageCount === 1 ? '' : 's'}. Page ${end} is out of range.`);
-
-                for (let page = start; page <= end; page++) {
-                    const index = page - 1;
-                    if (!seen.has(index)) {
-                        seen.add(index);
-                        indices.push(index);
-                    }
+                if (!match) throw new Error('Invalid format: "' + part + '". Use format like 1-3, 5.');
+                const s = parseInt(match[1], 10);
+                const e = match[2] ? parseInt(match[2], 10) : s;
+                if (s < 1 || e < 1 || s > max || e > max || s > e) {
+                    throw new Error(`Page numbers must be between 1 and ${max}.`);
                 }
+                for (let i = s; i <= e; i++) indices.add(i - 1);
             }
-
-            if (!indices.length) throw new Error('No valid pages selected.');
-            return indices;
-        }
-
-        function showSplitResult(html, isError) {
-            const res = document.getElementById('splitRes');
-            res.style.display = 'block';
-            res.classList.toggle('is-error', Boolean(isError));
-            res.innerHTML = html;
+            return Array.from(indices).sort((a,b) => a - b);
         }
 
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
             const rangeStr = document.getElementById('tRange').value.trim();
-            if(!file || !rangeStr) {
-                showSplitResult('Select a PDF and enter pages like <strong>1-3, 5</strong>.', true);
-                return;
-            }
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+            if (!rangeStr) return showToast('Please specify which pages to split (e.g. 1-3, 5).', 'warning');
 
-            if(typeof PDFLib === 'undefined') return alert('PDFLib is not loaded.');
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Splitting...';
+
             try {
-                showSplitResult('Splitting PDF...', false);
+                await ensureLibraries(['pdfLib']);
                 const buf = await file.arrayBuffer();
-                const pdf = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
-                const toCopy = parsePageRange(rangeStr, pdf.getPageCount());
+                const pdf = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+                const toCopy = parseRange(rangeStr, pdf.getPageCount());
 
-                const newPdf = await PDFLib.PDFDocument.create();
+                const newPdf = await window.PDFLib.PDFDocument.create();
                 const pages = await newPdf.copyPages(pdf, toCopy);
                 pages.forEach(p => newPdf.addPage(p));
 
                 const pdfBytes = await newPdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
-                showSplitResult(`<strong>Ready:</strong> ${toCopy.length} page${toCopy.length === 1 ? '' : 's'} selected. <a href="${url}" download="split.pdf" class="btn primary-btn">Download Split PDF</a>`, false);
-            } catch(e) {
-                console.error(e);
-                showSplitResult(e.message || 'Error splitting PDF. The file may be corrupt or invalid.', true);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'split_' + rangeStr.replace(/[^a-zA-Z0-9_-]/g, '_') + '.pdf';
+                a.click();
+                showToast(`Successfully extracted ${toCopy.length} page(s)!`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast(err.message || 'Error splitting PDF.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Split & Download';
             }
         });
     }
@@ -3697,98 +6469,76 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
                 
-                <style>
-                    .compression-container { max-width: 650px; margin: 1.5rem auto; text-align: left; }
-                    .compression-container > p { font-weight: 700; font-size: 1.05rem; color: var(--text-color); margin-bottom: 0.75rem; text-align: center; }
-                    @media(min-width: 640px) {
-                        .compression-container > p { text-align: left; }
-                    }
-                    .compression-cards { display: flex; flex-direction: column; gap: 0.75rem; }
-                    @media(min-width: 640px) {
-                        .compression-cards { flex-direction: row; justify-content: center; }
-                    }
-                    .compression-cards label { cursor: pointer; position: relative; display: block; flex: 1; }
-                    .compression-cards input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
-                    .compression-card { display: flex; flex-direction: column; padding: 0.75rem; background: var(--card-bg); border: 2px solid var(--border); border-radius: 10px; transition: all 0.2s ease; text-align: left; height: 100%; box-sizing: border-box; }
-                    .compression-cards input[type="radio"]:checked + .compression-card { border-color: var(--primary); background: rgba(6,182,212,0.05); box-shadow: 0 4px 15px rgba(0,0,0,0.1); transform: translateY(-2px); }
-                    .compression-card-title { font-weight: 700; font-size: 0.95rem; color: var(--text-color); margin-bottom: 0.15rem; transition: color 0.2s ease; }
-                    .compression-card-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.3; }
-                    .compression-cards input[type="radio"]:checked + .compression-card .compression-card-title { color: var(--primary); }
-                </style>
-                <div class="compression-container">
-                    <p>Compression Level</p>
-                    <div class="compression-cards">
-                        <label>
-                            <input type="radio" name="compressLevel" value="low">
-                            <div class="compression-card">
-                                <span class="compression-card-title">Low</span>
-                                <span class="compression-card-desc">Basic compression, fastest processing</span>
-                            </div>
+                <div style="max-width:500px;margin:1.5rem auto;text-align:left;">
+                    <p style="font-weight:700;margin-bottom:0.75rem;color:var(--text-color);text-align:center;">Compression Level</p>
+                    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                        <label style="flex:1;min-width:140px;cursor:pointer;">
+                            <input type="radio" name="compressLevel" value="balanced" checked style="margin-right:6px;">
+                            <span style="font-weight:600;">Standard</span>
+                            <div style="font-size:0.75rem;color:var(--text-muted);">Object stream compression</div>
                         </label>
-                        <label>
-                            <input type="radio" name="compressLevel" value="recommended" checked>
-                            <div class="compression-card">
-                                <span class="compression-card-title">Recommended</span>
-                                <span class="compression-card-desc">Good balance of quality and size, default</span>
-                            </div>
-                        </label>
-                        <label>
-                            <input type="radio" name="compressLevel" value="extreme">
-                            <div class="compression-card">
-                                <span class="compression-card-title">Extreme</span>
-                                <span class="compression-card-desc">Strips metadata, outputs smallest possible size</span>
-                            </div>
+                        <label style="flex:1;min-width:140px;cursor:pointer;">
+                            <input type="radio" name="compressLevel" value="extreme" style="margin-right:6px;">
+                            <span style="font-weight:600;">Maximum</span>
+                            <div style="font-size:0.75rem;color:var(--text-muted);">Strips metadata & streamlines</div>
                         </label>
                     </div>
                 </div>
 
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn" style="width: 100%; max-width: 320px;">Compress PDF</button>
+                    <button class="btn primary-btn" id="actionBtn">Compress PDF</button>
                 </div>
+                <div id="compResult" class="mt-4" style="display:none;"></div>
             </div>
         `;
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
-            if(!file) return alert('Select PDF file.');
-            if(typeof PDFLib === 'undefined') return alert('PDFLib is not loaded.');
-            
-            const btn = document.getElementById('actionBtn');
-            const originalText = btn.textContent;
-            btn.textContent = 'Compressing...';
-            btn.disabled = true;
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
 
-            const level = document.querySelector('input[name="compressLevel"]:checked').value;
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Compressing...';
 
             try {
+                await ensureLibraries(['pdfLib']);
+                const level = document.querySelector('input[name="compressLevel"]:checked').value;
                 const buf = await file.arrayBuffer();
-                const pdf = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
-                
-                let useObjStreams = true;
-                
-                if (level === 'low') {
-                    useObjStreams = false;
-                } else if (level === 'extreme') {
+                const pdf = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+
+                if (level === 'extreme') {
                     pdf.setTitle('');
                     pdf.setAuthor('');
                     pdf.setSubject('');
                     pdf.setKeywords([]);
-                    pdf.setProducer('100toolcrate');
-                    pdf.setCreator('100toolcrate');
-                    useObjStreams = true;
+                    pdf.setProducer('');
+                    pdf.setCreator('');
                 }
 
-                const pdfBytes = await pdf.save({ useObjectStreams: useObjStreams });
+                const pdfBytes = await pdf.save({ useObjectStreams: true });
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+                const origSize = file.size;
+                const newSize = blob.size;
+                const saved = origSize > newSize ? Math.round((1 - newSize / origSize) * 100) : 0;
+
                 const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url; a.download = `compressed_${level}.pdf`;
-                a.click();
-            } catch(e) { 
-                console.error(e); 
-                alert("Error compressing PDF. The file may be corrupt or invalid."); 
+                const resEl = document.getElementById('compResult');
+                resEl.style.display = 'block';
+                resEl.innerHTML = `
+                    <div style="padding:1rem;background:var(--card-bg);border:1px solid var(--border-light);border-radius:12px;max-width:400px;margin:0 auto;">
+                        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.75rem;">
+                            Original: ${(origSize / 1024).toFixed(1)} KB &rarr; Compressed: ${(newSize / 1024).toFixed(1)} KB
+                            ${saved > 0 ? `<span style="color:#10b981;font-weight:700;">(${saved}% saved)</span>` : ''}
+                        </p>
+                        <a href="${url}" download="compressed_${file.name}" class="btn primary-btn">Download Compressed PDF</a>
+                    </div>
+                `;
+                showToast('PDF compressed successfully!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('Error compressing PDF: ' + (e.message || 'File may be corrupt.'), 'error');
             } finally {
-                btn.textContent = originalText;
                 btn.disabled = false;
+                btn.textContent = 'Compress PDF';
             }
         });
     }
@@ -3796,44 +6546,80 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderImagesToPdf(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
-                <input type="file" id="inFile" accept="image/jpeg, image/png" multiple class="search-bar">
+                <input type="file" id="inFile" accept="image/jpeg,image/png,image/webp" class="search-bar" multiple>
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Convert to PDF</button>
+                    <button class="btn primary-btn" id="actionBtn">Convert Images to PDF</button>
                 </div>
-                <div id="pdfOutputPageCount" class="pdf-page-count" style="display:none;"></div>
+                <div id="pdfOutputPageCount" class="mt-4" style="display:none;"></div>
             </div>
         `;
         document.getElementById('actionBtn').addEventListener('click', async () => {
-            const files = Array.from(document.getElementById('inFile').files);
-            if(!files.length) return alert('Select at least one image.');
-            if(typeof PDFLib === 'undefined') return alert('PDFLib is not loaded.');
+            const files = Array.from(document.getElementById('inFile').files || []);
+            if (!files.length) return showToast('Please select at least one image (JPG, PNG, WebP).', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Converting...';
+
             try {
-                const doc = await PDFLib.PDFDocument.create();
+                await ensureLibraries(['pdfLib']);
+                const doc = await window.PDFLib.PDFDocument.create();
+
                 for (const fl of files) {
                     const buf = await fl.arrayBuffer();
                     let imgPdf;
-                    if(fl.type === 'image/jpeg') imgPdf = await doc.embedJpg(buf);
-                    else if(fl.type === 'image/png') imgPdf = await doc.embedPng(buf);
-                    else continue;
+                    const type = fl.type.toLowerCase();
+                    if (type === 'image/jpeg' || type === 'image/jpg') {
+                        imgPdf = await doc.embedJpg(buf);
+                    } else if (type === 'image/png') {
+                        imgPdf = await doc.embedPng(buf);
+                    } else {
+                        // Convert WebP/other formats to PNG via canvas first
+                        const img = await new Promise((res, rej) => {
+                            const i = new Image();
+                            i.onload = () => res(i);
+                            i.onerror = rej;
+                            i.src = URL.createObjectURL(fl);
+                        });
+                        const cvs = document.createElement('canvas');
+                        cvs.width = img.width; cvs.height = img.height;
+                        const ctx = cvs.getContext('2d');
+                        ctx.drawImage(img, 0, 0);
+                        const pngBlob = await new Promise(r => cvs.toBlob(r, 'image/png'));
+                        const pngBuf = await pngBlob.arrayBuffer();
+                        imgPdf = await doc.embedPng(pngBuf);
+                    }
 
                     const page = doc.addPage([imgPdf.width, imgPdf.height]);
                     page.drawImage(imgPdf, { x: 0, y: 0, width: imgPdf.width, height: imgPdf.height });
                 }
+
                 const pdfBytes = await doc.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
                 const pageCount = doc.getPageCount();
-                document.getElementById('pdfOutputPageCount').style.display = 'block';
-                document.getElementById('pdfOutputPageCount').innerHTML = `<div class="pdf-page-count-total">Pages: ${pageCount}</div>`;
-                const a = document.createElement('a');
-                a.href = url; a.download = 'images.pdf';
-                a.click();
-            } catch(e) { console.error(e); alert("Error converting images.. The file may be corrupt or invalid."); }
+
+                const outEl = document.getElementById('pdfOutputPageCount');
+                outEl.style.display = 'block';
+                outEl.innerHTML = `
+                    <div style="padding:1rem;background:var(--card-bg);border:1px solid var(--border-light);border-radius:12px;max-width:400px;margin:0 auto;">
+                        <p style="font-weight:600;margin-bottom:0.75rem;color:var(--text-color);">Created PDF with ${pageCount} page${pageCount === 1 ? '' : 's'}</p>
+                        <a href="${url}" download="converted_images.pdf" class="btn primary-btn">Download PDF</a>
+                    </div>
+                `;
+                showToast('Images converted to PDF successfully!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('Error converting images: ' + (e.message || 'Corrupt image file.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Convert Images to PDF';
+            }
         });
     }
 
     function renderJpgToPdf(el) {
-        renderImagesToPdf(el); // Exact same logic internally
+        renderImagesToPdf(el);
     }
 
     function renderPdfToImages(el) {
@@ -3841,28 +6627,71 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Extract Page 1 to Image</button>
-                    <p class="text-xs text-muted mt-2">(Browser memory limits restrict to extracting 1st page directly as image right now.)</p>
+                    <button class="btn primary-btn" id="actionBtn">Extract Pages to Images</button>
                 </div>
-                <div id="res" class="mt-4"></div>
+                <div id="pagesList" class="mt-4" style="display:none; max-width:800px; margin:1.5rem auto 0 auto;"></div>
             </div>
         `;
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
-            if(!file) return alert('Select PDF file.');
-            if(typeof pdfjsLib === 'undefined') return alert('pdf.js library is not loaded natively on this page. Cannot extract images.');
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Loading engine...';
+
+            const listEl = document.getElementById('pagesList');
+            listEl.style.display = 'block';
+            listEl.innerHTML = '<p style="color:var(--text-muted);">Rendering pages to images...</p>';
+
             try {
+                await ensureLibraries(['pdfjs']);
                 const buf = await file.arrayBuffer();
-                const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-                const page = await pdf.getPage(1);
-                const viewport = page.getViewport({ scale: 2.0 });
-                const canvas = document.createElement('canvas');
-                canvas.width = viewport.width; canvas.height = viewport.height;
-                const ctx = canvas.getContext('2d');
-                await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-                const url = canvas.toDataURL('image/jpeg', 0.9);
-                document.getElementById('res').innerHTML = `<img src="${url}" style="max-height:300px;"><br><a href="${url}" download="page1.jpg" class="btn primary-btn mt-2">Download JPG</a>`;
-            } catch(e) { console.error(e); alert("Error extracting page image.. The file may be corrupt or invalid."); }
+                const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+                const numPages = pdf.numPages;
+
+                listEl.innerHTML = `
+                    <p style="font-weight:600;margin-bottom:1rem;color:var(--text-color);">
+                        Extracted ${numPages} Page${numPages === 1 ? '' : 's'}:
+                    </p>
+                    <div id="gridWrap" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:1.25rem;"></div>
+                `;
+
+                const gridWrap = document.getElementById('gridWrap');
+                for (let i = 1; i <= Math.min(numPages, 30); i++) {
+                    const page = await pdf.getPage(i);
+                    const viewport = page.getViewport({ scale: 1.5 });
+                    const canvas = document.createElement('canvas');
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    const ctx = canvas.getContext('2d');
+                    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+                    const url = canvas.toDataURL('image/jpeg', 0.9);
+                    const card = document.createElement('div');
+                    card.style.cssText = 'background:var(--card-bg);border:1px solid var(--border-light);border-radius:10px;padding:0.75rem;display:flex;flex-direction:column;align-items:center;';
+                    card.innerHTML = `
+                        <span style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.5rem;font-weight:600;">Page ${i}</span>
+                        <img src="${url}" style="max-width:100%;max-height:220px;border-radius:6px;box-shadow:var(--shadow-sm);margin-bottom:0.75rem;">
+                        <a href="${url}" download="page_${i}.jpg" class="btn" style="background:var(--bg-subtle);color:var(--text-color);border:1px solid var(--border-light);font-size:0.85rem;padding:0.4rem 0.8rem;">
+                            Download JPG
+                        </a>
+                    `;
+                    gridWrap.appendChild(card);
+                }
+
+                if (numPages > 30) {
+                    listEl.insertAdjacentHTML('beforeend', '<p class="text-xs text-muted mt-4">Showing first 30 pages to optimize device memory.</p>');
+                }
+                showToast(`Extracted ${numPages} page image(s) successfully!`, 'success');
+            } catch (e) {
+                console.error(e);
+                listEl.innerHTML = '';
+                showToast('Error extracting PDF images: ' + (e.message || 'File may be corrupt.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Extract Pages to Images';
+            }
         });
     }
 
@@ -3871,29 +6700,49 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
                 <div class="mt-4">
-                    <label>Degrees: <select id="deg" class="search-bar"><option value="90">90Â°</option><option value="180">180Â°</option><option value="270">270Â°</option></select></label>
+                    <label style="font-weight:600;margin-right:0.5rem;">Rotation Angle:</label>
+                    <select id="deg" class="search-bar" style="width:auto;min-width:140px;">
+                        <option value="90">90° Clockwise</option>
+                        <option value="180">180° Flip</option>
+                        <option value="270">270° Counter-Clockwise</option>
+                    </select>
                 </div>
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Rotate Entire PDF</button>
+                    <button class="btn primary-btn" id="actionBtn">Rotate PDF</button>
                 </div>
             </div>
         `;
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
-            if(!file) return alert('Select file');
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Rotating...';
+
             try {
+                await ensureLibraries(['pdfLib']);
                 const buf = await file.arrayBuffer();
-                const pdf = await PDFLib.PDFDocument.load(buf);
-                const d = parseInt(document.getElementById('deg').value);
+                const pdf = await window.PDFLib.PDFDocument.load(buf);
+                const d = parseInt(document.getElementById('deg').value, 10);
                 const pages = pdf.getPages();
-                pages.forEach(p => p.setRotation(PDFLib.degrees(p.getRotation().angle + d)));
+                pages.forEach(p => p.setRotation(window.PDFLib.degrees(p.getRotation().angle + d)));
+
                 const pdfBytes = await pdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url; a.download = 'rotated.pdf';
+                a.href = url;
+                a.download = 'rotated.pdf';
                 a.click();
-            } catch(e) { console.error(e); alert("Error processing file. The file may be corrupt or invalid."); }
+                showToast('PDF rotated successfully!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('Error rotating PDF: ' + (e.message || 'File may be corrupt.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Rotate PDF';
+            }
         });
     }
 
@@ -3901,61 +6750,154 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
-                <input type="text" id="tOrd" class="search-bar mt-4" style="width:100%" placeholder="New order e.g. 3,1,2">
+                <div class="mt-2 text-sm text-muted">Enter desired page order separated by commas (e.g. <strong>3, 1, 2</strong>):</div>
+                <input type="text" id="tOrd" class="search-bar mt-2" style="max-width:320px;" placeholder="e.g. 3, 1, 2">
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Reorder PDF</button>
-                    <p class="text-xs text-muted mt-2">Any pages not listed will be dropped.</p>
+                    <button class="btn primary-btn" id="actionBtn">Reorder & Save</button>
                 </div>
             </div>
         `;
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
-            const ord = document.getElementById('tOrd').value.split(',').map(n => parseInt(n.trim()) - 1);
-            if(!file || !ord.length) return alert('Input required');
+            const ordStr = document.getElementById('tOrd').value.trim();
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+            if (!ordStr) return showToast('Please specify the page order (e.g. 3, 1, 2).', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Reordering...';
+
             try {
+                await ensureLibraries(['pdfLib']);
                 const buf = await file.arrayBuffer();
-                const pdf = await PDFLib.PDFDocument.load(buf);
-                const newPdf = await PDFLib.PDFDocument.create();
-                const validOrd = ord.filter(i => i >= 0 && i < pdf.getPageCount());
-                const pages = await newPdf.copyPages(pdf, validOrd);
+                const pdf = await window.PDFLib.PDFDocument.load(buf);
+                const maxPages = pdf.getPageCount();
+
+                const ord = ordStr.split(',').map(n => parseInt(n.trim(), 10)).filter(n => !isNaN(n));
+                if (!ord.length) throw new Error('Please enter valid numeric page numbers.');
+
+                const invalid = ord.filter(p => p < 1 || p > maxPages);
+                if (invalid.length) throw new Error(`Page number ${invalid[0]} is out of range (PDF has ${maxPages} pages).`);
+
+                const newPdf = await window.PDFLib.PDFDocument.create();
+                const zeroIndices = ord.map(p => p - 1);
+                const pages = await newPdf.copyPages(pdf, zeroIndices);
                 pages.forEach(p => newPdf.addPage(p));
+
                 const pdfBytes = await newPdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url; a.download = 'reordered.pdf';
+                a.href = url;
+                a.download = 'reordered.pdf';
                 a.click();
-            } catch(e) { console.error(e); alert("Error processing file. The file may be corrupt or invalid."); }
+                showToast('PDF reordered successfully!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast(e.message || 'Error processing PDF.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Reorder & Save';
+            }
         });
     }
 
     function renderPdfExtractor(el) {
-        renderPdfSplitter(el); // Exact same logic internally
+        el.innerHTML = `
+            <div class="tool-ui text-center">
+                <input type="file" id="inFile" accept="application/pdf" class="search-bar">
+                <div class="mt-2 text-sm text-muted">Enter page numbers or ranges to extract (e.g. <strong>1, 3-5, 8</strong>):</div>
+                <input type="text" id="tExtract" class="search-bar mt-2" placeholder="Example: 1, 3-5, 8" style="max-width:320px;">
+                <div class="mt-4">
+                    <button class="btn primary-btn" id="actionBtn">Extract Pages to New PDF</button>
+                </div>
+            </div>
+        `;
+        document.getElementById('actionBtn').addEventListener('click', async () => {
+            const file = document.getElementById('inFile').files[0];
+            const str = document.getElementById('tExtract').value.trim();
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+            if (!str) return showToast('Please enter page numbers to extract (e.g. 1, 3-5).', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Extracting...';
+
+            try {
+                await ensureLibraries(['pdfLib']);
+                const buf = await file.arrayBuffer();
+                const pdf = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+                const max = pdf.getPageCount();
+
+                const indices = new Set();
+                const parts = str.split(',').map(s => s.trim()).filter(Boolean);
+                for (const part of parts) {
+                    const match = part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+                    if (!match) throw new Error('Invalid format in "' + part + '". Use format like 1, 3-5.');
+                    const s = parseInt(match[1], 10);
+                    const e = match[2] ? parseInt(match[2], 10) : s;
+                    if (s < 1 || e < 1 || s > max || e > max || s > e) {
+                        throw new Error(`Pages must be between 1 and ${max}.`);
+                    }
+                    for (let i = s; i <= e; i++) indices.add(i - 1);
+                }
+
+                const toCopy = Array.from(indices).sort((a,b) => a - b);
+                if (!toCopy.length) throw new Error('No valid pages selected.');
+
+                const newPdf = await window.PDFLib.PDFDocument.create();
+                const pages = await newPdf.copyPages(pdf, toCopy);
+                pages.forEach(p => newPdf.addPage(p));
+
+                const pdfBytes = await newPdf.save();
+                const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'extracted_pages.pdf';
+                a.click();
+                showToast(`Extracted ${toCopy.length} page(s) successfully!`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast(err.message || 'Error extracting pages.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Extract Pages to New PDF';
+            }
+        });
     }
 
     function renderPdfMetadataViewer(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
-                <div id="res" class="mt-4 text-left p-4" style="background:var(--card-bg); border-radius:0.5rem; word-break:break-word;"></div>
+                <div id="res" class="mt-4 text-left p-4" style="background:var(--card-bg); border-radius:12px; border:1px solid var(--border-light); word-break:break-word; display:none; max-width:500px; margin:1rem auto 0 auto;"></div>
             </div>
         `;
         document.getElementById('inFile').addEventListener('change', async (e) => {
             const file = e.target.files[0];
-            if(!file) return;
+            if (!file) return;
+            const resEl = document.getElementById('res');
+            resEl.style.display = 'block';
+            resEl.innerHTML = '<p style="color:var(--text-muted);">Reading metadata...</p>';
+
             try {
+                await ensureLibraries(['pdfLib']);
                 const buf = await file.arrayBuffer();
-                const pdf = await PDFLib.PDFDocument.load(buf);
-                document.getElementById('res').innerHTML = `
-                    <p><strong>Title:</strong> ${pdf.getTitle() || 'None'}</p>
-                    <p><strong>Author:</strong> ${pdf.getAuthor() || 'None'}</p>
-                    <p><strong>Subject:</strong> ${pdf.getSubject() || 'None'}</p>
-                    <p><strong>Creator:</strong> ${pdf.getCreator() || 'None'}</p>
-                    <p><strong>Producer:</strong> ${pdf.getProducer() || 'None'}</p>
-                    <p><strong>Pages:</strong> ${pdf.getPageCount()}</p>
+                const pdf = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+                resEl.innerHTML = `
+                    <p style="margin-bottom:0.4rem;"><strong>Title:</strong> ${escapeHtml(pdf.getTitle() || 'None')}</p>
+                    <p style="margin-bottom:0.4rem;"><strong>Author:</strong> ${escapeHtml(pdf.getAuthor() || 'None')}</p>
+                    <p style="margin-bottom:0.4rem;"><strong>Subject:</strong> ${escapeHtml(pdf.getSubject() || 'None')}</p>
+                    <p style="margin-bottom:0.4rem;"><strong>Creator:</strong> ${escapeHtml(pdf.getCreator() || 'None')}</p>
+                    <p style="margin-bottom:0.4rem;"><strong>Producer:</strong> ${escapeHtml(pdf.getProducer() || 'None')}</p>
+                    <p style="margin-bottom:0.4rem;"><strong>Total Pages:</strong> ${pdf.getPageCount()}</p>
+                    <p style="margin-bottom:0.4rem;"><strong>Creation Date:</strong> ${pdf.getCreationDate() ? pdf.getCreationDate().toLocaleString() : 'None'}</p>
+                    <p><strong>Modification Date:</strong> ${pdf.getModificationDate() ? pdf.getModificationDate().toLocaleString() : 'None'}</p>
                 `;
-            } catch(err) {
-                document.getElementById('res').innerHTML = '<span style="color:red">Failed to read metadata</span>';
+            } catch (err) {
+                console.error(err);
+                resEl.innerHTML = '<span style="color:#ef4444;">Failed to read PDF metadata. The file may be corrupt or encrypted.</span>';
             }
         });
     }
@@ -3965,29 +6907,44 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Strip Metadata</button>
+                    <button class="btn primary-btn" id="actionBtn">Strip All Metadata</button>
                 </div>
             </div>
         `;
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
-            if(!file) return alert('Select file');
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Stripping metadata...';
+
             try {
+                await ensureLibraries(['pdfLib']);
                 const buf = await file.arrayBuffer();
-                const pdf = await PDFLib.PDFDocument.load(buf);
+                const pdf = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
                 pdf.setTitle('');
                 pdf.setAuthor('');
                 pdf.setSubject('');
                 pdf.setCreator('');
                 pdf.setProducer('');
                 pdf.setKeywords([]);
+
                 const pdfBytes = await pdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url; a.download = 'cleaned.pdf';
+                a.href = url;
+                a.download = 'cleaned_' + file.name;
                 a.click();
-            } catch(e) { console.error(e); alert("Error processing file. The file may be corrupt or invalid."); }
+                showToast('Metadata successfully removed!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('Error removing metadata: ' + (e.message || 'File may be corrupt.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Strip All Metadata';
+            }
         });
     }
 
@@ -3995,6 +6952,14 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
+                <div class="mt-4" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center;">
+                    <label style="font-weight:600;">Position:</label>
+                    <select id="posSelect" class="search-bar" style="width:auto;">
+                        <option value="bottom-center">Bottom Center</option>
+                        <option value="bottom-right">Bottom Right</option>
+                        <option value="top-right">Top Right</option>
+                    </select>
+                </div>
                 <div class="mt-4">
                     <button class="btn primary-btn" id="actionBtn">Add Page Numbers</button>
                 </div>
@@ -4002,28 +6967,60 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
-            if(!file) return alert('Select file');
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Adding page numbers...';
+
             try {
+                await ensureLibraries(['pdfLib']);
                 const buf = await file.arrayBuffer();
-                const pdf = await PDFLib.PDFDocument.load(buf);
-                const font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
+                const pdf = await window.PDFLib.PDFDocument.load(buf);
+                const font = await pdf.embedFont(window.PDFLib.StandardFonts.Helvetica);
                 const pages = pdf.getPages();
-                for(let i=0; i<pages.length; i++) {
+                const total = pages.length;
+                const pos = document.getElementById('posSelect').value;
+
+                for (let i = 0; i < total; i++) {
                     const p = pages[i];
-                    p.drawText(String(i+1), {
-                        x: p.getWidth() / 2,
-                        y: 20,
-                        size: 12,
-                        font: font
+                    const numText = `${i + 1} / ${total}`;
+                    const textWidth = font.widthOfTextAtSize(numText, 10);
+                    let x = p.getWidth() / 2 - textWidth / 2;
+                    let y = 24;
+
+                    if (pos === 'bottom-right') {
+                        x = p.getWidth() - textWidth - 36;
+                        y = 24;
+                    } else if (pos === 'top-right') {
+                        x = p.getWidth() - textWidth - 36;
+                        y = p.getHeight() - 30;
+                    }
+
+                    p.drawText(numText, {
+                        x: x,
+                        y: y,
+                        size: 10,
+                        font: font,
+                        color: window.PDFLib.rgb(0.3, 0.3, 0.3)
                     });
                 }
+
                 const pdfBytes = await pdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url; a.download = 'numbered.pdf';
+                a.href = url;
+                a.download = 'numbered_' + file.name;
                 a.click();
-            } catch(e) { console.error(e); alert("Error processing file. The file may be corrupt or invalid."); }
+                showToast('Page numbers added successfully!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('Error adding page numbers: ' + (e.message || 'File may be corrupt.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Add Page Numbers';
+            }
         });
     }
 
@@ -4031,38 +7028,97 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
-                <p>Notice: PDF encryption (Locking) is natively unavailable in pure browser PDF-lib. You can still select a PDF here to view its page count.</p>
+                <div style="max-width:320px;margin:1rem auto 0 auto;display:flex;flex-direction:column;gap:0.75rem;">
+                    <input type="password" id="pw" class="search-bar" placeholder="Set Password">
+                    <input type="password" id="pwConfirm" class="search-bar" placeholder="Confirm Password">
+                </div>
+                <div class="mt-4">
+                    <button class="btn primary-btn" id="actionBtn">Encrypt & Lock PDF</button>
+                </div>
+                <p class="text-xs text-muted mt-3">Encrypts 100% locally in your browser using AES-256 encryption.</p>
             </div>
         `;
+        document.getElementById('actionBtn').addEventListener('click', async () => {
+            const file = document.getElementById('inFile').files[0];
+            const pw = document.getElementById('pw').value;
+            const confirm = document.getElementById('pwConfirm').value;
+
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+            if (!pw) return showToast('Please enter a password to protect the PDF.', 'warning');
+            if (pw !== confirm) return showToast('Passwords do not match. Please re-enter.', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Encrypting PDF...';
+
+            try {
+                await ensureLibraries(['pdfLib', 'pdfEncrypt']);
+                const buf = await file.arrayBuffer();
+                const pdfDoc = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+                const rawBytes = await pdfDoc.save();
+
+                const encryptedBytes = await window.PDFEncrypt.encryptPDF(rawBytes, pw, {
+                    algorithm: 'AES-256'
+                });
+
+                const blob = new Blob([encryptedBytes], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'locked_' + file.name;
+                a.click();
+                showToast('PDF encrypted with password successfully!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('Error encrypting PDF: ' + (e.message || 'Encryption failed.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Encrypt & Lock PDF';
+            }
+        });
     }
 
     function renderPdfUnlock(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
-                <input type="text" id="pw" class="search-bar mt-4" placeholder="Current Password">
+                <input type="password" id="pw" class="search-bar mt-4" placeholder="Enter Current Password" style="max-width:320px;">
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Unlock & Save</button>
+                    <button class="btn primary-btn" id="actionBtn">Unlock & Save PDF</button>
                 </div>
             </div>
         `;
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
             const pw = document.getElementById('pw').value;
-            if(!file) return;
+            if (!file) return showToast('Please select an encrypted PDF file.', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Unlocking...';
+
             try {
+                await ensureLibraries(['pdfLib']);
                 const buf = await file.arrayBuffer();
-                const pdf = await PDFLib.PDFDocument.load(buf, { password: pw });
-                const newPdf = await PDFLib.PDFDocument.create();
+                const pdf = await window.PDFLib.PDFDocument.load(buf, { password: pw });
+                const newPdf = await window.PDFLib.PDFDocument.create();
                 const pages = await newPdf.copyPages(pdf, pdf.getPageIndices());
                 pages.forEach(p => newPdf.addPage(p));
                 const pdfBytes = await newPdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url; a.download = 'unlocked.pdf';
+                a.href = url;
+                a.download = 'unlocked_' + file.name;
                 a.click();
-            } catch(e) { console.error(e); alert('Failed. Incorrect password?'); }
+                showToast('PDF unlocked successfully!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('Failed to unlock PDF. Incorrect password or unsupported encryption.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Unlock & Save PDF';
+            }
         });
     }
 
@@ -4073,27 +7129,75 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="mt-4">
                     <button class="btn primary-btn" id="actionBtn">Extract Text</button>
                 </div>
-                <textarea id="res" class="search-bar mt-4" style="width:100%" rows="10" readonly placeholder="Text will appear here..."></textarea>
+                <div id="outputArea" style="display:none;margin-top:1.5rem;">
+                    <div style="display:flex;justify-content:flex-end;gap:10px;margin-bottom:0.5rem;">
+                        <button class="btn" id="copyTextBtn" style="background:var(--bg-subtle);color:var(--text-color);border:1px solid var(--border-light);font-size:0.85rem;padding:0.4rem 0.8rem;">
+                            Copy All Text
+                        </button>
+                        <button class="btn" id="downloadTxtBtn" style="background:var(--bg-subtle);color:var(--text-color);border:1px solid var(--border-light);font-size:0.85rem;padding:0.4rem 0.8rem;">
+                            Download .txt
+                        </button>
+                    </div>
+                    <textarea id="res" class="search-bar" style="width:100%;font-family:monospace;font-size:0.875rem;" rows="12" readonly placeholder="Extracted text will appear here..."></textarea>
+                </div>
             </div>
         `;
-        document.getElementById('actionBtn').addEventListener('click', async () => {
+
+        const btn = document.getElementById('actionBtn');
+        const outputArea = document.getElementById('outputArea');
+        const txtArea = document.getElementById('res');
+
+        btn.addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
-            if(!file) return alert('Select PDF file.');
-            if(typeof pdfjsLib === 'undefined') return alert('pdf.js library is not loaded natively on this page. Cannot extract text.');
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+
+            btn.disabled = true;
+            btn.textContent = 'Extracting text...';
+
             try {
+                await ensureLibraries(['pdfjs']);
                 const buf = await file.arrayBuffer();
-                const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-                let fullText = "";
-                // Limit to 20 pages max locally
-                for(let i=1; i<=Math.min(pdf.numPages, 20); i++) {
+                const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+                let fullText = '';
+
+                for (let i = 1; i <= pdf.numPages; i++) {
                     const page = await pdf.getPage(i);
                     const tContent = await page.getTextContent();
                     const pText = tContent.items.map(item => item.str).join(' ');
-                    fullText += pText + "\n\n";
+                    fullText += `--- Page ${i} ---\n` + pText + '\n\n';
                 }
-                if(pdf.numPages > 20) fullText += "\n[Text extraction truncated at 20 pages for browser safety]";
-                document.getElementById('res').value = fullText;
-            } catch(e) { console.error(e); alert("Error extracting text.. The file may be corrupt or invalid."); }
+
+                txtArea.value = fullText.trim();
+                outputArea.style.display = 'block';
+                showToast(`Extracted text from ${pdf.numPages} page(s) successfully!`, 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('Error extracting text: ' + (e.message || 'File may be corrupt.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Extract Text';
+            }
+        });
+
+        document.getElementById('copyTextBtn').addEventListener('click', () => {
+            if (!txtArea.value) return;
+            navigator.clipboard.writeText(txtArea.value).then(() => {
+                showToast('Text copied to clipboard!', 'success');
+            }).catch(() => {
+                txtArea.select();
+                document.execCommand('copy');
+                showToast('Text copied to clipboard!', 'success');
+            });
+        });
+
+        document.getElementById('downloadTxtBtn').addEventListener('click', () => {
+            if (!txtArea.value) return;
+            const blob = new Blob([txtArea.value], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'extracted_text.txt';
+            a.click();
         });
     }
 
@@ -4101,26 +7205,43 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
-                <p class="mt-2 text-sm text-muted">This tool will flatten all interactive form fields (makes them permanent text and images).</p>
+                <p class="mt-2 text-sm text-muted">This tool renders interactive form fields to complete or permanently flattens them into document text.</p>
+                <div id="formFieldsContainer" class="mt-4" style="display:none;max-width:500px;margin:1rem auto;text-align:left;"></div>
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Flatten PDF Form</button>
+                    <button class="btn primary-btn" id="actionBtn">Flatten & Save Form</button>
                 </div>
             </div>
         `;
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
-            if(!file) return alert('Select file');
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Processing form...';
+
             try {
+                await ensureLibraries(['pdfLib']);
                 const buf = await file.arrayBuffer();
-                const pdf = await PDFLib.PDFDocument.load(buf);
-                pdf.getForm().flatten();
+                const pdf = await window.PDFLib.PDFDocument.load(buf);
+                const form = pdf.getForm();
+                form.flatten();
+
                 const pdfBytes = await pdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url; a.download = 'flattened.pdf';
+                a.href = url;
+                a.download = 'flattened_' + file.name;
                 a.click();
-            } catch(e) { console.error(e); alert("Error processing file. The file may be corrupt or invalid."); }
+                showToast('PDF form flattened and saved successfully!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('Error processing form: ' + (e.message || 'File may be corrupt.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Flatten & Save Form';
+            }
         });
     }
 
@@ -4128,49 +7249,154 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
-                <p class="mt-4">Sign below:</p>
-                <canvas id="sigCanvas" style="border:1px solid #ccc; border-radius:0.5rem; background:#fff; cursor:crosshair; width:300px; height:150px; touch-action:none; margin:0 auto;"></canvas>
-                <div class="mt-4" style="display:flex; justify-content:center; gap:10px;">
-                    <button class="btn" id="clearBtn">Clear signature</button>
-                    <button class="btn primary-btn" id="actionBtn">Add to End of PDF</button>
+                
+                <div class="mt-4" style="max-width:440px;margin:1rem auto;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center;">
+                    <div>
+                        <label style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Sign on Page:</label><br>
+                        <select id="targetPage" class="search-bar mt-1" style="width:auto;min-width:140px;">
+                            <option value="last">Last Page</option>
+                            <option value="first">First Page</option>
+                            <option value="all">All Pages</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Placement:</label><br>
+                        <select id="sigPos" class="search-bar mt-1" style="width:auto;min-width:140px;">
+                            <option value="bottom-right">Bottom Right</option>
+                            <option value="bottom-left">Bottom Left</option>
+                            <option value="bottom-center">Bottom Center</option>
+                            <option value="center">Center</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="mt-4" style="font-weight:600;color:var(--text-color);">Draw your signature below:</p>
+                <div style="display:inline-block;border:2px dashed var(--border-light);border-radius:12px;background:#ffffff;padding:4px;box-shadow:var(--shadow-sm);">
+                    <canvas id="sigCanvas" style="display:block;cursor:crosshair;width:320px;height:160px;touch-action:none;"></canvas>
+                </div>
+                
+                <div class="mt-4" style="display:flex;justify-content:center;gap:10px;">
+                    <button class="btn" id="clearBtn" style="background:var(--bg-subtle);color:var(--text-color);border:1px solid var(--border-light);">Clear</button>
+                    <button class="btn primary-btn" id="actionBtn">Stamp Signature & Save PDF</button>
                 </div>
             </div>
         `;
-        // Quick signature logic
+
         const c = document.getElementById('sigCanvas');
-        c.width = 300; c.height = 150;
+        c.width = 320;
+        c.height = 160;
         const ctx = c.getContext('2d');
-        ctx.lineWidth = 2; ctx.lineCap = 'round';
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#1e293b';
+
         let drawing = false;
-        c.onmousedown = (e) => { drawing = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY); };
-        c.onmousemove = (e) => { if(drawing) { ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); } };
-        c.onmouseup = () => drawing = false;
-        c.onmouseleave = () => drawing = false;
+        let hasDrawn = false;
 
-        c.addEventListener('touchstart', e => { e.preventDefault(); const t = e.touches[0]; const b=c.getBoundingClientRect(); drawing=true; ctx.beginPath(); ctx.moveTo(t.clientX-b.left, t.clientY-b.top); });
-        c.addEventListener('touchmove', e => { e.preventDefault(); if(drawing){ const t = e.touches[0]; const b=c.getBoundingClientRect(); ctx.lineTo(t.clientX-b.left, t.clientY-b.top); ctx.stroke(); } });
-        c.addEventListener('touchend', e => { e.preventDefault(); drawing=false; });
+        function getPos(e) {
+            const r = c.getBoundingClientRect();
+            return {
+                x: (e.clientX - r.left) * (c.width / r.width),
+                y: (e.clientY - r.top) * (c.height / r.height)
+            };
+        }
 
-        document.getElementById('clearBtn').addEventListener('click', () => ctx.clearRect(0,0,c.width,c.height));
+        c.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            drawing = true;
+            hasDrawn = true;
+            const p = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            try { e.target.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+
+        c.addEventListener('pointermove', (e) => {
+            if (!drawing) return;
+            e.preventDefault();
+            const p = getPos(e);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+        });
+
+        const stopDraw = (e) => {
+            drawing = false;
+            try { if (e && e.target && e.target.releasePointerCapture) e.target.releasePointerCapture(e.pointerId); } catch (_) {}
+        };
+        c.addEventListener('pointerup', stopDraw);
+        c.addEventListener('pointercancel', stopDraw);
+
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            ctx.clearRect(0, 0, c.width, c.height);
+            hasDrawn = false;
+        });
 
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
-            if(!file) return alert('Select file');
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+            if (!hasDrawn) return showToast('Please draw your signature before saving.', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Signing PDF...';
+
             try {
+                await ensureLibraries(['pdfLib']);
                 const buf = await file.arrayBuffer();
-                const pdf = await PDFLib.PDFDocument.load(buf);
+                const pdf = await window.PDFLib.PDFDocument.load(buf);
                 const sigDataURL = c.toDataURL('image/png');
                 const sigImage = await pdf.embedPng(sigDataURL);
-                const page = pdf.addPage([500, 500]);
-                page.drawText("Signature:", { x: 50, y: 400, size: 20 });
-                page.drawImage(sigImage, { x: 50, y: 200, width: 300, height: 150 });
+
+                const pages = pdf.getPages();
+                const targetPage = document.getElementById('targetPage').value;
+                const pos = document.getElementById('sigPos').value;
+
+                let targets = [];
+                if (targetPage === 'first') targets = [pages[0]];
+                else if (targetPage === 'all') targets = pages;
+                else targets = [pages[pages.length - 1]]; // last
+
+                const sigW = 160;
+                const sigH = 80;
+
+                targets.forEach(page => {
+                    const pw = page.getWidth();
+                    const ph = page.getHeight();
+                    let x = pw - sigW - 40;
+                    let y = 40;
+
+                    if (pos === 'bottom-left') {
+                        x = 40; y = 40;
+                    } else if (pos === 'bottom-center') {
+                        x = (pw - sigW) / 2; y = 40;
+                    } else if (pos === 'center') {
+                        x = (pw - sigW) / 2; y = (ph - sigH) / 2;
+                    }
+
+                    page.drawImage(sigImage, {
+                        x: x,
+                        y: y,
+                        width: sigW,
+                        height: sigH
+                    });
+                });
+
                 const pdfBytes = await pdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url; a.download = 'signed.pdf';
+                a.href = url;
+                a.download = 'signed_' + file.name;
                 a.click();
-            } catch(e) { console.error(e); alert("Error processing file. The file may be corrupt or invalid."); }
+                showToast('Signature added to PDF successfully!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('Error signing PDF: ' + (e.message || 'File may be corrupt.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Stamp Signature & Save PDF';
+            }
         });
     }
 
@@ -4178,39 +7404,67 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
-                <input type="text" id="wTxt" class="search-bar mt-4" style="width:100%" placeholder="Watermark text (CONFIDENTIAL)">
+                <input type="text" id="wTxt" class="search-bar mt-4" style="width:100%;max-width:360px;" placeholder="Watermark text (e.g. CONFIDENTIAL)" value="CONFIDENTIAL">
+                <div class="mt-4" style="display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;">
+                    <label style="font-weight:600;">Opacity:</label>
+                    <input type="range" id="wOpacity" min="0.05" max="0.5" step="0.05" value="0.15" style="width:120px;">
+                    <span id="opVal" style="font-size:0.85rem;color:var(--text-muted);">15%</span>
+                </div>
                 <div class="mt-4">
                     <button class="btn primary-btn" id="actionBtn">Add Watermark</button>
-                    <p class="text-xs text-muted mt-2">Adds text diagonally across all pages.</p>
                 </div>
             </div>
         `;
+        document.getElementById('wOpacity').addEventListener('input', (e) => {
+            document.getElementById('opVal').textContent = Math.round(e.target.value * 100) + '%';
+        });
+
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
-            const text = document.getElementById('wTxt').value || 'WATERMARK';
-            if(!file) return alert('Select file');
+            const text = document.getElementById('wTxt').value.trim() || 'CONFIDENTIAL';
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            btn.disabled = true;
+            btn.textContent = 'Adding watermark...';
+
             try {
+                await ensureLibraries(['pdfLib']);
                 const buf = await file.arrayBuffer();
-                const pdf = await PDFLib.PDFDocument.load(buf);
-                const font = await pdf.embedFont(PDFLib.StandardFonts.HelveticaBold);
+                const pdf = await window.PDFLib.PDFDocument.load(buf);
+                const font = await pdf.embedFont(window.PDFLib.StandardFonts.HelveticaBold);
+                const opacity = parseFloat(document.getElementById('wOpacity').value);
+
                 pdf.getPages().forEach(p => {
+                    const pw = p.getWidth();
+                    const ph = p.getHeight();
+                    const fontSize = Math.min(pw, ph) / 8;
                     p.drawText(text, {
-                        x: 50,
-                        y: 50,
-                        size: 60,
+                        x: pw / 4,
+                        y: ph / 3,
+                        size: fontSize,
                         font: font,
-                        opacity: 0.15,
-                        rotate: PDFLib.degrees(45),
-                        color: PDFLib.rgb(1, 0, 0)
+                        opacity: opacity,
+                        rotate: window.PDFLib.degrees(45),
+                        color: window.PDFLib.rgb(0.8, 0.1, 0.1)
                     });
                 });
+
                 const pdfBytes = await pdf.save();
                 const blob = new Blob([pdfBytes], { type: 'application/pdf' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url; a.download = 'watermarked.pdf';
+                a.href = url;
+                a.download = 'watermarked_' + file.name;
                 a.click();
-            } catch(e) { console.error(e); alert("Error processing file. The file may be corrupt or invalid."); }
+                showToast('Watermark added successfully!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('Error watermarking PDF: ' + (e.message || 'File may be corrupt.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Add Watermark';
+            }
         });
     }
 
@@ -4218,56 +7472,214 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui text-center">
                 <input type="file" id="inFile" accept="application/pdf" class="search-bar">
-                <p>PDF to ZIP is disabled in strict ad-free offline mode due to massive memory requirements. You can still select a PDF here to view its page count.</p>
+                <div class="mt-4">
+                    <button class="btn primary-btn" id="actionBtn">Extract Pages & Download ZIP</button>
+                </div>
+                <div id="zipProgress" class="mt-4 text-sm" style="display:none;color:var(--text-muted);"></div>
             </div>
         `;
+        document.getElementById('actionBtn').addEventListener('click', async () => {
+            const file = document.getElementById('inFile').files[0];
+            if (!file) return showToast('Please select a PDF file first.', 'warning');
+
+            const btn = document.getElementById('actionBtn');
+            const progress = document.getElementById('zipProgress');
+            btn.disabled = true;
+            btn.textContent = 'Loading engines...';
+            progress.style.display = 'block';
+            progress.textContent = 'Initializing extraction engines...';
+
+            try {
+                await ensureLibraries(['pdfjs', 'jszip']);
+                const buf = await file.arrayBuffer();
+                const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+                const total = pdf.numPages;
+                const zip = new window.JSZip();
+                const folderName = file.name.replace(/\.pdf$/i, '') + '_pages';
+                const folder = zip.folder(folderName);
+
+                for (let i = 1; i <= total; i++) {
+                    progress.textContent = `Rendering page ${i} of ${total}...`;
+                    const page = await pdf.getPage(i);
+                    const viewport = page.getViewport({ scale: 2.0 });
+                    const canvas = document.createElement('canvas');
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    const ctx = canvas.getContext('2d');
+                    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+                    const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.9));
+                    const pad = String(i).padStart(3, '0');
+                    folder.file(`page_${pad}.jpg`, blob);
+                }
+
+                progress.textContent = 'Packaging ZIP archive...';
+                const zipBlob = await zip.generateAsync({ type: 'blob' });
+                const url = URL.createObjectURL(zipBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${folderName}.zip`;
+                a.click();
+
+                progress.textContent = `Done! ${total} pages packaged into ZIP archive.`;
+                showToast(`Successfully created ZIP with ${total} pages!`, 'success');
+            } catch (e) {
+                console.error(e);
+                progress.textContent = '';
+                showToast('Error converting PDF to ZIP: ' + (e.message || 'File may be corrupt.'), 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Extract Pages & Download ZIP';
+            }
+        });
     }
 
-    // --- Global File Size Validation Safety Guard ---
     function renderSqlFormatter(el) {
         el.innerHTML = `
             <div class="tool-ui">
-                <textarea id="sqlInput" rows="8" placeholder="SELECT * FROM users WHERE active = 1 ORDER BY name DESC;"></textarea>
-                <button class="btn primary-btn mt-4" id="formatBtn">Format SQL</button>
-                <textarea id="sqlOutput" rows="10" readonly class="mt-4" style="font-family:monospace;"></textarea>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:10px;">
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button class="btn" id="loadSampleSql" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Load Sample SQL
+                        </button>
+                        <button class="btn" id="clearSql" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Clear
+                        </button>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <label style="font-size:0.85rem; color:var(--text-muted); display:flex; align-items:center; gap:5px; cursor:pointer;">
+                            <input type="checkbox" id="upperKw" checked> Uppercase Keywords
+                        </label>
+                        <select id="sqlIndent" class="search-bar" style="width:auto; padding:0.3rem 0.6rem; font-size:0.85rem;">
+                            <option value="2">2 Spaces</option>
+                            <option value="4" selected>4 Spaces</option>
+                        </select>
+                    </div>
+                </div>
+                <textarea id="sqlInput" rows="7" class="search-bar" style="width:100%; font-family:monospace; font-size:0.875rem;" placeholder="Paste raw SQL query here..."></textarea>
+                <div class="mt-4 text-center">
+                    <button class="btn primary-btn" id="formatBtn">Format SQL</button>
+                </div>
+                <div id="sqlOutputWrap" style="display:none; margin-top:1.5rem;">
+                    <div style="display:flex; justify-content:flex-end; margin-bottom:0.5rem;">
+                        <button class="btn" id="copySqlBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.85rem; padding:0.4rem 0.8rem;">
+                            Copy Formatted SQL
+                        </button>
+                    </div>
+                    <textarea id="sqlOutput" rows="12" readonly class="search-bar" style="width:100%; font-family:monospace; font-size:0.875rem; background:var(--card-bg);"></textarea>
+                </div>
             </div>
         `;
-        document.getElementById('formatBtn').addEventListener('click', () => {
-            const sql = document.getElementById('sqlInput').value.trim();
-            if (!sql) return;
-            const keywords = ['SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'ORDER BY', 'GROUP BY', 'HAVING', 'LIMIT', 'OFFSET',
-                'INSERT INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE FROM', 'CREATE TABLE', 'ALTER TABLE', 'DROP TABLE',
-                'INNER JOIN', 'LEFT JOIN', 'RIGHT JOIN', 'OUTER JOIN', 'ON', 'UNION', 'UNION ALL', 'AS', 'DISTINCT',
-                'COUNT', 'SUM', 'AVG', 'MAX', 'MIN', 'BETWEEN', 'LIKE', 'IN', 'NOT', 'NULL', 'IS NULL', 'IS NOT NULL',
-                'CASE', 'WHEN', 'THEN', 'ELSE', 'END'];
-            let result = sql.replace(/\s+/g, ' ');
-            const kwMap = {};
-            keywords.forEach((kw, i) => { kwMap[kw] = '___KW' + i + '___'; });
-            for (const [kw, token] of Object.entries(kwMap)) {
-                const re = new RegExp('\\b' + kw.replace(/\s/g, '\\s+') + '\\b', 'gi');
-                result = result.replace(re, token);
-            }
-            result = result.replace(/\(/g, ' ( ').replace(/\)/g, ' ) ').replace(/,/g, ' , ').replace(/=/g, ' = ').replace(/</g, ' < ').replace(/>/g, ' > ').replace(/!/g, '! ').replace(/\s+/g, ' ');
-            for (const [kw, token] of Object.entries(kwMap)) {
-                const re = new RegExp('\\b' + token.replace(/\s/g, '\\s+') + '\\b', 'gi');
-                result = result.replace(re, kw);
-            }
-            const indentKeywords = ['SELECT', 'FROM', 'WHERE', 'ORDER BY', 'GROUP BY', 'HAVING', 'LIMIT',
-                'INNER JOIN', 'LEFT JOIN', 'RIGHT JOIN', 'OUTER JOIN', 'UNION', 'UNION ALL', 'AND', 'OR', 'SET'];
-            const lines = result.split(/(\bSELECT\b|\bFROM\b|\bWHERE\b|\bORDER\s+BY\b|\bGROUP\s+BY\b|\bHAVING\b|\bLIMIT\b|\bINNER\s+JOIN\b|\bLEFT\s+JOIN\b|\bRIGHT\s+JOIN\b|\bOUTER\s+JOIN\b|\bUNION\s+ALL\b|\bUNION\b|\bSET\b|\bAND\b|\bOR\b|\bINSERT\s+INTO\b|\bVALUES\b|\bUPDATE\b|\bDELETE\s+FROM\b|\bCREATE\s+TABLE\b)/gi);
-            let out = '';
-            let indent = 0;
-            lines.forEach((line) => {
-                const trimmed = line.trim();
-                if (!trimmed) return;
-                const upper = trimmed.toUpperCase();
-                if (/^(INNER\s+JOIN|LEFT\s+JOIN|RIGHT\s+JOIN|OUTER\s+JOIN|UNION|UNION\s+ALL)/.test(upper)) indent = Math.max(0, indent - 1);
-                if (/^(\))/.test(trimmed)) indent = Math.max(0, indent - 1);
-                out += '  '.repeat(indent) + trimmed + '\n';
-                if (/^(SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM|CREATE\s+TABLE|SET)$/i.test(upper)) indent = 1;
-                if (/^(\(|CASE)$/i.test(trimmed)) indent++;
+
+        const sample = `SELECT u.id, u.username, u.email, count(o.id) as order_count, sum(o.total_amount) as lifetime_value FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE u.status = 'active' AND u.created_at >= '2025-01-01' GROUP BY u.id, u.username, u.email HAVING count(o.id) > 2 ORDER BY lifetime_value DESC LIMIT 50;`;
+
+        function formatSqlString(rawSql, indentSize, uppercase) {
+            if (!rawSql.trim()) return '';
+            let sql = rawSql.replace(/\s+/g, ' ').trim();
+            const indent = ' '.repeat(indentSize);
+
+            // Major clause keywords that break onto a new line
+            const majorClauses = [
+                'SELECT', 'FROM', 'WHERE', 'GROUP BY', 'HAVING', 'ORDER BY',
+                'LIMIT', 'OFFSET', 'LEFT JOIN', 'RIGHT JOIN', 'INNER JOIN', 'OUTER JOIN',
+                'CROSS JOIN', 'JOIN', 'INSERT INTO', 'VALUES', 'UPDATE', 'SET',
+                'DELETE FROM', 'UNION ALL', 'UNION', 'CREATE TABLE', 'ALTER TABLE', 'DROP TABLE'
+            ];
+
+            // Sub-clauses
+            const subClauses = ['AND', 'OR', 'ON'];
+
+            // Replace strings temporarily to avoid formatting inside string literals
+            const stringLiterals = [];
+            sql = sql.replace(/'(?:''|[^'])*'/g, (match) => {
+                stringLiterals.push(match);
+                return '___STR_' + (stringLiterals.length - 1) + '___';
             });
-            document.getElementById('sqlOutput').value = out.trim();
+
+            // Normalize keywords case
+            majorClauses.concat(subClauses).concat(['AS', 'DISTINCT', 'BETWEEN', 'IN', 'IS NULL', 'IS NOT NULL', 'LIKE', 'NOT', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'ASC', 'DESC', 'COUNT', 'SUM', 'AVG', 'MIN', 'MAX']).forEach(kw => {
+                const re = new RegExp('\\b' + kw.replace(/\s+/g, '\\s+') + '\\b', 'gi');
+                sql = sql.replace(re, uppercase ? kw.toUpperCase() : kw.toLowerCase());
+            });
+
+            // Split by commas in SELECT / GROUP BY / ORDER BY with newline and indent
+            let formatted = '';
+            const tokens = sql.split(' ');
+            let currentClause = '';
+
+            for (let i = 0; i < tokens.length; i++) {
+                const token = tokens[i];
+                const upperToken = token.toUpperCase();
+                const nextToken = tokens[i + 1] ? tokens[i + 1].toUpperCase() : '';
+                const twoWord = upperToken + ' ' + nextToken;
+
+                if (majorClauses.includes(twoWord)) {
+                    formatted += '\n' + (uppercase ? twoWord : twoWord.toLowerCase()) + '\n' + indent;
+                    i++; // skip next
+                    currentClause = twoWord;
+                    continue;
+                }
+
+                if (majorClauses.includes(upperToken)) {
+                    formatted += '\n' + (uppercase ? upperToken : upperToken.toLowerCase()) + '\n' + indent;
+                    currentClause = upperToken;
+                    continue;
+                }
+
+                if (subClauses.includes(upperToken)) {
+                    formatted += '\n' + indent + (uppercase ? upperToken : upperToken.toLowerCase()) + ' ';
+                    continue;
+                }
+
+                if (token.endsWith(',')) {
+                    formatted += token + '\n' + indent;
+                    continue;
+                }
+
+                formatted += token + ' ';
+            }
+
+            // Restore string literals
+            stringLiterals.forEach((str, idx) => {
+                formatted = formatted.replace('___STR_' + idx + '___', str);
+            });
+
+            // Clean up extra blank lines
+            return formatted.trim().replace(/\n\s*\n/g, '\n');
+        }
+
+        document.getElementById('formatBtn').addEventListener('click', () => {
+            const raw = document.getElementById('sqlInput').value;
+            if (!raw.trim()) return showToast('Please enter a SQL query to format.', 'warning');
+            const indent = parseInt(document.getElementById('sqlIndent').value, 10);
+            const upper = document.getElementById('upperKw').checked;
+            const res = formatSqlString(raw, indent, upper);
+            document.getElementById('sqlOutput').value = res;
+            document.getElementById('sqlOutputWrap').style.display = 'block';
+            showToast('SQL formatted successfully!', 'success');
+        });
+
+        document.getElementById('loadSampleSql').addEventListener('click', () => {
+            document.getElementById('sqlInput').value = sample;
+            document.getElementById('formatBtn').click();
+        });
+
+        document.getElementById('clearSql').addEventListener('click', () => {
+            document.getElementById('sqlInput').value = '';
+            document.getElementById('sqlOutput').value = '';
+            document.getElementById('sqlOutputWrap').style.display = 'none';
+        });
+
+        document.getElementById('copySqlBtn').addEventListener('click', () => {
+            const out = document.getElementById('sqlOutput').value;
+            if (!out) return;
+            navigator.clipboard.writeText(out).then(() => {
+                showToast('SQL copied to clipboard!', 'success');
+            }).catch(() => {
+                document.getElementById('sqlOutput').select();
+                document.execCommand('copy');
+                showToast('SQL copied to clipboard!', 'success');
+            });
         });
     }
 
@@ -4388,12 +7800,12 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('convertBtn').addEventListener('click', () => {
             try {
                 const data = JSON.parse(document.getElementById('jsonInput').value);
-                if (!Array.isArray(data) || data.length === 0) return alert('Enter a JSON array of objects');
+                if (!Array.isArray(data) || data.length === 0) return showToast('Enter a JSON array of objects', "warning");
                 const keys = Object.keys(data[0]);
                 let csv = keys.join(',') + '\n';
                 data.forEach(row => { csv += keys.map(k => { const v = row[k] !== undefined ? String(row[k]) : ''; return v.includes(',') || v.includes('"') ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',') + '\n'; });
                 document.getElementById('csvOutput').value = csv;
-            } catch(e) { alert('Invalid JSON'); }
+            } catch(e) { showToast('Invalid JSON', "warning"); }
         });
         document.getElementById('copyCsvBtn').addEventListener('click', () => { const v = document.getElementById('csvOutput').value; if (v) navigator.clipboard.writeText(v).then(() => { const b = document.getElementById('copyCsvBtn'); b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy CSV', 1500); }); });
         document.getElementById('downloadCsvBtn').addEventListener('click', () => { const v = document.getElementById('csvOutput').value; if (v) { const blob = new Blob([v], {type:'text/csv'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'data.csv'; a.click(); } });
@@ -4593,7 +8005,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!validateFiles(e.target.files, input)) return;
             const looksLikeImage = file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|gif|bmp|svg|avif|heic|heif)$/i.test(file.name);
             if (!looksLikeImage) {
-                alert('Choose an image file.');
+                showToast('Choose an image file.', "warning");
                 input.value = '';
                 return;
             }
@@ -4704,7 +8116,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (acceptRules.length && !acceptRules.some(rule => matchesAcceptRule(fileName, fileType, rule))) {
                 const msg = `Only ${acceptRules.join(', ')} files are allowed here.`;
                 showSizeError(msg);
-                try { alert(msg); } catch (e) {}
+                try { showToast(msg, "warning"); } catch (e) {}
                 if (inputElement) inputElement.value = '';
                 return false;
             }
@@ -4716,7 +8128,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? `Total size of all selected files must not exceed ${limitMB}MB.`
                 : `File size must not exceed ${limitMB}MB.`;
             showSizeError(msg);
-            try { alert(msg); } catch (e) { console.warn(e); }
+            try { showToast(msg, "warning"); } catch (e) { console.warn(e); }
             if (inputElement) inputElement.value = '';
             return false;
         }
