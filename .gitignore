@@ -26,6 +26,24 @@ stitch_100toolcrate_modern_redesign/
 .agents/
 .commandcode/
 .openclaude/
+.claude/
+.kilo/
 .well-known/
+graphify-out/
 scratch/
 planning_phase.md
+.git-commit-msg
+
+# Non-Build Documentation & Specifications
+DESIGN.md
+DNS-AID.md
+
+# Non-Production & Development Scripts (Build only uses generator.js, fix-escapes.js, blog_generator.js)
+scripts/admin/
+scripts/create-competitors.js
+scripts/create-tools.js
+scripts/submit_sitemap.js
+scripts/submit_sitemap_bing.js
+scripts/verify_agent_readiness.js
+scripts/verify_all_tools.cjs
+scripts/write-favicon.js
