@@ -2037,14 +2037,59 @@ document.addEventListener('DOMContentLoaded', () => {
         el.innerHTML = `
             <div class="tool-ui">
                 <textarea id="txtIn" rows="5" class="search-bar" placeholder="Paste text here..." style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
-                <div class="mt-4 text-center">
+                <div class="mt-4" style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
                     <button class="btn primary-btn" id="actionBtn">Reverse String</button>
+                    <button class="btn" id="revWordsBtn" style="background:var(--card-bg); border:1px solid var(--border); color:var(--text-color);">Reverse Words</button>
+                    <button class="btn" id="revLinesBtn" style="background:var(--card-bg); border:1px solid var(--border); color:var(--text-color);">Reverse Lines</button>
                 </div>
                 <textarea id="txtOut" rows="5" class="search-bar mt-4" placeholder="Result..." readonly style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
+                <div class="mt-3 text-center">
+                    <button class="btn" id="copyRevBtn" style="background:var(--card-bg); border:1px solid var(--border); color:var(--text-color);">Copy Result</button>
+                </div>
             </div>
         `;
+
+        function reverseGraphemes(str) {
+            if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+                const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+                return Array.from(segmenter.segment(str), s => s.segment).reverse().join('');
+            }
+            return Array.from(str).reverse().join('');
+        }
+
+        const txtIn = document.getElementById('txtIn');
+        const txtOut = document.getElementById('txtOut');
+
         document.getElementById('actionBtn').addEventListener('click', () => {
-             document.getElementById('txtOut').value = document.getElementById('txtIn').value.split('').reverse().join('');
+            txtOut.value = reverseGraphemes(txtIn.value);
+        });
+
+        document.getElementById('revWordsBtn').addEventListener('click', () => {
+            const val = txtIn.value;
+            const lines = val.split('\n');
+            const reversedLines = lines.map(line => {
+                const parts = line.split(/(\s+)/);
+                return parts.filter(Boolean).reverse().join('');
+            });
+            txtOut.value = reversedLines.join('\n');
+        });
+
+        document.getElementById('revLinesBtn').addEventListener('click', () => {
+            txtOut.value = txtIn.value.split('\n').reverse().join('\n');
+        });
+
+        document.getElementById('copyRevBtn').addEventListener('click', () => {
+            const val = txtOut.value;
+            if (!val) {
+                showToast("No text to copy", "info");
+                return;
+            }
+            navigator.clipboard.writeText(val).then(() => {
+                const b = document.getElementById('copyRevBtn');
+                b.textContent = 'Copied!';
+                showToast("Copied to clipboard!", "success");
+                setTimeout(() => b.textContent = 'Copy Result', 1500);
+            });
         });
     }
 
@@ -2202,6 +2247,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <button class="btn primary-btn" id="decBtn">Decode</button>
                 </div>
                 <textarea id="txtOut" rows="5" class="search-bar mt-4" placeholder="Result..." readonly style="width:100%; border-radius:0.5rem; resize:vertical;"></textarea>
+                <div class="mt-3 text-center">
+                    <button class="btn" id="copyUrlBtn" style="background:var(--card-bg);border:1px solid var(--border);color:var(--text-color);">Copy Result</button>
+                </div>
             </div>
         `;
         document.getElementById('encBtn').addEventListener('click', () => {
@@ -2210,7 +2258,20 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('decBtn').addEventListener('click', () => {
              try {
                 document.getElementById('txtOut').value = decodeURIComponent(document.getElementById('txtIn').value);
-             } catch(e) { console.error(e); showToast("Invalid URL encoding. The file may be corrupt or invalid.", "warning"); }
+             } catch(e) {
+                console.error('URI malformed decode error:', e);
+                showToast("URI malformed: check for standalone '%' or invalid escape sequences.", "warning");
+             }
+        });
+        document.getElementById('copyUrlBtn').addEventListener('click', () => {
+             const v = document.getElementById('txtOut').value;
+             if (!v) return showToast("No text to copy", "info");
+             navigator.clipboard.writeText(v).then(() => {
+                 const b = document.getElementById('copyUrlBtn');
+                 b.textContent = 'Copied!';
+                 showToast("Copied to clipboard!", "success");
+                 setTimeout(() => b.textContent = 'Copy Result', 1500);
+             });
         });
     }
 
@@ -2622,14 +2683,14 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
 
         function calc() {
-            const p = parseFloat(document.getElementById('origPrice').value) || 0;
+            const p = Math.max(0, parseFloat(document.getElementById('origPrice').value) || 0);
             const d = parseFloat(document.getElementById('discInput').value) || 0;
             const t = parseFloat(document.getElementById('taxRate').value) || 0;
 
             const discounted = Math.max(0, p * (1 - d / 100));
             const tax = discounted * (t / 100);
-            const finalP = discounted + tax;
-            const savings = Math.max(0, p - discounted);
+            const finalP = Math.max(0, discounted + tax);
+            const savings = Math.max(0, p - finalP);
 
             document.getElementById('finalPrice').textContent = '$' + finalP.toFixed(2);
             document.getElementById('totalSavings').textContent = '$' + savings.toFixed(2) + ' (' + d + '%)';
@@ -2785,11 +2846,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderAgeCalculator(el) {
+        const todayStr = new Date().toISOString().split('T')[0];
         el.innerHTML = `
             <div class="tool-ui text-center" style="max-width:440px; margin:0 auto;">
                 <div style="text-align:left; margin-bottom:1.25rem;">
                     <label style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Date of Birth</label>
-                    <input type="date" id="dob" class="search-bar w-full mt-1">
+                    <input type="date" id="dob" class="search-bar w-full mt-1" max="${todayStr}">
                 </div>
 
                 <div id="resCard" style="display:none; background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; text-align:left;">
@@ -2804,8 +2866,15 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
 
+        const dob = document.getElementById('dob');
+        dob.max = todayStr;
+
         function calc() {
-            const val = document.getElementById('dob').value;
+            if (dob.value > todayStr) {
+                dob.value = todayStr;
+                showToast('Birthdate cannot be in the future. Clamped to today.', 'warning');
+            }
+            const val = dob.value;
             const resCard = document.getElementById('resCard');
             if (!val) { resCard.style.display = 'none'; return; }
 
@@ -2816,8 +2885,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (birthDate > today) {
                 resCard.style.display = 'block';
                 document.getElementById('mainAge').textContent = 'Date is in the future!';
-                document.getElementById('totalDays').textContent = '-';
-                document.getElementById('nextBday').textContent = '-';
+                document.getElementById('totalDays').textContent = 'N/A';
+                document.getElementById('nextBday').textContent = 'N/A';
+                showToast('Birthdate cannot be in the future. Please select a valid past date.', 'warning');
                 return;
             }
 
@@ -2852,9 +2922,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // Default to 25 years ago today
         const def = new Date();
         def.setFullYear(def.getFullYear() - 25);
-        document.getElementById('dob').value = def.toISOString().split('T')[0];
+        dob.value = def.toISOString().split('T')[0];
 
-        document.getElementById('dob').addEventListener('input', calc);
+        dob.addEventListener('input', calc);
+        dob.addEventListener('change', calc);
         calc();
     }
 
@@ -3013,12 +3084,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const profit = rev - cost;
             const margin = rev > 0 ? (profit / rev) * 100 : 0;
+            // Guard against Cost <= 0 to prevent Markup = Infinity% or division by zero
             const markup = cost > 0 ? (profit / cost) * 100 : 0;
 
             gp.textContent = '$' + profit.toFixed(2);
             gp.style.color = profit >= 0 ? '#10b981' : '#ef4444';
             pm.textContent = margin.toFixed(2) + '%';
-            mu.textContent = markup.toFixed(2) + '%';
+            if (cost <= 0) {
+                mu.textContent = '0.00%';
+            } else {
+                mu.textContent = markup.toFixed(2) + '%';
+            }
         }
 
         document.getElementById('cost').addEventListener('input', calc);
@@ -6349,7 +6425,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         input.addEventListener('change', () => {
-            const additions = Array.from(input.files || []).filter(f => f && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)));
+            const rawFiles = Array.from(input.files || []);
+            const zeroByte = rawFiles.find(f => f && f.size === 0);
+            if (zeroByte) {
+                showToast('Cannot process empty (0-byte) PDF file: "' + (zeroByte.name || 'document.pdf') + '".', 'warning');
+            }
+            const additions = rawFiles.filter(f => f && f.size > 0 && (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)));
             selectedFiles.push(...additions);
             renderQueue();
             input.value = '';
@@ -6365,6 +6446,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.getElementById('actionBtn').addEventListener('click', async () => {
             if (selectedFiles.length < 2) return showToast('Please select at least 2 PDF files to merge.', 'warning');
+            if (selectedFiles.some(f => f.size === 0)) return showToast('Cannot process empty (0-byte) PDF files.', 'warning');
             const btn = document.getElementById('actionBtn');
             btn.disabled = true;
             btn.textContent = 'Merging PDFs...';
@@ -6430,6 +6512,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const file = document.getElementById('inFile').files[0];
             const rangeStr = document.getElementById('tRange').value.trim();
             if (!file) return showToast('Please select a PDF file first.', 'warning');
+            if (file.size === 0) return showToast('Cannot process empty (0-byte) PDF file.', 'warning');
             if (!rangeStr) return showToast('Please specify which pages to split (e.g. 1-3, 5).', 'warning');
 
             const btn = document.getElementById('actionBtn');
@@ -6494,6 +6577,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('actionBtn').addEventListener('click', async () => {
             const file = document.getElementById('inFile').files[0];
             if (!file) return showToast('Please select a PDF file first.', 'warning');
+            if (file.size === 0) return showToast('Cannot process empty (0-byte) PDF file.', 'warning');
 
             const btn = document.getElementById('actionBtn');
             btn.disabled = true;
@@ -7797,18 +7881,76 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
         `;
+
+        function escapeCsvField(val) {
+            if (val === undefined || val === null) return '';
+            const str = typeof val === 'object' ? JSON.stringify(val) : String(val);
+            if (/[",\r\n]/.test(str)) {
+                return '"' + str.replace(/"/g, '""') + '"';
+            }
+            return str;
+        }
+
         document.getElementById('convertBtn').addEventListener('click', () => {
+            const raw = document.getElementById('jsonInput').value.trim();
+            if (!raw) {
+                return showToast('Please enter JSON data to convert', 'warning');
+            }
             try {
-                const data = JSON.parse(document.getElementById('jsonInput').value);
-                if (!Array.isArray(data) || data.length === 0) return showToast('Enter a JSON array of objects', "warning");
-                const keys = Object.keys(data[0]);
-                let csv = keys.join(',') + '\n';
-                data.forEach(row => { csv += keys.map(k => { const v = row[k] !== undefined ? String(row[k]) : ''; return v.includes(',') || v.includes('"') ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',') + '\n'; });
+                const data = JSON.parse(raw);
+                if (!Array.isArray(data)) {
+                    return showToast('Enter a JSON array of objects', 'warning');
+                }
+                if (data.length === 0) {
+                    document.getElementById('csvOutput').value = '';
+                    showToast('JSON array is empty. No tabular data to convert.', 'info');
+                    return;
+                }
+                const allKeys = Array.from(new Set(data.flatMap(row => (typeof row === 'object' && row !== null) ? Object.keys(row) : [])));
+                if (allKeys.length === 0) {
+                    document.getElementById('csvOutput').value = '';
+                    showToast('No object properties found in JSON array.', 'warning');
+                    return;
+                }
+                let csv = allKeys.map(escapeCsvField).join(',') + '\r\n';
+                data.forEach(row => {
+                    if (typeof row === 'object' && row !== null) {
+                        csv += allKeys.map(k => escapeCsvField(row[k])).join(',') + '\r\n';
+                    }
+                });
                 document.getElementById('csvOutput').value = csv;
-            } catch(e) { showToast('Invalid JSON', "warning"); }
+                showToast('Converted JSON to RFC 4180 CSV successfully!', 'success');
+            } catch(e) {
+                console.error(e);
+                showToast('Invalid JSON syntax', 'warning');
+            }
         });
-        document.getElementById('copyCsvBtn').addEventListener('click', () => { const v = document.getElementById('csvOutput').value; if (v) navigator.clipboard.writeText(v).then(() => { const b = document.getElementById('copyCsvBtn'); b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy CSV', 1500); }); });
-        document.getElementById('downloadCsvBtn').addEventListener('click', () => { const v = document.getElementById('csvOutput').value; if (v) { const blob = new Blob([v], {type:'text/csv'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'data.csv'; a.click(); } });
+        document.getElementById('copyCsvBtn').addEventListener('click', () => {
+            const v = document.getElementById('csvOutput').value;
+            if (v) {
+                navigator.clipboard.writeText(v).then(() => {
+                    const b = document.getElementById('copyCsvBtn');
+                    b.textContent = 'Copied!';
+                    showToast('Copied CSV to clipboard!', 'success');
+                    setTimeout(() => b.textContent = 'Copy CSV', 1500);
+                });
+            } else {
+                showToast('No CSV content to copy', 'info');
+            }
+        });
+        document.getElementById('downloadCsvBtn').addEventListener('click', () => {
+            const v = document.getElementById('csvOutput').value;
+            if (v) {
+                const blob = new Blob([v], {type:'text/csv;charset=utf-8;'});
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'data.csv';
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+            } else {
+                showToast('No CSV content to download', 'info');
+            }
+        });
     }
 
     function renderImageToBase64(el) {
@@ -8110,8 +8252,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
         for (let i = 0; i < files.length; i++) {
             const file = files[i];
-            const fileName = file.name.toLowerCase();
-            const fileType = file.type.toLowerCase();
+            const fileName = (file.name || '').toLowerCase();
+            const fileType = (file.type || '').toLowerCase();
+
+            if (file.size === 0) {
+                const msg = (isPdfTool || /\.pdf$/i.test(fileName))
+                    ? 'Cannot process empty (0-byte) PDF file: "' + (file.name || 'document.pdf') + '". Please select a valid document.'
+                    : 'Cannot process empty (0-byte) file: "' + (file.name || 'file') + '". Please select a valid file.';
+                showSizeError(msg);
+                try { showToast(msg, "warning"); } catch (e) {}
+                if (inputElement) inputElement.value = '';
+                return false;
+            }
 
             if (acceptRules.length && !acceptRules.some(rule => matchesAcceptRule(fileName, fileType, rule))) {
                 const msg = `Only ${acceptRules.join(', ')} files are allowed here.`;

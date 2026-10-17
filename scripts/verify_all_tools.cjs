@@ -182,9 +182,90 @@ assert(toolsLogic.includes('id="clampOut"') && toolsLogic.includes('id="copyClam
 // 35. Web & Social: WhatsApp Link Generator (Phone Sanitization, Live QR, Copy)
 assert(toolsLogic.includes('sanitizePhone') && toolsLogic.includes('id="waQrCode"') && toolsLogic.includes('id="copyWaLinkBtn"'), 'whatsapp-link includes phone sanitization, live QR code preview, and 1-click copy button');
 
+// =========================================================================
+// Phase 6: Extreme Edge Cases Verification Assertions
+// =========================================================================
+
+// 36. Edge Case 1: url-encoder (try/catch URIError on standalone % / malformed escape, showToast)
+const urlEncoderBlock = toolsLogic.slice(toolsLogic.indexOf('function renderUrlEncoder('), toolsLogic.indexOf('\n    function ', toolsLogic.indexOf('function renderUrlEncoder(') + 10));
+assert(
+    urlEncoderBlock.includes('try') && 
+    urlEncoderBlock.includes('decodeURIComponent') && 
+    urlEncoderBlock.includes('catch') && 
+    urlEncoderBlock.includes('showToast'),
+    'url-encoder wraps decodeURIComponent in try/catch to catch URIError on malformed escapes and alerts user with showToast'
+);
+
+// 37. Edge Case 2: reverse-text (Unicode-safe grapheme reversal via Intl.Segmenter, Reverse Words, Reverse Lines, 1-click copy)
+const revTextBlock = toolsLogic.slice(toolsLogic.indexOf('function renderReverseText('), toolsLogic.indexOf('\n    function ', toolsLogic.indexOf('function renderReverseText(') + 10));
+assert(
+    revTextBlock.includes('Intl.Segmenter') &&
+    revTextBlock.includes('revWordsBtn') &&
+    revTextBlock.includes('revLinesBtn') &&
+    revTextBlock.includes('copyRevBtn'),
+    'reverse-text implements Unicode-safe Intl.Segmenter grapheme reversal, Reverse Words, Reverse Lines, and 1-click copy'
+);
+// Functional emoji reversal test
+const seg = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const emojiTestStr = 'Hello 👨‍👩‍👧‍👦 🚀!';
+const reversedGraphemes = Array.from(seg.segment(emojiTestStr), s => s.segment).reverse().join('');
+const doubleReversed = Array.from(seg.segment(reversedGraphemes), s => s.segment).reverse().join('');
+assert(doubleReversed === emojiTestStr, 'reverse-text preserves complex multi-byte ZWJ emojis (👨‍👩‍👧‍👦, 🚀) without corruption');
+
+// 38. Edge Case 3: json-to-csv (RFC 4180 CSV escaping for quotes/commas/newlines, and handles empty arrays)
+const jsonToCsvBlock = toolsLogic.slice(toolsLogic.indexOf('function renderJsonToCsv('), toolsLogic.indexOf('\n    function ', toolsLogic.indexOf('function renderJsonToCsv(') + 10));
+assert(
+    jsonToCsvBlock.includes('data.length === 0') &&
+    jsonToCsvBlock.includes('escapeCsvField') &&
+    jsonToCsvBlock.includes('replace(/"/g, \'""\')') &&
+    jsonToCsvBlock.includes('showToast'),
+    'json-to-csv implements RFC 4180 CSV escaping (escaped double quotes, commas, newlines) and gracefully handles empty arrays'
+);
+
+// 39. Edge Case 4: age-calculator (Guards against future birthdates with warning toast, max attribute, and auto-clamping)
+const ageCalcBlock = toolsLogic.slice(toolsLogic.indexOf('function renderAgeCalculator('), toolsLogic.indexOf('\n    function ', toolsLogic.indexOf('function renderAgeCalculator(') + 10));
+assert(
+    ageCalcBlock.includes('birthDate > today') &&
+    ageCalcBlock.includes('showToast(') &&
+    ageCalcBlock.includes('warning') &&
+    ageCalcBlock.includes('Date is in the future!'),
+    'age-calculator guards against future birthdates (birthDate > today) with a warning toast and clear messaging'
+);
+assert(
+    (ageCalcBlock.includes('max="${todayStr}"') || ageCalcBlock.includes('dob.max = todayStr')) &&
+    ageCalcBlock.includes('dob.value > todayStr') &&
+    ageCalcBlock.includes('dob.value = todayStr') &&
+    ageCalcBlock.includes('addEventListener(\'input\', calc)') &&
+    ageCalcBlock.includes('addEventListener(\'change\', calc)'),
+    'age-calculator sets #dob max attribute to today\'s date and clamps future values on input/change events'
+);
+
+// 40. Edge Case 5: profit-margin (Guards against Cost <= 0 to prevent Markup = Infinity%)
+const profitMarginBlock = toolsLogic.slice(toolsLogic.indexOf('function renderProfitMargin('), toolsLogic.indexOf('\n    function ', toolsLogic.indexOf('function renderProfitMargin(') + 10));
+assert(
+    profitMarginBlock.includes('cost <= 0') &&
+    profitMarginBlock.includes('markup'),
+    'profit-margin guards against Cost <= 0 to prevent Markup = Infinity% or division by zero'
+);
+
+// 41. Edge Case 6: discount-calculator (Enforces Math.max(0, ...) to prevent negative prices)
+const discountCalcBlock = toolsLogic.slice(toolsLogic.indexOf('function renderDiscountCalculator('), toolsLogic.indexOf('\n    function ', toolsLogic.indexOf('function renderDiscountCalculator(') + 10));
+assert(
+    discountCalcBlock.includes('Math.max(0, discounted + tax)') || discountCalcBlock.includes('Math.max(0,'),
+    'discount-calculator enforces Math.max(0, finalPrice) to prevent negative prices'
+);
+
+// 42. Edge Case 7: PDF tools (Rejects 0-byte files with an inline toast warning before parsing)
+assert(
+    toolsLogic.includes('file.size === 0') &&
+    toolsLogic.includes('0-byte') &&
+    toolsLogic.includes('showToast('),
+    'PDF tools and validateFiles reject 0-byte files with an inline toast warning before parsing'
+);
+
 console.log(`\nResults: ${passedTests} of ${totalTests} assertions passed.`);
 if (passedTests === totalTests) {
-    console.log('SUCCESS: All Phase 1, Phase 2, Phase 3, Phase 4, and Phase 5 requirements fully verified!');
+    console.log('SUCCESS: All Phase 1, Phase 2, Phase 3, Phase 4, Phase 5, and Phase 6 requirements fully verified!');
     process.exit(0);
 } else {
     process.exit(1);

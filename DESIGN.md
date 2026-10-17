@@ -109,6 +109,17 @@
 
 ---
 
-## 10. Living Synchronization Invariant
+## 10. Extreme Edge Case Hardening Specifications (Phase 6)
+* **URL Encoder / Decoder:** Wrapped `decodeURIComponent` in `try / catch` blocks to gracefully catch `URIError: URI malformed` on standalone `%` or invalid escape sequences, surfacing inline warning notifications via `showToast` without unhandled runtime exceptions. Includes 1-click clipboard copy.
+* **Reverse Text:** Unicode-safe grapheme cluster traversal using `Intl.Segmenter` (`granularity: 'grapheme'`) ensuring composite multi-byte emojis (e.g. `👨‍👩‍👧‍👦`, `🚀`) and ZWJ sequences reverse without character corruption or split code units. Added "Reverse Words" and "Reverse Lines" modes with 1-click clipboard copy.
+* **JSON to CSV:** RFC 4180 CSV compliance with automated field escaping (cells containing commas, newlines `\r`/`\n`, or double quotes are wrapped in double quotes and internal quotes escaped as `""`). Handles empty arrays `[]` gracefully with informative inline feedback without crashing.
+* **Age Calculator:** Future birthdate prevention enforcing native date picker HTML `max="${todayStr}"` attribute (graying out and disabling all future dates) combined with reactive input/change event clamping (`dob.value > todayStr` automatically clamped to `todayStr` with an inline warning toast), plus fallback `birthDate > today` guard to ensure negative or impossible age calculations are physically impossible.
+* **Profit Margin:** Cost division-by-zero guard (`cost <= 0`) guaranteeing that markup displays safe values (`0.00%`) instead of evaluating to `Infinity%` or `NaN%`.
+* **Discount Calculator:** Non-negative final price enforcement via `Math.max(0, finalPrice)`, protecting against negative original prices or excessive tax/discount configurations.
+* **PDF & File Tools:** Pre-parsing zero-byte rejection guard in `validateFiles` and file handlers, intercepting empty files at the capture stage with an inline warning toast and visual error banner before any downstream library buffers execute.
+
+---
+
+## 11. Living Synchronization Invariant
 * Whenever new tools, interactions, or styling are added or modified, this document is updated concurrently to prevent design stagnation and drift.
 
