@@ -33,8 +33,8 @@ function getMixedToolsData(data) {
 const mixedToolsData = getMixedToolsData(toolsData);
 // Fixed date reflecting when site content last changed; used for sitemap lastmod
 // so builds don't churn every lastmod to today's date.
-const SITE_LAST_UPDATED = '2026-11-03';
-const ASSET_VERSION = '2026-11-03-v79-qa-overhaul';
+const SITE_LAST_UPDATED = '2026-11-04';
+const ASSET_VERSION = '2026-11-04-v80-tool-redesign';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-11-03-current';
 
 // Single source of truth for category metadata: colors, filter slugs and labels.
@@ -52,6 +52,55 @@ const CATEGORY_META = [
 const CATEGORY_COUNT = {};
 for (const m of CATEGORY_META) CATEGORY_COUNT[m.cat] = toolsData.filter(t => t.cat === m.cat).length;
 const TOTAL_TOOL_COUNT = toolsData.length;
+const CATEGORY_BY_NAME = Object.fromEntries(CATEGORY_META.map((m) => [m.cat, m]));
+
+// Short, category-aware tips shown in the tool page sidebar.
+const CATEGORY_TIPS = {
+  Image: [
+    'Use PNG for transparency, JPG for photos and WebP for the smallest web files.',
+    'Compress first, then resize - it keeps more detail at smaller sizes.',
+    'Check the output preview before downloading to confirm quality.'
+  ],
+  PDF: [
+    'Everything runs on your device - large PDFs can take a few seconds.',
+    'Merge or split first, then compress the final document.',
+    'Keep the original file until you have checked the downloaded result.'
+  ],
+  Text: [
+    'Paste directly into the editor - counts update as you type.',
+    'Use copy or download to move the result into your own workflow.',
+    'Clear the editor between unrelated documents to avoid mixing data.'
+  ],
+  Dev: [
+    'Use the copy button to move formatted output straight into your editor.',
+    'Validation errors point to the exact position in your input.',
+    'All formatting and checks happen locally - nothing is uploaded.'
+  ],
+  Calc: [
+    'Results recalculate instantly as you change any value.',
+    'Use the reset action to start a fresh calculation.',
+    'Check the units and currency before relying on a result.'
+  ],
+  QR: [
+    'Test the generated QR code with your phone camera before printing.',
+    'Keep good contrast between the code and background for reliable scans.',
+    'Shorter links create simpler, easier-to-scan codes.'
+  ],
+  SEO: [
+    'Aim for a unique title and description on every page.',
+    'Preview how search and social platforms will display your content.',
+    'Use the generated markup as a starting point, then refine the copy.'
+  ],
+  Personality: [
+    'Answer honestly and quickly - your first instinct is usually the most accurate.',
+    'There are no right or wrong answers, only useful patterns.'
+  ]
+};
+const DEFAULT_TIPS = [
+  'Everything runs locally in your browser - nothing is uploaded.',
+  'Use the reset action to start over at any time.',
+  'Results are ready instantly, with copy and download options where relevant.'
+];
 
 const categoryPillsHtml = [
   '<button class="filter-btn category-btn active" data-filter="all">All Tools</button>',
@@ -271,7 +320,7 @@ const head = `
 <link rel="manifest" href="/manifest.json">
 <link rel="api-catalog" href="/.well-known/api-catalog">
 <link rel="service-doc" href="/docs/api">
-<meta name="theme-color" content="#0B0E14">
+<meta name="theme-color" content="#070A12">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -503,38 +552,114 @@ const toolTemplate = `
 </head>
 <body>
   ${header}
-  <main class="main-content" id="main-content" tabindex="-1">
-    <div style="max-width: 1280px; margin: 0 auto 1.25rem; padding: 0 1rem;">
+  <main class="main-content tool-page" id="main-content" tabindex="-1">
+    <div class="tool-topline">
       <a id="nav-back-btn" class="nav-back-btn" href="/" aria-label="Go back to parent page" style="display: none;">
         <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
         <span class="back-text">Back</span>
       </a>
+      <nav class="breadcrumb-nav tool-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="/tools?cat={{catFilter}}">{{catLabel}}</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current" aria-current="page">{{title}}</span>
+      </nav>
     </div>
-    <article class="tool-page-container">
-      <div style="margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.75rem;">
-        <span class="card-category-badge" style="position: relative; top: 0; right: 0; display: inline-block; color: {{catColor}}; border-color: {{catBorder}}; background-color: {{catBg}};">{{catUpper}}</span>
-      </div>
-      <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.6rem;">
-        <div class="icon-box" style="color: {{catColor}}; background-color: {{catBg}}; width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-          <span class="material-symbols-outlined" style="font-size: 28px;">{{iconName}}</span>
+
+    <header class="tool-hero">
+      <div class="tool-hero-orb tool-hero-orb-a" aria-hidden="true"></div>
+      <div class="tool-hero-orb tool-hero-orb-b" aria-hidden="true"></div>
+      <div class="tool-hero-main">
+        <div class="tool-hero-icon" style="color: {{catColor}}; background: {{catBg}}; border-color: {{catBorder}};">
+          <span class="material-symbols-outlined">{{iconName}}</span>
         </div>
-        <h1 class="tool-header-title" style="margin-bottom: 0;">{{title}}</h1>
+        <div class="tool-hero-copy">
+          <span class="tool-kicker" style="color: {{catColor}}; border-color: {{catBorder}}; background: {{catBg}};">{{catUpper}}</span>
+          <h1 class="tool-header-title">{{title}}</h1>
+          <p class="tool-header-desc">{{desc}}</p>
+          <ul class="tool-trust-row" aria-label="Tool guarantees">
+            <li><span class="material-symbols-outlined">shield_lock</span>100% client-side</li>
+            <li><span class="material-symbols-outlined">bolt</span>Instant results</li>
+            <li><span class="material-symbols-outlined">payments</span>Free forever</li>
+          </ul>
+        </div>
       </div>
-      <p class="tool-header-desc">{{desc}}</p>
-      <div id="tool-app-container" class="tool-workspace" data-tool-id="{{id}}" data-category="{{cat}}" data-title="{{title}}" data-ui-template="${TOOL_UI_TEMPLATE_VERSION}">
-         <p style="color: var(--text-muted);">Loading tool workspace...</p>
+      <div class="tool-hero-actions">
+        <button type="button" class="tool-ghost-btn" id="tool-copy-link">
+          <span class="material-symbols-outlined">link</span>
+          <span class="tool-copy-label">Copy link</span>
+        </button>
       </div>
-    </article>
-    <section class="tool-page-container">
-      {{content}}
-    </section>
-    <section class="tool-page-container">
-      <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text-color);">Frequently Asked Questions</h2>
-      <div style="display: flex; flex-direction: column; gap: 0.85rem;">
-        {{faqs}}
+    </header>
+
+    <div class="tool-layout">
+      <div class="tool-main-col">
+        <section class="tool-workspace-panel" aria-label="{{title}} workspace">
+          <div class="workspace-topbar">
+            <div class="workspace-eyebrow">
+              <span class="workspace-live-dot" aria-hidden="true"></span>
+              Live workspace
+            </div>
+            <div class="workspace-tools">
+              <span class="workspace-status" id="tool-status" role="status" aria-live="polite" data-state="loading">Preparing…</span>
+              <button type="button" class="workspace-reset" id="tool-reset-btn" title="Reset this tool">
+                <span class="material-symbols-outlined">restart_alt</span>
+                Reset
+              </button>
+            </div>
+          </div>
+          <div id="tool-app-container" class="tool-workspace" data-tool-id="{{id}}" data-category="{{cat}}" data-title="{{title}}" data-ui-template="${TOOL_UI_TEMPLATE_VERSION}">
+            <div class="tool-skeleton" aria-hidden="true">
+              <div class="tool-skeleton-line" style="width: 42%;"></div>
+              <div class="tool-skeleton-block"></div>
+              <div class="tool-skeleton-line" style="width: 68%;"></div>
+            </div>
+          </div>
+          <div class="workspace-footnote">
+            <span class="material-symbols-outlined">lock</span>
+            Your files and text are processed in this browser and never uploaded.
+          </div>
+        </section>
+
+        <section class="tool-info-card" aria-label="About this tool">
+          {{content}}
+        </section>
+
+        <section class="tool-faq-card" id="faq" aria-label="Frequently asked questions">
+          <div class="tool-section-head">
+            <span class="tool-section-kicker">Answers</span>
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="tool-faq-list">
+            {{faqs}}
+          </div>
+        </section>
       </div>
-    </section>
-    {{relatedTools}}
+
+      <aside class="tool-side-col" aria-label="Tool sidebar">
+        <section class="tool-side-card tool-side-highlight">
+          <div class="tool-side-icon">
+            <span class="material-symbols-outlined">verified_user</span>
+          </div>
+          <h2>Private by design</h2>
+          <p>No uploads, no accounts and no tracking of your content. Everything happens on your device.</p>
+          <a class="tool-side-cta" href="/tools">
+            Browse all {{toolCount}} tools
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </section>
+
+        <section class="tool-side-card">
+          <h2>Quick tips</h2>
+          <ul class="tool-tips-list">
+            {{quickTips}}
+          </ul>
+        </section>
+
+        {{relatedTools}}
+      </aside>
+    </div>
   </main>
   ${footer}
   <script src="/assets/js/tools-logic.js?v=${ASSET_VERSION}" defer></script>
@@ -546,24 +671,64 @@ if (!fs.existsSync(path.join(process.cwd(), 'tools'))) {
   fs.mkdirSync(path.join(process.cwd(), 'tools'));
 }
 
+// Category-aware wording for the "how to use" steps.
+const STEP_INPUT_TEXT = {
+  Image: 'Upload an image or drag and drop it into the workspace.',
+  PDF: 'Upload your PDF, or select several files when the tool supports it.',
+  Text: 'Paste or type your text directly into the editor.',
+  Dev: 'Paste your code, JSON or data into the workspace.',
+  Calc: 'Enter your values into the fields above.',
+  QR: 'Enter the text, URL or details you want to encode.',
+  SEO: 'Paste your content or enter your page details.',
+  Personality: 'Work through the questions at your own pace.'
+};
+
 // Generate unique SEO content per tool
 function generateToolContent(tool) {
   const title = tool.title;
   const desc = tool.desc;
+  const stepOne = STEP_INPUT_TEXT[tool.cat] || 'Upload a file or paste your content into the workspace above.';
 
   return `
-    <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--text-color);">About ${escapeHtml(title)}</h2>
-    <p style="margin-bottom: 1rem; color: var(--text-muted);">${escapeHtml(desc)} All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
-    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-color);">How to Use</h3>
-    <ol style="padding-left: 1.25rem; margin-bottom: 1rem; color: var(--text-muted);">
-      <li style="margin-bottom: 0.35rem;">Upload or paste your input into the workspace above.</li>
-      <li style="margin-bottom: 0.35rem;">Adjust your desired settings or preferences.</li>
-      <li style="margin-bottom: 0.35rem;">Click process to view or download your results instantly.</li>
-    </ol>
+    <div class="tool-section-head">
+      <span class="tool-section-kicker">Guide</span>
+      <h2>About ${escapeHtml(title)}</h2>
+    </div>
+    <p class="tool-about-text">${escapeHtml(desc)} Everything runs directly inside your browser, so no files or text are sent to an external server. That keeps your content private and makes the tool respond instantly.</p>
+    <div class="tool-howto">
+      <h3>How to use it</h3>
+      <ol class="tool-steps">
+        <li>
+          <span class="tool-step-num" aria-hidden="true">1</span>
+          <div class="tool-step-copy">
+            <strong>Add your input</strong>
+            <p>${escapeHtml(stepOne)}</p>
+          </div>
+        </li>
+        <li>
+          <span class="tool-step-num" aria-hidden="true">2</span>
+          <div class="tool-step-copy">
+            <strong>Adjust the settings</strong>
+            <p>Fine-tune the options until the live preview matches what you need.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tool-step-num" aria-hidden="true">3</span>
+          <div class="tool-step-copy">
+            <strong>Copy or download the result</strong>
+            <p>Use the actions in the workspace to copy the output or save it to your device.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <p class="tool-privacy-note">
+      <span class="material-symbols-outlined" aria-hidden="true">shield_lock</span>
+      <span><strong>Privacy first.</strong> ${escapeHtml(title)} processes everything locally. Closing the page clears the working data.</span>
+    </p>
   `;
 }
 
-// Generate related tools section
+// Generate the compact related-tools rail shown in the tool sidebar
 function generateRelatedTools(tool) {
   const cat = tool.cat.toLowerCase();
   const sameCategory = toolsData.filter(t => t.cat.toLowerCase() === cat && t.id !== tool.id);
@@ -571,15 +736,37 @@ function generateRelatedTools(tool) {
 
   const seed = Array.from(tool.id).reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
   const start = seed % sameCategory.length;
-  // Wrap around so small categories still produce a full row of related tools
+  // Wrap around so small categories still produce a full list
   const selected = [...sameCategory, ...sameCategory].slice(start, start + 4);
+  const meta = CATEGORY_BY_NAME[tool.cat] || { filter: 'all', label: tool.cat };
+
+  const items = selected.map((t) => {
+    const c = CAT_COLOR_MAP[t.cat] || CAT_COLOR_FALLBACK;
+    const icon = getMaterialIconName(t.title, t.cat, t.id);
+    return `
+      <a class="tool-related-item" href="/tools/${escapeHtml(t.id)}">
+        <span class="tool-related-icon" style="color: ${c.text}; background: ${c.bg}; border-color: ${c.border};">
+          <span class="material-symbols-outlined">${icon}</span>
+        </span>
+        <span class="tool-related-copy">
+          <strong>${escapeHtml(t.title)}</strong>
+          <small>${escapeHtml(t.desc)}</small>
+        </span>
+        <span class="material-symbols-outlined tool-related-arrow" aria-hidden="true">chevron_right</span>
+      </a>
+    `;
+  }).join('');
 
   return `
-    <section style="margin-bottom: 2rem;">
-      <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text-color);">Related Tools</h2>
-      <div class="tools-grid">
-        ${selected.map((t, i) => getToolHtml(t, i)).join('')}
+    <section class="tool-side-card tool-side-related">
+      <h2>Related tools</h2>
+      <div class="tool-related-list">
+        ${items}
       </div>
+      <a class="tool-related-all" href="/tools?cat=${meta.filter}">
+        View all ${escapeHtml(meta.label)}
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
     </section>
   `;
 }
@@ -601,6 +788,13 @@ toolsData.forEach(tool => {
   html = html.replace(/{{seoTitle}}/g, escapeHtml(tool.seoTitle));
   html = html.replace(/{{seoDesc}}/g, escapeHtml(tool.seoDesc));
 
+  const catMeta = CATEGORY_BY_NAME[tool.cat] || { label: tool.cat, filter: 'all' };
+  const tips = CATEGORY_TIPS[tool.cat] || DEFAULT_TIPS;
+  html = html.replace(/{{catFilter}}/g, escapeHtml(catMeta.filter));
+  html = html.replace(/{{catLabel}}/g, escapeHtml(catMeta.label));
+  html = html.replace(/{{toolCount}}/g, String(TOTAL_TOOL_COUNT));
+  html = html.replace(/{{quickTips}}/g, tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join(''));
+
   html = html.replace(/{{content}}/g, generateToolContent(tool));
   html = html.replace(/{{relatedTools}}/g, generateRelatedTools(tool));
 
@@ -608,7 +802,7 @@ toolsData.forEach(tool => {
   let faqMainEntity = [];
   if (tool.faqs) {
     tool.faqs.forEach(f => {
-      faqsHtml += `<details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">${escapeHtml(f.q)}</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">${escapeHtml(f.a)}</p></details>`;
+      faqsHtml += `<details class="tool-faq-item"><summary class="tool-faq-question"><span>${escapeHtml(f.q)}</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">${escapeHtml(f.a)}</p></details>`;
       faqMainEntity.push({
         "@type": "Question",
         "name": f.q,

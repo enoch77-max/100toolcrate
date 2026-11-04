@@ -734,16 +734,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    (async () => {
+    const statusEl = document.getElementById('tool-status');
+    const resetBtn = document.getElementById('tool-reset-btn');
+    const copyBtn = document.getElementById('tool-copy-link');
+    let hasTracked = false;
+
+    function setToolStatus(message, state) {
+        if (!statusEl) return;
+        statusEl.textContent = message;
+        if (state) {
+            statusEl.setAttribute('data-state', state);
+        } else {
+            statusEl.removeAttribute('data-state');
+        }
+    }
+
+    async function mountTool(options = {}) {
+        const isReset = options.reset === true;
+        if (resetBtn) resetBtn.disabled = true;
+        container.classList.remove('tool-ready');
+
         const requiredLibs = TOOL_LIBRARIES[toolId] || [];
         if (requiredLibs.length > 0) {
-            container.innerHTML = `
-                <div style="padding: 3rem 1rem; text-align: center; color: var(--text-muted);">
-                    <div style="display:inline-block; width:36px; height:36px; border:3px solid var(--border-light, rgba(255,255,255,0.1)); border-top-color:var(--primary, #06b6d4); border-radius:50%; animation: toolSpin 0.8s linear infinite;"></div>
-                    <p style="margin-top:1rem; font-size: 0.95rem;">Initializing tool engine...</p>
-                    <style>@keyframes toolSpin { to { transform: rotate(360deg); } }</style>
-                </div>
-            `;
+            setToolStatus('Loading engine\u2026', 'loading');
             try {
                 await ensureLibraries(requiredLibs);
             } catch (libErr) {
@@ -752,22 +765,89 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        if (ToolHandlers[toolId]) {
-            container.innerHTML = ''; // clear loading
-            try {
-                ToolHandlers[toolId](container);
-                enableDragDrop(container);
-                setupPdfPageCounters(container);
-                fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: toolId }) }).catch(() => {});
-            } catch (err) {
-                console.error('Tool error:', err);
-                container.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);"><p style="font-size:1.125rem;margin-bottom:0.5rem;">Something went wrong loading this tool.</p><p>Please try refreshing the page.</p></div>';
-            }
-        } else {
+        if (!ToolHandlers[toolId]) {
             console.error('No handler registered for tool id "' + toolId + '"');
             container.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);"><p style="font-size:1.125rem;margin-bottom:0.5rem;">This tool is temporarily unavailable.</p><p><a href="/tools" style="color:var(--primary);font-weight:600;">Browse all tools</a></p></div>';
+            setToolStatus('Unavailable', 'error');
+            if (resetBtn) resetBtn.disabled = false;
+            return;
         }
-    })();
+
+        container.innerHTML = '';
+        setToolStatus(isReset ? 'Restarting\u2026' : 'Starting\u2026', 'loading');
+
+        try {
+            ToolHandlers[toolId](container);
+            enableDragDrop(container);
+            setupPdfPageCounters(container);
+            requestAnimationFrame(() => {
+                container.classList.add('tool-ready');
+                setToolStatus('Ready', 'ready');
+            });
+            if (!hasTracked) {
+                hasTracked = true;
+                fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: toolId }) }).catch(() => {});
+            }
+            if (isReset) {
+                showToast('Workspace reset. Ready for a fresh run.', 'success', 2400);
+            }
+        } catch (err) {
+            console.error('Tool error:', err);
+            container.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);"><p style="font-size:1.125rem;margin-bottom:0.5rem;">Something went wrong loading this tool.</p><p>Please try refreshing the page.</p></div>';
+            setToolStatus('Error', 'error');
+        } finally {
+            if (resetBtn) resetBtn.disabled = false;
+        }
+    }
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            mountTool({ reset: true });
+        });
+    }
+
+    if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+            const label = copyBtn.querySelector('.tool-copy-label');
+            const originalLabel = label ? label.textContent : '';
+            const url = window.location.href;
+            let copied = false;
+
+            try {
+                await navigator.clipboard.writeText(url);
+                copied = true;
+            } catch (clipboardErr) {
+                const helper = document.createElement('textarea');
+                helper.value = url;
+                helper.setAttribute('readonly', '');
+                helper.style.position = 'fixed';
+                helper.style.top = '-1000px';
+                helper.style.opacity = '0';
+                document.body.appendChild(helper);
+                helper.select();
+                try {
+                    copied = document.execCommand('copy');
+                } catch (fallbackErr) {
+                    copied = false;
+                }
+                helper.remove();
+            }
+
+            if (!copied) {
+                showToast('Could not copy automatically. Copy the URL from your address bar.', 'warning');
+                return;
+            }
+
+            copyBtn.classList.add('is-copied');
+            if (label) label.textContent = 'Link copied';
+            setTimeout(() => {
+                copyBtn.classList.remove('is-copied');
+                if (label) label.textContent = originalLabel;
+            }, 2000);
+        });
+    }
+
+    mountTool();
 
     // --- TOOL IMPLEMENTATIONS (Core 10 Tools) ---
 

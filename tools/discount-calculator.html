@@ -10,16 +10,16 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="api-catalog" href="/.well-known/api-catalog">
 <link rel="service-doc" href="/docs/api">
-<meta name="theme-color" content="#0B0E14">
+<meta name="theme-color" content="#070A12">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-03-v79-qa-overhaul">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-04-v80-tool-redesign">
 
-<script src="/assets/js/theme.js?v=2026-11-03-v79-qa-overhaul"></script>
-<script src="/assets/js/webmcp.js?v=2026-11-03-v79-qa-overhaul" defer></script>
+<script src="/assets/js/theme.js?v=2026-11-04-v80-tool-redesign"></script>
+<script src="/assets/js/webmcp.js?v=2026-11-04-v80-tool-redesign" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Discount Calculator: Find Final Price &amp; Savings Online</title>
@@ -244,82 +244,205 @@
   </div>
 </aside>
 
-  <main class="main-content" id="main-content" tabindex="-1">
-    <div style="max-width: 1280px; margin: 0 auto 1.25rem; padding: 0 1rem;">
+  <main class="main-content tool-page" id="main-content" tabindex="-1">
+    <div class="tool-topline">
       <a id="nav-back-btn" class="nav-back-btn" href="/" aria-label="Go back to parent page" style="display: none;">
         <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
         <span class="back-text">Back</span>
       </a>
+      <nav class="breadcrumb-nav tool-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="/tools?cat=calc">Calculators</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current" aria-current="page">Discount Calculator</span>
+      </nav>
     </div>
-    <article class="tool-page-container">
-      <div style="margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.75rem;">
-        <span class="card-category-badge" style="position: relative; top: 0; right: 0; display: inline-block; color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
-      </div>
-      <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.6rem;">
-        <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12); width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-          <span class="material-symbols-outlined" style="font-size: 28px;">sell</span>
+
+    <header class="tool-hero">
+      <div class="tool-hero-orb tool-hero-orb-a" aria-hidden="true"></div>
+      <div class="tool-hero-orb tool-hero-orb-b" aria-hidden="true"></div>
+      <div class="tool-hero-main">
+        <div class="tool-hero-icon" style="color: #FBBF24; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.3);">
+          <span class="material-symbols-outlined">sell</span>
         </div>
-        <h1 class="tool-header-title" style="margin-bottom: 0;">Discount Calculator</h1>
+        <div class="tool-hero-copy">
+          <span class="tool-kicker" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.12);">CALC</span>
+          <h1 class="tool-header-title">Discount Calculator</h1>
+          <p class="tool-header-desc">Find out the final price after discount.</p>
+          <ul class="tool-trust-row" aria-label="Tool guarantees">
+            <li><span class="material-symbols-outlined">shield_lock</span>100% client-side</li>
+            <li><span class="material-symbols-outlined">bolt</span>Instant results</li>
+            <li><span class="material-symbols-outlined">payments</span>Free forever</li>
+          </ul>
+        </div>
       </div>
-      <p class="tool-header-desc">Find out the final price after discount.</p>
-      <div id="tool-app-container" class="tool-workspace" data-tool-id="discount-calculator" data-category="Calc" data-title="Discount Calculator" data-ui-template="tool-ui-2026-11-03-current">
-         <p style="color: var(--text-muted);">Loading tool workspace...</p>
+      <div class="tool-hero-actions">
+        <button type="button" class="tool-ghost-btn" id="tool-copy-link">
+          <span class="material-symbols-outlined">link</span>
+          <span class="tool-copy-label">Copy link</span>
+        </button>
       </div>
-    </article>
-    <section class="tool-page-container">
+    </header>
 
-    <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--text-color);">About Discount Calculator</h2>
-    <p style="margin-bottom: 1rem; color: var(--text-muted);">Find out the final price after discount. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
-    <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-color);">How to Use</h3>
-    <ol style="padding-left: 1.25rem; margin-bottom: 1rem; color: var(--text-muted);">
-      <li style="margin-bottom: 0.35rem;">Upload or paste your input into the workspace above.</li>
-      <li style="margin-bottom: 0.35rem;">Adjust your desired settings or preferences.</li>
-      <li style="margin-bottom: 0.35rem;">Click process to view or download your results instantly.</li>
-    </ol>
+    <div class="tool-layout">
+      <div class="tool-main-col">
+        <section class="tool-workspace-panel" aria-label="Discount Calculator workspace">
+          <div class="workspace-topbar">
+            <div class="workspace-eyebrow">
+              <span class="workspace-live-dot" aria-hidden="true"></span>
+              Live workspace
+            </div>
+            <div class="workspace-tools">
+              <span class="workspace-status" id="tool-status" role="status" aria-live="polite" data-state="loading">Preparing…</span>
+              <button type="button" class="workspace-reset" id="tool-reset-btn" title="Reset this tool">
+                <span class="material-symbols-outlined">restart_alt</span>
+                Reset
+              </button>
+            </div>
+          </div>
+          <div id="tool-app-container" class="tool-workspace" data-tool-id="discount-calculator" data-category="Calc" data-title="Discount Calculator" data-ui-template="tool-ui-2026-11-03-current">
+            <div class="tool-skeleton" aria-hidden="true">
+              <div class="tool-skeleton-line" style="width: 42%;"></div>
+              <div class="tool-skeleton-block"></div>
+              <div class="tool-skeleton-line" style="width: 68%;"></div>
+            </div>
+          </div>
+          <div class="workspace-footnote">
+            <span class="material-symbols-outlined">lock</span>
+            Your files and text are processed in this browser and never uploaded.
+          </div>
+        </section>
 
+        <section class="tool-info-card" aria-label="About this tool">
+
+    <div class="tool-section-head">
+      <span class="tool-section-kicker">Guide</span>
+      <h2>About Discount Calculator</h2>
+    </div>
+    <p class="tool-about-text">Find out the final price after discount. Everything runs directly inside your browser, so no files or text are sent to an external server. That keeps your content private and makes the tool respond instantly.</p>
+    <div class="tool-howto">
+      <h3>How to use it</h3>
+      <ol class="tool-steps">
+        <li>
+          <span class="tool-step-num" aria-hidden="true">1</span>
+          <div class="tool-step-copy">
+            <strong>Add your input</strong>
+            <p>Enter your values into the fields above.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tool-step-num" aria-hidden="true">2</span>
+          <div class="tool-step-copy">
+            <strong>Adjust the settings</strong>
+            <p>Fine-tune the options until the live preview matches what you need.</p>
+          </div>
+        </li>
+        <li>
+          <span class="tool-step-num" aria-hidden="true">3</span>
+          <div class="tool-step-copy">
+            <strong>Copy or download the result</strong>
+            <p>Use the actions in the workspace to copy the output or save it to your device.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <p class="tool-privacy-note">
+      <span class="material-symbols-outlined" aria-hidden="true">shield_lock</span>
+      <span><strong>Privacy first.</strong> Discount Calculator processes everything locally. Closing the page clears the working data.</span>
+    </p>
+
+        </section>
+
+        <section class="tool-faq-card" id="faq" aria-label="Frequently asked questions">
+          <div class="tool-section-head">
+            <span class="tool-section-kicker">Answers</span>
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="tool-faq-list">
+            <details class="tool-faq-item"><summary class="tool-faq-question"><span>What is a Discount Calculator?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">A Discount Calculator is an online tool designed to help you quickly find the final price of an item after a percentage discount has been applied. It also shows you the total amount of money you&#39;ve saved.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>How do I use this Free Discount Calculator?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Simply enter the original price of the item and the percentage discount into the respective fields. Click &#39;Calculate&#39;, and the tool will instantly show you the final discounted price and your total savings.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>Is this Discount Calculator really free?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Yes, our Discount Calculator is completely free to use. There are no hidden charges, subscriptions, or limits to how many times you can use it.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>Can I calculate multiple discounts with this tool?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">This tool calculates a single percentage discount at a time. If you have multiple discounts (e.g., 20% off, then an additional 10% off the new price), you would apply them sequentially using the calculator.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>Why should I use an online Discount Calculator instead of doing it manually?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Using an online calculator saves time, prevents mathematical errors, and provides instant, accurate results. It&#39;s especially useful when you&#39;re shopping and need quick decisions, or when dealing with complex numbers.</p></details>
+          </div>
+        </section>
+      </div>
+
+      <aside class="tool-side-col" aria-label="Tool sidebar">
+        <section class="tool-side-card tool-side-highlight">
+          <div class="tool-side-icon">
+            <span class="material-symbols-outlined">verified_user</span>
+          </div>
+          <h2>Private by design</h2>
+          <p>No uploads, no accounts and no tracking of your content. Everything happens on your device.</p>
+          <a class="tool-side-cta" href="/tools">
+            Browse all 111 tools
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </section>
+
+        <section class="tool-side-card">
+          <h2>Quick tips</h2>
+          <ul class="tool-tips-list">
+            <li>Results recalculate instantly as you change any value.</li><li>Use the reset action to start a fresh calculation.</li><li>Check the units and currency before relying on a result.</li>
+          </ul>
+        </section>
+
+
+    <section class="tool-side-card tool-side-related">
+      <h2>Related tools</h2>
+      <div class="tool-related-list">
+
+      <a class="tool-related-item" href="/tools/date-diff">
+        <span class="tool-related-icon" style="color: #FBBF24; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.3);">
+          <span class="material-symbols-outlined">calendar_month</span>
+        </span>
+        <span class="tool-related-copy">
+          <strong>Date Difference Calculator</strong>
+          <small>Calculate the total days between two dates.</small>
+        </span>
+        <span class="material-symbols-outlined tool-related-arrow" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <a class="tool-related-item" href="/tools/age-calculator">
+        <span class="tool-related-icon" style="color: #FBBF24; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.3);">
+          <span class="material-symbols-outlined">cake</span>
+        </span>
+        <span class="tool-related-copy">
+          <strong>Age Calculator</strong>
+          <small>Calculate your exact age in years, months, and days.</small>
+        </span>
+        <span class="material-symbols-outlined tool-related-arrow" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <a class="tool-related-item" href="/tools/time-duration">
+        <span class="tool-related-icon" style="color: #FBBF24; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.3);">
+          <span class="material-symbols-outlined">schedule</span>
+        </span>
+        <span class="tool-related-copy">
+          <strong>Time Duration Calculator</strong>
+          <small>Find the duration between two times.</small>
+        </span>
+        <span class="material-symbols-outlined tool-related-arrow" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <a class="tool-related-item" href="/tools/unit-converter">
+        <span class="tool-related-icon" style="color: #FBBF24; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.3);">
+          <span class="material-symbols-outlined">square_foot</span>
+        </span>
+        <span class="tool-related-copy">
+          <strong>Unit Converter</strong>
+          <small>Convert length, weight, area, and temperature values.</small>
+        </span>
+        <span class="material-symbols-outlined tool-related-arrow" aria-hidden="true">chevron_right</span>
+      </a>
+
+      </div>
+      <a class="tool-related-all" href="/tools?cat=calc">
+        View all Calculators
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
     </section>
-    <section class="tool-page-container">
-      <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text-color);">Frequently Asked Questions</h2>
-      <div style="display: flex; flex-direction: column; gap: 0.85rem;">
-        <details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">What is a Discount Calculator?</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">A Discount Calculator is an online tool designed to help you quickly find the final price of an item after a percentage discount has been applied. It also shows you the total amount of money you&#39;ve saved.</p></details><details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">How do I use this Free Discount Calculator?</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Simply enter the original price of the item and the percentage discount into the respective fields. Click &#39;Calculate&#39;, and the tool will instantly show you the final discounted price and your total savings.</p></details><details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">Is this Discount Calculator really free?</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Yes, our Discount Calculator is completely free to use. There are no hidden charges, subscriptions, or limits to how many times you can use it.</p></details><details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">Can I calculate multiple discounts with this tool?</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">This tool calculates a single percentage discount at a time. If you have multiple discounts (e.g., 20% off, then an additional 10% off the new price), you would apply them sequentially using the calculator.</p></details><details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">Why should I use an online Discount Calculator instead of doing it manually?</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Using an online calculator saves time, prevents mathematical errors, and provides instant, accurate results. It&#39;s especially useful when you&#39;re shopping and need quick decisions, or when dealing with complex numbers.</p></details>
-      </div>
-    </section>
 
-    <section style="margin-bottom: 2rem;">
-      <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text-color);">Related Tools</h2>
-      <div class="tools-grid">
-        <a class="tool-card bento-card" href="/tools/date-diff" data-category="calc" data-tool-id="date-diff">
-      <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
-      <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined" style="font-size: 26px;">calendar_month</span>
-      </div>
-      <h4>Date Difference Calculator</h4>
-      <p>Calculate the total days between two dates.</p>
-    </a><a class="tool-card bento-card" href="/tools/age-calculator" data-category="calc" data-tool-id="age-calculator">
-      <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
-      <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined" style="font-size: 26px;">cake</span>
-      </div>
-      <h4>Age Calculator</h4>
-      <p>Calculate your exact age in years, months, and days.</p>
-    </a><a class="tool-card bento-card" href="/tools/time-duration" data-category="calc" data-tool-id="time-duration">
-      <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
-      <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined" style="font-size: 26px;">schedule</span>
-      </div>
-      <h4>Time Duration Calculator</h4>
-      <p>Find the duration between two times.</p>
-    </a><a class="tool-card bento-card" href="/tools/unit-converter" data-category="calc" data-tool-id="unit-converter">
-      <span class="card-category-badge" style="color: #FBBF24; border-color: rgba(251, 191, 36, 0.3); background-color: rgba(251, 191, 36, 0.12);">CALC</span>
-      <div class="icon-box" style="color: #FBBF24; background-color: rgba(251, 191, 36, 0.12);">
-        <span class="material-symbols-outlined" style="font-size: 26px;">square_foot</span>
-      </div>
-      <h4>Unit Converter</h4>
-      <p>Convert length, weight, area, and temperature values.</p>
-    </a>
-      </div>
-    </section>
-
+      </aside>
+    </div>
   </main>
 
 <footer class="site-footer">
@@ -395,8 +518,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-11-03-v79-qa-overhaul" defer></script>
+<script src="/assets/js/main.js?v=2026-11-04-v80-tool-redesign" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-11-03-v79-qa-overhaul" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-11-04-v80-tool-redesign" defer></script>
 </body>
 </html>
