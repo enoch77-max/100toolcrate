@@ -31,9 +31,49 @@ function getMixedToolsData(data) {
 }
 
 const mixedToolsData = getMixedToolsData(toolsData);
-const SITE_LAST_UPDATED = '2026-06-06';
-const ASSET_VERSION = '2026-07-22-v78-sitemap-canonical-fix';
-const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-05-26-current';
+// Fixed date reflecting when site content last changed; used for sitemap lastmod
+// so builds don't churn every lastmod to today's date.
+const SITE_LAST_UPDATED = '2026-11-03';
+const ASSET_VERSION = '2026-11-03-v79-qa-overhaul';
+const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-11-03-current';
+
+// Single source of truth for category metadata: colors, filter slugs and labels.
+// Sidebar counts, dropdown links and filter pills are all generated from this.
+const CATEGORY_META = [
+  { cat: 'Image', label: 'Image Tools', color: '#8B5CF6', filter: 'image' },
+  { cat: 'Dev', label: 'Dev Tools', color: '#06B6D4', filter: 'dev' },
+  { cat: 'PDF', label: 'PDF Utilities', color: '#FB7185', filter: 'pdf' },
+  { cat: 'Text', label: 'Text Tools', color: '#EAB308', filter: 'text' },
+  { cat: 'Calc', label: 'Calculators', color: '#FBBF24', filter: 'calc' },
+  { cat: 'QR', label: 'QR Tools', color: '#818CF8', filter: 'qr' },
+  { cat: 'SEO', label: 'SEO Tools', color: '#34D399', filter: 'seo' },
+  { cat: 'Personality', label: 'Personality Tests', color: '#F472B6', filter: 'personality' },
+];
+const CATEGORY_COUNT = {};
+for (const m of CATEGORY_META) CATEGORY_COUNT[m.cat] = toolsData.filter(t => t.cat === m.cat).length;
+const TOTAL_TOOL_COUNT = toolsData.length;
+
+const categoryPillsHtml = [
+  '<button class="filter-btn category-btn active" data-filter="all">All Tools</button>',
+  ...CATEGORY_META.map(m => `<button class="filter-btn category-btn" data-filter="${m.filter}">${escapeHtml(m.label)}</button>`)
+].join('\n        ');
+
+const dropdownLinksHtml = CATEGORY_META
+  .map(m => `<a href="/tools?cat=${m.filter}">${escapeHtml(m.label)}</a>`)
+  .join('\n          ');
+
+const sidebarCategoryLinksHtml = [
+  `<a href="/tools" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#F8FAFC;flex-shrink:0;"></span>
+        All Tools
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">${TOTAL_TOOL_COUNT}</span>
+      </a>`,
+  ...CATEGORY_META.map(m => `<a href="/tools?cat=${m.filter}" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:${m.color};flex-shrink:0;"></span>
+        ${escapeHtml(m.label)}
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">${CATEGORY_COUNT[m.cat]}</span>
+      </a>`)
+].join('\n      ');
 const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
 const adsenseScript = ADSENSE_CLIENT_ID
   ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escapeHtml(ADSENSE_CLIENT_ID)}" crossorigin="anonymous"></script>`
@@ -90,7 +130,6 @@ const TOOL_ICON_MAP = {
   'pdf-metadata-remover': 'cleaning_services',
   'add-page-numbers': 'numbers',
   'pdf-lock': 'lock',
-  'pdf-unlock': 'lock_open',
   'pdf-text-extractor': 'description',
   'pdf-form-filler': 'edit_note',
   'pdf-signature': 'draw',
@@ -158,6 +197,13 @@ const TOOL_ICON_MAP = {
   'css-grid': 'grid_view',
   'sql-formatter': 'database',
   'json-to-csv': 'schema',
+  'llm-token-counter': 'token',
+  'llms-txt-generator': 'smart_toy',
+  'ai-crawler-robots-generator': 'robot_2',
+
+  // Personality Tests (Pink)
+  'big-five-personality-test': 'psychology',
+  'enneagram-personality-test': 'diversity_3',
 
   // Calc Tools (Amber)
   'percentage-calculator': 'percent',
@@ -198,8 +244,23 @@ function getMaterialIconName(title, cat, id) {
   if (cat === 'Dev') return 'code';
   if (cat === 'SEO') return 'search';
   if (cat === 'Calc') return 'calculate';
+  if (cat === 'Personality') return 'psychology';
+  if (cat === 'QR') return 'qr_code_2';
   return 'build';
 }
+
+// Single source of truth for per-category badge colors (used by cards, badges and template variables)
+const CAT_COLOR_MAP = {
+  'Image': { text: '#8B5CF6', border: 'rgba(139, 92, 246, 0.3)', bg: 'rgba(139, 92, 246, 0.12)' },
+  'Dev': { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', bg: 'rgba(6, 182, 212, 0.12)' },
+  'PDF': { text: '#FB7185', border: 'rgba(251, 113, 133, 0.3)', bg: 'rgba(251, 113, 133, 0.12)' },
+  'Text': { text: '#EAB308', border: 'rgba(234, 179, 8, 0.3)', bg: 'rgba(234, 179, 8, 0.12)' },
+  'SEO': { text: '#34D399', border: 'rgba(52, 211, 153, 0.3)', bg: 'rgba(52, 211, 153, 0.12)' },
+  'QR': { text: '#818CF8', border: 'rgba(129, 140, 248, 0.3)', bg: 'rgba(129, 140, 248, 0.12)' },
+  'Calc': { text: '#FBBF24', border: 'rgba(251, 191, 36, 0.3)', bg: 'rgba(251, 191, 36, 0.12)' },
+  'Personality': { text: '#F472B6', border: 'rgba(244, 114, 182, 0.35)', bg: 'rgba(244, 114, 182, 0.12)' },
+};
+const CAT_COLOR_FALLBACK = { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', bg: 'rgba(6, 182, 212, 0.12)' };
 
 // Head partial (No external JS tailwind compiler dependencies)
 const head = `
@@ -209,7 +270,7 @@ const head = `
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
 <link rel="api-catalog" href="/.well-known/api-catalog">
-<link rel="service-doc" href="/docs/api.md">
+<link rel="service-doc" href="/docs/api">
 <meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -225,7 +286,8 @@ ${adsenseScript}
 
 // Header Navigation + Sidebar Drawer
 const header = `
-<nav class="site-nav">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="site-nav" aria-label="Primary">
   <div class="nav-wrapper">
     <div class="nav-brand-group">
       <a href="/" class="logo-text">
@@ -234,22 +296,16 @@ const header = `
     </div>
 
     <div class="nav-links">
-      <a href="/" class="active">Home</a>
+      <a href="/">Home</a>
       <div class="nav-dropdown">
-        <span class="nav-dropdown-trigger">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="nav-categories-menu" id="nav-categories-btn">
           Categories <span class="material-symbols-outlined" style="font-size: 18px;">expand_more</span>
-        </span>
-        <div class="nav-dropdown-content">
-          <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
-          <a href="/tools?cat=dev">Dev Tools</a>
-          <a href="/tools?cat=calc">Calculators</a>
+        </button>
+        <div class="nav-dropdown-content" id="nav-categories-menu" role="group" aria-labelledby="nav-categories-btn">
+          ${dropdownLinksHtml}
         </div>
       </div>
-      <a href="/blog/index.html">Blog</a>
+      <a href="/blog">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
     </div>
@@ -269,7 +325,7 @@ const header = `
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <!-- Sidebar Drawer -->
-<aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Site navigation sidebar">
+<aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Site navigation sidebar" inert>
   <div class="sidebar-header">
     <a href="/" class="logo-text" style="font-size: 1.15rem;">100ToolCrate</a>
     <button class="sidebar-close-btn" id="sidebarClose" aria-label="Close sidebar">
@@ -283,11 +339,11 @@ const header = `
         <span class="material-symbols-outlined" style="font-size: 20px;">home</span>
         Home
       </a>
-      <a href="/tools.html" class="sidebar-link">
+      <a href="/tools" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">star</span>
         Popular
       </a>
-      <a href="/blog/index.html" class="sidebar-link">
+      <a href="/blog" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">article</span>
         Blog
       </a>
@@ -303,46 +359,7 @@ const header = `
       <div class="sidebar-divider"></div>
       <div class="sidebar-section-title">Categories</div>
 
-      <a href="/tools.html" class="sidebar-sublink">
-        <span style="width:8px;height:8px;border-radius:50%;background:#F8FAFC;flex-shrink:0;"></span>
-        All Tools
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">107</span>
-      </a>
-      <a href="/tools?cat=image" class="sidebar-sublink">
-        <span style="width:8px;height:8px;border-radius:50%;background:#8B5CF6;flex-shrink:0;"></span>
-        Image Tools
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">22</span>
-      </a>
-      <a href="/tools?cat=dev" class="sidebar-sublink">
-        <span style="width:8px;height:8px;border-radius:50%;background:#06B6D4;flex-shrink:0;"></span>
-        Dev Tools
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">22</span>
-      </a>
-      <a href="/tools?cat=pdf" class="sidebar-sublink">
-        <span style="width:8px;height:8px;border-radius:50%;background:#FB7185;flex-shrink:0;"></span>
-        PDF Utilities
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">21</span>
-      </a>
-      <a href="/tools?cat=text" class="sidebar-sublink">
-        <span style="width:8px;height:8px;border-radius:50%;background:#EAB308;flex-shrink:0;"></span>
-        Text Tools
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">18</span>
-      </a>
-      <a href="/tools?cat=calc" class="sidebar-sublink">
-        <span style="width:8px;height:8px;border-radius:50%;background:#FBBF24;flex-shrink:0;"></span>
-        Calculators
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">10</span>
-      </a>
-      <a href="/tools?cat=qr" class="sidebar-sublink">
-        <span style="width:8px;height:8px;border-radius:50%;background:#818CF8;flex-shrink:0;"></span>
-        QR Tools
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">9</span>
-      </a>
-      <a href="/tools?cat=seo" class="sidebar-sublink">
-        <span style="width:8px;height:8px;border-radius:50%;background:#34D399;flex-shrink:0;"></span>
-        SEO Tools
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">5</span>
-      </a>
+      ${sidebarCategoryLinksHtml}
 
       <div class="sidebar-divider"></div>
 
@@ -416,8 +433,8 @@ const footer = `
         <div class="footer-nav-col">
           <span class="footer-col-heading">NAVIGATION</span>
           <a href="/">Home</a>
-          <a href="/tools.html">All Tools</a>
-          <a href="/blog/index.html">Blog</a>
+          <a href="/tools">All Tools</a>
+          <a href="/blog">Blog</a>
           <a href="/about">About Us</a>
           <a href="/contact">Contact Us</a>
         </div>
@@ -443,20 +460,11 @@ const footer = `
 
 // Helper for generating Bento Cards
 function getToolHtml(t, index) {
-  const catColorMap = {
-    'Image': { text: '#8B5CF6', border: 'rgba(139, 92, 246, 0.3)', bg: 'rgba(139, 92, 246, 0.12)' },
-    'Dev': { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', bg: 'rgba(6, 182, 212, 0.12)' },
-    'PDF': { text: '#FB7185', border: 'rgba(251, 113, 133, 0.3)', bg: 'rgba(251, 113, 133, 0.12)' },
-    'Text': { text: '#EAB308', border: 'rgba(234, 179, 8, 0.3)', bg: 'rgba(234, 179, 8, 0.12)' },
-    'SEO': { text: '#34D399', border: 'rgba(52, 211, 153, 0.3)', bg: 'rgba(52, 211, 153, 0.12)' },
-    'QR': { text: '#818CF8', border: 'rgba(129, 140, 248, 0.3)', bg: 'rgba(129, 140, 248, 0.12)' },
-    'Calc': { text: '#FBBF24', border: 'rgba(251, 191, 36, 0.3)', bg: 'rgba(251, 191, 36, 0.12)' },
-  };
-  const c = catColorMap[t.cat] || { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', bg: 'rgba(6, 182, 212, 0.12)' };
+  const c = CAT_COLOR_MAP[t.cat] || CAT_COLOR_FALLBACK;
   const iconName = getMaterialIconName(t.title, t.cat, t.id);
 
   return `
-    <a class="tool-card bento-card" href="/tools/${escapeHtml(t.id)}.html" data-category="${escapeHtml(t.cat.toLowerCase())}" data-tool-id="${escapeHtml(t.id)}">
+    <a class="tool-card bento-card" href="/tools/${escapeHtml(t.id)}" data-category="${escapeHtml(t.cat.toLowerCase())}" data-tool-id="${escapeHtml(t.id)}">
       <span class="card-category-badge" style="color: ${c.text}; border-color: ${c.border}; background-color: ${c.bg};">${escapeHtml(t.cat.toUpperCase())}</span>
       <div class="icon-box" style="color: ${c.text}; background-color: ${c.bg};">
         <span class="material-symbols-outlined" style="font-size: 26px;">${iconName}</span>
@@ -465,6 +473,11 @@ function getToolHtml(t, index) {
       <p>${escapeHtml(t.desc)}</p>
     </a>
   `.trim();
+}
+
+// Normalize template output so generated HTML never carries trailing whitespace.
+function stripLineEndWhitespace(html) {
+  return html.replace(/[ \t]+(?=\n)/g, '').replace(/[ \t]+$/, '');
 }
 
 // Canonical tool page template
@@ -478,19 +491,19 @@ const toolTemplate = `
   <meta property="og:title" content="{{seoTitle}}">
   <meta property="og:description" content="{{seoDesc}}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://100toolcrate.com/tools/{{id}}.html">
+  <meta property="og:url" content="https://100toolcrate.com/tools/{{id}}">
   <meta property="og:site_name" content="100ToolCrate">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{seoTitle}}">
   <meta name="twitter:description" content="{{seoDesc}}">
-  <link rel="canonical" href="https://100toolcrate.com/tools/{{id}}.html">
+  <link rel="canonical" href="https://100toolcrate.com/tools/{{id}}">
   <script type="application/ld+json">
   {{schemas}}
   </script>
 </head>
 <body>
   ${header}
-  <main class="main-content">
+  <main class="main-content" id="main-content" tabindex="-1">
     <div style="max-width: 1280px; margin: 0 auto 1.25rem; padding: 0 1rem;">
       <a id="nav-back-btn" class="nav-back-btn" href="/" aria-label="Go back to parent page" style="display: none;">
         <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
@@ -558,7 +571,8 @@ function generateRelatedTools(tool) {
 
   const seed = Array.from(tool.id).reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
   const start = seed % sameCategory.length;
-  const selected = sameCategory.slice(start, start + 4);
+  // Wrap around so small categories still produce a full row of related tools
+  const selected = [...sameCategory, ...sameCategory].slice(start, start + 4);
 
   return `
     <section style="margin-bottom: 2rem;">
@@ -571,16 +585,7 @@ function generateRelatedTools(tool) {
 }
 
 toolsData.forEach(tool => {
-  const catColorMap = {
-    'Image': { text: '#8B5CF6', border: 'rgba(139, 92, 246, 0.3)', bg: 'rgba(139, 92, 246, 0.12)' },
-    'Dev': { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', bg: 'rgba(6, 182, 212, 0.12)' },
-    'PDF': { text: '#FB7185', border: 'rgba(251, 113, 133, 0.3)', bg: 'rgba(251, 113, 133, 0.12)' },
-    'Text': { text: '#EAB308', border: 'rgba(234, 179, 8, 0.3)', bg: 'rgba(234, 179, 8, 0.12)' },
-    'SEO': { text: '#34D399', border: 'rgba(52, 211, 153, 0.3)', bg: 'rgba(52, 211, 153, 0.12)' },
-    'QR': { text: '#818CF8', border: 'rgba(129, 140, 248, 0.3)', bg: 'rgba(129, 140, 248, 0.12)' },
-    'Calc': { text: '#FBBF24', border: 'rgba(251, 191, 36, 0.3)', bg: 'rgba(251, 191, 36, 0.12)' },
-  };
-  const c = catColorMap[tool.cat] || { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', bg: 'rgba(6, 182, 212, 0.12)' };
+  const c = CAT_COLOR_MAP[tool.cat] || CAT_COLOR_FALLBACK;
   const iconName = getMaterialIconName(tool.title, tool.cat, tool.id);
 
   let html = toolTemplate;
@@ -606,8 +611,8 @@ toolsData.forEach(tool => {
       faqsHtml += `<details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">${escapeHtml(f.q)}</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">${escapeHtml(f.a)}</p></details>`;
       faqMainEntity.push({
         "@type": "Question",
-        "name": escapeHtml(f.q),
-        "acceptedAnswer": { "@type": "Answer", "text": escapeHtml(f.a) }
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
       });
     });
   }
@@ -621,13 +626,21 @@ toolsData.forEach(tool => {
       "description": tool.seoDesc,
       "applicationCategory": "UtilityApplication",
       "operatingSystem": "All",
-      "url": `https://100toolcrate.com/tools/${tool.id}.html`,
+      "url": `https://100toolcrate.com/tools/${tool.id}`,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     }
   ];
-  html = html.replace(/{{schemas}}/g, JSON.stringify(schemas, null, 2));
+  if (faqMainEntity.length) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqMainEntity
+    });
+  }
+  // Escape "<" so the JSON-LD block can never break out of the <script> element
+  html = html.replace(/{{schemas}}/g, JSON.stringify(schemas, null, 2).replace(/</g, '\\u003c'));
 
-  fs.writeFileSync(path.join(process.cwd(), 'tools', `${tool.id}.html`), html);
+  fs.writeFileSync(path.join(process.cwd(), 'tools', `${tool.id}.html`), stripLineEndWhitespace(html));
 });
 
 // Generate Static Pages
@@ -639,11 +652,11 @@ function writePage(filename, title, content) {
   ${head}
   <title>${escapeHtml(title)} - 100ToolCrate</title>
   <meta name="description" content="${escapeHtml(title)} for 100ToolCrate - 100% Free, Private, Client-Side Web Utilities.">
-  <link rel="canonical" href="https://100toolcrate.com/${filename}">
+  <link rel="canonical" href="https://100toolcrate.com/${cleanPath}">
 </head>
 <body>
   ${header}
-  <main class="main-content">
+  <main class="main-content" id="main-content" tabindex="-1">
     <div class="tool-page-container" style="padding-top: 2rem; padding-bottom: 3.5rem;">
       <div style="margin-bottom: 1.25rem;">
         <a id="nav-back-btn" class="nav-back-btn" href="/" aria-label="Go back to parent page" style="display: none;">
@@ -658,9 +671,10 @@ function writePage(filename, title, content) {
     </div>
   </main>
   ${footer}
+${filename === 'contact.html' ? `<script src="/assets/js/contact.js?v=${ASSET_VERSION}" defer></script>` : ''}
 </body>
 </html>`;
-  fs.writeFileSync(path.join(process.cwd(), filename), html);
+  fs.writeFileSync(path.join(process.cwd(), filename), stripLineEndWhitespace(html));
 }
 
 // 1. About Us Content
@@ -774,6 +788,10 @@ const privacyContent = `
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
     Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity. 100ToolCrate does not knowingly collect any Personal Identifiable Information from children under the age of 13.
   </p>
+  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">7. Contact Form Processing</h2>
+  <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
+    When you submit the contact form, the details you enter (name, email address, subject and message) are transmitted to FormSubmit (formsubmit.co), a third-party form delivery service, which forwards your message to <a href="mailto:support@100toolcrate.com" style="color: var(--primary);">support@100toolcrate.com</a>. We do not store, sell, or share these submissions. If you prefer not to use the form, you can email us directly instead.
+  </p>
 </div>
 `;
 
@@ -853,19 +871,21 @@ const contactContent = `
   </p>
 
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; margin-bottom: 3rem;">
-    <!-- Working Form UI -->
-    <form id="contact-form" style="display: flex; flex-direction: column; gap: 1.25rem; background: var(--bg-subtle); border: 1px solid var(--border-light); padding: 2rem; border-radius: 1rem;" onsubmit="event.preventDefault(); alert('Thank you for reaching out! Your message has been sent to support@100toolcrate.com.'); this.reset();">
+    <!-- Working Form UI (FormSubmit AJAX with native POST fallback) -->
+    <form id="contact-form" action="https://formsubmit.co/support@100toolcrate.com" method="POST" style="display: flex; flex-direction: column; gap: 1.25rem; background: var(--bg-subtle); border: 1px solid var(--border-light); padding: 2rem; border-radius: 1rem;">
+      <input type="hidden" name="_subject" value="100ToolCrate Contact Form">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
       <div>
         <label for="contact-name" style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-color); margin-bottom: 0.4rem;">Your Name *</label>
-        <input id="contact-name" required type="text" placeholder="John Doe" style="width: 100%; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border-light); background: var(--card-bg); color: var(--text-color); font-size: 0.9rem;">
+        <input id="contact-name" name="name" required type="text" maxlength="100" autocomplete="name" placeholder="John Doe" style="width: 100%; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border-light); background: var(--card-bg); color: var(--text-color); font-size: 0.9rem;">
       </div>
       <div>
         <label for="contact-email" style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-color); margin-bottom: 0.4rem;">Your Email Address *</label>
-        <input id="contact-email" required type="email" placeholder="john@example.com" style="width: 100%; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border-light); background: var(--card-bg); color: var(--text-color); font-size: 0.9rem;">
+        <input id="contact-email" name="email" required type="email" maxlength="200" autocomplete="email" placeholder="john@example.com" style="width: 100%; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border-light); background: var(--card-bg); color: var(--text-color); font-size: 0.9rem;">
       </div>
       <div>
         <label for="contact-subject" style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-color); margin-bottom: 0.4rem;">Subject Category *</label>
-        <select id="contact-subject" required style="width: 100%; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border-light); background: var(--card-bg); color: var(--text-color); font-size: 0.9rem;">
+        <select id="contact-subject" name="subject" required style="width: 100%; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border-light); background: var(--card-bg); color: var(--text-color); font-size: 0.9rem;">
           <option value="general">General Support / Inquiry</option>
           <option value="bug">Report a Tool Bug</option>
           <option value="feature">Request a New Tool</option>
@@ -875,9 +895,10 @@ const contactContent = `
       </div>
       <div>
         <label for="contact-message" style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-color); margin-bottom: 0.4rem;">Your Message *</label>
-        <textarea id="contact-message" required rows="5" placeholder="Describe your question or feedback in detail..." style="width: 100%; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border-light); background: var(--card-bg); color: var(--text-color); font-size: 0.9rem; resize: vertical;"></textarea>
+        <textarea id="contact-message" name="message" required rows="5" maxlength="5000" placeholder="Describe your question or feedback in detail..." style="width: 100%; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid var(--border-light); background: var(--card-bg); color: var(--text-color); font-size: 0.9rem; resize: vertical;"></textarea>
       </div>
-      <button type="submit" class="btn btn-primary" style="padding: 0.85rem 1.5rem; font-weight: 700; cursor: pointer; border: none; border-radius: 0.5rem; background: var(--primary); color: #fff; font-size: 0.95rem;">Send Message</button>
+      <div id="contact-form-status" class="form-status" role="status" aria-live="polite" style="display: none;"></div>
+      <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="padding: 0.85rem 1.5rem; font-weight: 700; cursor: pointer; border: none; border-radius: 0.5rem; background: var(--primary); color: #fff; font-size: 0.95rem;">Send Message</button>
     </form>
 
     <!-- Support Info Sidebar -->
@@ -920,7 +941,7 @@ const homeHtml = `<!DOCTYPE html>
 <body>
   ${header}
 
-  <main class="main-content">
+  <main class="main-content" id="main-content" tabindex="-1">
     <!-- Hero Section -->
     <section class="hero-section">
       <h1 class="hero-title">
@@ -932,7 +953,7 @@ const homeHtml = `<!DOCTYPE html>
 
       <!-- Search Box -->
       <div class="hero-search-box">
-        <input id="global-search" placeholder="Search for a tool... (e.g., 'JSON Format', 'Compress JPG')" type="text" autocomplete="off" aria-expanded="false" aria-controls="search-preview"/>
+        <input id="global-search" placeholder="Search for a tool... (e.g., 'JSON Format', 'Compress JPG')" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-preview" aria-label="Search tools" spellcheck="false"/>
         <button id="search-submit-btn" class="search-submit-btn" aria-label="Submit search">
           <span class="material-symbols-outlined" style="font-size: 22px;">search</span>
         </button>
@@ -941,14 +962,7 @@ const homeHtml = `<!DOCTYPE html>
 
       <!-- Filter Pills -->
       <div class="filter-pills" id="home-categories">
-        <button class="filter-btn category-btn active" data-filter="all">All Tools</button>
-        <button class="filter-btn category-btn" data-filter="image">Image Tools</button>
-        <button class="filter-btn category-btn" data-filter="dev">Dev Tools</button>
-        <button class="filter-btn category-btn" data-filter="pdf">PDF Utilities</button>
-        <button class="filter-btn category-btn" data-filter="text">Text Tools</button>
-        <button class="filter-btn category-btn" data-filter="seo">SEO Tools</button>
-        <button class="filter-btn category-btn" data-filter="qr">QR Tools</button>
-        <button class="filter-btn category-btn" data-filter="calc">Calculators</button>
+        ${categoryPillsHtml}
       </div>
     </section>
 
@@ -956,7 +970,7 @@ const homeHtml = `<!DOCTYPE html>
     <section class="most-used-section" style="margin-bottom: 3rem;">
       <div class="section-header">
         <h2 class="section-title">Most Used Modules</h2>
-        <a class="section-link" href="/tools.html">
+        <a class="section-link" href="/tools">
           View All <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
         </a>
       </div>
@@ -1000,7 +1014,7 @@ const homeHtml = `<!DOCTYPE html>
   <script src="/assets/js/search.js?v=${ASSET_VERSION}" defer></script>
 </body>
 </html>`;
-fs.writeFileSync(path.join(process.cwd(), 'index.html'), homeHtml);
+fs.writeFileSync(path.join(process.cwd(), 'index.html'), stripLineEndWhitespace(homeHtml));
 
 // Generate tools.html (Categories / All Tools Page)
 const toolsHtml = `<!DOCTYPE html>
@@ -1008,11 +1022,12 @@ const toolsHtml = `<!DOCTYPE html>
 <head>
   ${head}
   <title>All Tools - 100ToolCrate</title>
+  <meta name="description" content="Browse 110+ free, private, browser-based tools - image, PDF, text, SEO, QR, calculators and developer utilities. No sign-up, 100% client-side.">
   <link rel="canonical" href="https://100toolcrate.com/tools">
 </head>
 <body>
   ${header}
-  <main class="main-content">
+  <main class="main-content" id="main-content" tabindex="-1">
     <div style="max-width: 1280px; margin: 0 auto 1.25rem; padding: 0 1rem;">
       <a id="nav-back-btn" class="nav-back-btn" href="/" aria-label="Go back to parent page" style="display: none;">
         <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
@@ -1025,14 +1040,7 @@ const toolsHtml = `<!DOCTYPE html>
 
       <!-- Filter Pills -->
       <div class="filter-pills" id="tools-categories" style="margin-top: 1.5rem;">
-        <button class="filter-btn category-btn active" data-filter="all">All Tools</button>
-        <button class="filter-btn category-btn" data-filter="image">Image Tools</button>
-        <button class="filter-btn category-btn" data-filter="dev">Dev Tools</button>
-        <button class="filter-btn category-btn" data-filter="pdf">PDF Utilities</button>
-        <button class="filter-btn category-btn" data-filter="text">Text Tools</button>
-        <button class="filter-btn category-btn" data-filter="seo">SEO Tools</button>
-        <button class="filter-btn category-btn" data-filter="qr">QR Tools</button>
-        <button class="filter-btn category-btn" data-filter="calc">Calculators</button>
+        ${categoryPillsHtml}
       </div>
     </div>
     <div class="tools-grid" id="all-tools-grid">
@@ -1046,7 +1054,7 @@ const toolsHtml = `<!DOCTYPE html>
   <script src="/assets/js/search.js?v=${ASSET_VERSION}" defer></script>
 </body>
 </html>`;
-fs.writeFileSync(path.join(process.cwd(), 'tools.html'), toolsHtml);
+fs.writeFileSync(path.join(process.cwd(), 'tools.html'), stripLineEndWhitespace(toolsHtml));
 
 // Build assets/js/search.js with embedded tools catalog for universal search support across all pages
 const searchCatalog = toolsData.map(t => ({
@@ -1074,7 +1082,8 @@ const searchJsCode = `document.addEventListener('DOMContentLoaded', () => {
         'text': { text: '#EAB308', border: 'rgba(234, 179, 8, 0.3)', bg: 'rgba(234, 179, 8, 0.12)' },
         'seo': { text: '#34D399', border: 'rgba(52, 211, 153, 0.3)', bg: 'rgba(52, 211, 153, 0.12)' },
         'qr': { text: '#818CF8', border: 'rgba(129, 140, 248, 0.3)', bg: 'rgba(129, 140, 248, 0.12)' },
-        'calc': { text: '#FBBF24', border: 'rgba(251, 191, 36, 0.3)', bg: 'rgba(251, 191, 36, 0.12)' }
+        'calc': { text: '#FBBF24', border: 'rgba(251, 191, 36, 0.3)', bg: 'rgba(251, 191, 36, 0.12)' },
+        'personality': { text: '#F472B6', border: 'rgba(244, 114, 182, 0.35)', bg: 'rgba(244, 114, 182, 0.12)' }
     };
 
     let currentFilter = 'all';
@@ -1266,7 +1275,7 @@ const searchJsCode = `document.addEventListener('DOMContentLoaded', () => {
             const gridSection = toolsGrid.closest('section') || toolsGrid;
             gridSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
-            window.location.href = \`/tools.html?q=\${encodeURIComponent(q)}\`;
+            window.location.href = \`/tools?q=\${encodeURIComponent(q)}\`;
         }
     }
 
@@ -1332,46 +1341,64 @@ const searchJsCode = `document.addEventListener('DOMContentLoaded', () => {
         showAllTools = true;
         updateGrid();
     }
+
+    // Deep-linking: /tools?cat=image (used by the Categories nav dropdown and sidebar)
+    const validFilters = ['image', 'dev', 'pdf', 'text', 'seo', 'qr', 'calc', 'personality'];
+    const catParam = (urlParams.get('cat') || '').toLowerCase().trim();
+    if (toolsGrid && catParam) {
+        if (catParam === 'all') {
+            // default view; nothing to do
+        } else if (validFilters.includes(catParam)) {
+            currentFilter = catParam;
+            showAllTools = false;
+            catBtns.forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-filter') === catParam);
+            });
+            updateGrid();
+            const gridSection = toolsGrid.closest('main') || toolsGrid;
+            gridSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
 });`;
 
 fs.writeFileSync(path.join(process.cwd(), 'assets/js/search.js'), searchJsCode);
 
-// Generate sitemap.xml with exact canonical URLs ending in .html to eliminate 301 redirects
+// Generate sitemap.xml with extensionless canonical URLs (server 301s any stray .html)
 function generateSitemap() {
-  const currentDate = new Date().toISOString().split('T')[0];
+  const currentDate = SITE_LAST_UPDATED;
   let sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
   sitemap += `  <url><loc>https://100toolcrate.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority><lastmod>${currentDate}</lastmod></url>\n`;
-  sitemap += `  <url><loc>https://100toolcrate.com/tools.html</loc><changefreq>weekly</changefreq><priority>0.9</priority><lastmod>${currentDate}</lastmod></url>\n`;
-  sitemap += `  <url><loc>https://100toolcrate.com/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${currentDate}</lastmod></url>\n`;
-  sitemap += `  <url><loc>https://100toolcrate.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${currentDate}</lastmod></url>\n`;
-  sitemap += `  <url><loc>https://100toolcrate.com/privacy-policy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${currentDate}</lastmod></url>\n`;
-  sitemap += `  <url><loc>https://100toolcrate.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${currentDate}</lastmod></url>\n`;
-  sitemap += `  <url><loc>https://100toolcrate.com/disclaimer.html</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/tools</loc><changefreq>weekly</changefreq><priority>0.9</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/about</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/contact</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/disclaimer</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${currentDate}</lastmod></url>\n`;
 
   const alternatives = [
-    'smallseotools-alternative.html',
-    'ilovepdf-alternative.html',
-    '10015-io-alternative.html',
-    'tinywow-alternative.html',
-    'duplichecker-alternative.html'
+    'smallseotools-alternative',
+    'ilovepdf-alternative',
+    '10015-io-alternative',
+    'tinywow-alternative',
+    'duplichecker-alternative'
   ];
   alternatives.forEach(alt => {
     sitemap += `  <url><loc>https://100toolcrate.com/alternatives/${alt}</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${currentDate}</lastmod></url>\n`;
   });
 
   toolsData.forEach(tool => {
-    sitemap += `  <url><loc>https://100toolcrate.com/tools/${tool.id}.html</loc><changefreq>monthly</changefreq><priority>0.7</priority><lastmod>${currentDate}</lastmod></url>\n`;
+    sitemap += `  <url><loc>https://100toolcrate.com/tools/${tool.id}</loc><changefreq>monthly</changefreq><priority>0.7</priority><lastmod>${currentDate}</lastmod></url>\n`;
   });
 
-  sitemap += `  <url><loc>https://100toolcrate.com/blog/index.html</loc><changefreq>weekly</changefreq><priority>0.9</priority><lastmod>${currentDate}</lastmod></url>\n`;
-  
-  // Blog posts
-  const blogPostsDir = path.join(process.cwd(), 'blog', 'posts');
+  sitemap += `  <url><loc>https://100toolcrate.com/blog</loc><changefreq>weekly</changefreq><priority>0.9</priority><lastmod>${currentDate}</lastmod></url>\n`;
+
+  // Blog posts (markdown sources live in content/posts, outside the web root)
+  const blogPostsDir = path.join(process.cwd(), 'content', 'posts');
   if (fs.existsSync(blogPostsDir)) {
     const files = fs.readdirSync(blogPostsDir).filter(f => f.endsWith('.md'));
     files.forEach(file => {
       const slug = file.replace('.md', '');
-      sitemap += `  <url><loc>https://100toolcrate.com/blog/${slug}.html</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${currentDate}</lastmod></url>\n`;
+      sitemap += `  <url><loc>https://100toolcrate.com/blog/${slug}</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${currentDate}</lastmod></url>\n`;
     });
   }
 

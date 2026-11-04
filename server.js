@@ -15,14 +15,25 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const isProduction = process.env.NODE_ENV === 'production';
+const ASSET_VERSION = '2026-11-03-v79-qa-overhaul';
 const ADSENSE_CLIENT_ID = /^[a-z0-9-]+$/i.test(process.env.ADSENSE_CLIENT_ID || '') ? process.env.ADSENSE_CLIENT_ID : '';
 
-const requestedPort = Number.parseInt(process.env.PORT, 10);
-const port = Number.isInteger(requestedPort) && requestedPort >= 1 && requestedPort <= 65535 ? requestedPort : 3000;
 const logger = {
     info: (...args) => { if (!isProduction) process.stdout.write(`${args.join(' ')}\n`); },
     error: (...args) => process.stderr.write(`${args.join(' ')}\n`)
 };
+
+let TOOL_COUNT = 0;
+try {
+    const rawTools = JSON.parse(fs.readFileSync(path.join(__dirname, 'tools.json'), 'utf8'));
+    const toolList = Array.isArray(rawTools) ? rawTools : rawTools.tools;
+    TOOL_COUNT = Array.isArray(toolList) ? toolList.length : 0;
+} catch (err) {
+    logger.error('Unable to read tools.json:', err.message);
+}
+
+const requestedPort = Number.parseInt(process.env.PORT, 10);
+const port = Number.isInteger(requestedPort) && requestedPort >= 1 && requestedPort <= 65535 ? requestedPort : 3000;
 
 if (process.env.PORT && port === 3000 && process.env.PORT !== '3000') {
     logger.error(`Invalid PORT: ${process.env.PORT}. Using default 3000.`);
@@ -88,10 +99,16 @@ function setCsp(res, html = '') {
         `script-src ${scriptSources.join(' ')}`,
         "script-src-attr 'none'",
         "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
-        "font-src 'self' fonts.gstatic.com",
+        "font-src 'self' fonts.gstatic.com data:",
         "img-src 'self' data: blob: https:",
-        "connect-src 'self' https:",
-        "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com"
+        "connect-src 'self' https: data: blob:",
+        "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com",
+        "worker-src 'self' blob: https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self' https://formsubmit.co",
+        "frame-ancestors 'self'",
+        "manifest-src 'self'"
     ].join('; '));
 }
 
@@ -404,7 +421,7 @@ app.get('/api/status', (req, res) => {
     res.json({
         "status": "ok",
         "version": "1.0.0",
-        "tools_count": 101,
+        "tools_count": TOOL_COUNT,
         "mcp_enabled": true,
         "timestamp": new Date().toISOString()
     });
@@ -522,8 +539,8 @@ app.get('*', (req, res) => {
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>404 - Page Not Found | 100ToolCrate</title>
 ${adsenseScript}
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-05-29-ui32">
-<script src="/assets/js/theme.js?v=2026-05-29-ui32"></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=${ASSET_VERSION}">
+<script src="/assets/js/theme.js?v=${ASSET_VERSION}"></script>
 </head><body>
 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center;padding:2rem;">
 <h1 style="font-size:4rem;font-weight:900;color:var(--primary);margin-bottom:0.5rem;">404</h1>

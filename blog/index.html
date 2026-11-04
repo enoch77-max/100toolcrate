@@ -11,13 +11,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2026-07-22-v73-blog-redesign">
-  <script src="/assets/js/theme.js?v=2026-07-22-v73-blog-redesign"></script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=2026-11-03-v79-qa-overhaul">
+  <script src="/assets/js/theme.js?v=2026-11-03-v79-qa-overhaul"></script>
 
   <title>Blog - 100ToolCrate</title>
   <meta name="description" content="Read the latest articles, tutorials, and guides about online utilities, productivity, and web development from 100ToolCrate.">
+  <link rel="canonical" href="https://100toolcrate.com/blog">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://100toolcrate.com/blog">
+  <meta property="og:title" content="Blog - 100ToolCrate">
+  <meta property="og:description" content="Read the latest articles, tutorials, and guides about online utilities, productivity, and web development from 100ToolCrate.">
 </head>
 <body class="site-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="site-nav">
     <div class="nav-wrapper">
       <div class="nav-brand-group">
@@ -26,12 +32,12 @@
 
       <div class="nav-links">
         <a href="/">Home</a>
-        <a href="/tools.html">Popular</a>
+        <a href="/tools">Popular</a>
         <div class="nav-dropdown">
-          <span class="nav-dropdown-trigger">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="nav-categories-menu" id="nav-categories-btn">
             Categories <span class="material-symbols-outlined" style="font-size: 18px;">expand_more</span>
-          </span>
-          <div class="nav-dropdown-content">
+          </button>
+          <div class="nav-dropdown-content" id="nav-categories-menu" role="menu" aria-labelledby="nav-categories-btn">
             <a href="/tools?cat=image">Image Tools</a>
             <a href="/tools?cat=pdf">PDF Tools</a>
             <a href="/tools?cat=text">Text Tools</a>
@@ -39,17 +45,18 @@
             <a href="/tools?cat=qr">QR Tools</a>
             <a href="/tools?cat=dev">Dev Tools</a>
             <a href="/tools?cat=calc">Calculators</a>
+            <a href="/tools?cat=personality">Personality Tests</a>
           </div>
         </div>
-        <a href="/blog/index.html" class="active">Blog</a>
+        <a href="/blog" class="active">Blog</a>
         <a href="/about">About</a>
         <a href="/contact">Contact</a>
       </div>
 
       <div class="nav-actions">
-        <button id="headerSearchBtn" aria-label="Open search dialog" class="theme-toggle-btn" onclick="window.location.href='/tools.html'">
+        <a id="headerSearchBtn" href="/tools" aria-label="Search tools" class="theme-toggle-btn">
           <span class="material-symbols-outlined" style="font-size: 20px;">search</span>
-        </button>
+        </a>
         <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-toggle-btn">
           <span class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
         </button>
@@ -82,7 +89,7 @@
           <span class="material-symbols-outlined" style="font-size: 20px;">star</span>
           Popular
         </a>
-        <a href="/blog/index.html" class="sidebar-link">
+        <a href="/blog" class="sidebar-link">
           <span class="material-symbols-outlined" style="font-size: 20px;">article</span>
           Blog
         </a>
@@ -157,10 +164,10 @@
     </div>
   </aside>
 
-  <main class="blog-main-wrap">
+  <main class="blog-main-wrap" id="main-content" tabindex="-1">
     <!-- Featured Hero Article -->
     
-    <a href="/blog/json-formatting-validation-guide.html" class="blog-featured-hero">
+    <a href="/blog/json-formatting-validation-guide" class="blog-featured-hero">
       <div class="blog-hero-image-wrap">
         <div class="blog-hero-image" style="background-image: url('/assets/blog/json_developer_blog.png');"></div>
         <div class="blog-hero-overlay"></div>
@@ -203,7 +210,7 @@
     <!-- Post Cards Grid -->
     <section class="blog-posts-grid" id="blogPostsGrid">
       
-    <a href="/blog/merge-pdf-files-safely.html" class="blog-card-item" data-category="Guides">
+    <a href="/blog/merge-pdf-files-safely" class="blog-card-item" data-category="Guides">
       <div class="blog-card-thumb-wrap">
         <div class="blog-card-thumb" style="background-image: url('/assets/blog/pdf_security_blog.png');"></div>
       </div>
@@ -220,7 +227,7 @@
       </div>
     </a>
   
-    <a href="/blog/utm-building-link-tracking-guide.html" class="blog-card-item" data-category="SEO">
+    <a href="/blog/utm-building-link-tracking-guide" class="blog-card-item" data-category="SEO">
       <div class="blog-card-thumb-wrap">
         <div class="blog-card-thumb" style="background-image: url('/assets/blog/utm_marketing_blog.png');"></div>
       </div>
@@ -229,7 +236,7 @@
           <span class="blog-chip chip-emerald">SEO</span>
           <span class="blog-date-text">2026-07-21</span>
         </div>
-        <h3 class="blog-card-item-title">The Complete UTM Building & Link Tracking Guide for Digital Marketers in 2026</h3>
+        <h3 class="blog-card-item-title">The Complete UTM Building &amp; Link Tracking Guide for Digital Marketers in 2026</h3>
         <p class="blog-card-item-excerpt">Master campaign link tracking with UTM parameters, prevent broken analytics attribution, and learn best practices for clean campaign URLs.</p>
         <span class="blog-card-read-link">
           Read More <span class="material-symbols-outlined" style="font-size: 16px; margin-left: 4px;">north_east</span>
@@ -237,7 +244,7 @@
       </div>
     </a>
   
-    <a href="/blog/optimize-images-2026.html" class="blog-card-item" data-category="Web Performance">
+    <a href="/blog/optimize-images-2026" class="blog-card-item" data-category="Web Performance">
       <div class="blog-card-thumb-wrap">
         <div class="blog-card-thumb" style="background-image: url('/assets/blog/optimize_images_blog.png');"></div>
       </div>
@@ -254,7 +261,7 @@
       </div>
     </a>
   
-    <a href="/blog/how-to-compress-pdfs.html" class="blog-card-item" data-category="PDF Tools">
+    <a href="/blog/how-to-compress-pdfs" class="blog-card-item" data-category="PDF Tools">
       <div class="blog-card-thumb-wrap">
         <div class="blog-card-thumb" style="background-image: url('/assets/blog/compress_pdf_blog.jpg');"></div>
       </div>
@@ -271,7 +278,7 @@
       </div>
     </a>
   
-    <a href="/blog/resizing-images-social-media.html" class="blog-card-item" data-category="Image Tools">
+    <a href="/blog/resizing-images-social-media" class="blog-card-item" data-category="Image Tools">
       <div class="blog-card-thumb-wrap">
         <div class="blog-card-thumb" style="background-image: url('/assets/blog/resize_images_blog.jpg');"></div>
       </div>
@@ -288,7 +295,7 @@
       </div>
     </a>
   
-    <a href="/blog/json-vs-csv.html" class="blog-card-item" data-category="Dev Tools">
+    <a href="/blog/json-vs-csv" class="blog-card-item" data-category="Dev Tools">
       <div class="blog-card-thumb-wrap">
         <div class="blog-card-thumb" style="background-image: url('/assets/blog/json_vs_csv_blog.jpg');"></div>
       </div>
@@ -305,7 +312,7 @@
       </div>
     </a>
   
-    <a href="/blog/protect-pdf-passwords.html" class="blog-card-item" data-category="PDF Tools">
+    <a href="/blog/protect-pdf-passwords" class="blog-card-item" data-category="PDF Tools">
       <div class="blog-card-thumb-wrap">
         <div class="blog-card-thumb" style="background-image: url('/assets/blog/protect_pdf_blog.jpg');"></div>
       </div>
@@ -322,7 +329,7 @@
       </div>
     </a>
   
-    <a href="/blog/strong-meta-descriptions.html" class="blog-card-item" data-category="SEO Tools">
+    <a href="/blog/strong-meta-descriptions" class="blog-card-item" data-category="SEO Tools">
       <div class="blog-card-thumb-wrap">
         <div class="blog-card-thumb" style="background-image: url('/assets/blog/meta_desc_blog.jpg');"></div>
       </div>
@@ -383,7 +390,7 @@
             <span class="footer-col-heading">NAVIGATION</span>
             <a href="/">Home</a>
             <a href="/tools.html">All Tools</a>
-            <a href="/blog/index.html">Blog</a>
+            <a href="/blog">Blog</a>
             <a href="/about">About Us</a>
             <a href="/contact">Contact</a>
           </div>
@@ -407,7 +414,7 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=2026-07-22-v73-blog-redesign" defer></script>
+  <script src="/assets/js/main.js?v=2026-11-03-v79-qa-overhaul" defer></script>
   <script>
     // Blog Category Filter Script
     document.addEventListener('DOMContentLoaded', () => {

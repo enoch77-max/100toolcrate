@@ -11,22 +11,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2026-07-22-v73-blog-redesign">
-  <script src="/assets/js/theme.js?v=2026-07-22-v73-blog-redesign"></script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=2026-11-03-v79-qa-overhaul">
+  <script src="/assets/js/theme.js?v=2026-11-03-v79-qa-overhaul"></script>
 
   <title>JSON vs CSV: When and How to Convert Between Them - 100ToolCrate Blog</title>
   <meta name="description" content="Understand the key differences between JSON and CSV data formats, and learn when you should use each format for your web development projects.">
   <meta property="og:title" content="JSON vs CSV: When and How to Convert Between Them">
   <meta property="og:description" content="Understand the key differences between JSON and CSV data formats, and learn when you should use each format for your web development projects.">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://100toolcrate.com/blog/json-vs-csv.html">
+  <meta property="og:url" content="https://100toolcrate.com/blog/json-vs-csv">
   <meta property="og:site_name" content="100ToolCrate">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="JSON vs CSV: When and How to Convert Between Them">
   <meta name="twitter:description" content="Understand the key differences between JSON and CSV data formats, and learn when you should use each format for your web development projects.">
-  <link rel="canonical" href="https://100toolcrate.com/blog/json-vs-csv.html">
+  <link rel="canonical" href="https://100toolcrate.com/blog/json-vs-csv">
 </head>
 <body class="site-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <nav class="site-nav">
     <div class="nav-wrapper">
       <div class="nav-brand-group">
@@ -35,12 +36,12 @@
 
       <div class="nav-links">
         <a href="/">Home</a>
-        <a href="/tools.html">Popular</a>
+        <a href="/tools">Popular</a>
         <div class="nav-dropdown">
-          <span class="nav-dropdown-trigger">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="nav-categories-menu" id="nav-categories-btn">
             Categories <span class="material-symbols-outlined" style="font-size: 18px;">expand_more</span>
-          </span>
-          <div class="nav-dropdown-content">
+          </button>
+          <div class="nav-dropdown-content" id="nav-categories-menu" role="menu" aria-labelledby="nav-categories-btn">
             <a href="/tools?cat=image">Image Tools</a>
             <a href="/tools?cat=pdf">PDF Tools</a>
             <a href="/tools?cat=text">Text Tools</a>
@@ -48,17 +49,18 @@
             <a href="/tools?cat=qr">QR Tools</a>
             <a href="/tools?cat=dev">Dev Tools</a>
             <a href="/tools?cat=calc">Calculators</a>
+            <a href="/tools?cat=personality">Personality Tests</a>
           </div>
         </div>
-        <a href="/blog/index.html" class="active">Blog</a>
+        <a href="/blog" class="active">Blog</a>
         <a href="/about">About</a>
         <a href="/contact">Contact</a>
       </div>
 
       <div class="nav-actions">
-        <button id="headerSearchBtn" aria-label="Open search dialog" class="theme-toggle-btn" onclick="window.location.href='/tools.html'">
+        <a id="headerSearchBtn" href="/tools" aria-label="Search tools" class="theme-toggle-btn">
           <span class="material-symbols-outlined" style="font-size: 20px;">search</span>
-        </button>
+        </a>
         <button id="themeToggle" aria-label="Toggle Dark Mode" class="theme-toggle-btn">
           <span class="material-symbols-outlined" style="font-size: 20px;">dark_mode</span>
         </button>
@@ -91,7 +93,7 @@
           <span class="material-symbols-outlined" style="font-size: 20px;">star</span>
           Popular
         </a>
-        <a href="/blog/index.html" class="sidebar-link">
+        <a href="/blog" class="sidebar-link">
           <span class="material-symbols-outlined" style="font-size: 20px;">article</span>
           Blog
         </a>
@@ -166,9 +168,9 @@
     </div>
   </aside>
 
-  <main class="blog-post-container">
+  <main class="blog-post-container" id="main-content" tabindex="-1">
     <div style="margin-bottom: 1.5rem;">
-      <a id="nav-back-btn" class="nav-back-btn" href="/blog/index.html" aria-label="Go back to blog index">
+      <a id="nav-back-btn" class="nav-back-btn" href="/blog" aria-label="Go back to blog index">
         <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
         <span class="back-text">Back to Articles</span>
       </a>
@@ -178,7 +180,7 @@
         <h1 class="blog-post-title">JSON vs CSV: When and How to Convert Between Them</h1>
         <div class="blog-post-meta">
           <span>By Max</span>
-          <span>•</span>
+          <span aria-hidden="true">&middot;</span>
           <span>2026-06-05</span>
         </div>
       </header>
@@ -227,7 +229,7 @@
     </article>
     
     <div style="margin-top: 3rem;">
-      <a href="/blog/index.html" class="back-to-blog">&larr; Back to all articles</a>
+      <a href="/blog" class="back-to-blog">&larr; Back to all articles</a>
     </div>
   </main>
 
@@ -272,7 +274,7 @@
             <span class="footer-col-heading">NAVIGATION</span>
             <a href="/">Home</a>
             <a href="/tools.html">All Tools</a>
-            <a href="/blog/index.html">Blog</a>
+            <a href="/blog">Blog</a>
             <a href="/about">About Us</a>
             <a href="/contact">Contact</a>
           </div>
@@ -296,6 +298,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=2026-07-22-v73-blog-redesign" defer></script>
+  <script src="/assets/js/main.js?v=2026-11-03-v79-qa-overhaul" defer></script>
 </body>
 </html>

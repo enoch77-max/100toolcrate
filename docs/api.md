@@ -27,7 +27,7 @@ Returns server operational health status.
 {
   "status": "ok",
   "version": "1.0.0",
-  "tools_count": 101,
+  "tools_count": 111,
   "mcp_enabled": true,
   "timestamp": "2026-07-21T13:13:00Z"
 }

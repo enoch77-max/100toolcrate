@@ -62,13 +62,14 @@
             execute: async () => {
               return {
                 categories: [
-                  { id: "image", name: "Image Tools", count: 20 },
+                  { id: "image", name: "Image Tools", count: 22 },
                   { id: "pdf", name: "PDF Tools", count: 20 },
-                  { id: "text", name: "Text Tools", count: 20 },
-                  { id: "seo", name: "SEO Tools", count: 10 },
-                  { id: "qr", name: "QR Code Tools", count: 10 },
-                  { id: "dev", name: "Developer Tools", count: 20 },
-                  { id: "calc", name: "Calculators", count: 10 }
+                  { id: "text", name: "Text Tools", count: 18 },
+                  { id: "seo", name: "SEO Tools", count: 7 },
+                  { id: "qr", name: "QR Code Tools", count: 9 },
+                  { id: "dev", name: "Developer Tools", count: 23 },
+                  { id: "calc", name: "Calculators", count: 10 },
+                  { id: "personality", name: "Personality Tests", count: 2 }
                 ]
               };
             }

@@ -1,8 +1,15 @@
-const CACHE_NAME = '100toolcrate-v78';
-const ASSET_VERSION = '2026-07-22-v41-search-bar-overhaul';
+const CACHE_NAME = '100toolcrate-v79-2026-11-03';
+const PRECACHE_URLS = ['/', '/assets/css/style.css', '/assets/js/theme.js', '/assets/js/main.js'];
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .catch(() => {
+        // A missing optional asset must not block service worker installation.
+      })
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (event) => {
@@ -13,37 +20,61 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+function putInCache(request, response) {
+  if (response.ok && response.type === 'basic') {
+    const clone = response.clone();
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.put(request, clone))
+      .catch(() => {});
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
   const url = new URL(event.request.url);
 
-  // Network First for HTML and CSS to guarantee instant fresh layout on domain
+  // Never cache API traffic or non-http(s) requests.
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
+
+  // Network first for navigations and code/style assets so deploys land instantly.
   if (event.request.mode === 'navigate' || url.pathname.endsWith('.css') || url.pathname.endsWith('.js') || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          if (response.ok && response.type === 'basic') {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
+          putInCache(event.request, response);
           return response;
         })
-        .catch(() => caches.match(event.request).then((res) => res || new Response('Offline', { status: 503 })))
+        .catch(() => caches.match(event.request).then((cached) => {
+          if (cached) return cached;
+          if (event.request.mode === 'navigate') {
+            return caches.match('/').then((shell) => shell || new Response('Offline', {
+              status: 503,
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+            }));
+          }
+          return new Response('Offline', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+          });
+        }))
     );
     return;
   }
 
-  // Cache first with network fallback for images/fonts
+  // Cache first with network fallback for images, fonts and other static assets.
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response.ok && response.type === 'basic') {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return response;
-      });
+      return fetch(event.request)
+        .then((response) => {
+          putInCache(event.request, response);
+          return response;
+        })
+        .catch(() => new Response('Offline', {
+          status: 504,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+        }));
     })
   );
 });

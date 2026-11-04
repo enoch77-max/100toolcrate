@@ -1,7 +1,13 @@
 User-agent: *
 Allow: /
 Disallow: /scripts/
+Disallow: /content/
 Disallow: /node_modules/
+Disallow: /generator.js
+Disallow: /server.js
+Disallow: /tools.json
+Disallow: /package.json
+Disallow: /package-lock.json
 Disallow: /*.json$
 Content-Signal: ai-train=no, search=yes, ai-input=no
 Sitemap: https://100toolcrate.com/sitemap.xml

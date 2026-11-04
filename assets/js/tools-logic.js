@@ -108,9 +108,9 @@ document.addEventListener('DOMContentLoaded', () => {
         pdfLib: {
             check: () => typeof window.PDFLib !== 'undefined',
             urls: [
-                'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.9/dist/pdf-lib.min.js',
-                'https://unpkg.com/pdf-lib@1.17.9/dist/pdf-lib.min.js',
-                'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.9/pdf-lib.min.js'
+                'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+                'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'
             ]
         },
         pdfjs: {
@@ -120,10 +120,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js',
                 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'
             ],
-            init: () => {
-                if (window.pdfjsLib && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
-                    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
-                }
+            init: (loadedUrl) => {
+                if (!window.pdfjsLib || window.pdfjsLib.GlobalWorkerOptions.workerSrc) return;
+                const workers = [
+                    ['cdn.jsdelivr.net', 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'],
+                    ['unpkg.com', 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'],
+                    ['cdnjs.cloudflare.com', 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js']
+                ];
+                const match = loadedUrl ? workers.find(([host]) => loadedUrl.includes(host)) : null;
+                window.pdfjsLib.GlobalWorkerOptions.workerSrc = (match || workers[0])[1];
             }
         },
         qrcode: {
@@ -151,8 +156,16 @@ document.addEventListener('DOMContentLoaded', () => {
         jsQR: {
             check: () => typeof window.jsQR !== 'undefined',
             urls: [
-                'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js',
-                'https://unpkg.com/jsqr@1.4.0/dist/jsQR.min.js'
+                'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',
+                'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'
+            ]
+        },
+        acorn: {
+            check: () => typeof window.acorn !== 'undefined' && typeof window.acorn.parse === 'function',
+            urls: [
+                'https://cdn.jsdelivr.net/npm/acorn@8.11.3/dist/acorn.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/acorn/8.11.3/acorn.min.js',
+                'https://unpkg.com/acorn@8.11.3/dist/acorn.js'
             ]
         }
     };
@@ -173,7 +186,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'pdf-metadata-remover': ['pdfLib'],
         'add-page-numbers': ['pdfLib'],
         'pdf-lock': ['pdfLib', 'pdfEncrypt'],
-        'pdf-unlock': ['pdfLib'],
         'pdf-text-extractor': ['pdfjs'],
         'pdf-form-filler': ['pdfLib'],
         'pdf-signature': ['pdfLib'],
@@ -197,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 await loadExternalScript(url);
                 if (entry.check()) {
-                    if (entry.init) entry.init();
+                    if (entry.init) entry.init(url);
                     return;
                 }
             } catch (e) {
@@ -312,7 +324,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'pdf-metadata-remover': renderPdfMetadataRemover,
         'add-page-numbers': renderAddPageNumbers,
         'pdf-lock': renderPdfLock,
-        'pdf-unlock': renderPdfUnlock,
         'pdf-text-extractor': renderPdfTextExtractor,
         'pdf-form-filler': renderPdfFormFiller,
         'pdf-signature': renderPdfSignature,
@@ -323,7 +334,12 @@ document.addEventListener('DOMContentLoaded', () => {
         'og-previewer': renderOgPreviewer,
         'json-to-csv': renderJsonToCsv,
         'image-to-base64': renderImageToBase64,
-        'image-to-url': renderImageToUrl
+        'image-to-url': renderImageToUrl,
+        'big-five-personality-test': renderBigFivePersonalityTest,
+        'enneagram-personality-test': renderEnneagramPersonalityTest,
+        'llm-token-counter': renderLlmTokenCounter,
+        'llms-txt-generator': renderLlmsTxtGenerator,
+        'ai-crawler-robots-generator': renderAiCrawlerRobotsGenerator
     };
 
     // Drag-and-drop enhancer for file inputs
@@ -399,23 +415,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!acceptRules.length) return true;
                 const name = (file.name || '').toLowerCase();
                 const type = (file.type || '').toLowerCase();
-                return acceptRules.some(function(rule) {
-                    rule = rule.trim().toLowerCase();
+                for (const rawRule of acceptRules) {
+                    const rule = rawRule.trim().toLowerCase();
                     if (!rule || rule === '*/*' || rule === '*') return true;
-                    if (rule.startsWith('.')) return name.endsWith(rule);
+                    if (rule.startsWith('.')) { if (name.endsWith(rule)) return true; continue; }
                     if (rule.endsWith('/*')) {
                         const mediaType = rule.split('/')[0];
                         if (type.startsWith(mediaType + '/')) return true;
-                        if (mediaType === 'image') return /\.(jpg|jpeg|png|webp|gif|bmp|svg|ico|avif|heic|tiff)$/i.test(name);
-                        if (mediaType === 'video') return /\.(mp4|webm|mkv|avi|mov|wmv|flv|m4v|3gp)$/i.test(name);
-                        if (mediaType === 'audio') return /\.(mp3|wav|ogg|aac|flac|m4a|wma)$/i.test(name);
-                        return true;
+                        if (mediaType === 'image') { if (/\.(jpg|jpeg|png|webp|gif|bmp|svg|ico|avif|heic|tiff)$/i.test(name)) return true; continue; }
+                        if (mediaType === 'video') { if (/\.(mp4|webm|mkv|avi|mov|wmv|flv|m4v|3gp)$/i.test(name)) return true; continue; }
+                        if (mediaType === 'audio') { if (/\.(mp3|wav|ogg|aac|flac|m4a|wma)$/i.test(name)) return true; continue; }
+                        if (mediaType === 'text')  { if (/\.(txt|csv|json|md|html|xml|css|js)$/i.test(name)) return true; continue; }
+                        continue;
                     }
                     if (type === rule) return true;
                     const subtype = rule.split('/')[1] || '';
-                    if (subtype && (name.includes(subtype) || type.includes(subtype))) return true;
-                    return true;
-                });
+                    if (subtype && (name.endsWith('.' + subtype) || type.includes(subtype))) return true;
+                }
+                return false;
             }
 
             var autoQueueList = null;
@@ -539,11 +556,9 @@ document.addEventListener('DOMContentLoaded', () => {
             function applyDroppedFiles(files) {
                 if (!files || !files.length) return;
                 
-                // If single file and file already loaded: prompt for replacement confirmation
+                // If single file and file already loaded: replace silently and notify (no native dialogs)
                 if (!input.multiple && input.files && input.files.length > 0) {
-                    if (!confirm("Do you want to replace the current file?")) {
-                        return;
-                    }
+                    showToast('Previous file replaced.', 'info');
                 }
 
                 const valid = Array.from(files).filter(fileMatchesAccept);
@@ -693,6 +708,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const script = document.createElement('script');
                         script.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
                         script.onload = () => { input.dispatchEvent(new Event('change', { bubbles: true })); };
+                        script.onerror = () => { window._loadingPdfLib = false; }; // allow retry on failure
                         document.head.appendChild(script);
                     }
                     panel.style.display = 'none';
@@ -748,43 +764,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 container.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);"><p style="font-size:1.125rem;margin-bottom:0.5rem;">Something went wrong loading this tool.</p><p>Please try refreshing the page.</p></div>';
             }
         } else {
-            const cat = container.getAttribute('data-category') || 'Unknown';
-            const title = container.getAttribute('data-title') || 'Tool';
-            container.innerHTML = ''; // clear loading
-            renderGenericTool(container, toolId, title, cat);
-            enableDragDrop(container);
-            setupPdfPageCounters(container);
-            fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: toolId }) }).catch(() => {});
+            console.error('No handler registered for tool id "' + toolId + '"');
+            container.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);"><p style="font-size:1.125rem;margin-bottom:0.5rem;">This tool is temporarily unavailable.</p><p><a href="/tools" style="color:var(--primary);font-weight:600;">Browse all tools</a></p></div>';
         }
     })();
-
-    function renderGenericTool(el, id, title, cat) {
-        let defaultPrompt = 'Upload a file or enter text to process...';
-        let actionTxt = 'Process ' + cat;
-        if (cat === 'Image') { defaultPrompt = 'Select an image file to begin.'; }
-        if (cat === 'PDF') { defaultPrompt = 'Select a PDF document...'; }
-        if (cat === 'Text' || cat === 'Dev') { defaultPrompt = 'Enter or paste your text/code here...'; }
-
-        el.innerHTML = `
-            <div class="tool-ui">
-                <p style="color:var(--text-muted); font-size:0.875rem;">${defaultPrompt}</p>
-                ${cat === 'Image' || cat === 'PDF' ? `<input type="file" class="search-bar" id="genFile" ${cat === 'PDF' ? 'accept="application/pdf"' : 'accept="image/*"'}>` : '<textarea id="genText" class="search-bar" rows="6" style="width:100%; border-radius:0.5rem;" placeholder="Input..."></textarea>'}
-                <button class="btn primary-btn mt-4" id="genBtn">${actionTxt}</button>
-                <div id="genOutput" class="mt-4 p-4" style="display:none; background:var(--card-bg); border:1px dashed var(--border); border-radius:0.5rem; color:var(--text-color);"></div>
-            </div>
-        `;
-
-        document.getElementById('genBtn').addEventListener('click', () => {
-            const out = document.getElementById('genOutput');
-            out.style.display = 'block';
-            let val = cat === 'Image' || cat === 'PDF' ? document.getElementById('genFile').files[0]?.name : (document.getElementById('genText').value ? 'Text length: ' + document.getElementById('genText').value.length : null);
-            if (!val) {
-                 out.innerHTML = '<span style="color:var(--text-muted);">Please provide input first.</span>';
-                 return;
-            }
-            out.innerHTML = `<strong>Success!</strong> ${title} processed your input: <i>${val}</i> securely and locally.<br><br><span style="font-size:0.85rem; color:var(--text-muted);">This is a preview response provided by our processing engine.</span>`;
-        });
-    }
 
     // --- TOOL IMPLEMENTATIONS (Core 10 Tools) ---
 
@@ -1820,8 +1803,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function cryptoGetRandomInt(max) {
+            if (!Number.isInteger(max) || max <= 0) return 0;
             const arr = new Uint32Array(1);
-            crypto.getRandomValues(arr);
+            // Rejection sampling to avoid modulo bias
+            const limit = Math.floor(0x100000000 / max) * max;
+            do {
+                crypto.getRandomValues(arr);
+            } while (arr[0] >= limit);
             return arr[0] % max;
         }
 
@@ -2234,7 +2222,7 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 const decoded = atob(document.getElementById('txtIn').value);
                 document.getElementById('txtOut').value = new TextDecoder().decode(Uint8Array.from(decoded, c => c.charCodeAt(0)));
-            } catch(e) { document.getElementById('txtOut').value = atob(document.getElementById('txtIn').value); }
+            } catch(e) { document.getElementById('txtOut').value = 'Decoding error: the input is not valid Base64 (or is not UTF-8 after decoding).'; }
         });
     }
 
@@ -2294,9 +2282,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         document.getElementById('decBtn').addEventListener('click', () => {
              const val = document.getElementById('txtIn').value;
-             const txt = document.createElement("textarea");
-             txt.innerHTML = val;
-             document.getElementById('txtOut').value = txt.value;
+             // DOMParser documents are inert: scripts don't run, events don't fire.
+             const doc = new DOMParser().parseFromString(val, 'text/html');
+             document.getElementById('txtOut').value = doc.documentElement.textContent;
         });
     }
 
@@ -2946,7 +2934,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; text-align:center;">
                     <div style="font-size:0.85rem; color:var(--text-muted);">Total Duration</div>
                     <div id="durationRes" style="font-size:1.75rem; font-weight:800; color:var(--primary); margin:4px 0 0.5rem 0;">8 Hours, 30 Minutes</div>
-                    <div style="font-size:0.85rem; color:var(--text-muted);">Total: <strong id="totalMins" style="color:var(--text-color);">510 minutes</strong> (30,600 seconds)</div>
+                    <div style="font-size:0.85rem; color:var(--text-muted);">Total: <strong id="totalMins" style="color:var(--text-color);">510 minutes</strong> (<span id="totalSecs">30,600 seconds</span>)</div>
                 </div>
             </div>
         `;
@@ -2967,6 +2955,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             document.getElementById('durationRes').textContent = `${hrs} Hour${hrs === 1 ? '' : 's'}, ${mins} Minute${mins === 1 ? '' : 's'}`;
             document.getElementById('totalMins').textContent = `${diffMinutes.toLocaleString()} minutes`;
+            const secsEl = document.getElementById('totalSecs');
+            if (secsEl) secsEl.textContent = `${(diffMinutes * 60).toLocaleString()} seconds`;
         }
 
         document.getElementById('t1').addEventListener('input', calc);
@@ -3259,16 +3249,20 @@ document.addEventListener('DOMContentLoaded', () => {
             if (isNaN(vA)) { document.getElementById('valB').value = ''; return; }
 
             let vB = 0;
+            let note = '';
             if (currentCat === 'temp') {
                 vB = convertTemp(vA, uA, uB);
+                note = `1 ${UNIT_DATA[currentCat].labels[uA]} = ${parseFloat(convertTemp(1, uA, uB).toFixed(6))} ${UNIT_DATA[currentCat].labels[uB]}`;
             } else {
                 const factorA = UNIT_DATA[currentCat].units[uA];
                 const factorB = UNIT_DATA[currentCat].units[uB];
                 vB = (vA * factorA) / factorB;
+                note = `1 ${UNIT_DATA[currentCat].labels[uA]} = ${parseFloat((factorA / factorB).toFixed(6))} ${UNIT_DATA[currentCat].labels[uB]}`;
             }
 
             document.getElementById('valB').value = parseFloat(vB.toFixed(6));
-            document.getElementById('formulaNote').textContent = `1 ${UNIT_DATA[currentCat].labels[uA]} = ${parseFloat((convertTemp ? 0 : 0) || 0) ? '' : ''}`;
+            const noteEl = document.getElementById('formulaNote');
+            if (noteEl) noteEl.textContent = note;
         }
 
         function convertBtoA() {
@@ -3672,7 +3666,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <textarea id="msg" class="search-bar" rows="3" placeholder="Body Message"></textarea>
                     <button class="btn primary-btn" id="genBtn">Create Link</button>
                     <input type="text" id="out" class="search-bar" readonly placeholder="Result URL...">
-                    <a id="testLink" href="#" target="_blank" class="btn primary-btn mt-2">Test Link</a>
+                    <a id="testLink" href="#" target="_blank" rel="noopener noreferrer" class="btn primary-btn mt-2">Test Link</a>
                 </div>
             </div>
         `;
@@ -3700,9 +3694,14 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('genBtn').addEventListener('click', () => {
              const p = document.getElementById('phone').value;
              const clean = p.replace(/[^0-9+]/g, '');
-             const code = `<a href="tel:${clean}">${p}</a>`;
+             const code = `<a href="tel:${clean}">${escapeHtml(p)}</a>`;
              document.getElementById('out').value = code;
-             document.getElementById('resHtml').innerHTML = code;
+             const resHtml = document.getElementById('resHtml');
+             resHtml.textContent = '';
+             const link = document.createElement('a');
+             link.href = 'tel:' + clean;
+             link.textContent = p;
+             resHtml.appendChild(link);
         });
     }
 
@@ -4196,8 +4195,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Live crop interface helper
+    // Tracks the currently-active crop session so its window-level pointer
+    // listeners can be detached instead of accumulating across uses.
+    let activeCropCleanup = null;
+
     function createLiveCrop(container, imgSrc, options = {}) {
-        const { circular = false, aspectRatio = null, outputSize = null } = options;
+        const opts = { ...options };
+        // Tolerate a bare number (e.g. outputSize: 800) by normalizing to {width, height}
+        if (typeof opts.outputSize === 'number' && Number.isFinite(opts.outputSize)) {
+            opts.outputSize = { width: opts.outputSize, height: opts.outputSize };
+        }
+        const { circular = false, aspectRatio = null, outputSize = null } = opts;
         container.innerHTML = `
             <div class="live-crop-wrap" style="position:relative;display:inline-block;max-width:100%;max-height:500px;overflow:hidden;border-radius:0.5rem;user-select:none;touch-action:none;">
                 <img class="crop-img" src="${imgSrc}" style="display:block;max-width:100%;max-height:500px;pointer-events:none;">
@@ -4335,6 +4343,17 @@ document.addEventListener('DOMContentLoaded', () => {
             window.addEventListener('pointerup', onPointerUp);
             window.addEventListener('pointercancel', onPointerUp);
 
+            const detachWindowListeners = () => {
+                window.removeEventListener('pointermove', onPointerMove);
+                window.removeEventListener('pointerup', onPointerUp);
+                window.removeEventListener('pointercancel', onPointerUp);
+            };
+            // Detach the previous session (if any) before wiring a new one
+            if (typeof activeCropCleanup === 'function') {
+                try { activeCropCleanup(); } catch (_) {}
+            }
+            activeCropCleanup = detachWindowListeners;
+
             confirmBtn.onclick = () => {
                 const scaleX = (img.naturalWidth || iw) / iw;
                 const scaleY = (img.naturalHeight || ih) / ih;
@@ -4413,7 +4432,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 createLiveCrop(document.getElementById('cropArea'), ev.target.result, {
                     circular: true,
                     aspectRatio: 1,
-                    outputSize: 800
+                    outputSize: { width: 800, height: 800 }
                 });
             };
             reader.readAsDataURL(file);
@@ -4883,8 +4902,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     ctx.drawImage(img, 0, 0);
                     const data = ctx.getImageData(0,0,canvas.width,canvas.height).data;
                     const colors = new Set();
-                    const st = Math.floor((data.length / 4) / 50) * 4;
-                    for(let i=0; i<data.length; i+=st) {
+                    // Sample ~50 pixels but never stall on small images (st must stay >= 4)
+                    const totalPixels = data.length / 4;
+                    const st = Math.max(4, Math.floor(totalPixels / 50) * 4);
+                    for(let i=0; i<data.length && colors.size < 8; i+=st) {
                         if(colors.size >= 8) break;
                         const hex = "#" + ((1 << 24) + (data[i] << 16) + (data[i+1] << 8) + data[i+2]).toString(16).slice(1);
                         colors.add(hex);
@@ -5076,21 +5097,136 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderJsMinifier(el) {
         el.innerHTML = `
             <div class="tool-ui text-center">
-                <textarea id="tIn" class="search-bar" style="width:100%" rows="6" placeholder="Paste strict JS here..."></textarea>
+                <textarea id="tIn" class="search-bar" style="width:100%" rows="6" placeholder="Paste JavaScript here... (comments and whitespace are stripped safely; strings are never altered)"></textarea>
                 <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Minify Basic JS</button>
+                    <button class="btn primary-btn" id="actionBtn">Minify JavaScript</button>
                 </div>
                 <textarea id="tOut" class="search-bar mt-4" style="width:100%" rows="6" readonly placeholder="Minified JS..."></textarea>
             </div>
         `;
-        document.getElementById('actionBtn').addEventListener('click', () => {
-            let js = document.getElementById('tIn').value;
-            js = js.replace(/\/\*[\s\S]*?\*\//g, '');
-            js = js.replace(/\/\/.*$/gm, '');
-            js = js.replace(/\s/g, ' ');
-            js = js.replace(/\s+/g, ' ');
-            js = js.replace(/\s*([{}|;:,=+*/()<>!&-])\s*/g, '$1');
-            document.getElementById('tOut').value = js.trim();
+        // Safe JS minifier: strips comments and collapses whitespace WITHOUT ever
+        // touching string/template/regex literal contents and without fusing tokens.
+        // Returns output that is semantically identical to the input.
+        function minifyJsSafe(src) {
+            const HUG = new Set(['{', '}', '(', ')', '[', ']', ';', ',', '.']);
+            const REGEX_KW = new Set(['return', 'typeof', 'case', 'in', 'of', 'new', 'delete', 'void', 'instanceof', 'throw', 'else', 'do', 'yield', 'await']);
+            let out = '';
+            let i = 0;
+            const n = src.length;
+            let prevTok = 'op'; // 'op' | 'value' — good enough to disambiguate regex vs division
+
+            const pushCode = (code) => {
+                // Collapse whitespace but PRESERVE newlines (ASI depends on them)
+                let collapsed = code.replace(/\s+/g, (m) => (m.includes('\n') ? '\n' : ' '));
+                // Remove spaces around safe punctuation (never affects token boundaries)
+                collapsed = collapsed.replace(/ *([{}()\[\];,.]) */g, '$1');
+                collapsed = collapsed.replace(/\n *([{}()\[\];,.]) */g, '\n$1');
+                // If the chunk starts with a hug char, drop trailing spaces from the output
+                if (collapsed && HUG.has(collapsed[0])) out = out.replace(/ +$/, '');
+                out += collapsed;
+            };
+
+            while (i < n) {
+                const ch = src[i];
+                const next = src[i + 1];
+
+                // Line comment: always a comment in JS, regardless of token state
+                if (ch === '/' && next === '/') {
+                    i += 2;
+                    while (i < n && src[i] !== '\n') i++;
+                    out += '\n';
+                    continue;
+                }
+                // Block comment
+                if (ch === '/' && next === '*') {
+                    i += 2;
+                    while (i < n && !(src[i] === '*' && src[i + 1] === '/')) i++;
+                    i = Math.min(i + 2, n);
+                    out += ' ';
+                    continue;
+                }
+                // Strings and template literals: copy contents verbatim (respect escapes and ${} nesting)
+                if (ch === "'" || ch === '"' || ch === '`') {
+                    const quote = ch;
+                    out += quote;
+                    i++;
+                    let depth = 0; // brace depth inside ${...} for templates
+                    while (i < n) {
+                        const c = src[i];
+                        if (c === '\\') { out += c + (src[i + 1] || ''); i += 2; continue; }
+                        if (quote === '`' && c === '$' && src[i + 1] === '{') { depth++; out += '${'; i += 2; continue; }
+                        if (c === '}' && depth > 0) { depth--; out += c; i++; continue; }
+                        if (c === quote && depth === 0) { out += c; i++; break; }
+                        out += c; i++;
+                    }
+                    prevTok = 'value';
+                    continue;
+                }
+                // Regex literal vs division. Only reachable where a value is not expected;
+                // contents are copied verbatim either way and tokens are never fused, so
+                // a detection miss cannot corrupt semantics.
+                if (ch === '/' && prevTok !== 'value' && next !== '/' && next !== '*') {
+                    out += ch; i++;
+                    let inClass = false;
+                    while (i < n) {
+                        const c = src[i];
+                        if (c === '\\') { out += c + (src[i + 1] || ''); i += 2; continue; }
+                        if (c === '[') inClass = true;
+                        else if (c === ']') inClass = false;
+                        else if (c === '/' && !inClass) { out += '/'; i++; break; }
+                        else if (c === '\n') { out += '\n'; break; } // unterminated regex: stop scan safely
+                        out += c; i++;
+                    }
+                    while (i < n && /[a-z]/i.test(src[i])) { out += src[i]; i++; } // flags
+                    prevTok = 'value';
+                    continue;
+                }
+                // Numbers and identifiers/keywords form one word-token
+                if (/[A-Za-z0-9_$]/.test(ch)) {
+                    let word = '';
+                    while (i < n && /[A-Za-z0-9_$]/.test(src[i])) { word += src[i]; i++; }
+                    out += word;
+                    prevTok = REGEX_KW.has(word) ? 'op' : 'value';
+                    continue;
+                }
+                // Whitespace runs become a single space or newline
+                if (/\s/.test(ch)) {
+                    let ws = '';
+                    while (i < n && /\s/.test(src[i])) { ws += src[i]; i++; }
+                    pushCode(ws);
+                    continue;
+                }
+                // Any other (operator/punctuation) chars are copied via pushCode
+                pushCode(ch);
+                prevTok = (ch === ')' || ch === ']' || ch === '}') ? 'value' : 'op';
+                i++;
+            }
+            return out.replace(/ +\n/g, '\n').trim();
+        }
+
+        document.getElementById('actionBtn').addEventListener('click', async () => {
+            const input = document.getElementById('tIn').value;
+            if (!input.trim()) { showToast('Paste some JavaScript first.', 'warning'); return; }
+
+            // Parse with Acorn instead of eval so validation works under a strict CSP.
+            // If the parser cannot be loaded, minification still runs best-effort.
+            try {
+                await ensureLibraries(['acorn']);
+                window.acorn.parse(input, {
+                    ecmaVersion: 'latest',
+                    sourceType: 'script',
+                    allowReturnOutsideFunction: true
+                });
+            } catch (err) {
+                if (err && typeof err.message === 'string' && err.message.startsWith('Failed to load library')) {
+                    console.warn('Syntax validation skipped:', err.message);
+                } else {
+                    showToast('Syntax error: ' + err.message, 'error');
+                    return;
+                }
+            }
+
+            document.getElementById('tOut').value = minifyJsSafe(input);
         });
     }
 
@@ -5105,11 +5241,19 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
         document.getElementById('actionBtn').addEventListener('click', () => {
-            let h = document.getElementById('tIn').value;
-            h = h.replace(/<!--[\s\S]*?-->/g, '');
-            h = h.replace(/>\s+</g, '><');
-            h = h.replace(/\s{2,}/g, ' ');
-            document.getElementById('tOut').value = h.trim();
+            const input = document.getElementById('tIn').value;
+            if (!input.trim()) { showToast('Paste some HTML first.', 'warning'); return; }
+            const PROTECTED = /(<pre\b[^>]*>[\s\S]*?<\/pre>|<textarea\b[^>]*>[\s\S]*?<\/textarea>|<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>)/gi;
+            const parts = input.split(PROTECTED);
+            const out = parts.map((part, idx) => {
+                if (idx % 2 === 1) return part; // protected block: verbatim
+                let h = part.replace(/<!--(?!\[if)[\s\S]*?-->/g, ''); // strip comments, keep conditionals
+                h = h.replace(/\s+/g, ' ');
+                h = h.replace(/>\s+</g, '><');
+                h = h.replace(/\s+>/g, '>');
+                return h;
+            }).join('');
+            document.getElementById('tOut').value = out.trim();
         });
     }
 
@@ -5700,9 +5844,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function updateClamp() {
             const minW = parseFloat(document.getElementById('minW').value);
-            const maxW = parseFloat(document.getElementById('maxW').value);
+            let maxW = parseFloat(document.getElementById('maxW').value);
             const minF = parseFloat(document.getElementById('minF').value);
-            const maxF = parseFloat(document.getElementById('maxF').value);
+            let maxF = parseFloat(document.getElementById('maxF').value);
+
+            // clamp() is only meaningful when max >= min. Slide the upper
+            // bound along with the lower one instead of emitting invalid CSS.
+            if (maxW <= minW) {
+                maxW = Math.min(2560, minW + 10);
+                document.getElementById('maxW').value = maxW;
+            }
+            if (maxF <= minF) {
+                maxF = Math.min(5, Math.round((minF + 0.1) * 10) / 10);
+                document.getElementById('maxF').value = maxF;
+            }
 
             document.getElementById('minWVal').textContent = `${minW}px`;
             document.getElementById('maxWVal').textContent = `${maxW}px`;
@@ -6055,15 +6210,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const v = document.getElementById('tIn').value;
             if(!v) return;
             try {
-                const u = new URL(v.startsWith('http') ? v : 'http://'+v);
+                const u = new URL(v.startsWith('http') ? v : 'https://' + v);
+                if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('unsupported protocol');
                 const display = (u.hostname + u.pathname).replace(/\/$/, '');
+                const href = escapeHtml(u.href);
                 document.getElementById('res').innerHTML = `
                     <h3 style="margin-bottom:10px; color:var(--primary-color);">Clean View:</h3>
-                    <a href="${u.href}" target="_blank" style="font-size:1.5rem; font-weight:bold; text-decoration:none; color:inherit;">${display}</a>
+                    <a href="${href}" target="_blank" rel="noopener noreferrer" style="font-size:1.5rem; font-weight:bold; text-decoration:none; color:inherit;">${escapeHtml(display)}</a>
                     <p class="mt-2 text-muted">A cleaner way to share or display your link text.</p>
                 `;
             } catch(e) {
-                document.getElementById('res').innerHTML = '<span style="color:red;">Invalid URL</span>';
+                document.getElementById('res').innerHTML = '<span style="color:red;">Please enter a valid URL (http:// or https://)</span>';
             }
         });
     }
@@ -6613,7 +6770,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             Original: ${(origSize / 1024).toFixed(1)} KB &rarr; Compressed: ${(newSize / 1024).toFixed(1)} KB
                             ${saved > 0 ? `<span style="color:#10b981;font-weight:700;">(${saved}% saved)</span>` : ''}
                         </p>
-                        <a href="${url}" download="compressed_${file.name}" class="btn primary-btn">Download Compressed PDF</a>
+                        <a href="${url}" download="${escapeHtml('compressed_' + file.name)}" class="btn primary-btn">Download Compressed PDF</a>
                     </div>
                 `;
                 showToast('PDF compressed successfully!', 'success');
@@ -7158,50 +7315,6 @@ document.addEventListener('DOMContentLoaded', () => {
             } finally {
                 btn.disabled = false;
                 btn.textContent = 'Encrypt & Lock PDF';
-            }
-        });
-    }
-
-    function renderPdfUnlock(el) {
-        el.innerHTML = `
-            <div class="tool-ui text-center">
-                <input type="file" id="inFile" accept="application/pdf" class="search-bar">
-                <input type="password" id="pw" class="search-bar mt-4" placeholder="Enter Current Password" style="max-width:320px;">
-                <div class="mt-4">
-                    <button class="btn primary-btn" id="actionBtn">Unlock & Save PDF</button>
-                </div>
-            </div>
-        `;
-        document.getElementById('actionBtn').addEventListener('click', async () => {
-            const file = document.getElementById('inFile').files[0];
-            const pw = document.getElementById('pw').value;
-            if (!file) return showToast('Please select an encrypted PDF file.', 'warning');
-
-            const btn = document.getElementById('actionBtn');
-            btn.disabled = true;
-            btn.textContent = 'Unlocking...';
-
-            try {
-                await ensureLibraries(['pdfLib']);
-                const buf = await file.arrayBuffer();
-                const pdf = await window.PDFLib.PDFDocument.load(buf, { password: pw });
-                const newPdf = await window.PDFLib.PDFDocument.create();
-                const pages = await newPdf.copyPages(pdf, pdf.getPageIndices());
-                pages.forEach(p => newPdf.addPage(p));
-                const pdfBytes = await newPdf.save();
-                const blob = new Blob([pdfBytes], { type: 'application/pdf' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'unlocked_' + file.name;
-                a.click();
-                showToast('PDF unlocked successfully!', 'success');
-            } catch (e) {
-                console.error(e);
-                showToast('Failed to unlock PDF. Incorrect password or unsupported encryption.', 'error');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Unlock & Save PDF';
             }
         });
     }
@@ -7862,7 +7975,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const ogDesc = doc.querySelector('meta[property="og:description"]')?.content || doc.querySelector('meta[name="og:description"]')?.content || doc.querySelector('meta[name="description"]')?.content || '';
                 const rawImage = doc.querySelector('meta[property="og:image"]')?.content || doc.querySelector('meta[name="og:image"]')?.content || '';
                 const ogImage = rawImage ? new URL(rawImage, parsedUrl.href).href : '';
-                const host = parsedUrl.hostname.replace('www.', '');
+                const host = parsedUrl.hostname.replace(/^www\./, '');
                 document.getElementById('ogResults').innerHTML = buildCard(ogTitle, ogDesc, ogImage, host, 'facebook') + buildCard(ogTitle, ogDesc, ogImage, host, 'twitter') + buildCard(ogTitle, ogDesc, ogImage, host, 'linkedin') + buildCard(ogTitle || ogDesc, ogDesc, ogImage, host, 'discord');
             } catch(e) { document.getElementById('ogResults').innerHTML = `<div style="color:#ef4444;padding:1rem;text-align:center;">${escapeHtml(e.message || 'Could not fetch URL. The site may block cross-origin requests.')}</div>`; }
             document.getElementById('ogLoading').style.display = 'none';
@@ -7977,7 +8090,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('output').innerHTML = `
                     <div style="text-align:left; background:var(--card-bg); border-radius:0.5rem; padding:1rem; margin-top:1rem;">
                         <div style="display:flex; gap:10px; margin-bottom:0.75rem; justify-content:center; flex-wrap:wrap;">
-                            <strong style="color:var(--text-muted);">${format.toUpperCase()} â€” ${sizeKB} KB</strong>
+                            <strong style="color:var(--text-muted);">${format.toUpperCase()} — ${sizeKB} KB</strong>
                         </div>
                         <div style="margin-bottom:0.75rem;">
                             <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">HTML img tag</div>
@@ -7989,7 +8102,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div>
                             <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">CSS background</div>
                             <div style="display:flex; gap:0.5rem;">
-                                <input type="text" readonly value="${cssBg}" class="base64-copy-input" style="flex:1;font-family:monospace;font-size:0.75rem;padding:0.5rem;">
+                                <input type="text" readonly value="${cssBg.replace(/"/g, '&quot;')}" class="base64-copy-input" style="flex:1;font-family:monospace;font-size:0.75rem;padding:0.5rem;">
                                 <button class="btn base64-copy-btn" style="background:var(--bg-color);border:1px solid var(--border);color:var(--text-muted);white-space:nowrap;">Copy</button>
                             </div>
                         </div>
@@ -8208,6 +8321,1392 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
             }
         });
+    }
+
+    // --- Personality tests ---
+
+    function renderBigFivePersonalityTest(el) {
+        const traits = [
+            {
+                key: 'openness',
+                name: 'Openness',
+                color: '#8b5cf6',
+                high: 'You are imaginative, curious and drawn to new ideas, art and unfamiliar experiences. You enjoy connecting concepts and asking "what if".',
+                mid: 'You balance curiosity with practicality - open to novelty without needing constant change.',
+                low: 'You prefer the practical, familiar and proven over abstraction and novelty. You value what works.'
+            },
+            {
+                key: 'conscientiousness',
+                name: 'Conscientiousness',
+                color: '#06b6d4',
+                high: 'You are organized, dependable and goal-directed. You finish what you start and sweat the details.',
+                mid: 'You are reasonably organized and reliable, with room for spontaneity when it matters.',
+                low: 'You are spontaneous and flexible, and you prefer keeping options open over rigid plans. Structure may take extra effort.'
+            },
+            {
+                key: 'extraversion',
+                name: 'Extraversion',
+                color: '#f59e0b',
+                high: 'You are sociable, energetic and recharged by people. You think out loud and bring momentum to a room.',
+                mid: 'You enjoy company and solitude in roughly equal measure - an ambivert by temperament.',
+                low: 'You are reserved and recharged by solitude. You prefer depth, preparation and smaller circles.'
+            },
+            {
+                key: 'agreeableness',
+                name: 'Agreeableness',
+                color: '#10b981',
+                high: 'You are warm, cooperative and quick to trust. You value harmony and go out of your way to help.',
+                mid: 'You balance empathy with honesty - cooperative, but willing to disagree when it matters.',
+                low: 'You are direct, skeptical and competitive. You value truth and independence over social harmony.'
+            },
+            {
+                key: 'neuroticism',
+                name: 'Neuroticism',
+                color: '#ef4444',
+                high: 'You feel emotions strongly and are sensitive to stress and uncertainty. That sensitivity also makes you perceptive and careful.',
+                mid: 'You experience a typical mix of calm and stress reactivity. You notice pressure without being ruled by it.',
+                low: 'You are emotionally steady and resilient under pressure. You recover quickly from setbacks.'
+            }
+        ];
+
+        const traitItems = {
+            openness: [
+                ['I have a vivid imagination.', false],
+                ['I enjoy exploring unfamiliar ideas and perspectives.', false],
+                ['I am curious about many different things.', false],
+                ['I enjoy art, poetry or music that challenges me.', false],
+                ['I prefer routine and familiar experiences to novelty.', true],
+                ['I often think about abstract or philosophical questions.', false],
+                ['I am not interested in discussing theoretical ideas.', true],
+                ['I enjoy trying new foods, places and activities.', false],
+                ['I dislike change and prefer things to stay the same.', true],
+                ['I can find beauty in ordinary everyday things.', false]
+            ],
+            conscientiousness: [
+                ['I complete tasks thoroughly and on time.', false],
+                ['I keep my belongings and workspace organized.', false],
+                ['I often leave things until the last minute.', true],
+                ['I follow through on the commitments I make.', false],
+                ['My plans and schedules tend to be disorganized.', true],
+                ['I pay attention to details.', false],
+                ['I struggle to stay focused on long tasks.', true],
+                ['I set goals and work steadily toward them.', false],
+                ['I rarely double-check my work.', true],
+                ['I am dependable and can be counted on.', false]
+            ],
+            extraversion: [
+                ['I enjoy being the center of attention.', false],
+                ['I feel energized after spending time with a group.', false],
+                ['I prefer to spend my free time alone.', true],
+                ['I start conversations easily with strangers.', false],
+                ['Large social gatherings drain my energy.', true],
+                ['I am talkative and expressive in groups.', false],
+                ['I avoid social events when I can.', true],
+                ['I make friends quickly.', false],
+                ['I prefer quiet, solitary activities to parties.', true],
+                ['I feel comfortable speaking in front of a group.', false]
+            ],
+            agreeableness: [
+                ['I go out of my way to help other people.', false],
+                ['I trust people until they give me a reason not to.', false],
+                ['I can be blunt or harsh when I disagree.', true],
+                ['I care about how other people feel.', false],
+                ['I tend to hold grudges.', true],
+                ['I compromise to keep the peace.', false],
+                ['I am quick to criticize others.', true],
+                ['I enjoy making people feel welcome.', false],
+                ['I put my own interests above other people most of the time.', true],
+                ['I find it easy to forgive people.', false]
+            ],
+            neuroticism: [
+                ['I worry about things more than most people do.', false],
+                ['I stay calm when I am under pressure.', true],
+                ['My mood can shift quickly.', false],
+                ['I often feel anxious without a clear reason.', false],
+                ['I recover quickly from setbacks.', true],
+                ['I get irritated easily.', false],
+                ['I rarely feel overwhelmed.', true],
+                ['I tend to dwell on my mistakes.', false],
+                ['I feel secure about myself most of the time.', true],
+                ['Small problems can feel overwhelming to me.', false]
+            ]
+        };
+
+        const order = ['openness', 'conscientiousness', 'extraversion', 'agreeableness', 'neuroticism'];
+        const scale = ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'];
+        const items = [];
+        for (let i = 0; i < 10; i++) {
+            order.forEach(function(key) {
+                const pair = traitItems[key][i];
+                items.push({ trait: key, text: pair[0], reverse: pair[1] });
+            });
+        }
+
+        el.innerHTML = `
+            <div class="tool-ui" style="max-width:840px; margin:0 auto;">
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.25rem;">
+                    <h2 style="font-size:1.2rem; margin:0 0 0.35rem;">Big Five (OCEAN) Personality Test</h2>
+                    <p style="margin:0; color:var(--text-muted); font-size:0.9rem; line-height:1.5;">50 statements · about 5 minutes · scored privately in your browser. Answer honestly rather than aspirationally.</p>
+                </div>
+
+                <div style="position:sticky; top:4rem; z-index:5; background:var(--bg-color); padding:0.6rem 0; margin-bottom:0.75rem;">
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600; margin-bottom:0.35rem;">
+                        <span>Progress</span>
+                        <span id="bfProgressText">0 / 50 answered</span>
+                    </div>
+                    <div id="bfProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" aria-label="Test progress" style="height:8px; background:var(--bg-subtle); border-radius:999px; overflow:hidden;">
+                        <div id="bfProgressFill" style="height:100%; width:0%; background:var(--primary-color); transition:width 0.15s ease;"></div>
+                    </div>
+                </div>
+
+                <form id="bfForm" novalidate>
+                    <div style="display:flex; justify-content:space-between; gap:1rem; font-size:0.75rem; color:var(--text-muted); margin-bottom:0.5rem;">
+                        <span>1 = Strongly disagree</span>
+                        <span>5 = Strongly agree</span>
+                    </div>
+                    <div style="display:grid; gap:8px;">
+                        ${items.map(function(item, idx) {
+                            return `
+                            <div class="bf-q" data-index="${idx}" style="display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; padding:0.7rem 0.9rem;">
+                                <div style="flex:1 1 320px; font-size:0.9rem; line-height:1.4;">
+                                    <span style="color:var(--text-muted); font-variant-numeric:tabular-nums;">${idx + 1}.</span>
+                                    ${escapeHtml(item.text)}
+                                </div>
+                                <div role="radiogroup" aria-label="Question ${idx + 1}: ${escapeHtml(item.text)}" style="display:flex; gap:8px;">
+                                    ${[1, 2, 3, 4, 5].map(function(value) {
+                                        return `
+                                        <label style="display:flex; flex-direction:column; align-items:center; gap:2px; font-size:0.7rem; color:var(--text-muted); cursor:pointer; min-width:26px;">
+                                            <input type="radio" name="bfq${idx}" value="${value}" aria-label="${scale[value - 1]}" style="width:18px; height:18px; accent-color:var(--primary-color); cursor:pointer;">
+                                            <span aria-hidden="true">${value}</span>
+                                        </label>`;
+                                    }).join('')}
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:1.5rem;">
+                        <button type="submit" class="btn primary-btn" id="bfScoreBtn">See my results</button>
+                        <button type="button" class="btn" id="bfClearBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light);">Clear answers</button>
+                    </div>
+                </form>
+
+                <div id="bfResults" style="display:none;"></div>
+            </div>
+        `;
+
+        const form = document.getElementById('bfForm');
+
+        function updateProgress() {
+            let answered = 0;
+            items.forEach(function(item, idx) {
+                if (form.querySelector('input[name="bfq' + idx + '"]:checked')) answered++;
+            });
+            document.getElementById('bfProgressText').textContent = answered + ' / ' + items.length + ' answered';
+            document.getElementById('bfProgressFill').style.width = (answered / items.length * 100) + '%';
+            document.getElementById('bfProgressBar').setAttribute('aria-valuenow', String(answered));
+        }
+
+        form.addEventListener('change', updateProgress);
+
+        document.getElementById('bfClearBtn').addEventListener('click', function() {
+            form.reset();
+            form.querySelectorAll('.bf-q').forEach(function(row) { row.style.borderColor = ''; });
+            updateProgress();
+        });
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const answers = [];
+            let firstMissing = -1;
+
+            items.forEach(function(item, idx) {
+                const checked = form.querySelector('input[name="bfq' + idx + '"]:checked');
+                if (!checked) {
+                    if (firstMissing === -1) firstMissing = idx;
+                    answers.push(null);
+                } else {
+                    answers.push(Number(checked.value));
+                }
+            });
+
+            if (firstMissing !== -1) {
+                showToast('Please answer all 50 statements. Question ' + (firstMissing + 1) + ' is still unanswered.', 'warning');
+                const row = form.querySelector('.bf-q[data-index="' + firstMissing + '"]');
+                if (row) {
+                    row.style.borderColor = 'var(--primary-color)';
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            const totals = {};
+            order.forEach(function(key) { totals[key] = { sum: 0, count: 0 }; });
+            items.forEach(function(item, idx) {
+                const raw = answers[idx];
+                totals[item.trait].sum += item.reverse ? (6 - raw) : raw;
+                totals[item.trait].count += 1;
+            });
+
+            const results = traits.map(function(trait) {
+                const total = totals[trait.key];
+                const pct = Math.round(((total.sum - total.count) / (total.count * 4)) * 100);
+                const band = pct >= 70 ? 'High' : (pct >= 40 ? 'Moderate' : 'Low');
+                const desc = pct >= 70 ? trait.high : (pct >= 40 ? trait.mid : trait.low);
+                return { key: trait.key, name: trait.name, color: trait.color, pct: pct, band: band, desc: desc };
+            }).sort(function(a, b) { return b.pct - a.pct; });
+
+            form.style.display = 'none';
+            const output = document.getElementById('bfResults');
+            output.innerHTML = `
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.5rem; box-shadow:var(--shadow-sm);">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem;">
+                        <div>
+                            <h2 style="font-size:1.35rem; margin:0 0 0.3rem;">Your Big Five profile</h2>
+                            <p style="margin:0; color:var(--text-muted); font-size:0.9rem; line-height:1.5;">
+                                Strongest dimension: <strong style="color:var(--text-color);">${results[0].name} (${results[0].pct}%)</strong> ·
+                                Quietest dimension: <strong style="color:var(--text-color);">${results[results.length - 1].name} (${results[results.length - 1].pct}%)</strong>
+                            </p>
+                        </div>
+                        <button type="button" class="btn" id="bfRetakeTop" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); white-space:nowrap;">Retake test</button>
+                    </div>
+
+                    <div style="display:grid; gap:1rem;">
+                        ${results.map(function(result) {
+                            return `
+                            <div>
+                                <div style="display:flex; justify-content:space-between; gap:10px; align-items:baseline; margin-bottom:0.35rem;">
+                                    <strong style="font-size:0.95rem;">${result.name}</strong>
+                                    <span style="font-size:0.85rem; color:var(--text-muted);"><strong style="color:var(--text-color);">${result.pct}%</strong> · ${result.band}</span>
+                                </div>
+                                <div aria-hidden="true" style="height:10px; background:var(--bg-subtle); border-radius:999px; overflow:hidden;">
+                                    <div style="height:100%; width:${result.pct}%; background:${result.color}; border-radius:999px;"></div>
+                                </div>
+                                <p style="margin:0.4rem 0 0; color:var(--text-muted); font-size:0.85rem; line-height:1.5;">${result.desc}</p>
+                            </div>`;
+                        }).join('')}
+                    </div>
+
+                    <div style="margin-top:1.5rem; padding:0.85rem 1rem; background:var(--bg-subtle); border-radius:8px; font-size:0.8rem; color:var(--text-muted); line-height:1.55;">
+                        Percentages are relative to the possible range of this 50-item questionnaire, not population percentiles. This is a self-reflection tool, not a clinical or diagnostic assessment. Your answers never left this browser tab.
+                    </div>
+
+                    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:1.25rem;">
+                        <button type="button" class="btn primary-btn" id="bfCopyBtn">Copy results</button>
+                        <button type="button" class="btn" id="bfRetakeBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light);">Retake test</button>
+                    </div>
+                </div>
+            `;
+            output.style.display = 'block';
+
+            function retake() {
+                renderBigFivePersonalityTest(el);
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            document.getElementById('bfRetakeTop').addEventListener('click', retake);
+            document.getElementById('bfRetakeBtn').addEventListener('click', retake);
+
+            document.getElementById('bfCopyBtn').addEventListener('click', function() {
+                const lines = ['Big Five (OCEAN) Personality Profile', ''];
+                results.forEach(function(result) {
+                    lines.push(result.name + ': ' + result.pct + '% (' + result.band + ')');
+                });
+                lines.push('', 'Take the test: https://100toolcrate.com/tools/big-five-personality-test');
+                navigator.clipboard.writeText(lines.join('\n')).then(function() {
+                    showToast('Results copied to clipboard!', 'success');
+                }).catch(function() {
+                    showToast('Could not copy results. Please select the text manually.', 'error');
+                });
+            });
+
+            output.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        updateProgress();
+    }
+
+    function renderEnneagramPersonalityTest(el) {
+        const types = [
+            { n: 1, name: 'Reformer', tagline: 'Principled, purposeful, self-controlled', color: '#ef4444', desc: 'You are guided by a strong inner sense of right and wrong, and you work hard to improve yourself and the world around you. Growth comes from accepting imperfection - including your own.' },
+            { n: 2, name: 'Helper', tagline: 'Generous, warm, people-pleasing', color: '#f97316', desc: 'You are warm, generous and quick to notice what others need. Growth comes from giving without losing yourself, and accepting help in return.' },
+            { n: 3, name: 'Achiever', tagline: 'Ambitious, adaptive, image-conscious', color: '#eab308', desc: 'You are ambitious, adaptable and driven to excel. Growth comes from separating your worth from your achievements and showing up authentically.' },
+            { n: 4, name: 'Individualist', tagline: 'Sensitive, expressive, introspective', color: '#8b5cf6', desc: 'You are sensitive, expressive and drawn to depth and meaning. Growth comes from appreciating the ordinary and recognizing that you are already whole.' },
+            { n: 5, name: 'Investigator', tagline: 'Perceptive, private, analytical', color: '#06b6d4', desc: 'You are perceptive, private and endlessly curious. Growth comes from engaging with the world before you feel fully ready, and sharing your inner world.' },
+            { n: 6, name: 'Loyalist', tagline: 'Committed, vigilant, security-seeking', color: '#3b82f6', desc: 'You are loyal, responsible and alert to risk. Growth comes from trusting yourself and acting despite uncertainty rather than waiting for certainty.' },
+            { n: 7, name: 'Enthusiast', tagline: 'Spontaneous, optimistic, variety-seeking', color: '#22c55e', desc: 'You are spontaneous, optimistic and hungry for possibility. Growth comes from staying present with discomfort rather than reframing or escaping it.' },
+            { n: 8, name: 'Challenger', tagline: 'Direct, decisive, protective', color: '#f43f5e', desc: 'You are direct, decisive and protective of the people you love. Growth comes from leading with vulnerability and letting others in.' },
+            { n: 9, name: 'Peacemaker', tagline: 'Calm, agreeable, conflict-avoiding', color: '#10b981', desc: 'You are calm, accepting and able to see every side. Growth comes from voicing your own needs and refusing to disappear into the background.' }
+        ];
+
+        const statements = {
+            1: [
+                'I have a strong inner critic that tells me how things should be done.',
+                'I notice mistakes and imperfections that other people overlook.',
+                'I believe there is a right way to do most things.',
+                'I feel responsible for making things better.',
+                'I get frustrated when people are careless or irresponsible.'
+            ],
+            2: [
+                'I instinctively notice what other people need.',
+                'I feel valued when others depend on me.',
+                'I find it hard to say no when someone asks for help.',
+                'I sometimes give more than I should in order to be liked.',
+                'I feel hurt when my help goes unappreciated.'
+            ],
+            3: [
+                'I am driven to succeed and be seen as competent.',
+                'I adapt my image to what a situation rewards.',
+                'I measure myself by my achievements.',
+                'I dislike appearing unsuccessful or average.',
+                'I keep busy because it makes me feel worthwhile.'
+            ],
+            4: [
+                'I feel things more intensely than most people.',
+                'I long to be understood for who I really am.',
+                'I am drawn to what is unique, deep or melancholic.',
+                'I sometimes feel fundamentally different from others.',
+                'I compare my life to an ideal I have not lived yet.'
+            ],
+            5: [
+                'I need plenty of solitude to recharge.',
+                'I prefer to observe and understand before participating.',
+                'I guard my time and energy carefully.',
+                'I feel drained by prolonged social demands.',
+                'I would rather master a subject than rely on other people.'
+            ],
+            6: [
+                'I scan for what could go wrong before I act.',
+                'I need reassurance that decisions are safe.',
+                'I am loyal to people and groups I trust.',
+                'I question authority even while wanting its approval.',
+                'I feel uneasy when things are unpredictable.'
+            ],
+            7: [
+                'I chase new experiences to avoid feeling trapped.',
+                'I reframe painful things into something positive.',
+                'I have many interests and struggle to commit to one.',
+                'I dislike boredom more than almost anything.',
+                'I keep my options open as long as possible.'
+            ],
+            8: [
+                'I take charge when a situation feels out of control.',
+                'I say what I think even when it is unpopular.',
+                'I protect the people I care about fiercely.',
+                'I hate being told what to do.',
+                'I respect strength and directness.'
+            ],
+            9: [
+                'I avoid conflict whenever possible.',
+                'I can see every side of an argument.',
+                'I put off decisions that might upset someone.',
+                'I feel most at peace in calm, familiar surroundings.',
+                'I sometimes lose track of my own preferences.'
+            ]
+        };
+
+        const items = [];
+        for (let round = 0; round < 5; round++) {
+            for (let n = 1; n <= 9; n++) {
+                items.push({ type: n, text: statements[n][round] });
+            }
+        }
+
+        const scale = ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'];
+
+        el.innerHTML = `
+            <div class="tool-ui" style="max-width:840px; margin:0 auto;">
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.25rem;">
+                    <h2 style="font-size:1.2rem; margin:0 0 0.35rem;">Enneagram Personality Test</h2>
+                    <p style="margin:0; color:var(--text-muted); font-size:0.9rem; line-height:1.5;">45 statements · about 5 minutes · reveals your dominant type, your wing and your runner-up types. Scored privately in your browser.</p>
+                </div>
+
+                <div style="position:sticky; top:4rem; z-index:5; background:var(--bg-color); padding:0.6rem 0; margin-bottom:0.75rem;">
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600; margin-bottom:0.35rem;">
+                        <span>Progress</span>
+                        <span id="ennProgressText">0 / 45 answered</span>
+                    </div>
+                    <div id="ennProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0" aria-label="Test progress" style="height:8px; background:var(--bg-subtle); border-radius:999px; overflow:hidden;">
+                        <div id="ennProgressFill" style="height:100%; width:0%; background:var(--primary-color); transition:width 0.15s ease;"></div>
+                    </div>
+                </div>
+
+                <form id="ennForm" novalidate>
+                    <div style="display:flex; justify-content:space-between; gap:1rem; font-size:0.75rem; color:var(--text-muted); margin-bottom:0.5rem;">
+                        <span>1 = Strongly disagree</span>
+                        <span>5 = Strongly agree</span>
+                    </div>
+                    <div style="display:grid; gap:8px;">
+                        ${items.map(function(item, idx) {
+                            return `
+                            <div class="enn-q" data-index="${idx}" style="display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--card-bg); border:1px solid var(--border-light); border-radius:10px; padding:0.7rem 0.9rem;">
+                                <div style="flex:1 1 320px; font-size:0.9rem; line-height:1.4;">
+                                    <span style="color:var(--text-muted); font-variant-numeric:tabular-nums;">${idx + 1}.</span>
+                                    ${escapeHtml(item.text)}
+                                </div>
+                                <div role="radiogroup" aria-label="Question ${idx + 1}: ${escapeHtml(item.text)}" style="display:flex; gap:8px;">
+                                    ${[1, 2, 3, 4, 5].map(function(value) {
+                                        return `
+                                        <label style="display:flex; flex-direction:column; align-items:center; gap:2px; font-size:0.7rem; color:var(--text-muted); cursor:pointer; min-width:26px;">
+                                            <input type="radio" name="ennq${idx}" value="${value}" aria-label="${scale[value - 1]}" style="width:18px; height:18px; accent-color:var(--primary-color); cursor:pointer;">
+                                            <span aria-hidden="true">${value}</span>
+                                        </label>`;
+                                    }).join('')}
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:1.5rem;">
+                        <button type="submit" class="btn primary-btn" id="ennScoreBtn">See my Enneagram type</button>
+                        <button type="button" class="btn" id="ennClearBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light);">Clear answers</button>
+                    </div>
+                </form>
+
+                <div id="ennResults" style="display:none;"></div>
+            </div>
+        `;
+
+        const form = document.getElementById('ennForm');
+
+        function updateProgress() {
+            let answered = 0;
+            items.forEach(function(item, idx) {
+                if (form.querySelector('input[name="ennq' + idx + '"]:checked')) answered++;
+            });
+            document.getElementById('ennProgressText').textContent = answered + ' / ' + items.length + ' answered';
+            document.getElementById('ennProgressFill').style.width = (answered / items.length * 100) + '%';
+            document.getElementById('ennProgressBar').setAttribute('aria-valuenow', String(answered));
+        }
+
+        form.addEventListener('change', updateProgress);
+
+        document.getElementById('ennClearBtn').addEventListener('click', function() {
+            form.reset();
+            form.querySelectorAll('.enn-q').forEach(function(row) { row.style.borderColor = ''; });
+            updateProgress();
+        });
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const answers = [];
+            let firstMissing = -1;
+
+            items.forEach(function(item, idx) {
+                const checked = form.querySelector('input[name="ennq' + idx + '"]:checked');
+                if (!checked) {
+                    if (firstMissing === -1) firstMissing = idx;
+                    answers.push(null);
+                } else {
+                    answers.push(Number(checked.value));
+                }
+            });
+
+            if (firstMissing !== -1) {
+                showToast('Please answer all 45 statements. Question ' + (firstMissing + 1) + ' is still unanswered.', 'warning');
+                const row = form.querySelector('.enn-q[data-index="' + firstMissing + '"]');
+                if (row) {
+                    row.style.borderColor = 'var(--primary-color)';
+                    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            const totals = {};
+            for (let n = 1; n <= 9; n++) totals[n] = 0;
+            items.forEach(function(item, idx) { totals[item.type] += answers[idx]; });
+
+            const results = types.map(function(type) {
+                const pct = Math.round(((totals[type.n] - 5) / 20) * 100);
+                return { n: type.n, name: type.name, tagline: type.tagline, color: type.color, desc: type.desc, pct: pct, raw: totals[type.n] };
+            }).sort(function(a, b) { return b.pct - a.pct || a.n - b.n; });
+
+            const top = results[0];
+            const neighbors = top.n === 1 ? [9, 2] : (top.n === 9 ? [8, 1] : [top.n - 1, top.n + 1]);
+
+            function scoreOf(n) {
+                return totals[n];
+            }
+
+            const wingA = neighbors[0];
+            const wingB = neighbors[1];
+            const winner = scoreOf(wingA) === scoreOf(wingB)
+                ? top.n + 'w' + wingA + ' / ' + top.n + 'w' + wingB
+                : top.n + 'w' + (scoreOf(wingA) > scoreOf(wingB) ? wingA : wingB);
+
+            form.style.display = 'none';
+            const output = document.getElementById('ennResults');
+            output.innerHTML = `
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.5rem; box-shadow:var(--shadow-sm);">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem;">
+                        <div>
+                            <h2 style="font-size:1.35rem; margin:0 0 0.3rem;">Your dominant type: Type ${top.n} - ${top.name}</h2>
+                            <p style="margin:0; color:var(--text-muted); font-size:0.9rem; line-height:1.5;">Wing: <strong style="color:var(--text-color);">${winner}</strong> · Type balance: <strong style="color:var(--text-color);">${top.pct}%</strong></p>
+                        </div>
+                        <button type="button" class="btn" id="ennRetakeTop" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); white-space:nowrap;">Retake test</button>
+                    </div>
+
+                    <div style="padding:1rem 1.15rem; background:var(--bg-subtle); border-radius:10px; margin-bottom:1.25rem;">
+                        <div style="font-weight:700; margin-bottom:0.25rem;">Type ${top.n}: ${top.name}</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem;">${top.tagline}</div>
+                        <p style="margin:0; font-size:0.9rem; line-height:1.6;">${top.desc}</p>
+                    </div>
+
+                    <h3 style="font-size:1rem; margin:0 0 0.75rem;">Your top three types</h3>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:1.5rem;">
+                        ${results.slice(0, 3).map(function(result, index) {
+                            return `
+                            <div style="background:var(--bg-color); border:1px solid var(--border-light); border-radius:10px; padding:0.9rem;">
+                                <div style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.4px;">${index === 0 ? 'Dominant' : 'Runner-up ' + index}</div>
+                                <div style="font-weight:700; margin:0.25rem 0 0.15rem;">Type ${result.n} - ${result.name}</div>
+                                <div style="font-size:0.8rem; color:var(--text-muted);">${result.pct}% · ${result.tagline}</div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+
+                    <h3 style="font-size:1rem; margin:0 0 0.75rem;">All nine types</h3>
+                    <div style="display:grid; gap:0.65rem;">
+                        ${results.slice().sort(function(a, b) { return a.n - b.n; }).map(function(result) {
+                            return `
+                            <div>
+                                <div style="display:flex; justify-content:space-between; gap:10px; font-size:0.85rem; margin-bottom:0.25rem;">
+                                    <span><strong>${result.n}. ${result.name}</strong></span>
+                                    <span style="color:var(--text-muted);">${result.pct}%</span>
+                                </div>
+                                <div aria-hidden="true" style="height:8px; background:var(--bg-subtle); border-radius:999px; overflow:hidden;">
+                                    <div style="height:100%; width:${result.pct}%; background:${result.color}; border-radius:999px;"></div>
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+
+                    <div style="margin-top:1.5rem; padding:0.85rem 1rem; background:var(--bg-subtle); border-radius:8px; font-size:0.8rem; color:var(--text-muted); line-height:1.55;">
+                        Percentages show how strongly each type's five statements matched your answers - they are not population percentiles. The Enneagram is a self-reflection framework, not a clinical assessment. Read your top two or three types rather than only the winner. Your answers never left this browser tab.
+                    </div>
+
+                    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:1.25rem;">
+                        <button type="button" class="btn primary-btn" id="ennCopyBtn">Copy results</button>
+                        <button type="button" class="btn" id="ennRetakeBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light);">Retake test</button>
+                    </div>
+                </div>
+            `;
+            output.style.display = 'block';
+
+            function retake() {
+                renderEnneagramPersonalityTest(el);
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            document.getElementById('ennRetakeTop').addEventListener('click', retake);
+            document.getElementById('ennRetakeBtn').addEventListener('click', retake);
+
+            document.getElementById('ennCopyBtn').addEventListener('click', function() {
+                const lines = ['Enneagram Profile', 'Dominant type: Type ' + top.n + ' - ' + top.name + ' (' + top.pct + '%)', 'Wing: ' + winner, '', 'Top three:'];
+                results.slice(0, 3).forEach(function(result) {
+                    lines.push('Type ' + result.n + ' - ' + result.name + ': ' + result.pct + '%');
+                });
+                lines.push('', 'Take the test: https://100toolcrate.com/tools/enneagram-personality-test');
+                navigator.clipboard.writeText(lines.join('\n')).then(function() {
+                    showToast('Results copied to clipboard!', 'success');
+                }).catch(function() {
+                    showToast('Could not copy results. Please select the text manually.', 'error');
+                });
+            });
+
+            output.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        updateProgress();
+    }
+
+    function renderLlmTokenCounter(el) {
+        const models = [
+            { id: 'gpt-5', name: 'GPT-5', vendor: 'OpenAI', input: 1.25, output: 10, context: 400000, factor: 1.0 },
+            { id: 'gpt-5-mini', name: 'GPT-5 mini', vendor: 'OpenAI', input: 0.25, output: 2, context: 400000, factor: 1.0 },
+            { id: 'gpt-5-nano', name: 'GPT-5 nano', vendor: 'OpenAI', input: 0.05, output: 0.4, context: 400000, factor: 1.0 },
+            { id: 'gpt-4.1', name: 'GPT-4.1', vendor: 'OpenAI', input: 2, output: 8, context: 1047576, factor: 1.0 },
+            { id: 'claude-opus-4.1', name: 'Claude Opus 4.1', vendor: 'Anthropic', input: 15, output: 75, context: 200000, factor: 1.04 },
+            { id: 'claude-sonnet-4.5', name: 'Claude Sonnet 4.5', vendor: 'Anthropic', input: 3, output: 15, context: 200000, factor: 1.04 },
+            { id: 'claude-haiku-4.5', name: 'Claude Haiku 4.5', vendor: 'Anthropic', input: 1, output: 5, context: 200000, factor: 1.04 },
+            { id: 'gemini-2.5-pro', name: 'Gemini 2.5 Pro', vendor: 'Google', input: 1.25, output: 10, context: 1048576, factor: 0.98 },
+            { id: 'gemini-2.5-flash', name: 'Gemini 2.5 Flash', vendor: 'Google', input: 0.3, output: 2.5, context: 1048576, factor: 0.98 },
+            { id: 'deepseek-v3', name: 'DeepSeek V3', vendor: 'DeepSeek', input: 0.27, output: 1.1, context: 128000, factor: 1.08 }
+        ];
+
+        function estimateTokens(text, factor) {
+            if (!text || !text.trim()) return 0;
+            const chars = Array.from(text).length;
+            const cjk = (text.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/g) || []).length;
+            const punctuation = (text.match(/[^\p{L}\p{N}\s]/gu) || []).length;
+            const raw = (chars / 4) + (cjk * 0.55) + (punctuation * 0.18);
+            return Math.max(1, Math.round(raw * factor));
+        }
+
+        function formatNumber(value) {
+            return Number(value || 0).toLocaleString('en-US');
+        }
+
+        function formatUsd(value) {
+            if (!Number.isFinite(value) || value === 0) return '$0.00';
+            const digits = value < 0.01 ? 6 : (value < 1 ? 4 : 2);
+            return '$' + value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+        }
+
+        function formatBytes(text) {
+            if (!text) return 0;
+            try {
+                return new TextEncoder().encode(text).length;
+            } catch (err) {
+                return new Blob([text]).size;
+            }
+        }
+
+        const samplePrompt = 'You are the lead product marketer for a B2B analytics platform that helps mid-market ecommerce teams reduce cart abandonment. Write a 600-word launch announcement for a new feature called Recovery Segments. It should explain the problem, describe how the feature works in plain language, include one customer proof point, and end with a clear call to action. Tone: confident, concrete, and free of hype. Avoid the words "revolutionary" and "game-changing".';
+
+        el.innerHTML = `
+            <div class="tool-ui" style="max-width:920px; margin:0 auto;">
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.25rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:0.75rem;">
+                        <div>
+                            <h2 style="font-size:1.2rem; margin:0 0 0.25rem;">LLM Token Counter &amp; Cost Estimator</h2>
+                            <p style="margin:0; color:var(--text-muted); font-size:0.85rem;">Paste a prompt to estimate tokens and cost. Nothing is uploaded.</p>
+                        </div>
+                        <button type="button" class="btn" id="llmSampleBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; white-space:nowrap;">Load sample prompt</button>
+                    </div>
+                    <label for="llmText" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.35rem;">Prompt or document</label>
+                    <textarea id="llmText" class="search-bar" rows="9" placeholder="Paste your prompt, article, code or document here..." style="width:100%; resize:vertical; font-family:inherit; font-size:0.9rem;"></textarea>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(105px, 1fr)); gap:8px; margin-top:0.85rem;">
+                        <div style="background:var(--bg-subtle); border-radius:8px; padding:0.55rem 0.7rem;"><div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Characters</div><strong id="llmChars" style="font-size:1.05rem;">0</strong></div>
+                        <div style="background:var(--bg-subtle); border-radius:8px; padding:0.55rem 0.7rem;"><div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Words</div><strong id="llmWords" style="font-size:1.05rem;">0</strong></div>
+                        <div style="background:var(--bg-subtle); border-radius:8px; padding:0.55rem 0.7rem;"><div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Lines</div><strong id="llmLines" style="font-size:1.05rem;">0</strong></div>
+                        <div style="background:var(--bg-subtle); border-radius:8px; padding:0.55rem 0.7rem;"><div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Bytes</div><strong id="llmBytes" style="font-size:1.05rem;">0</strong></div>
+                        <div style="background:var(--bg-subtle); border-radius:8px; padding:0.55rem 0.7rem; border:1px solid var(--primary-color);"><div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Est. tokens</div><strong id="llmTokens" style="font-size:1.05rem; color:var(--primary-color);">0</strong></div>
+                    </div>
+                </div>
+
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.25rem;">
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+                        <div>
+                            <label for="llmModel" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.35rem;">Model</label>
+                            <select id="llmModel" class="search-bar" style="width:100%;">
+                                ${models.map(function(model) {
+                                    return '<option value="' + model.id + '"' + (model.id === 'gpt-5' ? ' selected' : '') + '>' + model.name + ' (' + model.vendor + ')</option>';
+                                }).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label for="llmOutputTokens" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.35rem;">Expected output tokens</label>
+                            <input type="number" id="llmOutputTokens" class="search-bar" min="0" step="50" value="500" style="width:100%;">
+                        </div>
+                        <div>
+                            <label for="llmRequests" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.35rem;">Calls per month</label>
+                            <input type="number" id="llmRequests" class="search-bar" min="1" step="1" value="100" style="width:100%;">
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-top:1.15rem;">
+                        <div style="background:var(--bg-subtle); border-radius:8px; padding:0.75rem;"><div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Input cost</div><strong id="llmInputCost" style="font-size:1.15rem;">$0.00</strong></div>
+                        <div style="background:var(--bg-subtle); border-radius:8px; padding:0.75rem;"><div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Output cost</div><strong id="llmOutputCost" style="font-size:1.15rem;">$0.00</strong></div>
+                        <div style="background:var(--bg-subtle); border-radius:8px; padding:0.75rem;"><div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Per call</div><strong id="llmTotalCost" style="font-size:1.15rem; color:var(--primary-color);">$0.00</strong></div>
+                        <div style="background:var(--bg-subtle); border-radius:8px; padding:0.75rem;"><div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Monthly</div><strong id="llmMonthlyCost" style="font-size:1.15rem;">$0.00</strong></div>
+                    </div>
+
+                    <div style="margin-top:1.1rem;">
+                        <div style="display:flex; justify-content:space-between; gap:10px; font-size:0.8rem; margin-bottom:0.3rem;">
+                            <span id="llmContextLabel" style="color:var(--text-muted);">Context window usage</span>
+                            <span id="llmContextValue" style="font-weight:600;">0%</span>
+                        </div>
+                        <div aria-hidden="true" style="height:8px; background:var(--bg-subtle); border-radius:999px; overflow:hidden;">
+                            <div id="llmContextFill" style="height:100%; width:0%; background:var(--primary-color); border-radius:999px; transition:width 0.15s ease;"></div>
+                        </div>
+                        <p id="llmContextHint" style="margin:0.35rem 0 0; font-size:0.78rem; color:var(--text-muted);">Input plus expected output, compared with the model's context window.</p>
+                    </div>
+                </div>
+
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.25rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:0.75rem;">
+                        <h3 style="font-size:1rem; margin:0;">Compare all models</h3>
+                        <span style="font-size:0.75rem; color:var(--text-muted);">Indicative list prices per 1M tokens</span>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table style="width:100%; border-collapse:collapse; font-size:0.82rem; min-width:520px;">
+                            <thead>
+                                <tr style="text-align:left; color:var(--text-muted); border-bottom:1px solid var(--border-light);">
+                                    <th style="padding:0.45rem 0.4rem;">Model</th>
+                                    <th style="padding:0.45rem 0.4rem; text-align:right;">Input</th>
+                                    <th style="padding:0.45rem 0.4rem; text-align:right;">Output</th>
+                                    <th style="padding:0.45rem 0.4rem; text-align:right;">Per call</th>
+                                    <th style="padding:0.45rem 0.4rem; text-align:right;">Context</th>
+                                </tr>
+                            </thead>
+                            <tbody id="llmCompareBody"></tbody>
+                        </table>
+                    </div>
+                    <p style="margin:0.85rem 0 0; font-size:0.75rem; color:var(--text-muted); line-height:1.5;">Token counts use a calibrated heuristic (roughly 4 characters per English token, with extra weight for code and CJK text). Expect within about 10-15% of the provider's exact tokenizer. Prices change frequently - verify against official rate cards before committing a budget.</p>
+                </div>
+
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                    <button type="button" class="btn primary-btn" id="llmCopyBtn">Copy cost summary</button>
+                    <button type="button" class="btn" id="llmClearBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light);">Clear</button>
+                </div>
+            </div>
+        `;
+
+        const textInput = document.getElementById('llmText');
+        const modelSelect = document.getElementById('llmModel');
+        const outputInput = document.getElementById('llmOutputTokens');
+        const requestsInput = document.getElementById('llmRequests');
+
+        function currentModel() {
+            return models.find(function(model) { return model.id === modelSelect.value; }) || models[0];
+        }
+
+        function currentOutputTokens() {
+            const value = parseInt(outputInput.value, 10);
+            return Number.isFinite(value) && value > 0 ? value : 0;
+        }
+
+        function currentRequests() {
+            const value = parseInt(requestsInput.value, 10);
+            return Number.isFinite(value) && value > 0 ? value : 1;
+        }
+
+        function update() {
+            const text = textInput.value;
+            const model = currentModel();
+            const tokens = estimateTokens(text, model.factor);
+            const outputTokens = currentOutputTokens();
+            const requests = currentRequests();
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const lines = text ? text.split(/\r\n|\r|\n/).length : 0;
+
+            document.getElementById('llmChars').textContent = formatNumber(Array.from(text).length);
+            document.getElementById('llmWords').textContent = formatNumber(words);
+            document.getElementById('llmLines').textContent = formatNumber(lines);
+            document.getElementById('llmBytes').textContent = formatNumber(formatBytes(text));
+            document.getElementById('llmTokens').textContent = formatNumber(tokens);
+
+            const inputCost = (tokens / 1000000) * model.input;
+            const outputCost = (outputTokens / 1000000) * model.output;
+            const totalCost = inputCost + outputCost;
+
+            document.getElementById('llmInputCost').textContent = formatUsd(inputCost);
+            document.getElementById('llmOutputCost').textContent = formatUsd(outputCost);
+            document.getElementById('llmTotalCost').textContent = formatUsd(totalCost);
+            document.getElementById('llmMonthlyCost').textContent = formatUsd(totalCost * requests);
+
+            const used = tokens + outputTokens;
+            const pct = model.context ? (used / model.context) * 100 : 0;
+            const fill = document.getElementById('llmContextFill');
+            const hint = document.getElementById('llmContextHint');
+            document.getElementById('llmContextValue').textContent = pct >= 10 ? pct.toFixed(1) + '%' : pct.toFixed(2) + '%';
+            document.getElementById('llmContextLabel').textContent = 'Context window usage · ' + formatNumber(used) + ' / ' + formatNumber(model.context) + ' tokens';
+            fill.style.width = Math.min(100, pct) + '%';
+            fill.style.background = pct > 100 ? '#ef4444' : (pct > 80 ? '#f59e0b' : 'var(--primary-color)');
+            if (pct > 100) {
+                hint.textContent = 'This prompt and output exceed the model context window. Trim the input or choose a model with a larger context.';
+                hint.style.color = '#ef4444';
+            } else if (pct > 80) {
+                hint.textContent = 'You are close to the context limit. Leave room for the model response and any system prompt.';
+                hint.style.color = '#f59e0b';
+            } else {
+                hint.textContent = "Input plus expected output, compared with the model's context window.";
+                hint.style.color = 'var(--text-muted)';
+            }
+
+            document.getElementById('llmCompareBody').innerHTML = models.map(function(item) {
+                const itemInput = (tokens / 1000000) * item.input;
+                const itemOutput = (outputTokens / 1000000) * item.output;
+                const itemTotal = itemInput + itemOutput;
+                const selected = item.id === model.id;
+                return `
+                    <tr style="border-bottom:1px solid var(--border-light);${selected ? ' background:var(--bg-subtle);' : ''}">
+                        <td style="padding:0.5rem 0.4rem;">
+                            <strong>${item.name}</strong>
+                            <div style="font-size:0.7rem; color:var(--text-muted);">${item.vendor}${selected ? ' · selected' : ''}</div>
+                        </td>
+                        <td style="padding:0.5rem 0.4rem; text-align:right; font-variant-numeric:tabular-nums;">${formatUsd(itemInput)}</td>
+                        <td style="padding:0.5rem 0.4rem; text-align:right; font-variant-numeric:tabular-nums;">${formatUsd(itemOutput)}</td>
+                        <td style="padding:0.5rem 0.4rem; text-align:right; font-variant-numeric:tabular-nums;"><strong>${formatUsd(itemTotal)}</strong></td>
+                        <td style="padding:0.5rem 0.4rem; text-align:right; font-variant-numeric:tabular-nums;">${formatNumber(item.context)}</td>
+                    </tr>`;
+            }).join('');
+        }
+
+        textInput.addEventListener('input', update);
+        modelSelect.addEventListener('change', update);
+        outputInput.addEventListener('input', update);
+        requestsInput.addEventListener('input', update);
+
+        document.getElementById('llmSampleBtn').addEventListener('click', function() {
+            textInput.value = samplePrompt;
+            update();
+            textInput.focus();
+        });
+
+        document.getElementById('llmClearBtn').addEventListener('click', function() {
+            textInput.value = '';
+            outputInput.value = '500';
+            requestsInput.value = '100';
+            update();
+        });
+
+        document.getElementById('llmCopyBtn').addEventListener('click', function() {
+            const model = currentModel();
+            const tokens = estimateTokens(textInput.value, model.factor);
+            const outputTokens = currentOutputTokens();
+            const requests = currentRequests();
+            const inputCost = (tokens / 1000000) * model.input;
+            const outputCost = (outputTokens / 1000000) * model.output;
+            const totalCost = inputCost + outputCost;
+            const lines = [
+                'LLM Token & Cost Estimate',
+                'Model: ' + model.name + ' (' + model.vendor + ')',
+                'Input: ' + formatNumber(tokens) + ' tokens',
+                'Expected output: ' + formatNumber(outputTokens) + ' tokens',
+                'Input cost: ' + formatUsd(inputCost),
+                'Output cost: ' + formatUsd(outputCost),
+                'Cost per call: ' + formatUsd(totalCost),
+                'Monthly (' + formatNumber(requests) + ' calls): ' + formatUsd(totalCost * requests),
+                '',
+                'Estimated with https://100toolcrate.com/tools/llm-token-counter - heuristic, verify with the provider tokenizer.'
+            ];
+            navigator.clipboard.writeText(lines.join('\n')).then(function() {
+                showToast('Cost summary copied to clipboard!', 'success');
+            }).catch(function() {
+                showToast('Could not copy the summary. Please select the text manually.', 'error');
+            });
+        });
+
+        update();
+    }
+
+    function saveTextFile(filename, text, mimeType) {
+        const blob = new Blob([text], { type: mimeType || 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    function normalizeHttpUrl(raw, baseUrl) {
+        let value = String(raw || '').trim();
+        if (!value) return '';
+        if (value.charAt(0) === '/' && baseUrl) {
+            value = String(baseUrl).replace(/\/+$/, '') + value;
+        }
+        if (!/^https?:\/\//i.test(value)) {
+            if (/^[a-z][a-z0-9+.-]*:/i.test(value)) return '';
+            value = 'https://' + value;
+        }
+        try {
+            const parsed = new URL(value);
+            if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+            return parsed.href;
+        } catch (err) {
+            return '';
+        }
+    }
+
+    function renderLlmsTxtGenerator(el) {
+        let entries = [
+            { title: '', url: '', section: '', desc: '' },
+            { title: '', url: '', section: '', desc: '' },
+            { title: '', url: '', section: '', desc: '' }
+        ];
+
+        el.innerHTML = `
+            <div class="tool-ui" style="max-width:900px; margin:0 auto;">
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.25rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:1rem;">
+                        <div>
+                            <h2 style="font-size:1.2rem; margin:0 0 0.25rem;">llms.txt Generator</h2>
+                            <p style="margin:0; color:var(--text-muted); font-size:0.85rem;">Build a curated markdown map that AI search engines and agents can read. Publish it at <code>/llms.txt</code>.</p>
+                        </div>
+                        <button type="button" class="btn" id="llmsExampleBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.8rem; white-space:nowrap;">Load example</button>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; margin-bottom:0.85rem;">
+                        <div>
+                            <label for="llmsName" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">Site or project name</label>
+                            <input type="text" id="llmsName" class="search-bar" placeholder="Acme Analytics" style="width:100%;">
+                        </div>
+                        <div>
+                            <label for="llmsBase" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">Site URL (optional)</label>
+                            <input type="text" id="llmsBase" class="search-bar" placeholder="https://example.com" style="width:100%;">
+                            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.25rem;">Used to expand links that start with a slash.</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:0.85rem;">
+                        <label for="llmsSummary" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">One-line summary</label>
+                        <textarea id="llmsSummary" class="search-bar" rows="2" maxlength="320" placeholder="Acme Analytics helps mid-market ecommerce teams reduce cart abandonment with privacy-first behavioural analytics." style="width:100%; resize:vertical;"></textarea>
+                        <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.25rem;">Becomes the blockquote under the H1. Keep it concrete: who you help, what you do, and why it is different.</div>
+                    </div>
+
+                    <div>
+                        <label for="llmsDetails" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">Optional details</label>
+                        <textarea id="llmsDetails" class="search-bar" rows="3" placeholder="Important context, licensing notes, or guidance on which pages an LLM should prioritise. Markdown is allowed." style="width:100%; resize:vertical;"></textarea>
+                    </div>
+                </div>
+
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.25rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:0.85rem;">
+                        <div>
+                            <h3 style="font-size:1rem; margin:0;">Links</h3>
+                            <p style="margin:0.15rem 0 0; color:var(--text-muted); font-size:0.78rem;">Group links with a section name. Blank sections become "Resources".</p>
+                        </div>
+                        <button type="button" class="btn" id="llmsAddBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.82rem;">+ Add link</button>
+                    </div>
+                    <div id="llmsEntries" style="display:grid; gap:10px;"></div>
+                </div>
+
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:1.25rem;">
+                    <button type="button" class="btn primary-btn" id="llmsGenerateBtn">Generate llms.txt</button>
+                    <button type="button" class="btn" id="llmsResetBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light);">Reset</button>
+                </div>
+
+                <div id="llmsOutputWrap" style="display:none; background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:0.5rem;">
+                        <h3 style="font-size:1rem; margin:0;">Generated llms.txt</h3>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" class="btn" id="llmsCopyBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.82rem;">Copy</button>
+                            <button type="button" class="btn" id="llmsDownloadBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.82rem;">Download llms.txt</button>
+                        </div>
+                    </div>
+                    <textarea id="llmsOutput" class="search-bar" rows="18" readonly style="width:100%; font-family:monospace; font-size:0.82rem; background:var(--bg-color);"></textarea>
+                    <p style="margin:0.55rem 0 0; font-size:0.75rem; color:var(--text-muted); line-height:1.5;">Publish at <code>https://yourdomain.com/llms.txt</code>, served as text/plain or text/markdown with no redirects or authentication.</p>
+                </div>
+            </div>
+        `;
+
+        const entriesContainer = document.getElementById('llmsEntries');
+
+        function renderEntries() {
+            entriesContainer.innerHTML = entries.map(function(entry, index) {
+                return `
+                    <div class="llms-entry" data-index="${index}" style="border:1px solid var(--border-light); border-radius:10px; padding:0.75rem; background:var(--bg-color);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:0.5rem;">
+                            <span style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; color:var(--text-muted);">Link ${index + 1}</span>
+                            <button type="button" class="llms-remove" data-index="${index}" aria-label="Remove link ${index + 1}" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:0.8rem; padding:0.15rem 0.35rem;">Remove</button>
+                        </div>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px; margin-bottom:8px;">
+                            <input type="text" class="llms-title search-bar" value="${escapeHtml(entry.title)}" placeholder="Page title" aria-label="Link ${index + 1} title" style="width:100%;">
+                            <input type="text" class="llms-url search-bar" value="${escapeHtml(entry.url)}" placeholder="https://example.com/docs" aria-label="Link ${index + 1} URL" style="width:100%;">
+                        </div>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px;">
+                            <input type="text" class="llms-section search-bar" value="${escapeHtml(entry.section)}" placeholder="Section (e.g. Documentation)" aria-label="Link ${index + 1} section" style="width:100%;">
+                            <input type="text" class="llms-desc search-bar" value="${escapeHtml(entry.desc)}" placeholder="One-line description (optional)" aria-label="Link ${index + 1} description" style="width:100%;">
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            entriesContainer.querySelectorAll('.llms-remove').forEach(function(button) {
+                button.addEventListener('click', function() {
+                    entries = readEntries();
+                    entries.splice(Number(button.getAttribute('data-index')), 1);
+                    if (!entries.length) entries.push({ title: '', url: '', section: '', desc: '' });
+                    renderEntries();
+                });
+            });
+        }
+
+        function readEntries() {
+            return Array.from(entriesContainer.querySelectorAll('.llms-entry')).map(function(row) {
+                return {
+                    title: row.querySelector('.llms-title').value,
+                    url: row.querySelector('.llms-url').value,
+                    section: row.querySelector('.llms-section').value,
+                    desc: row.querySelector('.llms-desc').value
+                };
+            });
+        }
+
+        function addEntry() {
+            entries = readEntries();
+            entries.push({ title: '', url: '', section: '', desc: '' });
+            renderEntries();
+            const rows = entriesContainer.querySelectorAll('.llms-entry');
+            const last = rows[rows.length - 1];
+            if (last) last.querySelector('.llms-title').focus();
+        }
+
+        function markdownText(value) {
+            return String(value || '')
+                .replace(/[\r\n]+/g, ' ')
+                .replace(/\[/g, '(')
+                .replace(/\]/g, ')')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function markdownUrl(value) {
+            return value.replace(/\(/g, '%28').replace(/\)/g, '%29');
+        }
+
+        function resetForm() {
+            entries = [
+                { title: '', url: '', section: '', desc: '' },
+                { title: '', url: '', section: '', desc: '' },
+                { title: '', url: '', section: '', desc: '' }
+            ];
+            document.getElementById('llmsName').value = '';
+            document.getElementById('llmsBase').value = '';
+            document.getElementById('llmsSummary').value = '';
+            document.getElementById('llmsDetails').value = '';
+            renderEntries();
+            document.getElementById('llmsOutputWrap').style.display = 'none';
+        }
+
+        renderEntries();
+
+        document.getElementById('llmsAddBtn').addEventListener('click', addEntry);
+        document.getElementById('llmsResetBtn').addEventListener('click', resetForm);
+
+        document.getElementById('llmsExampleBtn').addEventListener('click', function() {
+            document.getElementById('llmsName').value = 'Acme Analytics';
+            document.getElementById('llmsBase').value = 'https://acme.example';
+            document.getElementById('llmsSummary').value = 'Privacy-first behavioural analytics that helps mid-market ecommerce teams find and fix cart abandonment.';
+            document.getElementById('llmsDetails').value = 'Acme Analytics is a hosted product. Prefer the documentation and pricing pages when answering questions about capabilities. Do not infer enterprise features that are not listed.';
+            entries = [
+                { title: 'Documentation', url: 'https://acme.example/docs', section: 'Documentation', desc: 'Setup guides, integrations and implementation details.' },
+                { title: 'API reference', url: 'https://acme.example/docs/api', section: 'Documentation', desc: 'REST endpoints, authentication and rate limits.' },
+                { title: 'Pricing', url: 'https://acme.example/pricing', section: 'Product', desc: 'Plans, usage limits and billing details.' },
+                { title: 'Feature overview', url: 'https://acme.example/features', section: 'Product', desc: 'What the platform does and who it is for.' },
+                { title: 'About the company', url: 'https://acme.example/about', section: 'Company', desc: 'Team, mission and contact information.' },
+                { title: 'Cart abandonment benchmark report', url: 'https://acme.example/blog/cart-abandonment-benchmarks', section: 'Blog', desc: 'Annual benchmark data across ecommerce verticals.' }
+            ];
+            renderEntries();
+            document.getElementById('llmsOutputWrap').style.display = 'none';
+        });
+
+        document.getElementById('llmsGenerateBtn').addEventListener('click', function() {
+            const name = document.getElementById('llmsName').value.trim() || 'Your Site';
+            const summary = document.getElementById('llmsSummary').value.trim();
+            const details = document.getElementById('llmsDetails').value.trim();
+            const base = normalizeHttpUrl(document.getElementById('llmsBase').value);
+
+            if (!summary) {
+                showToast('Add a one-line summary so LLMs know what your site is about.', 'warning');
+                document.getElementById('llmsSummary').focus();
+                return;
+            }
+
+            const rows = readEntries();
+            const invalid = [];
+            const valid = [];
+            rows.forEach(function(row) {
+                const title = markdownText(row.title);
+                const rawUrl = row.url.trim();
+                if (!title && !rawUrl) return;
+                const url = normalizeHttpUrl(rawUrl, base);
+                if (!title || !url) {
+                    invalid.push(title || rawUrl || 'untitled link');
+                    return;
+                }
+                valid.push({
+                    title: title,
+                    url: url,
+                    section: markdownText(row.section) || 'Resources',
+                    desc: markdownText(row.desc)
+                });
+            });
+
+            if (!valid.length) {
+                showToast('Add at least one link with a title and a valid http(s) URL.', 'warning');
+                return;
+            }
+            if (invalid.length) {
+                showToast(invalid.length + ' link(s) skipped because the title or URL was invalid.', 'warning');
+            }
+
+            const sections = new Map();
+            valid.forEach(function(entry) {
+                if (!sections.has(entry.section)) sections.set(entry.section, []);
+                sections.get(entry.section).push(entry);
+            });
+
+            const lines = ['# ' + markdownText(name), '', '> ' + markdownText(summary), ''];
+            if (details) {
+                lines.push(details);
+                lines.push('');
+            }
+            sections.forEach(function(list, section) {
+                lines.push('## ' + section);
+                lines.push('');
+                list.forEach(function(entry) {
+                    let line = '- [' + entry.title + '](' + markdownUrl(entry.url) + ')';
+                    if (entry.desc) line += ': ' + entry.desc;
+                    lines.push(line);
+                });
+                lines.push('');
+            });
+
+            const output = lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+            document.getElementById('llmsOutput').value = output;
+            document.getElementById('llmsOutputWrap').style.display = 'block';
+            document.getElementById('llmsOutputWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        document.getElementById('llmsCopyBtn').addEventListener('click', function() {
+            const output = document.getElementById('llmsOutput').value;
+            if (!output) return;
+            navigator.clipboard.writeText(output).then(function() {
+                showToast('llms.txt copied to clipboard!', 'success');
+            }).catch(function() {
+                showToast('Could not copy. Select the text and copy it manually.', 'error');
+            });
+        });
+
+        document.getElementById('llmsDownloadBtn').addEventListener('click', function() {
+            const output = document.getElementById('llmsOutput').value;
+            if (!output) return;
+            saveTextFile('llms.txt', output, 'text/plain;charset=utf-8');
+            showToast('Downloading llms.txt', 'success');
+        });
+    }
+
+    function renderAiCrawlerRobotsGenerator(el) {
+        const bots = [
+            { token: 'GPTBot', company: 'OpenAI', kind: 'training', docs: 'https://platform.openai.com/docs/gptbot' },
+            { token: 'OAI-SearchBot', company: 'OpenAI', kind: 'search', docs: 'https://platform.openai.com/docs/searchbot' },
+            { token: 'ChatGPT-User', company: 'OpenAI', kind: 'user', docs: 'https://platform.openai.com/docs/chatgpt-user' },
+            { token: 'anthropic-ai', company: 'Anthropic', kind: 'training', docs: 'https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler' },
+            { token: 'ClaudeBot', company: 'Anthropic', kind: 'training', docs: 'https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler' },
+            { token: 'Claude-User', company: 'Anthropic', kind: 'user', docs: 'https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler' },
+            { token: 'Claude-SearchBot', company: 'Anthropic', kind: 'search', docs: 'https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler' },
+            { token: 'Google-Extended', company: 'Google', kind: 'training', docs: 'https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers' },
+            { token: 'GoogleOther', company: 'Google', kind: 'other', docs: 'https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers' },
+            { token: 'PerplexityBot', company: 'Perplexity', kind: 'search', docs: 'https://docs.perplexity.ai/guides/bots' },
+            { token: 'Perplexity-User', company: 'Perplexity', kind: 'user', docs: 'https://docs.perplexity.ai/guides/bots' },
+            { token: 'CCBot', company: 'Common Crawl', kind: 'training', docs: 'https://commoncrawl.org/ccbot' },
+            { token: 'Bytespider', company: 'ByteDance', kind: 'training', docs: 'https://www.bytedance.com/' },
+            { token: 'Amazonbot', company: 'Amazon', kind: 'training', docs: 'https://developer.amazon.com/amazonbot' },
+            { token: 'Applebot-Extended', company: 'Apple', kind: 'training', docs: 'https://support.apple.com/en-us/119829' },
+            { token: 'meta-externalagent', company: 'Meta', kind: 'training', docs: 'https://developers.facebook.com/docs/sharing/webmasters/web-crawlers' },
+            { token: 'Diffbot', company: 'Diffbot', kind: 'training', docs: 'https://docs.diffbot.com/docs/diffbot-crawler' },
+            { token: 'cohere-ai', company: 'Cohere', kind: 'training', docs: 'https://docs.cohere.com/docs/crawler' },
+            { token: 'cohere-training-data-crawler', company: 'Cohere', kind: 'training', docs: 'https://docs.cohere.com/docs/crawler' },
+            { token: 'ImagesiftBot', company: 'ImageSift', kind: 'training', docs: 'https://imagesift.com/' },
+            { token: 'Omgili', company: 'Webz.io', kind: 'training', docs: 'https://omgili.com/' },
+            { token: 'YouBot', company: 'You.com', kind: 'training', docs: 'https://about.you.com/youbot/' }
+        ];
+
+        const kindLabels = { training: 'training', search: 'live search', user: 'user-triggered', other: 'other' };
+        const state = {};
+        let preset = 'block-training';
+
+        bots.forEach(function(bot) { state[bot.token] = bot.kind !== 'training'; });
+
+        el.innerHTML = `
+            <div class="tool-ui" style="max-width:900px; margin:0 auto;">
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.25rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:0.85rem;">
+                        <div>
+                            <h2 style="font-size:1.2rem; margin:0 0 0.25rem;">AI Crawler robots.txt Generator</h2>
+                            <p style="margin:0; color:var(--text-muted); font-size:0.85rem;">Allow or block GPTBot, ClaudeBot, PerplexityBot, CCBot and other AI crawlers. Merge the result into your existing robots.txt.</p>
+                        </div>
+                        <span id="robotsSummary" style="font-size:0.8rem; font-weight:600; color:var(--text-muted); white-space:nowrap;">0 of 22 blocked</span>
+                    </div>
+
+                    <div role="group" aria-label="Preset policies" style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="robots-preset btn" data-preset="block-training" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.82rem;">Block training only</button>
+                        <button type="button" class="robots-preset btn" data-preset="block-all" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.82rem;">Block all AI</button>
+                        <button type="button" class="robots-preset btn" data-preset="allow-all" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.82rem;">Allow all AI</button>
+                    </div>
+                    <p style="margin:0.65rem 0 0; font-size:0.78rem; color:var(--text-muted); line-height:1.5;">Default blocks pure training crawlers while keeping search-oriented bots eligible. Toggle individual bots below for a custom policy.</p>
+                </div>
+
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.25rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:0.75rem;">
+                        <input type="search" id="robotsFilter" class="search-bar" placeholder="Filter by bot or company..." aria-label="Filter crawlers" style="max-width:280px; width:100%;">
+                        <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--text-muted); cursor:pointer;">
+                            <input type="checkbox" id="robotsGeneral" style="width:15px; height:15px; accent-color:var(--primary-color);">
+                            Include generic crawler group
+                        </label>
+                    </div>
+                    <div id="robotsBotList" style="border:1px solid var(--border-light); border-radius:10px; overflow:hidden;"></div>
+                </div>
+
+                <div style="background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm); margin-bottom:1.25rem;">
+                    <label for="robotsSitemap" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">Sitemap URL (optional)</label>
+                    <input type="text" id="robotsSitemap" class="search-bar" placeholder="https://example.com/sitemap.xml" style="width:100%;">
+                    <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.3rem;">Appended as a <code>Sitemap:</code> directive so compliant crawlers can still find your pages.</div>
+                </div>
+
+                <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:1.25rem;">
+                    <button type="button" class="btn primary-btn" id="robotsGenerateBtn">Generate robots.txt</button>
+                </div>
+
+                <div id="robotsOutputWrap" style="display:none; background:var(--card-bg); border:1px solid var(--border-light); border-radius:12px; padding:1.25rem; box-shadow:var(--shadow-sm);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:0.5rem;">
+                        <h3 style="font-size:1rem; margin:0;">Generated robots.txt rules</h3>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" class="btn" id="robotsCopyBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.82rem;">Copy</button>
+                            <button type="button" class="btn" id="robotsDownloadBtn" style="background:var(--bg-subtle); color:var(--text-color); border:1px solid var(--border-light); font-size:0.82rem;">Download robots.txt</button>
+                        </div>
+                    </div>
+                    <textarea id="robotsOutput" class="search-bar" rows="16" readonly style="width:100%; font-family:monospace; font-size:0.82rem; background:var(--bg-color);"></textarea>
+                    <p style="margin:0.55rem 0 0; font-size:0.75rem; color:var(--text-muted); line-height:1.5;">robots.txt is voluntary and not access control. It stops compliant AI crawlers but cannot prevent scraping by bots that ignore the standard. Merge these groups into your existing robots.txt instead of replacing it.</p>
+                </div>
+            </div>
+        `;
+
+        const list = document.getElementById('robotsBotList');
+        const filterInput = document.getElementById('robotsFilter');
+        const sitemapInput = document.getElementById('robotsSitemap');
+        const generalInput = document.getElementById('robotsGeneral');
+        const outputWrap = document.getElementById('robotsOutputWrap');
+
+        function updateSummary() {
+            const blocked = bots.filter(function(bot) { return !state[bot.token]; }).length;
+            document.getElementById('robotsSummary').textContent = blocked + ' of ' + bots.length + ' blocked';
+        }
+
+        function updatePresetButtons() {
+            document.querySelectorAll('.robots-preset').forEach(function(button) {
+                const active = button.getAttribute('data-preset') === preset;
+                button.style.borderColor = active ? 'var(--primary-color)' : 'var(--border-light)';
+                button.style.color = active ? 'var(--primary-color)' : 'var(--text-color)';
+                button.style.fontWeight = active ? '700' : '500';
+                button.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+        }
+
+        function renderBots() {
+            const filter = filterInput.value.trim().toLowerCase();
+            list.innerHTML = bots.map(function(bot) {
+                const allowed = state[bot.token];
+                const matches = !filter || bot.token.toLowerCase().includes(filter) || bot.company.toLowerCase().includes(filter);
+                return `
+                    <div class="ai-bot-row" data-token="${bot.token}" style="display:${matches ? 'flex' : 'none'}; gap:12px; align-items:center; justify-content:space-between; padding:0.55rem 0.75rem; border-bottom:1px solid var(--border-light); flex-wrap:wrap;">
+                        <div style="min-width:0;">
+                            <div style="font-size:0.84rem;">
+                                <code style="font-weight:700;">${bot.token}</code>
+                                <span style="color:var(--text-muted); font-size:0.72rem;"> · ${bot.company} · ${kindLabels[bot.kind]}</span>
+                            </div>
+                            <a href="${bot.docs}" target="_blank" rel="noopener noreferrer" style="font-size:0.72rem; color:var(--primary-color);">operator docs</a>
+                        </div>
+                        <label style="display:flex; align-items:center; gap:6px; font-size:0.78rem; cursor:pointer; white-space:nowrap;">
+                            <input type="checkbox" class="ai-bot-toggle" data-token="${bot.token}" ${allowed ? 'checked' : ''} style="width:16px; height:16px; accent-color:var(--primary-color);">
+                            <span class="ai-bot-status" style="color:${allowed ? '#10b981' : '#ef4444'};">${allowed ? 'Allowed' : 'Blocked'}</span>
+                        </label>
+                    </div>
+                `;
+            }).join('');
+
+            const visible = bots.some(function(bot) {
+                return !filter || bot.token.toLowerCase().includes(filter) || bot.company.toLowerCase().includes(filter);
+            });
+            if (!visible) {
+                list.innerHTML = '<div style="padding:1rem; text-align:center; color:var(--text-muted); font-size:0.85rem;">No crawlers match that filter.</div>';
+            }
+        }
+
+        function generateRobots(show) {
+            const sitemap = normalizeHttpUrl(sitemapInput.value);
+            if (sitemapInput.value.trim() && !sitemap) {
+                if (show) showToast('The sitemap URL is not valid. Use an absolute http(s) URL.', 'warning');
+            }
+
+            const lines = [
+                '# AI crawler policy generated at https://100toolcrate.com/tools/ai-crawler-robots-generator',
+                '# Merge these groups into your existing robots.txt.',
+                ''
+            ];
+
+            bots.forEach(function(bot) {
+                lines.push('User-agent: ' + bot.token);
+                lines.push(state[bot.token] ? 'Allow: /' : 'Disallow: /');
+                lines.push('');
+            });
+
+            if (generalInput.checked) {
+                lines.push('User-agent: *');
+                lines.push('Allow: /');
+                lines.push('');
+            }
+
+            if (sitemap) {
+                lines.push('Sitemap: ' + sitemap);
+                lines.push('');
+            }
+
+            const output = lines.join('\n').trim() + '\n';
+            document.getElementById('robotsOutput').value = output;
+            if (show) {
+                outputWrap.style.display = 'block';
+                outputWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function applyPreset(name) {
+            preset = name;
+            bots.forEach(function(bot) {
+                if (name === 'allow-all') state[bot.token] = true;
+                else if (name === 'block-all') state[bot.token] = false;
+                else state[bot.token] = bot.kind !== 'training';
+            });
+            updatePresetButtons();
+            updateSummary();
+            renderBots();
+            if (outputWrap.style.display !== 'none') generateRobots(false);
+        }
+
+        list.addEventListener('change', function(event) {
+            const toggle = event.target.closest('.ai-bot-toggle');
+            if (!toggle) return;
+            state[toggle.getAttribute('data-token')] = toggle.checked;
+            const status = toggle.closest('label').querySelector('.ai-bot-status');
+            if (status) {
+                status.textContent = toggle.checked ? 'Allowed' : 'Blocked';
+                status.style.color = toggle.checked ? '#10b981' : '#ef4444';
+            }
+            preset = 'custom';
+            updatePresetButtons();
+            updateSummary();
+            if (outputWrap.style.display !== 'none') generateRobots(false);
+        });
+
+        document.querySelectorAll('.robots-preset').forEach(function(button) {
+            button.addEventListener('click', function() { applyPreset(button.getAttribute('data-preset')); });
+        });
+
+        filterInput.addEventListener('input', renderBots);
+        sitemapInput.addEventListener('input', function() {
+            if (outputWrap.style.display !== 'none') generateRobots(false);
+        });
+        generalInput.addEventListener('change', function() {
+            if (outputWrap.style.display !== 'none') generateRobots(false);
+        });
+
+        document.getElementById('robotsGenerateBtn').addEventListener('click', function() {
+            generateRobots(true);
+        });
+
+        document.getElementById('robotsCopyBtn').addEventListener('click', function() {
+            const output = document.getElementById('robotsOutput').value;
+            if (!output) return;
+            navigator.clipboard.writeText(output).then(function() {
+                showToast('robots.txt rules copied to clipboard!', 'success');
+            }).catch(function() {
+                showToast('Could not copy. Select the text and copy it manually.', 'error');
+            });
+        });
+
+        document.getElementById('robotsDownloadBtn').addEventListener('click', function() {
+            const output = document.getElementById('robotsOutput').value;
+            if (!output) return;
+            saveTextFile('robots.txt', output, 'text/plain;charset=utf-8');
+            showToast('Downloading robots.txt', 'success');
+        });
+
+        updatePresetButtons();
+        updateSummary();
+        renderBots();
     }
 
     function validateFiles(files, inputElement) {

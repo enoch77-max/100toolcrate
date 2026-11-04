@@ -7,10 +7,12 @@ import frontMatter from 'front-matter';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const postsDir = path.resolve(__dirname, '../blog/posts');
+const postsDir = path.resolve(__dirname, '../content/posts');
 const outDir = path.resolve(__dirname, '../blog');
-const templatePath = path.resolve(__dirname, '../blog/template.html');
-const indexTemplatePath = path.resolve(__dirname, '../blog/index_template.html');
+const templatePath = path.resolve(__dirname, '../content/templates/post.html');
+const indexTemplatePath = path.resolve(__dirname, '../content/templates/index.html');
+const ASSET_VERSION = '2026-11-03-v79-qa-overhaul';
+const SITE_LAST_UPDATED = '2026-11-03';
 
 // Ensure directories exist
 if (!fs.existsSync(postsDir)) fs.mkdirSync(postsDir, { recursive: true });
@@ -21,6 +23,24 @@ const postTemplate = fs.readFileSync(templatePath, 'utf8');
 const indexTemplate = fs.readFileSync(indexTemplatePath, 'utf8');
 
 const posts = [];
+
+// HTML escape utility — front matter is author-controlled but still interpolated
+// into HTML/attribute contexts, so it must be escaped.
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Attribute-safe URL: allow only characters that are legal and harmless in CSS/HTML URLs.
+function sanitizeUrl(url) {
+  const u = String(url ?? '').trim();
+  if (!u) return '';
+  return /^[a-zA-Z0-9\-._~:/?#[\]@!$&*+,;=%]+$/.test(u) ? u : '';
+}
 
 function getCategoryChipClass(cat) {
   const c = (cat || '').toLowerCase();
@@ -42,40 +62,44 @@ fs.readdirSync(postsDir).forEach(file => {
   if (file.endsWith('.md')) {
     const filePath = path.join(postsDir, file);
     const content = fs.readFileSync(filePath, 'utf8');
-    
+
     // Parse front matter
     const parsed = frontMatter(content);
     const htmlContent = marked.parse(parsed.body);
-    
+
     const slug = file.replace('.md', '');
     const outPath = path.join(outDir, `${slug}.html`);
-    const date = parsed.attributes.date || new Date().toISOString().split('T')[0];
+    const date = parsed.attributes.date || SITE_LAST_UPDATED;
     const category = parsed.attributes.category || 'SEO & Web';
+    const title = parsed.attributes.title || slug;
+    const description = parsed.attributes.description || '';
+    const postUrl = `https://100toolcrate.com/blog/${slug}`;
 
     // Extract first image if present
     const imageMatch = content.match(/!\[.*?\]\((.*?)\)/);
     const image = parsed.attributes.image || (imageMatch ? imageMatch[1] : null);
-    
-    // Build the post HTML
+
+    // Build the post HTML (all front matter values are escaped)
     let finalHtml = postTemplate
-      .replace(/{{TITLE}}/g, parsed.attributes.title)
-      .replace(/{{DESCRIPTION}}/g, parsed.attributes.description)
-      .replace(/{{AUTHOR}}/g, parsed.attributes.author || 'Max')
-      .replace(/{{DATE}}/g, date)
+      .replace(/{{TITLE}}/g, escapeHtml(title))
+      .replace(/{{DESCRIPTION}}/g, escapeHtml(description))
+      .replace(/{{AUTHOR}}/g, escapeHtml(parsed.attributes.author || 'Max'))
+      .replace(/{{DATE}}/g, escapeHtml(String(date)))
       .replace(/{{CONTENT}}/g, htmlContent)
-      .replace(/{{URL}}/g, `https://100toolcrate.com/blog/${slug}.html`);
-      
+      .replace(/{{URL}}/g, escapeHtml(postUrl))
+      .replace(/2026-07-22-v73-blog-redesign/g, ASSET_VERSION);
+
     fs.writeFileSync(outPath, finalHtml);
     console.log(`Generated: blog/${slug}.html`);
-    
+
     posts.push({
-      title: parsed.attributes.title,
-      description: parsed.attributes.description,
-      slug: slug,
-      date: date,
-      category: category,
+      title,
+      description,
+      slug,
+      date: String(date),
+      category,
       author: parsed.attributes.author || 'Max',
-      image: image
+      image
     });
   }
 });
@@ -88,12 +112,13 @@ let featuredHeroHtml = '';
 if (posts.length > 0) {
   const heroPost = posts[0];
   const chipClass = getCategoryChipClass(heroPost.category);
-  const bgStyle = heroPost.image
-    ? `background-image: url('${heroPost.image}');`
+  const safeImage = sanitizeUrl(heroPost.image);
+  const bgStyle = safeImage
+    ? `background-image: url('${safeImage}');`
     : `background: ${getCategoryGradient(heroPost.category)};`;
 
   featuredHeroHtml = `
-    <a href="/blog/${heroPost.slug}.html" class="blog-featured-hero">
+    <a href="/blog/${escapeHtml(heroPost.slug)}" class="blog-featured-hero">
       <div class="blog-hero-image-wrap">
         <div class="blog-hero-image" style="${bgStyle}"></div>
         <div class="blog-hero-overlay"></div>
@@ -101,10 +126,10 @@ if (posts.length > 0) {
       <div class="blog-hero-content">
         <div class="blog-chip-row">
           <span class="blog-chip ${chipClass}">FEATURED</span>
-          <span class="blog-date-text">${heroPost.date}</span>
+          <span class="blog-date-text">${escapeHtml(heroPost.date)}</span>
         </div>
-        <h1 class="blog-hero-title">${heroPost.title}</h1>
-        <p class="blog-hero-excerpt">${heroPost.description}</p>
+        <h1 class="blog-hero-title">${escapeHtml(heroPost.title)}</h1>
+        <p class="blog-hero-excerpt">${escapeHtml(heroPost.description)}</p>
         <span class="blog-hero-link">
           Read Article <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
         </span>
@@ -122,7 +147,7 @@ categoriesSet.forEach(cat => {
   const label = cat === 'all' ? 'All Posts' : cat;
   const activeClass = cat === 'all' ? 'active' : '';
   categoryPillsHtml += `
-    <button class="blog-filter-btn ${activeClass}" data-category="${cat}">${label}</button>
+    <button class="blog-filter-btn ${activeClass}" data-category="${escapeHtml(cat)}">${escapeHtml(label)}</button>
   `;
 });
 
@@ -132,22 +157,23 @@ const gridPosts = posts.length > 1 ? posts.slice(1) : posts;
 
 gridPosts.forEach(post => {
   const chipClass = getCategoryChipClass(post.category);
-  const bgStyle = post.image
-    ? `background-image: url('${post.image}');`
+  const safeImage = sanitizeUrl(post.image);
+  const bgStyle = safeImage
+    ? `background-image: url('${safeImage}');`
     : `background: ${getCategoryGradient(post.category)};`;
 
   postsGridHtml += `
-    <a href="/blog/${post.slug}.html" class="blog-card-item" data-category="${post.category}">
+    <a href="/blog/${escapeHtml(post.slug)}" class="blog-card-item" data-category="${escapeHtml(post.category)}">
       <div class="blog-card-thumb-wrap">
         <div class="blog-card-thumb" style="${bgStyle}"></div>
       </div>
       <div class="blog-card-body">
         <div class="blog-card-top-row">
-          <span class="blog-chip ${chipClass}">${post.category}</span>
-          <span class="blog-date-text">${post.date}</span>
+          <span class="blog-chip ${chipClass}">${escapeHtml(post.category)}</span>
+          <span class="blog-date-text">${escapeHtml(post.date)}</span>
         </div>
-        <h3 class="blog-card-item-title">${post.title}</h3>
-        <p class="blog-card-item-excerpt">${post.description}</p>
+        <h3 class="blog-card-item-title">${escapeHtml(post.title)}</h3>
+        <p class="blog-card-item-excerpt">${escapeHtml(post.description)}</p>
         <span class="blog-card-read-link">
           Read More <span class="material-symbols-outlined" style="font-size: 16px; margin-left: 4px;">north_east</span>
         </span>
@@ -159,24 +185,9 @@ gridPosts.forEach(post => {
 let finalIndexHtml = indexTemplate
   .replace(/{{FEATURED_POST_HERO}}/g, featuredHeroHtml)
   .replace(/{{CATEGORY_PILLS}}/g, categoryPillsHtml)
-  .replace(/{{POSTS_LIST}}/g, postsGridHtml || '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No articles published yet.</p>');
+  .replace(/{{POSTS_LIST}}/g, postsGridHtml || '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No articles published yet.</p>')
+  .replace(/2026-07-22-v73-blog-redesign/g, ASSET_VERSION);
 
 fs.writeFileSync(path.join(outDir, 'index.html'), finalIndexHtml);
-console.log('Generated: blog/index.html with modern Stitch design!');
-
-// Append to sitemap.xml
-const sitemapPath = path.resolve(__dirname, '../sitemap.xml');
-if (fs.existsSync(sitemapPath)) {
-  let sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
-  sitemapContent = sitemapContent.replace(/\s*<url>\s*<loc>https:\/\/100toolcrate\.com\/blog(?:\/[^<]+)?<\/loc>[\s\S]*?<\/url>\s*/g, '\n');
-  let blogSitemapEntries = `  <url>\n    <loc>https://100toolcrate.com/blog</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
-  
-  posts.forEach(post => {
-    blogSitemapEntries += `  <url>\n    <loc>https://100toolcrate.com/blog/${post.slug}.html</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
-  });
-  
-  // Insert before closing </urlset> tag
-  sitemapContent = sitemapContent.replace('</urlset>', blogSitemapEntries + '</urlset>');
-  fs.writeFileSync(sitemapPath, sitemapContent);
-  console.log('Appended Blog URLs to sitemap.xml');
-}
+console.log('Generated: blog/index.html');
+// Note: sitemap.xml is generated exclusively by generator.js (single source of truth).

@@ -2,24 +2,24 @@
 <!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
-  
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
 <link rel="api-catalog" href="/.well-known/api-catalog">
-<link rel="service-doc" href="/docs/api.md">
+<link rel="service-doc" href="/docs/api">
 <meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-22-v78-sitemap-canonical-fix">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-03-v79-qa-overhaul">
 
-<script src="/assets/js/theme.js?v=2026-07-22-v78-sitemap-canonical-fix"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-22-v78-sitemap-canonical-fix" defer></script>
+<script src="/assets/js/theme.js?v=2026-11-03-v79-qa-overhaul"></script>
+<script src="/assets/js/webmcp.js?v=2026-11-03-v79-qa-overhaul" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>JSON to CSV Converter Online - Free &amp; Fast Tool</title>
@@ -27,12 +27,12 @@
   <meta property="og:title" content="JSON to CSV Converter Online - Free &amp; Fast Tool">
   <meta property="og:description" content="Convert your JSON data to CSV format instantly with our free online tool. Fast, easy to use, and secure – no downloads or registration required.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://100toolcrate.com/tools/json-to-csv.html">
+  <meta property="og:url" content="https://100toolcrate.com/tools/json-to-csv">
   <meta property="og:site_name" content="100ToolCrate">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="JSON to CSV Converter Online - Free &amp; Fast Tool">
   <meta name="twitter:description" content="Convert your JSON data to CSV format instantly with our free online tool. Fast, easy to use, and secure – no downloads or registration required.">
-  <link rel="canonical" href="https://100toolcrate.com/tools/json-to-csv.html">
+  <link rel="canonical" href="https://100toolcrate.com/tools/json-to-csv">
   <script type="application/ld+json">
   [
   {
@@ -42,19 +42,50 @@
     "description": "Convert your JSON data to CSV format instantly with our free online tool. Fast, easy to use, and secure – no downloads or registration required.",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "All",
-    "url": "https://100toolcrate.com/tools/json-to-csv.html",
+    "url": "https://100toolcrate.com/tools/json-to-csv",
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
     }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why would I need to convert JSON to CSV?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Converting JSON to CSV is highly beneficial when you need to analyze your data in spreadsheet software like Excel, Google Sheets, or LibreOffice Calc. CSV format is universally compatible with these applications, making it easier for data analysis, reporting, importing into databases, or sharing with non-technical users who are more familiar with tabular data."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my data safe and private when using this online converter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely. Our JSON to CSV converter processes all your data directly within your web browser. This means your JSON data is processed in your browser and is not uploaded to our server. Your privacy and data security are our top priorities, ensuring a completely secure conversion process."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool handle nested JSON objects, and how?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, our converter is designed to intelligently handle nested JSON objects. While CSV is a flat format, the tool attempts to flatten nested structures by creating new column headers for nested keys, often using a dot notation (e.g., `user.name`, `address.city`). This allows for most nested data to be represented in a readable tabular format, although very complex or deeply nested structures might require manual post-processing for optimal results."
+        }
+      }
+    ]
   }
 ]
   </script>
 </head>
 <body>
-  
-<nav class="site-nav">
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="site-nav" aria-label="Primary">
   <div class="nav-wrapper">
     <div class="nav-brand-group">
       <a href="/" class="logo-text">
@@ -63,22 +94,23 @@
     </div>
 
     <div class="nav-links">
-      <a href="/" class="active">Home</a>
+      <a href="/">Home</a>
       <div class="nav-dropdown">
-        <span class="nav-dropdown-trigger">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="nav-categories-menu" id="nav-categories-btn">
           Categories <span class="material-symbols-outlined" style="font-size: 18px;">expand_more</span>
-        </span>
-        <div class="nav-dropdown-content">
+        </button>
+        <div class="nav-dropdown-content" id="nav-categories-menu" role="group" aria-labelledby="nav-categories-btn">
           <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
           <a href="/tools?cat=dev">Dev Tools</a>
+          <a href="/tools?cat=pdf">PDF Utilities</a>
+          <a href="/tools?cat=text">Text Tools</a>
           <a href="/tools?cat=calc">Calculators</a>
+          <a href="/tools?cat=qr">QR Tools</a>
+          <a href="/tools?cat=seo">SEO Tools</a>
+          <a href="/tools?cat=personality">Personality Tests</a>
         </div>
       </div>
-      <a href="/blog/index.html">Blog</a>
+      <a href="/blog">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
     </div>
@@ -98,7 +130,7 @@
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <!-- Sidebar Drawer -->
-<aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Site navigation sidebar">
+<aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Site navigation sidebar" inert>
   <div class="sidebar-header">
     <a href="/" class="logo-text" style="font-size: 1.15rem;">100ToolCrate</a>
     <button class="sidebar-close-btn" id="sidebarClose" aria-label="Close sidebar">
@@ -112,11 +144,11 @@
         <span class="material-symbols-outlined" style="font-size: 20px;">home</span>
         Home
       </a>
-      <a href="/tools.html" class="sidebar-link">
+      <a href="/tools" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">star</span>
         Popular
       </a>
-      <a href="/blog/index.html" class="sidebar-link">
+      <a href="/blog" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">article</span>
         Blog
       </a>
@@ -132,10 +164,10 @@
       <div class="sidebar-divider"></div>
       <div class="sidebar-section-title">Categories</div>
 
-      <a href="/tools.html" class="sidebar-sublink">
+      <a href="/tools" class="sidebar-sublink">
         <span style="width:8px;height:8px;border-radius:50%;background:#F8FAFC;flex-shrink:0;"></span>
         All Tools
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">107</span>
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">111</span>
       </a>
       <a href="/tools?cat=image" class="sidebar-sublink">
         <span style="width:8px;height:8px;border-radius:50%;background:#8B5CF6;flex-shrink:0;"></span>
@@ -145,12 +177,12 @@
       <a href="/tools?cat=dev" class="sidebar-sublink">
         <span style="width:8px;height:8px;border-radius:50%;background:#06B6D4;flex-shrink:0;"></span>
         Dev Tools
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">22</span>
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">23</span>
       </a>
       <a href="/tools?cat=pdf" class="sidebar-sublink">
         <span style="width:8px;height:8px;border-radius:50%;background:#FB7185;flex-shrink:0;"></span>
         PDF Utilities
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">21</span>
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">20</span>
       </a>
       <a href="/tools?cat=text" class="sidebar-sublink">
         <span style="width:8px;height:8px;border-radius:50%;background:#EAB308;flex-shrink:0;"></span>
@@ -170,7 +202,12 @@
       <a href="/tools?cat=seo" class="sidebar-sublink">
         <span style="width:8px;height:8px;border-radius:50%;background:#34D399;flex-shrink:0;"></span>
         SEO Tools
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">5</span>
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">7</span>
+      </a>
+      <a href="/tools?cat=personality" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#F472B6;flex-shrink:0;"></span>
+        Personality Tests
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">2</span>
       </a>
 
       <div class="sidebar-divider"></div>
@@ -191,7 +228,7 @@
   </div>
 </aside>
 
-  <main class="main-content">
+  <main class="main-content" id="main-content" tabindex="-1">
     <div style="max-width: 1280px; margin: 0 auto 1.25rem; padding: 0 1rem;">
       <a id="nav-back-btn" class="nav-back-btn" href="/" aria-label="Go back to parent page" style="display: none;">
         <span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
@@ -209,12 +246,12 @@
         <h1 class="tool-header-title" style="margin-bottom: 0;">JSON to CSV Converter</h1>
       </div>
       <p class="tool-header-desc">Convert JSON data to CSV format.</p>
-      <div id="tool-app-container" class="tool-workspace" data-tool-id="json-to-csv" data-category="Dev" data-title="JSON to CSV Converter" data-ui-template="tool-ui-2026-05-26-current">
+      <div id="tool-app-container" class="tool-workspace" data-tool-id="json-to-csv" data-category="Dev" data-title="JSON to CSV Converter" data-ui-template="tool-ui-2026-11-03-current">
          <p style="color: var(--text-muted);">Loading tool workspace...</p>
       </div>
     </article>
     <section class="tool-page-container">
-      
+
     <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--text-color);">About JSON to CSV Converter</h2>
     <p style="margin-bottom: 1rem; color: var(--text-muted);">Convert JSON data to CSV format. All processing runs directly inside your web browser. No files or text are sent to external servers, ensuring 100% privacy and speed.</p>
     <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-color);">How to Use</h3>
@@ -223,7 +260,7 @@
       <li style="margin-bottom: 0.35rem;">Adjust your desired settings or preferences.</li>
       <li style="margin-bottom: 0.35rem;">Click process to view or download your results instantly.</li>
     </ol>
-  
+
     </section>
     <section class="tool-page-container">
       <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text-color);">Frequently Asked Questions</h2>
@@ -231,23 +268,44 @@
         <details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">Why would I need to convert JSON to CSV?</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Converting JSON to CSV is highly beneficial when you need to analyze your data in spreadsheet software like Excel, Google Sheets, or LibreOffice Calc. CSV format is universally compatible with these applications, making it easier for data analysis, reporting, importing into databases, or sharing with non-technical users who are more familiar with tabular data.</p></details><details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">Is my data safe and private when using this online converter?</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Absolutely. Our JSON to CSV converter processes all your data directly within your web browser. This means your JSON data is processed in your browser and is not uploaded to our server. Your privacy and data security are our top priorities, ensuring a completely secure conversion process.</p></details><details style="border: 1px solid var(--border-light); border-radius: 0.75rem; padding: 1rem; cursor: pointer; background: var(--bg-subtle);"><summary style="font-weight: 700; color: var(--text-color);">Does this tool handle nested JSON objects, and how?</summary><p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Yes, our converter is designed to intelligently handle nested JSON objects. While CSV is a flat format, the tool attempts to flatten nested structures by creating new column headers for nested keys, often using a dot notation (e.g., `user.name`, `address.city`). This allows for most nested data to be represented in a readable tabular format, although very complex or deeply nested structures might require manual post-processing for optimal results.</p></details>
       </div>
     </section>
-    
+
     <section style="margin-bottom: 2rem;">
       <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 1.25rem; color: var(--text-color);">Related Tools</h2>
       <div class="tools-grid">
-        <a class="tool-card bento-card" href="/tools/sql-formatter.html" data-category="dev" data-tool-id="sql-formatter">
+        <a class="tool-card bento-card" href="/tools/color-converter" data-category="dev" data-tool-id="color-converter">
       <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-        <span class="material-symbols-outlined" style="font-size: 26px;">database</span>
+        <span class="material-symbols-outlined" style="font-size: 26px;">tune</span>
       </div>
-      <h4>SQL Formatter</h4>
-      <p>Format and beautify SQL queries.</p>
+      <h4>Color Converter</h4>
+      <p>Convert colors between HEX, RGB, HSL, and CMYK.</p>
+    </a><a class="tool-card bento-card" href="/tools/css-gradient" data-category="dev" data-tool-id="css-gradient">
+      <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
+      <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
+        <span class="material-symbols-outlined" style="font-size: 26px;">gradient</span>
+      </div>
+      <h4>CSS Gradient Generator</h4>
+      <p>Build and export CSS gradient code visually.</p>
+    </a><a class="tool-card bento-card" href="/tools/box-shadow" data-category="dev" data-tool-id="box-shadow">
+      <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
+      <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
+        <span class="material-symbols-outlined" style="font-size: 26px;">shadow</span>
+      </div>
+      <h4>Box Shadow Generator</h4>
+      <p>Create CSS drop shadows with visual controls.</p>
+    </a><a class="tool-card bento-card" href="/tools/border-radius" data-category="dev" data-tool-id="border-radius">
+      <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEV</span>
+      <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
+        <span class="material-symbols-outlined" style="font-size: 26px;">rounded_corner</span>
+      </div>
+      <h4>Border Radius Generator</h4>
+      <p>Generate complex CSS border-radius shapes.</p>
     </a>
       </div>
     </section>
-  
+
   </main>
-  
+
 <footer class="site-footer">
   <div class="footer-container">
     <div class="footer-features-row">
@@ -299,8 +357,8 @@
         <div class="footer-nav-col">
           <span class="footer-col-heading">NAVIGATION</span>
           <a href="/">Home</a>
-          <a href="/tools.html">All Tools</a>
-          <a href="/blog/index.html">Blog</a>
+          <a href="/tools">All Tools</a>
+          <a href="/blog">Blog</a>
           <a href="/about">About Us</a>
           <a href="/contact">Contact Us</a>
         </div>
@@ -321,8 +379,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-22-v78-sitemap-canonical-fix" defer></script>
+<script src="/assets/js/main.js?v=2026-11-03-v79-qa-overhaul" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-07-22-v78-sitemap-canonical-fix" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-11-03-v79-qa-overhaul" defer></script>
 </body>
 </html>

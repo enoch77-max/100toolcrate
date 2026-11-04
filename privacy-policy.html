@@ -1,33 +1,34 @@
 <!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
-  
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
 <link rel="api-catalog" href="/.well-known/api-catalog">
-<link rel="service-doc" href="/docs/api.md">
+<link rel="service-doc" href="/docs/api">
 <meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-07-22-v78-sitemap-canonical-fix">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-03-v79-qa-overhaul">
 
-<script src="/assets/js/theme.js?v=2026-07-22-v78-sitemap-canonical-fix"></script>
-<script src="/assets/js/webmcp.js?v=2026-07-22-v78-sitemap-canonical-fix" defer></script>
+<script src="/assets/js/theme.js?v=2026-11-03-v79-qa-overhaul"></script>
+<script src="/assets/js/webmcp.js?v=2026-11-03-v79-qa-overhaul" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Privacy Policy - 100ToolCrate</title>
   <meta name="description" content="Privacy Policy for 100ToolCrate - 100% Free, Private, Client-Side Web Utilities.">
-  <link rel="canonical" href="https://100toolcrate.com/privacy-policy.html">
+  <link rel="canonical" href="https://100toolcrate.com/privacy-policy">
 </head>
 <body>
-  
-<nav class="site-nav">
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="site-nav" aria-label="Primary">
   <div class="nav-wrapper">
     <div class="nav-brand-group">
       <a href="/" class="logo-text">
@@ -36,22 +37,23 @@
     </div>
 
     <div class="nav-links">
-      <a href="/" class="active">Home</a>
+      <a href="/">Home</a>
       <div class="nav-dropdown">
-        <span class="nav-dropdown-trigger">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="nav-categories-menu" id="nav-categories-btn">
           Categories <span class="material-symbols-outlined" style="font-size: 18px;">expand_more</span>
-        </span>
-        <div class="nav-dropdown-content">
+        </button>
+        <div class="nav-dropdown-content" id="nav-categories-menu" role="group" aria-labelledby="nav-categories-btn">
           <a href="/tools?cat=image">Image Tools</a>
-          <a href="/tools?cat=pdf">PDF Tools</a>
-          <a href="/tools?cat=text">Text Tools</a>
-          <a href="/tools?cat=seo">SEO Tools</a>
-          <a href="/tools?cat=qr">QR Tools</a>
           <a href="/tools?cat=dev">Dev Tools</a>
+          <a href="/tools?cat=pdf">PDF Utilities</a>
+          <a href="/tools?cat=text">Text Tools</a>
           <a href="/tools?cat=calc">Calculators</a>
+          <a href="/tools?cat=qr">QR Tools</a>
+          <a href="/tools?cat=seo">SEO Tools</a>
+          <a href="/tools?cat=personality">Personality Tests</a>
         </div>
       </div>
-      <a href="/blog/index.html">Blog</a>
+      <a href="/blog">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
     </div>
@@ -71,7 +73,7 @@
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <!-- Sidebar Drawer -->
-<aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Site navigation sidebar">
+<aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Site navigation sidebar" inert>
   <div class="sidebar-header">
     <a href="/" class="logo-text" style="font-size: 1.15rem;">100ToolCrate</a>
     <button class="sidebar-close-btn" id="sidebarClose" aria-label="Close sidebar">
@@ -85,11 +87,11 @@
         <span class="material-symbols-outlined" style="font-size: 20px;">home</span>
         Home
       </a>
-      <a href="/tools.html" class="sidebar-link">
+      <a href="/tools" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">star</span>
         Popular
       </a>
-      <a href="/blog/index.html" class="sidebar-link">
+      <a href="/blog" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">article</span>
         Blog
       </a>
@@ -105,10 +107,10 @@
       <div class="sidebar-divider"></div>
       <div class="sidebar-section-title">Categories</div>
 
-      <a href="/tools.html" class="sidebar-sublink">
+      <a href="/tools" class="sidebar-sublink">
         <span style="width:8px;height:8px;border-radius:50%;background:#F8FAFC;flex-shrink:0;"></span>
         All Tools
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">107</span>
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">111</span>
       </a>
       <a href="/tools?cat=image" class="sidebar-sublink">
         <span style="width:8px;height:8px;border-radius:50%;background:#8B5CF6;flex-shrink:0;"></span>
@@ -118,12 +120,12 @@
       <a href="/tools?cat=dev" class="sidebar-sublink">
         <span style="width:8px;height:8px;border-radius:50%;background:#06B6D4;flex-shrink:0;"></span>
         Dev Tools
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">22</span>
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">23</span>
       </a>
       <a href="/tools?cat=pdf" class="sidebar-sublink">
         <span style="width:8px;height:8px;border-radius:50%;background:#FB7185;flex-shrink:0;"></span>
         PDF Utilities
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">21</span>
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">20</span>
       </a>
       <a href="/tools?cat=text" class="sidebar-sublink">
         <span style="width:8px;height:8px;border-radius:50%;background:#EAB308;flex-shrink:0;"></span>
@@ -143,7 +145,12 @@
       <a href="/tools?cat=seo" class="sidebar-sublink">
         <span style="width:8px;height:8px;border-radius:50%;background:#34D399;flex-shrink:0;"></span>
         SEO Tools
-        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">5</span>
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">7</span>
+      </a>
+      <a href="/tools?cat=personality" class="sidebar-sublink">
+        <span style="width:8px;height:8px;border-radius:50%;background:#F472B6;flex-shrink:0;"></span>
+        Personality Tests
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">2</span>
       </a>
 
       <div class="sidebar-divider"></div>
@@ -164,7 +171,7 @@
   </div>
 </aside>
 
-  <main class="main-content">
+  <main class="main-content" id="main-content" tabindex="-1">
     <div class="tool-page-container" style="padding-top: 2rem; padding-bottom: 3.5rem;">
       <div style="margin-bottom: 1.25rem;">
         <a id="nav-back-btn" class="nav-back-btn" href="/" aria-label="Go back to parent page" style="display: none;">
@@ -174,7 +181,7 @@
       </div>
       <h1 style="font-size: 2.25rem; font-weight: 900; margin-bottom: 1.75rem; color: var(--text-color); letter-spacing: -0.02em;">Privacy Policy</h1>
       <div style="color: var(--text-muted); line-height: 1.75;">
-        
+
 <div class="static-page-content" style="max-width: 900px; margin: 0 auto;">
   <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;"><em>Last Updated: June 2026</em></p>
 
@@ -225,12 +232,16 @@
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
     Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity. 100ToolCrate does not knowingly collect any Personal Identifiable Information from children under the age of 13.
   </p>
+  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">7. Contact Form Processing</h2>
+  <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
+    When you submit the contact form, the details you enter (name, email address, subject and message) are transmitted to FormSubmit (formsubmit.co), a third-party form delivery service, which forwards your message to <a href="mailto:support@100toolcrate.com" style="color: var(--primary);">support@100toolcrate.com</a>. We do not store, sell, or share these submissions. If you prefer not to use the form, you can email us directly instead.
+  </p>
 </div>
 
       </div>
     </div>
   </main>
-  
+
 <footer class="site-footer">
   <div class="footer-container">
     <div class="footer-features-row">
@@ -282,8 +293,8 @@
         <div class="footer-nav-col">
           <span class="footer-col-heading">NAVIGATION</span>
           <a href="/">Home</a>
-          <a href="/tools.html">All Tools</a>
-          <a href="/blog/index.html">Blog</a>
+          <a href="/tools">All Tools</a>
+          <a href="/blog">Blog</a>
           <a href="/about">About Us</a>
           <a href="/contact">Contact Us</a>
         </div>
@@ -304,7 +315,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-07-22-v78-sitemap-canonical-fix" defer></script>
+<script src="/assets/js/main.js?v=2026-11-03-v79-qa-overhaul" defer></script>
+
 
 </body>
 </html>
