@@ -749,6 +749,43 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Give unlabelled controls an accessible name. Many tool handlers use a
+    // visual <label> without a `for` attribute, or rely on placeholders.
+    function enhanceToolA11y(root) {
+        const controls = root.querySelectorAll('input, select, textarea');
+        const labels = Array.from(root.querySelectorAll('label[for]'));
+
+        controls.forEach((el) => {
+            if (el.type === 'hidden') return;
+            if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) return;
+            if (el.closest('label')) return;
+
+            let label = el.id ? labels.find((item) => item.getAttribute('for') === el.id) : null;
+            if (!label) {
+                const prev = el.previousElementSibling;
+                if (prev && prev.tagName === 'LABEL') label = prev;
+            }
+
+            if (label) {
+                if (!el.id) {
+                    el.id = 'tool-field-' + Math.random().toString(36).slice(2, 10);
+                }
+                label.setAttribute('for', el.id);
+                return;
+            }
+
+            let name = el.getAttribute('placeholder') || '';
+            if (!name && el.type === 'file') {
+                const accept = (el.getAttribute('accept') || '').toLowerCase();
+                name = accept.includes('pdf') ? 'Choose PDF file' : accept.includes('image') ? 'Choose image file' : 'Choose file';
+            }
+            if (!name && el.type === 'range') name = 'Adjust value';
+            if (!name && el.type === 'color') name = 'Choose colour';
+            if (!name) name = el.tagName === 'SELECT' ? 'Select an option' : 'Input value';
+            el.setAttribute('aria-label', name);
+        });
+    }
+
     async function mountTool(options = {}) {
         const isReset = options.reset === true;
         if (resetBtn) resetBtn.disabled = true;
@@ -780,10 +817,9 @@ document.addEventListener('DOMContentLoaded', () => {
             ToolHandlers[toolId](container);
             enableDragDrop(container);
             setupPdfPageCounters(container);
-            requestAnimationFrame(() => {
-                container.classList.add('tool-ready');
-                setToolStatus('Ready', 'ready');
-            });
+            enhanceToolA11y(container);
+            container.classList.add('tool-ready');
+            setToolStatus('Ready', 'ready');
             if (!hasTracked) {
                 hasTracked = true;
                 fetch('/api/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: toolId }) }).catch(() => {});

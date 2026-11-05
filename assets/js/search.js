@@ -134,7 +134,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const badge = document.createElement('span');
                 badge.className = 'card-category-badge';
-                badge.style.cssText = `position:static; top:auto; right:auto; margin-left:auto; flex-shrink:0; color:${c.text}; border:1px solid ${c.border}; background-color:${c.bg}; font-size:0.65rem; font-weight:800; padding:0.2rem 0.55rem; border-radius:9999px; text-transform:uppercase;`;
+                badge.dataset.cat = catKey;
+                badge.style.cssText = 'position:static; top:auto; right:auto; margin-left:auto; flex-shrink:0; font-size:0.65rem; font-weight:800; padding:0.2rem 0.55rem; border-radius:9999px; text-transform:uppercase;';
                 badge.textContent = (tool.cat || '').toUpperCase();
 
                 item.append(iconBox, info, badge);

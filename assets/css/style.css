@@ -24,6 +24,18 @@
   max-height: 1em;
 }
 
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
 /* 2. Theme Tokens */
 :root {
   --bg-color: #070A12;
@@ -74,6 +86,9 @@
   --glow-shadow: 0 8px 25px -5px rgba(79, 70, 229, 0.22);
   --tool-surface: #F7F9FD;
   --tool-surface-strong: #FFFFFF;
+  --tool-success: #047857;
+  --tool-warning: #B45309;
+  --tool-danger: #BE123C;
 }
 
 /* 3. Reset & Typography */
@@ -987,6 +1002,73 @@ main.main-content {
   color: #BE185D;
 }
 
+/* Active pills use deeper category shades so white labels stay legible in
+   both themes. These rules must come after the light-mode unselected
+   overrides, which would otherwise reset the active background. */
+html .filter-btn[data-filter="all"].active, html .filter-btn[data-filter="all"]:hover {
+  background: #0E7490;
+  border-color: #0E7490;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(14, 116, 144, 0.35);
+}
+
+html .filter-btn[data-filter="image"].active, html .filter-btn[data-filter="image"]:hover {
+  background: #7C3AED;
+  border-color: #7C3AED;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+}
+
+html .filter-btn[data-filter="dev"].active, html .filter-btn[data-filter="dev"]:hover {
+  background: #0E7490;
+  border-color: #0E7490;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(14, 116, 144, 0.35);
+}
+
+html .filter-btn[data-filter="pdf"].active, html .filter-btn[data-filter="pdf"]:hover {
+  background: #E11D48;
+  border-color: #E11D48;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+}
+
+html .filter-btn[data-filter="text"].active, html .filter-btn[data-filter="text"]:hover {
+  background: #B45309;
+  border-color: #B45309;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.35);
+}
+
+html .filter-btn[data-filter="seo"].active, html .filter-btn[data-filter="seo"]:hover {
+  background: #047857;
+  border-color: #047857;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(4, 120, 87, 0.35);
+}
+
+html .filter-btn[data-filter="qr"].active, html .filter-btn[data-filter="qr"]:hover {
+  background: #4F46E5;
+  border-color: #4F46E5;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+}
+
+html .filter-btn[data-filter="calc"].active, html .filter-btn[data-filter="calc"]:hover {
+  background: #B45309;
+  border-color: #B45309;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.35);
+}
+
+html .filter-btn[data-filter="personality"].active, html .filter-btn[data-filter="personality"]:hover {
+  background: #BE185D;
+  border-color: #BE185D;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(190, 24, 93, 0.35);
+}
+
+
 /* 8. Bento Grid & Tool Cards */
 .section-header {
   display: flex;
@@ -1059,6 +1141,98 @@ main.main-content {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   line-height: 1.2;
+  color: var(--badge-color, #06B6D4);
+  border: 1px solid var(--badge-border, rgba(6, 182, 212, 0.3));
+  background-color: var(--badge-bg, rgba(6, 182, 212, 0.12));
+}
+
+.card-category-badge[data-cat="image"] {
+  --badge-color: #8B5CF6;
+  --badge-border: rgba(139, 92, 246, 0.3);
+  --badge-bg: rgba(139, 92, 246, 0.12);
+}
+
+.card-category-badge[data-cat="dev"] {
+  --badge-color: #06B6D4;
+  --badge-border: rgba(6, 182, 212, 0.3);
+  --badge-bg: rgba(6, 182, 212, 0.12);
+}
+
+.card-category-badge[data-cat="pdf"] {
+  --badge-color: #FB7185;
+  --badge-border: rgba(251, 113, 133, 0.3);
+  --badge-bg: rgba(251, 113, 133, 0.12);
+}
+
+.card-category-badge[data-cat="text"] {
+  --badge-color: #EAB308;
+  --badge-border: rgba(234, 179, 8, 0.3);
+  --badge-bg: rgba(234, 179, 8, 0.12);
+}
+
+.card-category-badge[data-cat="seo"] {
+  --badge-color: #34D399;
+  --badge-border: rgba(52, 211, 153, 0.3);
+  --badge-bg: rgba(52, 211, 153, 0.12);
+}
+
+.card-category-badge[data-cat="qr"] {
+  --badge-color: #818CF8;
+  --badge-border: rgba(129, 140, 248, 0.3);
+  --badge-bg: rgba(129, 140, 248, 0.12);
+}
+
+.card-category-badge[data-cat="calc"] {
+  --badge-color: #FBBF24;
+  --badge-border: rgba(251, 191, 36, 0.3);
+  --badge-bg: rgba(251, 191, 36, 0.12);
+}
+
+.card-category-badge[data-cat="personality"] {
+  --badge-color: #F472B6;
+  --badge-border: rgba(244, 114, 182, 0.35);
+  --badge-bg: rgba(244, 114, 182, 0.12);
+}
+
+/* Light theme needs darker badge labels on the pastel category tints. */
+[data-theme="light"] .card-category-badge[data-cat="image"],
+html:not(.dark):not([data-theme="dark"]) .card-category-badge[data-cat="image"] {
+  color: #5B21B6;
+}
+
+[data-theme="light"] .card-category-badge[data-cat="dev"],
+html:not(.dark):not([data-theme="dark"]) .card-category-badge[data-cat="dev"] {
+  color: #155E75;
+}
+
+[data-theme="light"] .card-category-badge[data-cat="pdf"],
+html:not(.dark):not([data-theme="dark"]) .card-category-badge[data-cat="pdf"] {
+  color: #BE123C;
+}
+
+[data-theme="light"] .card-category-badge[data-cat="text"],
+html:not(.dark):not([data-theme="dark"]) .card-category-badge[data-cat="text"] {
+  color: #854D0E;
+}
+
+[data-theme="light"] .card-category-badge[data-cat="seo"],
+html:not(.dark):not([data-theme="dark"]) .card-category-badge[data-cat="seo"] {
+  color: #047857;
+}
+
+[data-theme="light"] .card-category-badge[data-cat="qr"],
+html:not(.dark):not([data-theme="dark"]) .card-category-badge[data-cat="qr"] {
+  color: #3730A3;
+}
+
+[data-theme="light"] .card-category-badge[data-cat="calc"],
+html:not(.dark):not([data-theme="dark"]) .card-category-badge[data-cat="calc"] {
+  color: #92400E;
+}
+
+[data-theme="light"] .card-category-badge[data-cat="personality"],
+html:not(.dark):not([data-theme="dark"]) .card-category-badge[data-cat="personality"] {
+  color: #9D174D;
 }
 
 .icon-box {
@@ -1072,7 +1246,7 @@ main.main-content {
   flex-shrink: 0;
 }
 
-.bento-card h3, .tool-card h4 {
+.bento-card h3, .tool-card h3 {
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--text-color);
@@ -1903,7 +2077,7 @@ footer.site-footer {
   }
 
   .bento-card h3,
-  .tool-card h4 {
+  .tool-card h3 {
     font-size: 0.88rem !important;
     line-height: 1.25 !important;
     margin-bottom: 0.3rem !important;

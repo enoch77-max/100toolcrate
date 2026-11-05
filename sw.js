@@ -1,4 +1,4 @@
-const CACHE_NAME = '100toolcrate-v80-2026-11-04';
+const CACHE_NAME = '100toolcrate-v83-2026-11-05';
 const PRECACHE_URLS = ['/', '/assets/css/style.css', '/assets/js/theme.js', '/assets/js/main.js'];
 
 self.addEventListener('install', (event) => {

@@ -33,8 +33,8 @@ function getMixedToolsData(data) {
 const mixedToolsData = getMixedToolsData(toolsData);
 // Fixed date reflecting when site content last changed; used for sitemap lastmod
 // so builds don't churn every lastmod to today's date.
-const SITE_LAST_UPDATED = '2026-11-04';
-const ASSET_VERSION = '2026-11-04-v80-tool-redesign';
+const SITE_LAST_UPDATED = '2026-11-05';
+const ASSET_VERSION = '2026-11-05-v83-home-a11y';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-11-03-current';
 
 // Single source of truth for category metadata: colors, filter slugs and labels.
@@ -514,11 +514,11 @@ function getToolHtml(t, index) {
 
   return `
     <a class="tool-card bento-card" href="/tools/${escapeHtml(t.id)}" data-category="${escapeHtml(t.cat.toLowerCase())}" data-tool-id="${escapeHtml(t.id)}">
-      <span class="card-category-badge" style="color: ${c.text}; border-color: ${c.border}; background-color: ${c.bg};">${escapeHtml(t.cat.toUpperCase())}</span>
+      <span class="card-category-badge" data-cat="${escapeHtml(t.cat.toLowerCase())}">${escapeHtml(t.cat.toUpperCase())}</span>
       <div class="icon-box" style="color: ${c.text}; background-color: ${c.bg};">
         <span class="material-symbols-outlined" style="font-size: 26px;">${iconName}</span>
       </div>
-      <h4>${escapeHtml(t.title)}</h4>
+      <h3>${escapeHtml(t.title)}</h3>
       <p>${escapeHtml(t.desc)}</p>
     </a>
   `.trim();
@@ -1171,7 +1171,7 @@ const homeHtml = `<!DOCTYPE html>
       <div class="featured-bento-grid">
         <!-- Featured Card 1 -->
         <a href="/tools/image-compressor" class="bento-card">
-          <span class="card-category-badge" style="color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); background-color: rgba(139, 92, 246, 0.12);">IMAGE</span>
+          <span class="card-category-badge" data-cat="image">IMAGE</span>
           <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
             <span class="material-symbols-outlined" style="font-size: 30px;">compress</span>
           </div>
@@ -1180,7 +1180,7 @@ const homeHtml = `<!DOCTYPE html>
         </a>
         <!-- Featured Card 2 -->
         <a href="/tools/json-formatter" class="bento-card">
-          <span class="card-category-badge" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background-color: rgba(6, 182, 212, 0.12);">DEVELOPER</span>
+          <span class="card-category-badge" data-cat="dev">DEVELOPER</span>
           <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
             <span class="material-symbols-outlined" style="font-size: 30px;">data_object</span>
           </div>
@@ -1237,6 +1237,7 @@ const toolsHtml = `<!DOCTYPE html>
         ${categoryPillsHtml}
       </div>
     </div>
+    <h2 class="sr-only">Browse all tools</h2>
     <div class="tools-grid" id="all-tools-grid">
       ${mixedToolsData.map((t, i) => getToolHtml(t, i)).join('')}
     </div>
@@ -1395,7 +1396,8 @@ const searchJsCode = `document.addEventListener('DOMContentLoaded', () => {
 
                 const badge = document.createElement('span');
                 badge.className = 'card-category-badge';
-                badge.style.cssText = \`position:static; top:auto; right:auto; margin-left:auto; flex-shrink:0; color:\${c.text}; border:1px solid \${c.border}; background-color:\${c.bg}; font-size:0.65rem; font-weight:800; padding:0.2rem 0.55rem; border-radius:9999px; text-transform:uppercase;\`;
+                badge.dataset.cat = catKey;
+                badge.style.cssText = 'position:static; top:auto; right:auto; margin-left:auto; flex-shrink:0; font-size:0.65rem; font-weight:800; padding:0.2rem 0.55rem; border-radius:9999px; text-transform:uppercase;';
                 badge.textContent = (tool.cat || '').toUpperCase();
 
                 item.append(iconBox, info, badge);
