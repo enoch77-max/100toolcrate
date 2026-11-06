@@ -10,16 +10,16 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="api-catalog" href="/.well-known/api-catalog">
 <link rel="service-doc" href="/docs/api">
-<meta name="theme-color" content="#070A12">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-05-v83-home-a11y">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-05-v84-flat-tool-ui">
 
-<script src="/assets/js/theme.js?v=2026-11-05-v83-home-a11y"></script>
-<script src="/assets/js/webmcp.js?v=2026-11-05-v83-home-a11y" defer></script>
+<script src="/assets/js/theme.js?v=2026-11-05-v84-flat-tool-ui"></script>
+<script src="/assets/js/webmcp.js?v=2026-11-05-v84-flat-tool-ui" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Read Time Calculator: Estimate Article Reading Time</title>
@@ -170,7 +170,7 @@
         <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">111</span>
       </a>
       <a href="/tools?cat=image" class="sidebar-sublink">
-        <span style="width:8px;height:8px;border-radius:50%;background:#8B5CF6;flex-shrink:0;"></span>
+        <span style="width:8px;height:8px;border-radius:50%;background:#60A5FA;flex-shrink:0;"></span>
         Image Tools
         <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">22</span>
       </a>
@@ -243,62 +243,55 @@
       </nav>
     </div>
 
-    <header class="tool-hero">
-      <div class="tool-hero-orb tool-hero-orb-a" aria-hidden="true"></div>
-      <div class="tool-hero-orb tool-hero-orb-b" aria-hidden="true"></div>
-      <div class="tool-hero-main">
-        <div class="tool-hero-icon" style="color: #EAB308; background: rgba(234, 179, 8, 0.12); border-color: rgba(234, 179, 8, 0.3);">
-          <span class="material-symbols-outlined">timer</span>
-        </div>
-        <div class="tool-hero-copy">
-          <span class="tool-kicker" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background: rgba(234, 179, 8, 0.12);">TEXT</span>
+    <header class="tool-head">
+      <div class="tool-head-icon" style="color: #EAB308; background: rgba(234, 179, 8, 0.12); border-color: rgba(234, 179, 8, 0.3);">
+        <span class="material-symbols-outlined">timer</span>
+      </div>
+      <div class="tool-head-copy">
+        <div class="tool-head-titleline">
           <h1 class="tool-header-title">Read Time Calculator</h1>
-          <p class="tool-header-desc">Estimate how long it will take to read an article.</p>
-          <ul class="tool-trust-row" aria-label="Tool guarantees">
-            <li><span class="material-symbols-outlined">shield_lock</span>100% client-side</li>
-            <li><span class="material-symbols-outlined">bolt</span>Instant results</li>
-            <li><span class="material-symbols-outlined">payments</span>Free forever</li>
-          </ul>
+          <span class="tool-kicker" style="color: #EAB308; border-color: rgba(234, 179, 8, 0.3); background: rgba(234, 179, 8, 0.12);">TEXT</span>
         </div>
+        <p class="tool-header-desc">Estimate how long it will take to read an article.</p>
       </div>
-      <div class="tool-hero-actions">
-        <button type="button" class="tool-ghost-btn" id="tool-copy-link">
-          <span class="material-symbols-outlined">link</span>
-          <span class="tool-copy-label">Copy link</span>
-        </button>
-      </div>
+      <span class="tool-head-meta">
+        <span class="material-symbols-outlined">shield_lock</span>
+        Private &amp; on-device
+      </span>
     </header>
 
-    <div class="tool-layout">
-      <div class="tool-main-col">
-        <section class="tool-workspace-panel" aria-label="Read Time Calculator workspace">
-          <div class="workspace-topbar">
-            <div class="workspace-eyebrow">
-              <span class="workspace-live-dot" aria-hidden="true"></span>
-              Live workspace
-            </div>
-            <div class="workspace-tools">
-              <span class="workspace-status" id="tool-status" role="status" aria-live="polite" data-state="loading">Preparing…</span>
-              <button type="button" class="workspace-reset" id="tool-reset-btn" title="Reset this tool">
-                <span class="material-symbols-outlined">restart_alt</span>
-                Reset
-              </button>
-            </div>
-          </div>
-          <div id="tool-app-container" class="tool-workspace" data-tool-id="read-time-calculator" data-category="Text" data-title="Read Time Calculator" data-ui-template="tool-ui-2026-11-03-current">
-            <div class="tool-skeleton" aria-hidden="true">
-              <div class="tool-skeleton-line" style="width: 42%;"></div>
-              <div class="tool-skeleton-block"></div>
-              <div class="tool-skeleton-line" style="width: 68%;"></div>
-            </div>
-          </div>
-          <div class="workspace-footnote">
-            <span class="material-symbols-outlined">lock</span>
-            Your files and text are processed in this browser and never uploaded.
-          </div>
-        </section>
+    <section class="tool-workspace-panel" aria-label="Read Time Calculator workspace">
+      <div class="workspace-topbar">
+        <div class="workspace-eyebrow">
+          <span class="workspace-live-dot" aria-hidden="true"></span>
+          Live workspace
+        </div>
+        <div class="workspace-tools">
+          <span class="workspace-status" id="tool-status" role="status" aria-live="polite" data-state="loading">Preparing&hellip;</span>
+          <button type="button" class="tool-copy-btn" id="tool-copy-link">
+            <span class="material-symbols-outlined">link</span>
+            <span class="tool-copy-label">Copy link</span>
+          </button>
+          <button type="button" class="workspace-reset" id="tool-reset-btn" title="Reset this tool">
+            <span class="material-symbols-outlined">restart_alt</span>
+            Reset
+          </button>
+        </div>
+      </div>
+      <div id="tool-app-container" class="tool-workspace" data-tool-id="read-time-calculator" data-category="Text" data-title="Read Time Calculator" data-ui-template="tool-ui-2026-11-05-flat">
+        <div class="tool-skeleton" aria-hidden="true">
+          <div class="tool-skeleton-line" style="width: 42%;"></div>
+          <div class="tool-skeleton-block"></div>
+          <div class="tool-skeleton-line" style="width: 68%;"></div>
+        </div>
+      </div>
+      <div class="workspace-footnote">
+        <span class="material-symbols-outlined">lock</span>
+        Your files and text are processed in this browser and never uploaded.
+      </div>
+    </section>
 
-        <section class="tool-info-card" aria-label="About this tool">
+    <section class="tool-info-card" aria-label="About this tool">
 
     <div class="tool-section-head">
       <span class="tool-section-kicker">Guide</span>
@@ -331,46 +324,28 @@
         </li>
       </ol>
     </div>
-    <p class="tool-privacy-note">
-      <span class="material-symbols-outlined" aria-hidden="true">shield_lock</span>
-      <span><strong>Privacy first.</strong> Read Time Calculator processes everything locally. Closing the page clears the working data.</span>
-    </p>
 
-        </section>
+    </section>
 
-        <section class="tool-faq-card" id="faq" aria-label="Frequently asked questions">
-          <div class="tool-section-head">
-            <span class="tool-section-kicker">Answers</span>
-            <h2>Frequently asked questions</h2>
-          </div>
-          <div class="tool-faq-list">
-            <details class="tool-faq-item"><summary class="tool-faq-question"><span>What is a Read Time Calculator and why do I need one?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">A Read Time Calculator estimates the average time it takes for a person to read a given piece of text. You need one to help optimize content, set reader expectations, and ensure your articles are appropriately paced for your target audience, enhancing engagement and reducing bounce rates.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>How does your Read Time Calculator determine the reading speed?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Our calculator uses a standard average reading speed, typically around 200-250 words per minute (WPM), which is a widely accepted benchmark for adult comprehension. It counts the total words in your text and divides by this average WPM to provide an accurate estimate.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>Can I use this tool for any type of text?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Yes, absolutely! Our Read Time Calculator is versatile and can be used for various types of text, including blog posts, articles, essays, emails, reports, presentations, and even book chapters. As long as it&#39;s text, our tool can analyze it quickly and accurately.</p></details>
-          </div>
-        </section>
+    <section class="tool-faq-card" id="faq" aria-label="Frequently asked questions">
+      <div class="tool-section-head">
+        <span class="tool-section-kicker">Answers</span>
+        <h2>Frequently asked questions</h2>
       </div>
+      <div class="tool-faq-list">
+        <details class="tool-faq-item"><summary class="tool-faq-question"><span>What is a Read Time Calculator and why do I need one?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">A Read Time Calculator estimates the average time it takes for a person to read a given piece of text. You need one to help optimize content, set reader expectations, and ensure your articles are appropriately paced for your target audience, enhancing engagement and reducing bounce rates.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>How does your Read Time Calculator determine the reading speed?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Our calculator uses a standard average reading speed, typically around 200-250 words per minute (WPM), which is a widely accepted benchmark for adult comprehension. It counts the total words in your text and divides by this average WPM to provide an accurate estimate.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>Can I use this tool for any type of text?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Yes, absolutely! Our Read Time Calculator is versatile and can be used for various types of text, including blog posts, articles, essays, emails, reports, presentations, and even book chapters. As long as it&#39;s text, our tool can analyze it quickly and accurately.</p></details>
+      </div>
+    </section>
 
-      <aside class="tool-side-col" aria-label="Tool sidebar">
-        <section class="tool-side-card tool-side-highlight">
-          <div class="tool-side-icon">
-            <span class="material-symbols-outlined">verified_user</span>
-          </div>
-          <h2>Private by design</h2>
-          <p>No uploads, no accounts and no tracking of your content. Everything happens on your device.</p>
-          <a class="tool-side-cta" href="/tools">
-            Browse all 111 tools
-            <span class="material-symbols-outlined">arrow_forward</span>
-          </a>
-        </section>
+    <div class="tool-support-grid">
+      <section class="tool-support-card" aria-label="Quick tips">
+        <h2>Quick tips</h2>
+        <ul class="tool-tips-list">
+          <li>Paste directly into the editor - counts update as you type.</li><li>Use copy or download to move the result into your own workflow.</li><li>Clear the editor between unrelated documents to avoid mixing data.</li>
+        </ul>
+      </section>
 
-        <section class="tool-side-card">
-          <h2>Quick tips</h2>
-          <ul class="tool-tips-list">
-            <li>Paste directly into the editor - counts update as you type.</li><li>Use copy or download to move the result into your own workflow.</li><li>Clear the editor between unrelated documents to avoid mixing data.</li>
-          </ul>
-        </section>
-
-
-    <section class="tool-side-card tool-side-related">
+    <section class="tool-support-card tool-related-card" aria-label="Related tools">
       <h2>Related tools</h2>
       <div class="tool-related-list">
 
@@ -425,7 +400,6 @@
       </a>
     </section>
 
-      </aside>
     </div>
   </main>
 
@@ -502,8 +476,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-11-05-v83-home-a11y" defer></script>
+<script src="/assets/js/main.js?v=2026-11-05-v84-flat-tool-ui" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-11-05-v83-home-a11y" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-11-05-v84-flat-tool-ui" defer></script>
 </body>
 </html>

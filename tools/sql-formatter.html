@@ -10,16 +10,16 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="api-catalog" href="/.well-known/api-catalog">
 <link rel="service-doc" href="/docs/api">
-<meta name="theme-color" content="#070A12">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-05-v83-home-a11y">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-05-v84-flat-tool-ui">
 
-<script src="/assets/js/theme.js?v=2026-11-05-v83-home-a11y"></script>
-<script src="/assets/js/webmcp.js?v=2026-11-05-v83-home-a11y" defer></script>
+<script src="/assets/js/theme.js?v=2026-11-05-v84-flat-tool-ui"></script>
+<script src="/assets/js/webmcp.js?v=2026-11-05-v84-flat-tool-ui" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Free SQL Formatter Online - Beautify &amp; Format Queries</title>
@@ -170,7 +170,7 @@
         <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">111</span>
       </a>
       <a href="/tools?cat=image" class="sidebar-sublink">
-        <span style="width:8px;height:8px;border-radius:50%;background:#8B5CF6;flex-shrink:0;"></span>
+        <span style="width:8px;height:8px;border-radius:50%;background:#60A5FA;flex-shrink:0;"></span>
         Image Tools
         <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">22</span>
       </a>
@@ -243,62 +243,55 @@
       </nav>
     </div>
 
-    <header class="tool-hero">
-      <div class="tool-hero-orb tool-hero-orb-a" aria-hidden="true"></div>
-      <div class="tool-hero-orb tool-hero-orb-b" aria-hidden="true"></div>
-      <div class="tool-hero-main">
-        <div class="tool-hero-icon" style="color: #06B6D4; background: rgba(6, 182, 212, 0.12); border-color: rgba(6, 182, 212, 0.3);">
-          <span class="material-symbols-outlined">database</span>
-        </div>
-        <div class="tool-hero-copy">
-          <span class="tool-kicker" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background: rgba(6, 182, 212, 0.12);">DEV</span>
+    <header class="tool-head">
+      <div class="tool-head-icon" style="color: #06B6D4; background: rgba(6, 182, 212, 0.12); border-color: rgba(6, 182, 212, 0.3);">
+        <span class="material-symbols-outlined">database</span>
+      </div>
+      <div class="tool-head-copy">
+        <div class="tool-head-titleline">
           <h1 class="tool-header-title">SQL Formatter</h1>
-          <p class="tool-header-desc">Format and beautify SQL queries.</p>
-          <ul class="tool-trust-row" aria-label="Tool guarantees">
-            <li><span class="material-symbols-outlined">shield_lock</span>100% client-side</li>
-            <li><span class="material-symbols-outlined">bolt</span>Instant results</li>
-            <li><span class="material-symbols-outlined">payments</span>Free forever</li>
-          </ul>
+          <span class="tool-kicker" style="color: #06B6D4; border-color: rgba(6, 182, 212, 0.3); background: rgba(6, 182, 212, 0.12);">DEV</span>
         </div>
+        <p class="tool-header-desc">Format and beautify SQL queries.</p>
       </div>
-      <div class="tool-hero-actions">
-        <button type="button" class="tool-ghost-btn" id="tool-copy-link">
-          <span class="material-symbols-outlined">link</span>
-          <span class="tool-copy-label">Copy link</span>
-        </button>
-      </div>
+      <span class="tool-head-meta">
+        <span class="material-symbols-outlined">shield_lock</span>
+        Private &amp; on-device
+      </span>
     </header>
 
-    <div class="tool-layout">
-      <div class="tool-main-col">
-        <section class="tool-workspace-panel" aria-label="SQL Formatter workspace">
-          <div class="workspace-topbar">
-            <div class="workspace-eyebrow">
-              <span class="workspace-live-dot" aria-hidden="true"></span>
-              Live workspace
-            </div>
-            <div class="workspace-tools">
-              <span class="workspace-status" id="tool-status" role="status" aria-live="polite" data-state="loading">Preparing…</span>
-              <button type="button" class="workspace-reset" id="tool-reset-btn" title="Reset this tool">
-                <span class="material-symbols-outlined">restart_alt</span>
-                Reset
-              </button>
-            </div>
-          </div>
-          <div id="tool-app-container" class="tool-workspace" data-tool-id="sql-formatter" data-category="Dev" data-title="SQL Formatter" data-ui-template="tool-ui-2026-11-03-current">
-            <div class="tool-skeleton" aria-hidden="true">
-              <div class="tool-skeleton-line" style="width: 42%;"></div>
-              <div class="tool-skeleton-block"></div>
-              <div class="tool-skeleton-line" style="width: 68%;"></div>
-            </div>
-          </div>
-          <div class="workspace-footnote">
-            <span class="material-symbols-outlined">lock</span>
-            Your files and text are processed in this browser and never uploaded.
-          </div>
-        </section>
+    <section class="tool-workspace-panel" aria-label="SQL Formatter workspace">
+      <div class="workspace-topbar">
+        <div class="workspace-eyebrow">
+          <span class="workspace-live-dot" aria-hidden="true"></span>
+          Live workspace
+        </div>
+        <div class="workspace-tools">
+          <span class="workspace-status" id="tool-status" role="status" aria-live="polite" data-state="loading">Preparing&hellip;</span>
+          <button type="button" class="tool-copy-btn" id="tool-copy-link">
+            <span class="material-symbols-outlined">link</span>
+            <span class="tool-copy-label">Copy link</span>
+          </button>
+          <button type="button" class="workspace-reset" id="tool-reset-btn" title="Reset this tool">
+            <span class="material-symbols-outlined">restart_alt</span>
+            Reset
+          </button>
+        </div>
+      </div>
+      <div id="tool-app-container" class="tool-workspace" data-tool-id="sql-formatter" data-category="Dev" data-title="SQL Formatter" data-ui-template="tool-ui-2026-11-05-flat">
+        <div class="tool-skeleton" aria-hidden="true">
+          <div class="tool-skeleton-line" style="width: 42%;"></div>
+          <div class="tool-skeleton-block"></div>
+          <div class="tool-skeleton-line" style="width: 68%;"></div>
+        </div>
+      </div>
+      <div class="workspace-footnote">
+        <span class="material-symbols-outlined">lock</span>
+        Your files and text are processed in this browser and never uploaded.
+      </div>
+    </section>
 
-        <section class="tool-info-card" aria-label="About this tool">
+    <section class="tool-info-card" aria-label="About this tool">
 
     <div class="tool-section-head">
       <span class="tool-section-kicker">Guide</span>
@@ -331,46 +324,28 @@
         </li>
       </ol>
     </div>
-    <p class="tool-privacy-note">
-      <span class="material-symbols-outlined" aria-hidden="true">shield_lock</span>
-      <span><strong>Privacy first.</strong> SQL Formatter processes everything locally. Closing the page clears the working data.</span>
-    </p>
 
-        </section>
+    </section>
 
-        <section class="tool-faq-card" id="faq" aria-label="Frequently asked questions">
-          <div class="tool-section-head">
-            <span class="tool-section-kicker">Answers</span>
-            <h2>Frequently asked questions</h2>
-          </div>
-          <div class="tool-faq-list">
-            <details class="tool-faq-item"><summary class="tool-faq-question"><span>What is a SQL Formatter and why do I need one?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">A SQL formatter is an online tool that automatically restructures unformatted SQL queries into a clean, readable, and consistently styled format. You need one to improve code readability, reduce errors, boost productivity, and ensure consistent coding standards across teams, saving valuable development time.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>How do I use this online SQL beautifier tool?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Using our SQL beautifier is simple: paste your unformatted SQL code into the input box, click the &quot;Format SQL&quot; button, and then copy the newly formatted SQL from the output area. It&#39;s fast, intuitive, and requires no downloads or registration, making it accessible to everyone.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>Is this SQL Formatter free and secure to use?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Yes, our SQL Formatter is completely free for everyone to use, without any hidden costs or subscriptions. We prioritize your privacy and security; no SQL code you input is uploaded to, stored by, or shared from our server. Your data remains yours, ensuring a safe and confidential formatting experience.</p></details>
-          </div>
-        </section>
+    <section class="tool-faq-card" id="faq" aria-label="Frequently asked questions">
+      <div class="tool-section-head">
+        <span class="tool-section-kicker">Answers</span>
+        <h2>Frequently asked questions</h2>
       </div>
+      <div class="tool-faq-list">
+        <details class="tool-faq-item"><summary class="tool-faq-question"><span>What is a SQL Formatter and why do I need one?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">A SQL formatter is an online tool that automatically restructures unformatted SQL queries into a clean, readable, and consistently styled format. You need one to improve code readability, reduce errors, boost productivity, and ensure consistent coding standards across teams, saving valuable development time.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>How do I use this online SQL beautifier tool?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Using our SQL beautifier is simple: paste your unformatted SQL code into the input box, click the &quot;Format SQL&quot; button, and then copy the newly formatted SQL from the output area. It&#39;s fast, intuitive, and requires no downloads or registration, making it accessible to everyone.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>Is this SQL Formatter free and secure to use?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Yes, our SQL Formatter is completely free for everyone to use, without any hidden costs or subscriptions. We prioritize your privacy and security; no SQL code you input is uploaded to, stored by, or shared from our server. Your data remains yours, ensuring a safe and confidential formatting experience.</p></details>
+      </div>
+    </section>
 
-      <aside class="tool-side-col" aria-label="Tool sidebar">
-        <section class="tool-side-card tool-side-highlight">
-          <div class="tool-side-icon">
-            <span class="material-symbols-outlined">verified_user</span>
-          </div>
-          <h2>Private by design</h2>
-          <p>No uploads, no accounts and no tracking of your content. Everything happens on your device.</p>
-          <a class="tool-side-cta" href="/tools">
-            Browse all 111 tools
-            <span class="material-symbols-outlined">arrow_forward</span>
-          </a>
-        </section>
+    <div class="tool-support-grid">
+      <section class="tool-support-card" aria-label="Quick tips">
+        <h2>Quick tips</h2>
+        <ul class="tool-tips-list">
+          <li>Use the copy button to move formatted output straight into your editor.</li><li>Validation errors point to the exact position in your input.</li><li>All formatting and checks happen locally - nothing is uploaded.</li>
+        </ul>
+      </section>
 
-        <section class="tool-side-card">
-          <h2>Quick tips</h2>
-          <ul class="tool-tips-list">
-            <li>Use the copy button to move formatted output straight into your editor.</li><li>Validation errors point to the exact position in your input.</li><li>All formatting and checks happen locally - nothing is uploaded.</li>
-          </ul>
-        </section>
-
-
-    <section class="tool-side-card tool-side-related">
+    <section class="tool-support-card tool-related-card" aria-label="Related tools">
       <h2>Related tools</h2>
       <div class="tool-related-list">
 
@@ -425,7 +400,6 @@
       </a>
     </section>
 
-      </aside>
     </div>
   </main>
 
@@ -502,8 +476,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-11-05-v83-home-a11y" defer></script>
+<script src="/assets/js/main.js?v=2026-11-05-v84-flat-tool-ui" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-11-05-v83-home-a11y" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-11-05-v84-flat-tool-ui" defer></script>
 </body>
 </html>

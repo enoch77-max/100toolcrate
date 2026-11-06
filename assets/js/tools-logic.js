@@ -889,25 +889,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderImageCompressor(el) {
         el.innerHTML = `
-            <div class="tool-ui">
-                <input type="file" id="imgIpt" accept="image/*" class="search-bar">
-                <div id="preview" class="mt-4" style="display:none;text-align:center;">
-                    <img style="max-width:100%;max-height:220px;border-radius:0.5rem;box-shadow:var(--shadow-sm);background:repeating-conic-gradient(rgba(128,128,128,0.15) 0% 25%, transparent 0% 50%) 50% / 16px 16px;">
+            <div class="tool-ui img-compressor">
+                <div class="file-upload-area" id="imgDropArea">
+                    <div class="drag-drop-icon-wrapper" aria-hidden="true">
+                        <span class="drag-drop-icon">
+                            <svg fill="currentColor" viewBox="0 0 24 24" stroke="none">
+                                <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.36 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="drag-drop-info">
+                        <span class="drag-drop-title">Choose an image</span>
+                        <span class="drag-drop-hint">or drop it here &middot; JPG, PNG, WebP</span>
+                        <span class="drag-drop-selected"></span>
+                    </div>
+                    <input type="file" id="imgIpt" accept="image/*" class="search-bar" aria-label="Choose an image to compress">
                 </div>
-                <div id="fileStats" style="display:none;gap:0.75rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:0.5rem;font-size:0.875rem;color:var(--text-muted);">
+                <div id="fileStats" class="img-meta" style="display:none;">
                     <span id="originalSize">Original: -</span>
-                    <span aria-hidden="true">•</span>
                     <span id="estimatedSize">Compressed: -</span>
                 </div>
-                <div id="qualityRow" style="display:none;justify-content:center;align-items:center;gap:12px;margin-top:1rem;flex-wrap:wrap;">
-                    <label style="font-weight:600;">Compression Quality:</label>
-                    <input type="range" id="quality" min="0.1" max="1" step="0.05" value="0.75" style="width:160px;">
-                    <span id="qualityVal" style="font-size:0.9rem;font-weight:600;color:var(--primary);min-width:40px;">75%</span>
+                <div id="qualityRow" class="img-controls" style="display:none;">
+                    <label class="img-quality-label" for="quality">Quality <output id="qualityVal" for="quality">75%</output></label>
+                    <input type="range" id="quality" min="0.1" max="1" step="0.05" value="0.75" aria-label="Compression quality">
+                    <button class="btn primary-btn" id="compressBtn">Compress image</button>
                 </div>
-                <div class="text-center mt-4">
-                    <button class="btn primary-btn" id="compressBtn" style="display:none;">Compress Image</button>
+                <div id="output" class="img-output" aria-live="polite"></div>
+                <div id="preview" class="img-preview">
+                    <img alt="Image preview">
                 </div>
-                <div id="output" class="mt-4"></div>
             </div>
         `;
         let compressorFile = null;
@@ -985,16 +995,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (showResult) {
                 output.innerHTML = `
-                    <div class="image-compressor-result" style="text-align:center;padding:1rem;background:var(--card-bg);border:1px solid var(--border-light);border-radius:12px;">
-                        <p style="margin:0.25rem 0 0.75rem 0;font-size:0.9rem;color:var(--text-muted);">
+                    <div class="img-result">
+                        <p class="img-result-meta">
                             ${formatBytes(origBytes)} &rarr; ${formatBytes(compressedBytes)} (${pct}% smaller)
                         </p>
-                        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                        <div class="img-result-actions">
                             <a href="${compressedImageDataUrl}" download="compressed.${outputExt}" class="btn primary-btn">
-                                Download Compressed ${outputExt.toUpperCase()}
+                                Download ${outputExt.toUpperCase()}
                             </a>
-                            <button class="btn" id="chooseAnother" style="background:var(--bg-subtle);color:var(--text-color);border:1px solid var(--border-light);">
-                                Choose Another
+                            <button class="btn secondary" id="chooseAnother">
+                                Choose another
                             </button>
                         </div>
                     </div>
@@ -1009,7 +1019,9 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('output').innerHTML = '';
             document.getElementById('qualityRow').style.display = 'none';
             document.getElementById('compressBtn').style.display = 'none';
-            document.getElementById('imgIpt').value = '';
+            const inputEl = document.getElementById('imgIpt');
+            inputEl.value = '';
+            inputEl.dispatchEvent(new Event('change', { bubbles: true }));
             compressorFile = null;
             compressorImage = null;
             compressedImageDataUrl = null;

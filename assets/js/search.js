@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const catBtns = document.querySelectorAll('.filter-btn');
 
     const catColorMap = {
-        'image': { text: '#8B5CF6', border: 'rgba(139, 92, 246, 0.3)', bg: 'rgba(139, 92, 246, 0.12)' },
+        'image': { text: '#60A5FA', border: 'rgba(96, 165, 250, 0.3)', bg: 'rgba(96, 165, 250, 0.12)' },
         'dev': { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', bg: 'rgba(6, 182, 212, 0.12)' },
         'pdf': { text: '#FB7185', border: 'rgba(251, 113, 133, 0.3)', bg: 'rgba(251, 113, 133, 0.12)' },
         'text': { text: '#EAB308', border: 'rgba(234, 179, 8, 0.3)', bg: 'rgba(234, 179, 8, 0.12)' },

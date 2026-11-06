@@ -34,13 +34,13 @@ const mixedToolsData = getMixedToolsData(toolsData);
 // Fixed date reflecting when site content last changed; used for sitemap lastmod
 // so builds don't churn every lastmod to today's date.
 const SITE_LAST_UPDATED = '2026-11-05';
-const ASSET_VERSION = '2026-11-05-v83-home-a11y';
-const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-11-03-current';
+const ASSET_VERSION = '2026-11-05-v84-flat-tool-ui';
+const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-11-05-flat';
 
 // Single source of truth for category metadata: colors, filter slugs and labels.
 // Sidebar counts, dropdown links and filter pills are all generated from this.
 const CATEGORY_META = [
-  { cat: 'Image', label: 'Image Tools', color: '#8B5CF6', filter: 'image' },
+  { cat: 'Image', label: 'Image Tools', color: '#60A5FA', filter: 'image' },
   { cat: 'Dev', label: 'Dev Tools', color: '#06B6D4', filter: 'dev' },
   { cat: 'PDF', label: 'PDF Utilities', color: '#FB7185', filter: 'pdf' },
   { cat: 'Text', label: 'Text Tools', color: '#EAB308', filter: 'text' },
@@ -300,7 +300,7 @@ function getMaterialIconName(title, cat, id) {
 
 // Single source of truth for per-category badge colors (used by cards, badges and template variables)
 const CAT_COLOR_MAP = {
-  'Image': { text: '#8B5CF6', border: 'rgba(139, 92, 246, 0.3)', bg: 'rgba(139, 92, 246, 0.12)' },
+  'Image': { text: '#60A5FA', border: 'rgba(96, 165, 250, 0.3)', bg: 'rgba(96, 165, 250, 0.12)' },
   'Dev': { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', bg: 'rgba(6, 182, 212, 0.12)' },
   'PDF': { text: '#FB7185', border: 'rgba(251, 113, 133, 0.3)', bg: 'rgba(251, 113, 133, 0.12)' },
   'Text': { text: '#EAB308', border: 'rgba(234, 179, 8, 0.3)', bg: 'rgba(234, 179, 8, 0.12)' },
@@ -320,7 +320,7 @@ const head = `
 <link rel="manifest" href="/manifest.json">
 <link rel="api-catalog" href="/.well-known/api-catalog">
 <link rel="service-doc" href="/docs/api">
-<meta name="theme-color" content="#070A12">
+<meta name="theme-color" content="#0B0E14">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -567,98 +567,76 @@ const toolTemplate = `
       </nav>
     </div>
 
-    <header class="tool-hero">
-      <div class="tool-hero-orb tool-hero-orb-a" aria-hidden="true"></div>
-      <div class="tool-hero-orb tool-hero-orb-b" aria-hidden="true"></div>
-      <div class="tool-hero-main">
-        <div class="tool-hero-icon" style="color: {{catColor}}; background: {{catBg}}; border-color: {{catBorder}};">
-          <span class="material-symbols-outlined">{{iconName}}</span>
-        </div>
-        <div class="tool-hero-copy">
-          <span class="tool-kicker" style="color: {{catColor}}; border-color: {{catBorder}}; background: {{catBg}};">{{catUpper}}</span>
+    <header class="tool-head">
+      <div class="tool-head-icon" style="color: {{catColor}}; background: {{catBg}}; border-color: {{catBorder}};">
+        <span class="material-symbols-outlined">{{iconName}}</span>
+      </div>
+      <div class="tool-head-copy">
+        <div class="tool-head-titleline">
           <h1 class="tool-header-title">{{title}}</h1>
-          <p class="tool-header-desc">{{desc}}</p>
-          <ul class="tool-trust-row" aria-label="Tool guarantees">
-            <li><span class="material-symbols-outlined">shield_lock</span>100% client-side</li>
-            <li><span class="material-symbols-outlined">bolt</span>Instant results</li>
-            <li><span class="material-symbols-outlined">payments</span>Free forever</li>
-          </ul>
+          <span class="tool-kicker" style="color: {{catColor}}; border-color: {{catBorder}}; background: {{catBg}};">{{catUpper}}</span>
         </div>
+        <p class="tool-header-desc">{{desc}}</p>
       </div>
-      <div class="tool-hero-actions">
-        <button type="button" class="tool-ghost-btn" id="tool-copy-link">
-          <span class="material-symbols-outlined">link</span>
-          <span class="tool-copy-label">Copy link</span>
-        </button>
-      </div>
+      <span class="tool-head-meta">
+        <span class="material-symbols-outlined">shield_lock</span>
+        Private &amp; on-device
+      </span>
     </header>
 
-    <div class="tool-layout">
-      <div class="tool-main-col">
-        <section class="tool-workspace-panel" aria-label="{{title}} workspace">
-          <div class="workspace-topbar">
-            <div class="workspace-eyebrow">
-              <span class="workspace-live-dot" aria-hidden="true"></span>
-              Live workspace
-            </div>
-            <div class="workspace-tools">
-              <span class="workspace-status" id="tool-status" role="status" aria-live="polite" data-state="loading">Preparing…</span>
-              <button type="button" class="workspace-reset" id="tool-reset-btn" title="Reset this tool">
-                <span class="material-symbols-outlined">restart_alt</span>
-                Reset
-              </button>
-            </div>
-          </div>
-          <div id="tool-app-container" class="tool-workspace" data-tool-id="{{id}}" data-category="{{cat}}" data-title="{{title}}" data-ui-template="${TOOL_UI_TEMPLATE_VERSION}">
-            <div class="tool-skeleton" aria-hidden="true">
-              <div class="tool-skeleton-line" style="width: 42%;"></div>
-              <div class="tool-skeleton-block"></div>
-              <div class="tool-skeleton-line" style="width: 68%;"></div>
-            </div>
-          </div>
-          <div class="workspace-footnote">
-            <span class="material-symbols-outlined">lock</span>
-            Your files and text are processed in this browser and never uploaded.
-          </div>
-        </section>
-
-        <section class="tool-info-card" aria-label="About this tool">
-          {{content}}
-        </section>
-
-        <section class="tool-faq-card" id="faq" aria-label="Frequently asked questions">
-          <div class="tool-section-head">
-            <span class="tool-section-kicker">Answers</span>
-            <h2>Frequently asked questions</h2>
-          </div>
-          <div class="tool-faq-list">
-            {{faqs}}
-          </div>
-        </section>
+    <section class="tool-workspace-panel" aria-label="{{title}} workspace">
+      <div class="workspace-topbar">
+        <div class="workspace-eyebrow">
+          <span class="workspace-live-dot" aria-hidden="true"></span>
+          Live workspace
+        </div>
+        <div class="workspace-tools">
+          <span class="workspace-status" id="tool-status" role="status" aria-live="polite" data-state="loading">Preparing&hellip;</span>
+          <button type="button" class="tool-copy-btn" id="tool-copy-link">
+            <span class="material-symbols-outlined">link</span>
+            <span class="tool-copy-label">Copy link</span>
+          </button>
+          <button type="button" class="workspace-reset" id="tool-reset-btn" title="Reset this tool">
+            <span class="material-symbols-outlined">restart_alt</span>
+            Reset
+          </button>
+        </div>
       </div>
+      <div id="tool-app-container" class="tool-workspace" data-tool-id="{{id}}" data-category="{{cat}}" data-title="{{title}}" data-ui-template="${TOOL_UI_TEMPLATE_VERSION}">
+        <div class="tool-skeleton" aria-hidden="true">
+          <div class="tool-skeleton-line" style="width: 42%;"></div>
+          <div class="tool-skeleton-block"></div>
+          <div class="tool-skeleton-line" style="width: 68%;"></div>
+        </div>
+      </div>
+      <div class="workspace-footnote">
+        <span class="material-symbols-outlined">lock</span>
+        Your files and text are processed in this browser and never uploaded.
+      </div>
+    </section>
 
-      <aside class="tool-side-col" aria-label="Tool sidebar">
-        <section class="tool-side-card tool-side-highlight">
-          <div class="tool-side-icon">
-            <span class="material-symbols-outlined">verified_user</span>
-          </div>
-          <h2>Private by design</h2>
-          <p>No uploads, no accounts and no tracking of your content. Everything happens on your device.</p>
-          <a class="tool-side-cta" href="/tools">
-            Browse all {{toolCount}} tools
-            <span class="material-symbols-outlined">arrow_forward</span>
-          </a>
-        </section>
+    <section class="tool-info-card" aria-label="About this tool">
+      {{content}}
+    </section>
 
-        <section class="tool-side-card">
-          <h2>Quick tips</h2>
-          <ul class="tool-tips-list">
-            {{quickTips}}
-          </ul>
-        </section>
+    <section class="tool-faq-card" id="faq" aria-label="Frequently asked questions">
+      <div class="tool-section-head">
+        <span class="tool-section-kicker">Answers</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="tool-faq-list">
+        {{faqs}}
+      </div>
+    </section>
 
-        {{relatedTools}}
-      </aside>
+    <div class="tool-support-grid">
+      <section class="tool-support-card" aria-label="Quick tips">
+        <h2>Quick tips</h2>
+        <ul class="tool-tips-list">
+          {{quickTips}}
+        </ul>
+      </section>
+      {{relatedTools}}
     </div>
   </main>
   ${footer}
@@ -721,10 +699,6 @@ function generateToolContent(tool) {
         </li>
       </ol>
     </div>
-    <p class="tool-privacy-note">
-      <span class="material-symbols-outlined" aria-hidden="true">shield_lock</span>
-      <span><strong>Privacy first.</strong> ${escapeHtml(title)} processes everything locally. Closing the page clears the working data.</span>
-    </p>
   `;
 }
 
@@ -758,7 +732,7 @@ function generateRelatedTools(tool) {
   }).join('');
 
   return `
-    <section class="tool-side-card tool-side-related">
+    <section class="tool-support-card tool-related-card" aria-label="Related tools">
       <h2>Related tools</h2>
       <div class="tool-related-list">
         ${items}
@@ -1172,7 +1146,7 @@ const homeHtml = `<!DOCTYPE html>
         <!-- Featured Card 1 -->
         <a href="/tools/image-compressor" class="bento-card">
           <span class="card-category-badge" data-cat="image">IMAGE</span>
-          <div class="icon-box" style="color: #8B5CF6; background-color: rgba(139, 92, 246, 0.12);">
+          <div class="icon-box" style="color: #60A5FA; background-color: rgba(96, 165, 250, 0.12);">
             <span class="material-symbols-outlined" style="font-size: 30px;">compress</span>
           </div>
           <h3>Image Compressor</h3>
@@ -1271,7 +1245,7 @@ const searchJsCode = `document.addEventListener('DOMContentLoaded', () => {
     const catBtns = document.querySelectorAll('.filter-btn');
 
     const catColorMap = {
-        'image': { text: '#8B5CF6', border: 'rgba(139, 92, 246, 0.3)', bg: 'rgba(139, 92, 246, 0.12)' },
+        'image': { text: '#60A5FA', border: 'rgba(96, 165, 250, 0.3)', bg: 'rgba(96, 165, 250, 0.12)' },
         'dev': { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', bg: 'rgba(6, 182, 212, 0.12)' },
         'pdf': { text: '#FB7185', border: 'rgba(251, 113, 133, 0.3)', bg: 'rgba(251, 113, 133, 0.12)' },
         'text': { text: '#EAB308', border: 'rgba(234, 179, 8, 0.3)', bg: 'rgba(234, 179, 8, 0.12)' },
