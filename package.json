@@ -10,7 +10,9 @@
     "start": "node server.js",
     "admin": "node scripts/admin/server.js",
     "qa:pwa": "node scripts/qa-pwa.mjs",
-    "qa:pwa:runtime": "node scripts/qa-pwa-browser.mjs"
+    "qa:pwa:runtime": "node scripts/qa-pwa-browser.mjs",
+    "test:pwa": "node --test tests/service-worker.test.js && node scripts/qa-pwa-browser.mjs",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "compression": "^1.8.1",
@@ -23,5 +25,8 @@
   },
   "optionalDependencies": {
     "better-sqlite3": "^12.11.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
   }
 }

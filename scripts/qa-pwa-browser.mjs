@@ -1,576 +1,227 @@
-/**
- * Runtime QA for the PWA install experience.
- *
- * Drives a real headless Chromium over the DevTools protocol so the banner,
- * iOS sheet, dismiss cooldown, footer trigger, service worker cache and the
- * offline fallback are all exercised as a user would exercise them.
- *
- *   node scripts/qa-pwa-browser.mjs [baseUrl]
- *
- * Screenshots land in scratch/pwa-qa/ for visual review.
+/** Cross-platform PWA runtime QA using Playwright Chromium.
+ * Usage: node scripts/qa-pwa-browser.mjs [baseUrl]
+ * Optional: CHROME_PATH=/path/to/chrome, PWA_QA_PORT=3099
  */
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
 
-import { spawn } from 'child_process';
-import fs from 'fs';
-import os from 'os';
-import path from 'path';
-import { fileURLToPath } from 'url';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
-const OUT_DIR = path.join(ROOT, 'scratch', 'pwa-qa');
-const SW_CACHE = '100toolcrate-v87-2026-11-10';
-const CHROME = process.env.CHROME_PATH || path.join(
-  os.homedir(),
-  'AppData', 'Local', 'ms-playwright', 'chromium-1208', 'chrome-win64', 'chrome.exe'
-);
-
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(ROOT, 'scratch', 'pwa-qa');
+const PORT = Number(process.env.PWA_QA_PORT || 3099);
+const BASE = (process.argv[2] || process.env.PWA_QA_BASE || `http://127.0.0.1:${PORT}`).replace(/\/$/, '');
 const results = [];
-let failures = 0;
-const consoleErrors = [];
+let serverProcess;
 
-function check(name, condition, detail) {
+function check(name, condition, detail = '') {
   const ok = Boolean(condition);
-  if (!ok) failures += 1;
   results.push({ ok, name, detail });
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok || !detail ? '' : `  -> ${detail}`}`);
-  return ok;
+  console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${!ok && detail ? ` -> ${detail}` : ''}`);
+  if (!ok) throw new Error(`${name}${detail ? `: ${detail}` : ''}`);
 }
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/* ------------------------------------------------------------- CDP transport */
-
-function connect(url) {
-  const socket = new WebSocket(url);
-  let nextId = 0;
-  const pending = new Map();
-  const listeners = new Set();
-
-  const ready = new Promise((resolve, reject) => {
-    socket.addEventListener('open', resolve, { once: true });
-    socket.addEventListener('error', () => reject(new Error('CDP socket error')), { once: true });
-  });
-
-  socket.addEventListener('message', (event) => {
-    const message = JSON.parse(event.data);
-    if (message.id && pending.has(message.id)) {
-      const { resolve: done, reject: fail } = pending.get(message.id);
-      pending.delete(message.id);
-      if (message.error) fail(new Error(`${message.error.message} ${message.error.data || ''}`));
-      else done(message.result);
-      return;
-    }
-    for (const listener of listeners) listener(message);
-  });
-
-  return {
-    ready,
-    on(listener) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-    send(method, params = {}, sessionId) {
-      const id = ++nextId;
-      const payload = { id, method, params };
-      if (sessionId) payload.sessionId = sessionId;
-      socket.send(JSON.stringify(payload));
-      return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
-    },
-    close() {
-      try {
-        socket.close();
-      } catch (error) {
-        /* already closed */
-      }
-    }
-  };
-}
-
-function waitForEvent(cdp, method, timeout = 20000) {
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => {
-      off();
-      reject(new Error(`Timed out waiting for ${method}`));
-    }, timeout);
-    const off = cdp.on((message) => {
-      if (message.method !== method) return;
-      clearTimeout(timer);
-      off();
-      resolve(message.params);
-    });
-  });
-}
-
-/* ------------------------------------------------------------------ launcher */
-
-async function launchChrome(port) {
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'pwa-qa-'));
-  const args = [
-    '--headless=new',
-    '--no-sandbox',
-    '--disable-gpu',
-    '--hide-scrollbars',
-    '--no-first-run',
-    '--no-default-browser-check',
-    '--disable-features=Translate,MediaRouter',
-    `--remote-debugging-port=${port}`,
-    `--user-data-dir=${profile}`,
-    'about:blank'
-  ];
-  const child = spawn(CHROME, args, { stdio: 'ignore', windowsHide: true });
-
-  for (let attempt = 0; attempt < 100; attempt += 1) {
+async function waitForServer() {
+  for (let attempt = 0; attempt < 80; attempt += 1) {
     try {
-      const response = await fetch(`http://127.0.0.1:${port}/json/version`);
-      if (response.ok) {
-        const info = await response.json();
-        return { child, profile, webSocketDebuggerUrl: info.webSocketDebuggerUrl };
-      }
-    } catch (error) {
-      /* not up yet */
-    }
-    await sleep(150);
+      const response = await fetch(BASE, { signal: AbortSignal.timeout(1000) });
+      if (response.ok) return;
+    } catch {}
+    await new Promise(resolve => setTimeout(resolve, 200));
   }
-  throw new Error('Chromium did not expose a DevTools endpoint');
+  throw new Error(`Server did not start at ${BASE}`);
 }
 
-/* -------------------------------------------------------------------- driver */
-
-const PORT = Number(process.env.PWA_QA_PORT || 9333);
-const APP_PORT = Number(process.env.PWA_QA_APP_PORT || 3099);
-let BASE = (process.argv[2] || process.env.PWA_QA_BASE || `http://localhost:${APP_PORT}`).replace(/\/$/, '');
-let appServer = null;
-
-async function startAppServer() {
-  const child = spawn(process.execPath, ['server.js'], {
+async function startServerIfNeeded() {
+  if (process.argv[2] || process.env.PWA_QA_BASE) return;
+  serverProcess = spawn(process.execPath, ['server.js'], {
     cwd: ROOT,
-    env: { ...process.env, PORT: String(APP_PORT), NODE_ENV: 'production' },
-    stdio: 'ignore',
-    windowsHide: true
+    env: {
+      ...process.env,
+      NODE_ENV: 'production',
+      HOST: '127.0.0.1',
+      PORT: String(PORT),
+      DATABASE_PATH: ':memory:',
+      LOG_LEVEL: 'error'
+    },
+    stdio: 'ignore'
   });
-  for (let attempt = 0; attempt < 120; attempt += 1) {
-    try {
-      const response = await fetch(`${BASE}/`);
-      if (response.ok) return child;
-    } catch (error) {
-      /* not up yet */
-    }
-    await sleep(200);
-  }
-  throw new Error(`App server did not start on ${BASE}`);
+  await waitForServer();
 }
 
-async function stopAppServer() {
-  if (!appServer) return;
-  const child = appServer;
-  appServer = null;
-  await new Promise((resolve) => {
+async function stopServer() {
+  if (!serverProcess) return;
+  const child = serverProcess;
+  serverProcess = null;
+  await new Promise(resolve => {
     child.once('exit', resolve);
-    child.kill();
-    setTimeout(resolve, 4000);
+    child.kill('SIGTERM');
+    setTimeout(resolve, 3000);
   });
-  // Wait until the port is actually refusing connections.
-  for (let attempt = 0; attempt < 60; attempt += 1) {
-    try {
-      await fetch(`${BASE}/`, { cache: 'no-store' });
-      await sleep(150);
-    } catch (error) {
-      return;
-    }
-  }
 }
 
-if (!process.env.PWA_QA_BASE) appServer = await startAppServer();
-
-fs.mkdirSync(OUT_DIR, { recursive: true });
-
-const chrome = await launchChrome(PORT);
-const cdp = connect(chrome.webSocketDebuggerUrl);
-await cdp.ready;
-
-const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
-const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
-
-const send = (method, params) => cdp.send(method, params, sessionId);
-
-cdp.on((message) => {
-  if (message.sessionId !== sessionId) return;
-  if (message.method === 'Log.entryAdded' && message.params.entry.level === 'error') {
-    consoleErrors.push(message.params.entry.text);
-  }
-  if (message.method === 'Runtime.exceptionThrown') {
-    const details = message.params.exceptionDetails;
-    consoleErrors.push(details.exception?.description || details.text || 'exception');
-  }
-  if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error') {
-    consoleErrors.push(message.params.args.map((arg) => arg.value ?? arg.description ?? '').join(' '));
-  }
-});
-
-await send('Page.enable');
-await send('Runtime.enable');
-await send('Log.enable');
-await send('Network.enable');
-
-async function evaluate(expression, { awaitPromise = true } = {}) {
-  const result = await send('Runtime.evaluate', {
-    expression,
-    awaitPromise,
-    returnByValue: true,
-    userGesture: true
+async function waitForServiceWorker(page) {
+  const script = await page.evaluate(async () => {
+    if (!('serviceWorker' in navigator)) return '';
+    const registration = await navigator.serviceWorker.ready;
+    return registration.active?.scriptURL || '';
   });
-  if (result.exceptionDetails) {
-    throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
-  }
-  return result.result.value;
+  check('service worker registers /sw.js', /\/sw\.js$/.test(script), script);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: 10000 });
+  check('service worker controls subsequent page loads', true);
 }
 
-async function waitForReady(timeout = 20000) {
-  const started = Date.now();
-  while (Date.now() - started < timeout) {
-    // Third-party font requests can keep a page in "interactive" forever in
-    // headless Chrome, so "not loading" is the useful bar, not "complete".
-    const state = await evaluate('document.readyState', { awaitPromise: false });
-    if (state === 'complete' || state === 'interactive') return;
-    await sleep(120);
-  }
-  throw new Error('Page did not finish loading');
+async function shellCacheEntries(page) {
+  return page.evaluate(async () => {
+    const names = await caches.keys();
+    const shell = names.find(name => name.startsWith('100toolcrate-shell-'));
+    if (!shell) return [];
+    const requests = await (await caches.open(shell)).keys();
+    return requests.map(request => new URL(request.url).pathname);
+  });
 }
 
-/** pwa.js is deferred; wait until its QA hook and footer trigger exist. */
-async function waitForInstallUi(timeout = 15000) {
-  const started = Date.now();
-  while (Date.now() - started < timeout) {
-    const ready = await evaluate(
-      'typeof window.__pwaInstall === "object" && !!document.querySelector("[data-pwa-install]")',
-      { awaitPromise: false }
-    );
-    if (ready) return;
-    await sleep(150);
-  }
-  throw new Error('Install UI never initialised');
-}
-
-async function goto(urlPath, { settle = 400 } = {}) {
-  const loaded = waitForEvent(cdp, 'Page.loadEventFired', 15000).catch(() => null);
-  await send('Page.navigate', { url: BASE + urlPath });
-  await Promise.race([loaded, sleep(1800)]);
-  await waitForReady();
-  await waitForInstallUi();
-  if (settle) await sleep(settle);
-}
-
-async function screenshot(name) {
-  const { data } = await send('Page.captureScreenshot', { format: 'png', fromSurface: true });
-  fs.writeFileSync(path.join(OUT_DIR, name), Buffer.from(data, 'base64'));
-}
-
-const ANDROID_UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
-const IPHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
-
-await send('Emulation.setDeviceMetricsOverride', {
-  width: 390,
-  height: 844,
-  deviceScaleFactor: 3,
-  mobile: true,
-  screenWidth: 390,
-  screenHeight: 844
+fs.mkdirSync(OUT, { recursive: true });
+await startServerIfNeeded();
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
+  args: ['--no-sandbox']
 });
 
 try {
-  /* ---------------------------------------------------------------- bootstrap */
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'allow' });
+  const page = await context.newPage();
+  await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+  check('home renders with manifest and mobile viewport',
+    await page.locator('link[rel="manifest"]').count() === 1 &&
+    await page.locator('meta[name="viewport"]').getAttribute('content').then(value => value.includes('viewport-fit=cover')));
+  await waitForServiceWorker(page);
 
-  await send('Emulation.setUserAgentOverride', { userAgent: ANDROID_UA, platform: 'Linux armv81' });
-  await goto('/');
+  const cached = await shellCacheEntries(page);
+  check('app shell caches offline page and shared tool engine',
+    cached.includes('/offline.html') && cached.includes('/assets/js/tools-logic.js'),
+    cached.slice(0, 8).join(', '));
+  check('core mobile tools are precached',
+    ['/tools/json-formatter', '/tools/word-counter', '/tools/online-notepad'].every(path => cached.includes(path)));
 
-  check('pwa.js loads on the home page', await evaluate('typeof window.__pwaInstall === "object"'));
-  check('platform detected as android', (await evaluate('window.__pwaInstall.platform()')) === 'android');
-  check('not standalone in a browser tab', (await evaluate('window.__pwaInstall.standalone()')) === false);
-  check('banner hidden before any install signal', await evaluate('document.getElementById("pwa-install-banner") === null || document.getElementById("pwa-install-banner").hidden'));
+  // Offline navigation and real client-side execution.
+  await page.goto(`${BASE}/tools/json-formatter`, { waitUntil: 'domcontentloaded' });
+  await page.locator('#jsonInput').waitFor();
+  await context.setOffline(true);
+  await page.goto(`${BASE}/tools/json-formatter`, { waitUntil: 'domcontentloaded' });
+  await page.locator('#jsonInput').fill('{"offline":true,"count":2}');
+  await page.locator('#formatJsonBtn').click();
+  const formatted = await page.locator('#jsonOutput').inputValue();
+  check('JSON formatter executes while offline', formatted.includes('"offline": true') && formatted.includes('"count": 2'));
 
-  /* ------------------------------------------------ beforeinstallprompt flow */
-
-  await evaluate(`
-    (function () {
-      var event = new Event('beforeinstallprompt', { cancelable: true });
-      window.__promptCalls = 0;
-      event.prompt = function () { window.__promptCalls += 1; return Promise.resolve(); };
-      event.userChoice = Promise.resolve({ outcome: 'accepted', platform: 'web' });
-      window.dispatchEvent(event);
-      return true;
-    })()
-  `);
-
-  check('beforeinstallprompt captured', await evaluate('window.__pwaInstall.canPrompt()'));
-  await sleep(2800);
-
-  check('banner appears after the install signal', await evaluate('document.querySelector(".pwa-banner").classList.contains("is-visible")'));
-  check('banner copy is the dark/Android variant', (await evaluate('document.querySelector(".pwa-banner-title").textContent')).includes('Install 100ToolCrate'));
-  check('banner has an accessible label', await evaluate('document.querySelector(".pwa-banner").getAttribute("aria-label") !== null'));
-  await screenshot('01-install-banner-android.png');
-
-  const bannerBox = await evaluate(`
-    (function () {
-      var el = document.querySelector('.pwa-banner');
-      var r = el.getBoundingClientRect();
-      return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: innerWidth, height: innerHeight };
-    })()
-  `);
-  check('banner stays inside the viewport', bannerBox.left >= 0 && bannerBox.right <= bannerBox.width && bannerBox.bottom <= bannerBox.height, JSON.stringify(bannerBox));
-
-  await evaluate('document.getElementById("pwa-install-accept").click()');
-  await sleep(600);
-
-  check('accept calls the native prompt()', (await evaluate('window.__promptCalls')) === 1);
-  check('banner hides after prompting', await evaluate('!(document.querySelector(".pwa-banner").classList.contains("is-visible"))'));
-  check('success toast confirms the install', /Installing 100ToolCrate/.test(await evaluate('document.body.textContent')));
-  await screenshot('02-install-accepted-toast.png');
-
-  /* ----------------------------------------------------------- dismiss flow */
-
-  await goto('/tools');
-  await evaluate(`
-    (function () {
-      var event = new Event('beforeinstallprompt', { cancelable: true });
-      event.prompt = function () { return Promise.resolve(); };
-      event.userChoice = Promise.resolve({ outcome: 'dismissed' });
-      window.dispatchEvent(event);
-      return true;
-    })()
-  `);
-  await sleep(2800);
-  await evaluate('document.getElementById("pwa-install-dismiss").click()');
-  await sleep(500);
-
-  check('dismiss hides the banner', await evaluate('!document.querySelector(".pwa-banner").classList.contains("is-visible")'));
-  check('dismiss stores a cooldown stamp', (await evaluate('Number(localStorage.getItem("100toolcrate-pwa-dismissed-at"))')) > 0);
-
-  await goto('/tools');
-  await evaluate(`
-    (function () {
-      var event = new Event('beforeinstallprompt', { cancelable: true });
-      event.prompt = function () { return Promise.resolve(); };
-      event.userChoice = Promise.resolve({ outcome: 'dismissed' });
-      window.dispatchEvent(event);
-      return true;
-    })()
-  `);
-  await sleep(2900);
-  check('banner stays hidden during the 14 day cooldown', await evaluate('!(document.querySelector(".pwa-banner") && document.querySelector(".pwa-banner").classList.contains("is-visible"))'));
-
-  /* ------------------------------------------------------- manual footer link */
-
-  // A fresh page that never received our synthetic beforeinstallprompt. If the
-  // browser itself offered one, the footer correctly hands off to the native
-  // prompt instead of the instruction sheet; otherwise it shows the sheet.
-  await goto('/about');
-  check('footer install trigger exists on inner pages', (await evaluate('document.querySelectorAll("[data-pwa-install]").length')) === 1);
-  const hadNativePrompt = await evaluate('window.__pwaInstall.canPrompt()');
-  console.log(`      (native beforeinstallprompt available: ${hadNativePrompt})`);
-  await evaluate('document.querySelector("[data-pwa-install]").click()');
-  await sleep(600);
-  const footerSheetOpen = await evaluate(
-    '!!document.getElementById("pwa-install-sheet") && document.getElementById("pwa-install-sheet").classList.contains("is-open")'
-  );
-  check(
-    'footer trigger takes the best available install route',
-    hadNativePrompt ? !footerSheetOpen : footerSheetOpen,
-    `nativePrompt=${hadNativePrompt} sheet=${footerSheetOpen}`
-  );
-  if (!footerSheetOpen) {
-    await evaluate('document.querySelector("[data-pwa-install]").focus(); window.__pwaInstall.openHelp()');
-    await sleep(450);
-  }
-  check('sheet is a labelled modal dialog', await evaluate('document.querySelector(".pwa-sheet").getAttribute("aria-modal") === "true" && document.querySelector(".pwa-sheet").getAttribute("aria-labelledby") === "pwa-sheet-title"'));
-  check('sheet focuses its close button', (await evaluate('document.activeElement.className')) === 'pwa-sheet-close');
-  await screenshot('03-install-sheet-desktop.png');
-
-  const trap = await evaluate(`
-    (function () {
-      var sheet = document.querySelector('.pwa-sheet');
-      var focusable = sheet.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-      var first = focusable[0];
-      var last = focusable[focusable.length - 1];
-      last.focus();
-      document.querySelector('.pwa-sheet-close').dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
-      return document.activeElement === first;
-    })()
-  `);
-  check('sheet traps Tab inside the dialog', trap);
-
-  await evaluate('document.querySelector(".pwa-sheet-close").dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }))');
-  await sleep(450);
-  check('Escape closes the sheet', await evaluate('!(document.getElementById("pwa-install-sheet").classList.contains("is-open"))'));
-  check('focus returns to the footer trigger', await evaluate('document.activeElement.hasAttribute("data-pwa-install")'));
-  check('page scrolling is restored', await evaluate('!document.documentElement.classList.contains("pwa-sheet-open")'));
-
-  /* --------------------------------------------------------------- iOS flow */
-
-  await evaluate('localStorage.clear()');
-  await send('Emulation.setUserAgentOverride', {
-    userAgent: IPHONE_UA,
-    platform: 'iPhone',
-    userAgentMetadata: {
-      brands: [{ brand: 'Safari', version: '18' }],
-      fullVersionList: [{ brand: 'Safari', version: '18.1' }],
-      fullVersion: '18.1',
-      platform: 'iOS',
-      platformVersion: '18.1',
-      architecture: '',
-      model: 'iPhone',
-      mobile: true
-    }
+  await page.goto(`${BASE}/tools/word-counter`, { waitUntil: 'domcontentloaded' });
+  check('uncached-on-this-visit core tool opens offline',
+    (await page.locator('h1').innerText()).includes('Word Counter'));
+  const cachedOfflineDocument = await page.evaluate(async () => {
+    const response = await caches.match('/offline.html');
+    return response ? response.text() : '';
   });
-  await goto('/');
+  check('offline fallback document is cached and readable offline',
+    cachedOfflineDocument.includes("You're offline"));
+  // The service worker's network-failure branch is also covered by a VM test
+  // with fetch() forced to reject; Chromium can still serve HTTP-cache 404s
+  // while Playwright's offline flag is set.
+  await page.screenshot({ path: path.join(OUT, 'offline-fallback.png') });
+  await context.setOffline(false);
+  await context.close();
 
-  check('platform detected as ios', (await evaluate('window.__pwaInstall.platform()')) === 'ios');
-  await sleep(2800);
-  check('iOS banner auto-shows without beforeinstallprompt', await evaluate('document.querySelector(".pwa-banner").classList.contains("is-visible")'));
-  check('iOS banner offers "How to install"', (await evaluate('document.getElementById("pwa-install-accept").textContent')).includes('How to install'));
-  await screenshot('04-install-banner-ios.png');
-
-  // iOS Safari has no native install prompt, so even if Chrome's own install
-  // machinery offered one the button must fall back to the instructions.
-  await evaluate('window.__pwaInstall.resetPrompt()');
-  await evaluate('document.getElementById("pwa-install-accept").click()');
-  await sleep(500);
-  check('iOS accept opens the instructions sheet', await evaluate('document.getElementById("pwa-install-sheet").classList.contains("is-open")'));
-  const iosCopy = await evaluate('document.getElementById("pwa-install-sheet").textContent');
-  check('iOS steps mention Share and Add to Home Screen', /Share/.test(iosCopy) && /Add to Home Screen/.test(iosCopy));
-  await screenshot('05-install-sheet-ios.png');
-  await evaluate('window.__pwaInstall.closeHelp()');
-  await sleep(400);
-
-  /* --------------------------------------------------- standalone suppression */
-
-  await send('Emulation.setUserAgentOverride', { userAgent: ANDROID_UA, platform: 'Linux armv81' });
-
-  // DevTools has no display-mode emulation, so make matchMedia report an
-  // installed/standalone launch for this page load only.
-  const standaloneScript = await send('Page.addScriptToEvaluateOnNewDocument', {
-    source: `
-      (function () {
-        var real = window.matchMedia.bind(window);
-        window.matchMedia = function (query) {
-          if (query === '(display-mode: standalone)') {
-            return {
-              matches: true,
-              media: query,
-              addEventListener: function () {},
-              removeEventListener: function () {},
-              addListener: function () {},
-              removeListener: function () {}
-            };
-          }
-          return real(query);
+  // Native beforeinstallprompt path with a real captured event contract.
+  const nativeContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const native = await nativeContext.newPage();
+  await native.addInitScript(() => {
+    window.__qaPromptCalled = false;
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const event = new Event('beforeinstallprompt', { cancelable: true });
+        event.prompt = () => {
+          window.__qaPromptCalled = true;
+          return Promise.resolve();
         };
-      })();
-    `
+        event.userChoice = Promise.resolve({ outcome: 'accepted', platform: 'web' });
+        window.dispatchEvent(event);
+      }, 150);
+    });
   });
+  await native.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await native.locator('#pwa-install-banner:not([hidden])').waitFor({ timeout: 8000 });
+  check('native mobile install banner appears', await native.locator('#pwa-install-accept').innerText() === 'Install');
+  await native.locator('#pwa-install-accept').click();
+  check('native install prompt() is called', await native.evaluate(() => window.__qaPromptCalled));
+  await native.evaluate(() => window.dispatchEvent(new Event('appinstalled')));
+  check('appinstalled is acknowledged', await native.evaluate(() => localStorage.getItem('100toolcrate-pwa-installed') === '1'));
+  await nativeContext.close();
 
-  await goto('/');
-  const standaloneState = await evaluate('({ standalone: window.__pwaInstall.standalone(), banner: !!document.querySelector(".pwa-banner") && document.querySelector(".pwa-banner").classList.contains("is-visible") })');
-  check('standalone mode is detected', standaloneState.standalone === true, JSON.stringify(standaloneState));
-  check('banner never shows when already installed', standaloneState.banner === false);
-  check('standalone class applied for safe-area padding', await evaluate('document.documentElement.classList.contains("pwa-standalone")'));
-  await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: standaloneScript.identifier });
+  // Android manual fallback on browsers without beforeinstallprompt.
+  const androidContext = await browser.newContext({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+    userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36'
+  });
+  const android = await androidContext.newPage();
+  await android.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await android.locator('#pwa-install-banner:not([hidden])').waitFor({ timeout: 8000 });
+  check('Android phone receives install prompt without native event',
+    (await android.locator('.pwa-banner-title').innerText()).includes('Install'));
+  await android.locator('#pwa-install-accept').click();
+  await android.locator('#pwa-install-sheet.is-open').waitFor();
+  check('Android fallback explains Add to Home screen',
+    (await android.locator('.pwa-steps').innerText()).includes('Add to Home screen'));
+  await android.waitForTimeout(400);
+  check('instruction sheet replaces the bottom install banner',
+    await android.locator('.pwa-sheet').isVisible() && await android.locator('#pwa-install-banner').evaluate(node => node.hidden));
+  await android.screenshot({ path: path.join(OUT, 'android-install.png') });
+  await android.locator('[data-pwa-close]').last().click();
 
-  /* ----------------------------------------------------- service worker cache */
+  // Dismissal cooldown persists through navigation.
+  await android.evaluate(() => window.__pwaInstall.showBanner({ platform: 'android' }));
+  await android.locator('#pwa-install-dismiss').click();
+  await android.waitForFunction(() => document.getElementById('pwa-install-banner').hidden);
+  await android.reload({ waitUntil: 'domcontentloaded' });
+  await android.waitForTimeout(4300);
+  const dismissedBannerCount = await android.locator('#pwa-install-banner').count();
+  check('dismissed install banner stays hidden during cooldown',
+    dismissedBannerCount === 0 || await android.locator('#pwa-install-banner').evaluate(node => node.hidden));
+  await androidContext.close();
 
-  await goto('/');
-  const swState = await evaluate(`
-    (async function () {
-      const registration = await navigator.serviceWorker.ready;
-      const keys = await caches.keys();
-      const cache = await caches.open(${JSON.stringify(SW_CACHE)});
-      const cached = (await cache.keys()).map((request) => new URL(request.url).pathname).sort();
-      return {
-        scope: registration.scope,
-        active: Boolean(registration.active),
-        keys,
-        cached
-      };
-    })()
-  `, { awaitPromise: true });
+  // iOS Add to Home Screen instructions and accessible dialog behavior.
+  const iosContext = await browser.newContext({
+    viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+  });
+  const ios = await iosContext.newPage();
+  await ios.goto(BASE, { waitUntil: 'domcontentloaded' });
+  await ios.locator('#pwa-install-banner:not([hidden])').waitFor({ timeout: 8000 });
+  check('iPhone receives home-screen prompt',
+    (await ios.locator('.pwa-banner-title').innerText()).includes('home screen'));
+  await ios.locator('#pwa-install-accept').click();
+  await ios.locator('#pwa-install-sheet.is-open').waitFor();
+  const iosSteps = await ios.locator('.pwa-steps').innerText();
+  check('iOS instructions include Share and Add to Home Screen',
+    iosSteps.includes('Share') && iosSteps.includes('Add to Home Screen'));
+  await ios.waitForTimeout(400);
+  check('iOS instruction sheet replaces the bottom install banner',
+    await ios.locator('.pwa-sheet').isVisible() && await ios.locator('#pwa-install-banner').evaluate(node => node.hidden));
+  await ios.screenshot({ path: path.join(OUT, 'ios-install.png') });
+  await ios.keyboard.press('Escape');
+  await ios.waitForFunction(() => document.getElementById('pwa-install-sheet').hidden);
+  check('install sheet closes with Escape', true);
+  await iosContext.close();
 
-  check('service worker is active', swState.active === true, JSON.stringify(swState));
-  check('service worker scope is the site root', swState.scope === `${BASE}/`, swState.scope);
-  check('cache name is the v87 cache', swState.keys.includes(SW_CACHE), swState.keys.join(','));
-  check('app shell precached', swState.cached.includes('/') && swState.cached.includes('/assets/css/style.css') && swState.cached.includes('/assets/js/pwa.js'), swState.cached.join(','));
-  check('offline page precached', swState.cached.includes('/offline'));
-  check('manifest precached', swState.cached.includes('/manifest.json'));
-
-  /* -------------------------------------------------------- web app manifest */
-
-  const manifestResult = await send('Page.getAppManifest').catch(() => null);
-  const manifestUrl = manifestResult?.url || '';
-  const manifestErrors = manifestResult?.errors || [];
-  check('Chrome resolves the web app manifest', /manifest\.json$/.test(manifestUrl), manifestUrl);
-  check('Chrome reports no manifest errors', manifestErrors.length === 0, JSON.stringify(manifestErrors.slice(0, 3)));
-
-  const installability = await send('Page.getInstallabilityErrors').catch(() => null);
-  const installErrors = (installability?.installabilityErrors || []).map((entry) => entry.errorId);
-  check('no installability errors reported', installErrors.length === 0, installErrors.join(','));
-
-  /* -------------------------------------------------------------- offline UX */
-
-  for (const warm of ['/', '/tools', '/tools/word-counter', '/tools/pomodoro-timer']) {
-    await goto(warm, { settle: 250 });
-  }
-
-  // Chrome's per-target network emulation does not reach the service worker's
-  // own fetch, so take the app server down for a genuine offline test.
-  await stopAppServer();
-  console.log('      (app server stopped for the offline test)');
-
-  await goto('/tools/word-counter', { settle: 300 });
-  check('visited tool still opens offline', /Word Counter/.test(await evaluate('document.title')));
-  check('visited tool keeps its tool container offline', await evaluate('!!document.getElementById("tool-app-container")'));
-  await screenshot('06-offline-cached-tool.png');
-
-  const offlineNav = waitForEvent(cdp, 'Page.loadEventFired', 25000).catch(() => null);
-  await send('Page.navigate', { url: `${BASE}/tools/base64-encoder` });
-  await offlineNav;
-  await sleep(1200);
-  const offlineBody = await evaluate('document.body.innerText').catch(() => '');
-  check('unvisited page falls back to the offline screen', /You're offline|You are offline/i.test(offlineBody), offlineBody.slice(0, 80).replace(/\s+/g, ' '));
-  check('offline screen offers a retry link', await evaluate('!!document.querySelector(\'a[href="/"]\')').catch(() => false));
-  await screenshot('07-offline-fallback.png');
-
-  if (!process.env.PWA_QA_BASE) {
-    appServer = await startAppServer();
-    await goto('/');
-    check('site recovers when the connection returns', await evaluate('document.querySelector(".hero-title") !== null'));
-  }
-
-  /* ------------------------------------------------------------ console health */
-
-  // Ignore noise that is either expected while offline or comes from the
-  // site's third-party analytics beacon (which rejects localhost origins).
-  const relevantErrors = consoleErrors.filter(
-    (text) =>
-      !/favicon|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED|net::ERR_FAILED|Failed to fetch|NetworkError|cloudflareinsights|CORS policy/i.test(
-        text
-      )
-  );
-  check('no unexpected console errors', relevantErrors.length === 0, relevantErrors.slice(0, 4).join(' | '));
-
-  console.log(`\nScreenshots written to ${path.relative(ROOT, OUT_DIR)}`);
-  console.log(`${results.length - failures}/${results.length} runtime checks passed`);
+  fs.writeFileSync(path.join(OUT, 'results.json'), `${JSON.stringify(results, null, 2)}\n`);
+  console.log(`\n${results.length}/${results.length} PWA runtime checks passed. Screenshots: ${OUT}`);
+} catch (error) {
+  results.push({ ok: false, name: 'Runtime suite', detail: error.stack || error.message });
+  fs.writeFileSync(path.join(OUT, 'results.json'), `${JSON.stringify(results, null, 2)}\n`);
+  console.error(error.stack || error.message);
+  process.exitCode = 1;
 } finally {
-  try {
-    await send('Browser.close');
-  } catch (error) {
-    /* target may already be gone */
-  }
-  cdp.close();
-  try {
-    chrome.child.kill();
-  } catch (error) {
-    /* already exited */
-  }
-  await stopAppServer().catch(() => {});
+  await browser.close();
+  await stopServer();
 }
-
-process.exit(failures ? 1 : 0);

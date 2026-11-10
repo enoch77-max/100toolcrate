@@ -12,8 +12,8 @@
  *  - all internal hrefs/srcs are relative and point at real .html files, so the
  *    bundle works at any base path on any plain static server;
  *  - JS-generated navigation is base-path aware via window.__TC_BASE__;
- *  - the service worker is disabled and any previous registration/cache from an
- *    earlier deploy is cleared, so a stale broken page can never be served.
+ *  - the PWA service worker is copied to the deployment root and registered by
+ *    pwa.js, providing an offline app shell and cached visited pages.
  *
  * Source files in the repo root are never modified by this pass.
  */
@@ -27,7 +27,7 @@ const DIST = path.join(ROOT, 'dist');
 
 const COPY_DIRS = ['assets', 'tools', 'blog', 'workflows', 'alternatives', 'api', 'docs'];
 const COPY_FILES = [
-  'manifest.json', 'metadata.json', 'tool-stats.json', 'tools.json',
+  'manifest.json', 'sw.js', 'metadata.json', 'tool-stats.json', 'tools.json',
   'robots.txt', 'sitemap.xml', 'feed.xml', 'ads.txt', 'llms.txt', 'BingSiteAuth.xml',
   'auth.md',
 ];
@@ -122,30 +122,15 @@ function patchJs(name, code) {
       code = code.split(`"/${p}"`).join(`(window.__TC_BASE__ || "") + "${p}"`);
     }
   }
-  if (name === 'pwa.js') {
-    // Keep the install-prompt UI, but never register a service worker in the
-    // static preview build (a cached shell from an old deploy can pin a broken
-    // page). Existing registrations are cleared by the head bootstrap below.
-    code = code.replace(/\n  registerServiceWorker\(\);\n/, '\n  /* service worker disabled in static preview build */\n');
-  }
+  // pwa.js remains intact so the built site is installable and registers sw.js.
   return code;
 }
 
 const HEAD_BOOTSTRAP = (prefix) => `<script>
 window.__TC_BASE__ = ${JSON.stringify(prefix)};
 (function () {
-  try {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function (rs) {
-        rs.forEach(function (r) { r.unregister(); });
-      }).catch(function () {});
-      if (window.caches && caches.keys) {
-        caches.keys().then(function (ks) {
-          ks.forEach(function (k) { if (/100toolcrate/i.test(k)) caches.delete(k); });
-        }).catch(function () {});
-      }
-    }
-  } catch (e) {}
+  // pwa.js registers /sw.js after load. Do not unregister it or clear the PWA
+  // caches here: the installed app depends on the generated offline app shell.
   try {
     var doc = document.documentElement;
     var probe = function () {
@@ -333,17 +318,9 @@ function main() {
     }),
   }, null, 2));
 
-  // Manifest paths must be relative so the bundle works under any mount path.
-  try {
-    const manifest = JSON.parse(fs.readFileSync(path.join(DIST, 'manifest.json'), 'utf8'));
-    const rel = (u) => (typeof u === 'string' && u.startsWith('/') ? u.slice(1) : u);
-    if (Array.isArray(manifest.icons)) manifest.icons.forEach((i) => { i.src = rel(i.src); });
-    if (Array.isArray(manifest.screenshots)) manifest.screenshots.forEach((s) => { s.src = rel(s.src); });
-    if (manifest.start_url === '/') manifest.start_url = './index.html';
-    if (manifest.scope === '/') manifest.scope = './';
-    if (manifest.id === '/') manifest.id = './';
-    fs.writeFileSync(path.join(DIST, 'manifest.json'), JSON.stringify(manifest, null, 2));
-  } catch {}
+  // Keep root-absolute manifest, scope, icon and screenshot URLs. Cloudflare
+  // Pages hosts the app at the origin root, which is required for the PWA's
+  // declared scope and for installability on Android/iOS home screens.
 
   // The shared engine stays external; patch its dist copy for base-path aware
   // fallback navigation too.

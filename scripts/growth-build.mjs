@@ -43,7 +43,7 @@ for (const file of htmlFiles()) {
   if (!/property=["']og:image["']/i.test(html)) {
     html = html.replace(/<\/head>/i, `<meta property="og:image" content="${SITE}/assets/pwa/screenshot-wide.png">\n<meta name="twitter:image" content="${SITE}/assets/pwa/screenshot-wide.png">\n</head>`);
   }
-  if (client && path.basename(file) !== '404.html' && !html.includes('window.TC_ADSENSE_CLIENT')) {
+  if (client && !['404.html', 'offline.html'].includes(path.basename(file)) && !html.includes('window.TC_ADSENSE_CLIENT')) {
     const ads = `<script>window.TC_ADSENSE_CLIENT=${JSON.stringify(client)};</script>\n<script src="/assets/js/monetization.js?v=${ASSET_VERSION}" defer></script>`;
     html = html.replace(/<\/head>/i, `${ads}\n</head>`);
   }

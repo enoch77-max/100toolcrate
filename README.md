@@ -30,3 +30,7 @@ Run `npm run dev` to start a local static server on `localhost:3000`.
 - **Dark Mode**: Persisted local state via `localStorage`.
 - **Search Functionality**: Instant tool discovery.
 - **Categories**: Image, PDF, Text, SEO, QR, Dev, Calc.
+- **Installable PWA**: Android/desktop native install prompts, iOS Add to Home Screen guidance, an offline app shell, cached tool pages and local tool execution where supported.
+
+### PWA
+See `docs/pwa.md` for phone installation, offline behavior and deployment requirements. Run `npx playwright install --with-deps chromium` once, then `npm run test:pwa` for service-worker and browser install/offline tests. Cloudflare Pages deployment instructions are in `docs/cloudflare-pages.md`.

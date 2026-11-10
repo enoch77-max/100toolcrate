@@ -15,7 +15,7 @@
   var DISMISS_KEY = '100toolcrate-pwa-dismissed-at';
   var INSTALLED_KEY = '100toolcrate-pwa-installed';
   var DISMISS_DAYS = 14;
-  var AUTO_SHOW_DELAY = 2400;
+  var AUTO_SHOW_DELAY = 4000;
 
   var deferredPrompt = null;
   var banner = null;
@@ -184,8 +184,10 @@
       accept.textContent = 'How to install';
     } else {
       title.textContent = 'Install 100ToolCrate';
-      subtitle.textContent = 'Free tools that work offline, one tap from your home screen.';
-      accept.textContent = 'Install';
+      subtitle.textContent = deferredPrompt
+        ? 'Free tools that work offline, one tap from your home screen.'
+        : 'Add the app to your home screen for a full-screen, offline-ready experience.';
+      accept.textContent = deferredPrompt ? 'Install' : 'How to install';
     }
 
     node.hidden = false;
@@ -206,8 +208,8 @@
     if (platform === 'ios') {
       return [
         isIOSSafari()
-          ? 'Open this page in Safari.'
-          : 'Open 100toolcrate.com in Safari. On iPhone and iPad, only Safari can add apps to the home screen.',
+          ? 'Use this page in Safari to see the standard Add to Home Screen action.'
+          : 'If Add to Home Screen is missing in your current browser, open 100toolcrate.com in Safari.',
         'Tap the Share button in the toolbar.',
         'Scroll down, tap "Add to Home Screen", then tap Add.'
       ];
@@ -305,6 +307,9 @@
   }
 
   function openHelp(platformOverride) {
+    // The bottom banner and the instruction sheet must not compete for the
+    // small mobile viewport. Hide the banner while instructions are open.
+    hideBanner();
     var layer = buildSheet();
     var platform = platformOverride || currentPlatform();
     var steps = installSteps(platform);
@@ -398,10 +403,17 @@
   function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').catch(function (err) {
-        console.warn('Service worker registration failed:', err);
-      });
-    });
+      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' })
+        .then(function (registration) {
+          window.__pwaSWRegistration = registration;
+          // Check for a new app shell on every fresh visit. The worker itself
+          // handles old-cache cleanup during activation.
+          registration.update().catch(function () {});
+        })
+        .catch(function (err) {
+          console.warn('Service worker registration failed:', err);
+        });
+    }, { once: true });
   }
 
   window.addEventListener('beforeinstallprompt', function (event) {
@@ -434,8 +446,17 @@
       document.documentElement.classList.add('pwa-standalone');
       return;
     }
-    if (currentPlatform() === 'ios' && !wasInstalled() && !dismissedRecently()) {
+    // Mobile browsers that support beforeinstallprompt will show the native
+    // prompt. Others still receive a useful Add to Home Screen explanation.
+    if (['ios', 'android'].includes(currentPlatform()) && !wasInstalled() && !dismissedRecently()) {
       scheduleBanner();
+      var onFirstInteraction = function () {
+        scheduleBanner();
+        window.removeEventListener('pointerdown', onFirstInteraction);
+        window.removeEventListener('keydown', onFirstInteraction);
+      };
+      window.addEventListener('pointerdown', onFirstInteraction, { once: true });
+      window.addEventListener('keydown', onFirstInteraction, { once: true });
     }
   }
 
@@ -460,6 +481,9 @@
     },
     canPrompt: function () {
       return Boolean(deferredPrompt);
+    },
+    swRegistration: function () {
+      return window.__pwaSWRegistration || null;
     },
     standalone: isStandalone,
     platform: currentPlatform

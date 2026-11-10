@@ -6,6 +6,9 @@
   <title>Offline - 100ToolCrate</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0B0E14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/manifest.json">
   <link rel="icon" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
   <style>
@@ -152,19 +155,17 @@
 <link rel="alternate" type="application/rss+xml" title="100ToolCrate Blog" href="/feed.xml" data-growth-rss>
 <meta property="og:image" content="https://100toolcrate.com/assets/pwa/screenshot-wide.png">
 <meta name="twitter:image" content="https://100toolcrate.com/assets/pwa/screenshot-wide.png">
-<script>window.TC_ADSENSE_CLIENT="ca-pub-5986395187107423";</script>
-<script src="/assets/js/monetization.js?v=2026-11-10-v87-pwa" defer></script>
 </head>
 <body>
   <main class="offline-card">
     <img class="offline-icon" src="/assets/pwa/icon-192.png" width="72" height="72" alt="100ToolCrate">
     <h1>You're offline</h1>
-    <p>The connection dropped, but your installed tools still work. Reconnect to load any page you haven't opened yet.</p>
+    <p>The connection dropped. Your cached app shell and supported browser tools can still open; reconnect for uncached pages and server APIs.</p>
     <div class="offline-actions">
       <a class="offline-btn offline-btn-primary" href="/">Try again</a>
       <a class="offline-btn offline-btn-ghost" href="/tools">Open tools</a>
     </div>
-    <p class="offline-subhead">Works offline after one visit</p>
+    <p class="offline-subhead">Available in the cached app shell</p>
     <ul class="offline-links">
       <li><a href="/tools/image-compressor">Image Compressor</a></li>
       <li><a href="/tools/word-counter">Word Counter</a></li>
@@ -172,7 +173,7 @@
       <li><a href="/tools/pomodoro-timer">Pomodoro Timer</a></li>
       <li><a href="/tools/online-notepad">Notepad</a></li>
     </ul>
-    <p class="offline-note">Everything is processed on your device. Nothing is uploaded.</p>
+    <p class="offline-note">Browser tools process locally. Server execution APIs and new pages require a connection.</p>
   </main>
 </body>
 </html>

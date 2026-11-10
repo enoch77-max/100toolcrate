@@ -63,3 +63,7 @@ scripts/submit_sitemap_bing.js
 scripts/verify_agent_readiness.js
 scripts/verify_all_tools.cjs
 scripts/write-favicon.js
+
+# Archives and compressed files
+*.zip
+

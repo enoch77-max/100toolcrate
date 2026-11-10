@@ -151,9 +151,17 @@ function writePagesFiles() {
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/sw.js
+  Content-Type: application/javascript; charset=utf-8
+  Cache-Control: no-cache, no-store, must-revalidate
+  Service-Worker-Allowed: /
+
 /manifest.json
   Content-Type: application/manifest+json
   Cache-Control: public, max-age=3600
+
+/offline.html
+  Cache-Control: public, max-age=300
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8

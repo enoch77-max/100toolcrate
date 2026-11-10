@@ -1,7 +1,7 @@
 {
   "name": "100ToolCrate - 120+ Free Online Tools",
   "short_name": "100ToolCrate",
-  "description": "Free private utilities for images, PDFs, text, developers, SEO, calculators and productivity. Every tool runs in your browser, and the app keeps working offline.",
+  "description": "Free browser utilities for images, PDFs, text, developers, SEO and calculations, plus a public execution API. The cached app shell and supported tools work offline.",
   "id": "/",
   "start_url": "/?source=pwa",
   "scope": "/",
@@ -69,7 +69,7 @@
     {
       "name": "Image Compressor",
       "short_name": "Compress Image",
-      "description": "Compress JPG, PNG and WebP images offline.",
+      "description": "Compress JPG, PNG and WebP images in the app.",
       "url": "/tools/image-compressor",
       "icons": [{ "src": "/assets/pwa/icon-192.png", "sizes": "192x192" }]
     },

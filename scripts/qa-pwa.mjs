@@ -127,15 +127,15 @@ for (const shortcut of shortcuts) {
 /* ------------------------------------------------------------------- service worker */
 
 const sw = read('sw.js');
-check('sw: versioned cache name', /const CACHE_NAME = '100toolcrate-v\d+-\d{4}-\d{2}-\d{2}'/.test(sw));
-check('sw: offline url defined', /const OFFLINE_URL = '\/offline'/.test(sw));
+check('sw: versioned cache name', /const VERSION = 'v\d+-pwa-\d{4}-\d{2}-\d{2}'/.test(sw));
+check('sw: offline url defined', /const OFFLINE_URL = '\/offline\.html'/.test(sw));
 check('sw: precaches offline page', /PRECACHE_URLS[\s\S]*OFFLINE_URL/.test(sw));
 check('sw: precaches app shell', /'\/'/.test(sw) && /style\.css/.test(sw) && /pwa\.js/.test(sw));
 check('sw: install uses allSettled (resilient precache)', /Promise\.allSettled/.test(sw));
 check('sw: network-first for navigations', /request\.mode === 'navigate'/.test(sw) && /fetch\(request\)/.test(sw));
 check('sw: cache match ignores search', /ignoreSearch: true/.test(sw));
 check('sw: offline fallback response', /offlineResponse\(\)/.test(sw));
-check('sw: skips api and cross-origin', /\/api\//.test(sw) && /url\.origin !== self\.location\.origin/.test(sw));
+check('sw: bypasses api/ads and allowlists tool CDNs', /\/api\//.test(sw) && /CDN_HOSTS/.test(sw) && /cdn\.jsdelivr\.net/.test(sw));
 check('sw: activates new worker', /skipWaiting/.test(sw) && /clients\.claim\(\)/.test(sw));
 check('sw: cleans old caches', /caches\.delete/.test(sw));
 
@@ -151,7 +151,7 @@ check('pwa.js: dismiss cooldown storage', /100toolcrate-pwa-dismissed-at/.test(p
 check('pwa.js: iOS detection incl. iPadOS', /MacIntel/.test(pwa) && /maxTouchPoints/.test(pwa));
 check('pwa.js: iOS add-to-home-screen steps', /Add to Home Screen/.test(pwa));
 check('pwa.js: focus trap + escape', /event\.key === 'Escape'/.test(pwa) && /event\.key !== 'Tab'/.test(pwa));
-check('pwa.js: registers service worker on load', /serviceWorker' in navigator/.test(pwa) && /register\('\/sw\.js'\)/.test(pwa));
+check('pwa.js: registers service worker on load', /serviceWorker' in navigator/.test(pwa) && /register\('\/sw\.js'/.test(pwa));
 check('pwa.js: suppresses banner in standalone', /display-mode: standalone/.test(pwa));
 check('pwa.js: manual install trigger handler', /\[data-pwa-install\]/.test(pwa));
 
@@ -196,9 +196,9 @@ check('offline page: links to cached tools', (offline.match(/href="\/tools\//g) 
 
 /* ------------------------------------------------------------------ server routes */
 
-check('server: manifest content type', /application\/manifest\+json/.test(read('server.js')));
-check('server: sw no-cache + allowed scope', /Service-Worker-Allowed/.test(read('server.js')));
-check('server: no unsafe-eval in CSP', !/unsafe-eval/.test(read('server.js')));
+check('server: manifest content type', /application\/manifest\+json/.test(read('backend/routes/site.js')));
+check('server: sw no-cache + allowed scope', /Service-Worker-Allowed/.test(read('backend/routes/site.js')));
+check('server: no unsafe-eval in CSP', !/unsafe-eval/.test(read('backend/html.js')));
 
 /* ------------------------------------------------------------------------- HTTP */
 
