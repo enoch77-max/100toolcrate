@@ -8107,13 +8107,12 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('ogResults').innerHTML = '';
             try {
                 const parsedUrl = parsePublicOgUrl(url);
-                const resp = await fetch(parsedUrl.href);
-                const html = await resp.text();
-                const doc = new DOMParser().parseFromString(html, 'text/html');
-                const ogTitle = doc.querySelector('meta[property="og:title"]')?.content || doc.querySelector('meta[name="og:title"]')?.content || doc.querySelector('title')?.textContent || '';
-                const ogDesc = doc.querySelector('meta[property="og:description"]')?.content || doc.querySelector('meta[name="og:description"]')?.content || doc.querySelector('meta[name="description"]')?.content || '';
-                const rawImage = doc.querySelector('meta[property="og:image"]')?.content || doc.querySelector('meta[name="og:image"]')?.content || '';
-                const ogImage = rawImage ? new URL(rawImage, parsedUrl.href).href : '';
+                const resp = await fetch('/api/og-preview?url=' + encodeURIComponent(parsedUrl.href), { headers: { 'Accept': 'application/json' } });
+                const data = await resp.json();
+                if (!resp.ok) throw new Error(data.error || 'The metadata service could not fetch this URL.');
+                const ogTitle = data.title || '';
+                const ogDesc = data.description || '';
+                const ogImage = data.image || '';
                 const host = parsedUrl.hostname.replace(/^www\./, '');
                 document.getElementById('ogResults').innerHTML = buildCard(ogTitle, ogDesc, ogImage, host, 'facebook') + buildCard(ogTitle, ogDesc, ogImage, host, 'twitter') + buildCard(ogTitle, ogDesc, ogImage, host, 'linkedin') + buildCard(ogTitle || ogDesc, ogDesc, ogImage, host, 'discord');
             } catch(e) { document.getElementById('ogResults').innerHTML = `<div style="color:#ef4444;padding:1rem;text-align:center;">${escapeHtml(e.message || 'Could not fetch URL. The site may block cross-origin requests.')}</div>`; }

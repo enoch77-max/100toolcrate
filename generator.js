@@ -1,8 +1,40 @@
 import fs from 'fs';
 import path from 'path';
+import { cleanEditorialText } from './scripts/editorial-standards.mjs';
 
-// Load tools data
-const toolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
+// Load tools data and apply specific implementation-accurate overrides before
+// normalizing legacy marketing claims.
+const editorialOverrides = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'content', 'editorial-overrides.json'), 'utf8'));
+const toolLimitations = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'content', 'tool-limitations.json'), 'utf8'));
+const rawToolsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tools.json'), 'utf8'));
+const toolsData = rawToolsData.map(tool => {
+  const override = editorialOverrides[tool.id] || {};
+  const merged = { ...tool, ...override };
+  for (const key of ['title', 'desc', 'seoTitle', 'seoDesc', 'content']) merged[key] = cleanEditorialText(merged[key]);
+  if (override.content && !override.faqs) {
+    merged.faqs = [{ q: 'What should I check before using the output?', a: toolLimitations[tool.id] || 'Review the output against your source and intended use; browser support and practical file limits vary.' }];
+  }
+  merged.faqs = (merged.faqs || []).map(faq => ({ q: cleanEditorialText(faq.q), a: cleanEditorialText(faq.a) }));
+  return merged;
+});
+const workflowsData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'content', 'workflows.json'), 'utf8'));
+const servicesData = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'content', 'services.json'), 'utf8'));
+const toolStrategy = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'content', 'tool-strategy.json'), 'utf8'));
+const agentToolIds = new Set(['word-counter','character-counter','case-converter','slug-generator','url-encoder','base64-encoder','json-formatter','json-validator','json-minifier','json-to-csv','hash-generator','uuid-generator','unix-timestamp-converter','date-diff','percentage-calculator','discount-calculator','profit-margin','read-time-calculator']);
+const toolById = new Map(toolsData.map(tool => [tool.id, tool]));
+const workflowBySlug = new Map(workflowsData.map(workflow => [workflow.slug, workflow]));
+const sponsorsPath = path.join(process.cwd(), 'content', 'sponsors.json');
+const sponsorsData = fs.existsSync(sponsorsPath) ? JSON.parse(fs.readFileSync(sponsorsPath, 'utf8')) : [];
+
+// Fail the build rather than publishing a workflow with a dead tool or relation.
+workflowsData.forEach(workflow => {
+  workflow.steps.forEach(step => {
+    if (!toolById.has(step.tool)) throw new Error(`Workflow ${workflow.slug} references unknown tool: ${step.tool}`);
+  });
+  (workflow.related || []).forEach(slug => {
+    if (!workflowBySlug.has(slug)) throw new Error(`Workflow ${workflow.slug} references unknown workflow: ${slug}`);
+  });
+});
 
 // Interleave tools across categories so "All Tools" in the Utility Grid displays a vibrant mix of category colors
 function getMixedToolsData(data) {
@@ -31,10 +63,17 @@ function getMixedToolsData(data) {
 }
 
 const mixedToolsData = getMixedToolsData(toolsData);
+const homepageTools = toolStrategy.homepage.map(id => {
+  const tool = toolById.get(id);
+  if (!tool) throw new Error(`Homepage strategy references unknown tool: ${id}`);
+  return tool;
+});
+const recordedStats = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'tool-stats.json'), 'utf8'));
+const popularTools = toolsData.slice().sort((a, b) => (recordedStats[b.id] || 0) - (recordedStats[a.id] || 0) || a.title.localeCompare(b.title)).slice(0, 4);
 // Fixed date reflecting when site content last changed; used for sitemap lastmod
 // so builds don't churn every lastmod to today's date.
-const SITE_LAST_UPDATED = '2026-11-05';
-const ASSET_VERSION = '2026-11-10-v87-pwa';
+const SITE_LAST_UPDATED = '2026-11-10';
+const ASSET_VERSION = '2026-11-10-v88-agent-growth';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-11-10-trending';
 
 // Single source of truth for category metadata: colors, filter slugs and labels.
@@ -59,7 +98,7 @@ const CATEGORY_BY_NAME = Object.fromEntries(CATEGORY_META.map((m) => [m.cat, m])
 const CATEGORY_TIPS = {
   Image: [
     'Use PNG for transparency, JPG for photos and WebP for the smallest web files.',
-    'Compress first, then resize - it keeps more detail at smaller sizes.',
+    'Crop and resize first, then compress the final export and inspect its quality.',
     'Check the output preview before downloading to confirm quality.'
   ],
   PDF: [
@@ -129,9 +168,15 @@ const sidebarCategoryLinksHtml = [
         <span style="margin-left:auto;font-size:0.78rem;color:var(--text-muted);">${CATEGORY_COUNT[m.cat]}</span>
       </a>`)
 ].join('\n      ');
-const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || '';
+// Use the publisher ID already declared in ads.txt unless deployment overrides it.
+// The external Google script itself is loaded only after consent on production.
+const adsTxt = fs.existsSync(path.join(process.cwd(), 'ads.txt'))
+  ? fs.readFileSync(path.join(process.cwd(), 'ads.txt'), 'utf8')
+  : '';
+const declaredPublisher = adsTxt.match(/google\.com,\s*(pub-\d+)/i);
+const ADSENSE_CLIENT_ID = process.env.ADSENSE_CLIENT_ID || (declaredPublisher ? `ca-${declaredPublisher[1]}` : '');
 const adsenseScript = ADSENSE_CLIENT_ID
-  ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escapeHtml(ADSENSE_CLIENT_ID)}" crossorigin="anonymous"></script>`
+  ? `<script>window.TC_ADSENSE_CLIENT=${JSON.stringify(ADSENSE_CLIENT_ID)};</script>\n<script src="/assets/js/monetization.js?v=${ASSET_VERSION}" defer></script>`
   : '';
 
 // HTML escape utility to prevent XSS
@@ -381,6 +426,8 @@ const header = `
           ${dropdownLinksHtml}
         </div>
       </div>
+      <a href="/workflows">Workflows</a>
+      <a href="/services">Services</a>
       <a href="/blog">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
@@ -418,6 +465,10 @@ const header = `
       <a href="/tools" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">star</span>
         Popular
+      </a>
+      <a href="/workflows" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">checklist</span>
+        Workflows
       </a>
       <a href="/blog" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">article</span>
@@ -510,22 +561,28 @@ const footer = `
           <span class="footer-col-heading">NAVIGATION</span>
           <a href="/">Home</a>
           <a href="/tools">All Tools</a>
+          <a href="/workflows">Workflows</a>
           <a href="/blog">Blog</a>
           <a href="/about">About Us</a>
           <a href="/contact">Contact Us</a>
+          <a href="/advertise">Advertise</a>
         </div>
         <div class="footer-nav-col">
-          <span class="footer-col-heading">ALTERNATIVES</span>
-          <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
-          <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
-          <a href="/alternatives/10015-io-alternative">10015.io</a>
-          <a href="/alternatives/tinywow-alternative">TinyWow</a>
+          <span class="footer-col-heading">FOR BUILDERS</span>
+          <a href="/agents">AI agent API & MCP</a>
+          <a href="/services">Done-for-you services</a>
+          <a href="/advertise">Sponsorships</a>
+          <a href="/editorial-policy">Editorial policy</a>
         </div>
         <div class="footer-nav-col">
           <span class="footer-col-heading">PLATFORM</span>
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms">Terms of Service</a>
           <a href="/disclaimer">Disclaimer</a>
+          <button type="button" class="pwa-install-link" data-ad-choices>
+            <span class="material-symbols-outlined" aria-hidden="true">ad_group</span>
+            Ad choices
+          </button>
           <button type="button" class="pwa-install-link" data-pwa-install>
             <span class="material-symbols-outlined" aria-hidden="true">install_mobile</span>
             Install app
@@ -642,7 +699,7 @@ const toolTemplate = `
       </div>
       <div class="workspace-footnote">
         <span class="material-symbols-outlined">lock</span>
-        Your files and text are processed in this browser and never uploaded.
+        {{processingNote}}
       </div>
     </section>
 
@@ -669,6 +726,7 @@ const toolTemplate = `
       </section>
       {{relatedTools}}
     </div>
+    {{relatedWorkflows}}
   </main>
   ${footer}
   <script src="/assets/js/tools-logic.js?v=${ASSET_VERSION}" defer></script>
@@ -693,11 +751,35 @@ const STEP_INPUT_TEXT = {
   Personality: 'Work through the questions at your own pace.'
 };
 
-// Generate unique SEO content per tool
+// Generate unique SEO content per tool. Prefer the individually authored copy in
+// tools.json; the category guide below is only a fallback for incomplete entries.
+function sanitizeAuthoredContent(html) {
+  return String(html || '')
+    .replace(/<(script|iframe|object|embed)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/\s(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '')
+    .replace(/Clean and Ad-Free Experience/gi, 'Clean, Focused Experience')
+    .replace(/Ad-Free Experience/gi, 'Focused Experience')
+    .replace(/without intrusive advertisements/gi, 'with a focused, efficient interface');
+}
+
 function generateToolContent(tool) {
   const title = tool.title;
   const desc = tool.desc;
   const stepOne = STEP_INPUT_TEXT[tool.cat] || 'Upload a file or paste your content into the workspace above.';
+  const authored = sanitizeAuthoredContent(tool.content).trim();
+
+  if (authored) {
+    return `
+      <div class="tool-section-head">
+        <span class="tool-section-kicker">In-depth guide</span>
+        <h2>About ${escapeHtml(title)}</h2>
+      </div>
+      <div class="tool-authored-content">${authored}</div>
+      ${toolLimitations[tool.id] ? `<aside class="workflow-info-card" style="margin-top:1.25rem;border-left:3px solid var(--primary);"><h3 style="margin-top:0;">Accuracy &amp; limitations</h3><p style="margin-bottom:0;color:var(--text-muted);line-height:1.75;">${escapeHtml(toolLimitations[tool.id])}</p></aside>` : ''}
+      ${agentToolIds.has(tool.id) ? `<p style="margin-top:1rem;"><a class="workflow-share" style="margin:0;" href="/agents#${escapeHtml(tool.id)}"><span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>Run through the agent API</a></p>` : ''}
+    `;
+  }
 
   return `
     <div class="tool-section-head">
@@ -777,6 +859,53 @@ function generateRelatedTools(tool) {
   `;
 }
 
+function renderSponsor(placement) {
+  const today = new Date().toISOString().slice(0, 10);
+  const sponsor = sponsorsData.find(item => item.placement === placement && item.startsOn <= today && item.endsOn >= today);
+  if (!sponsor) return '';
+  let url;
+  try {
+    url = new URL(sponsor.url);
+    if (url.protocol !== 'https:') throw new Error('Sponsor URLs must use HTTPS');
+  } catch (error) {
+    throw new Error(`Invalid sponsor URL for ${sponsor.name || placement}: ${error.message}`);
+  }
+  return `
+    <aside class="workflow-info-card" style="margin: 1.5rem 0; border-style: dashed;" aria-label="Sponsored message">
+      <span class="workflow-eyebrow">Sponsored</span>
+      <h2 style="margin: .55rem 0; font-size: 1.1rem;">${escapeHtml(sponsor.name)}</h2>
+      <p style="color: var(--text-muted); line-height: 1.65;">${escapeHtml(sponsor.description)}</p>
+      <a class="workflow-share" href="${escapeHtml(url.href)}" target="_blank" rel="sponsored noopener noreferrer">Visit sponsor <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+    </aside>`;
+}
+
+function workflowCard(workflow, heading = 'h2') {
+  const tag = heading === 'h3' ? 'h3' : 'h2';
+  return `
+    <a class="workflow-card" href="/workflows/${escapeHtml(workflow.slug)}" data-workflow-card="${escapeHtml(workflow.slug)}" data-category="${escapeHtml(workflow.category)}" data-step-count="${workflow.steps.length}">
+      <span class="workflow-card-icon" aria-hidden="true"><span class="material-symbols-outlined">${escapeHtml(workflow.icon)}</span></span>
+      <span class="workflow-card-category">${escapeHtml(workflow.category)} workflow</span>
+      <${tag}>${escapeHtml(workflow.shortTitle)}</${tag}>
+      <p>${escapeHtml(workflow.description)}</p>
+      <span class="workflow-card-footer"><span>${workflow.steps.length} steps · ${escapeHtml(workflow.duration)}</span><span class="workflow-card-progress" data-card-progress>Open workflow →</span></span>
+    </a>
+  `;
+}
+
+function generateRelatedWorkflows(tool) {
+  const matches = workflowsData.filter(workflow => workflow.steps.some(step => step.tool === tool.id)).slice(0, 3);
+  if (!matches.length) return '';
+  return `
+    <section class="workflow-related-section" aria-labelledby="tool-workflows-title">
+      <div class="section-header">
+        <h2 id="tool-workflows-title">Use ${escapeHtml(tool.title)} in a complete workflow</h2>
+        <a class="section-link" href="/workflows">All workflows <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div class="workflow-home-grid">${matches.map(workflow => workflowCard(workflow, 'h3')).join('')}</div>
+    </section>
+  `;
+}
+
 toolsData.forEach(tool => {
   const c = CAT_COLOR_MAP[tool.cat] || CAT_COLOR_FALLBACK;
   const iconName = getMaterialIconName(tool.title, tool.cat, tool.id);
@@ -799,10 +928,14 @@ toolsData.forEach(tool => {
   html = html.replace(/{{catFilter}}/g, escapeHtml(catMeta.filter));
   html = html.replace(/{{catLabel}}/g, escapeHtml(catMeta.label));
   html = html.replace(/{{toolCount}}/g, String(TOTAL_TOOL_COUNT));
+  html = html.replace(/{{processingNote}}/g, tool.id === 'og-previewer'
+    ? 'The public URL you enter is fetched by our server to extract metadata. HTML is handled transiently; only the parsed preview data is returned.'
+    : 'Your files and text are processed in this browser and never uploaded.');
   html = html.replace(/{{quickTips}}/g, tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join(''));
 
   html = html.replace(/{{content}}/g, generateToolContent(tool));
   html = html.replace(/{{relatedTools}}/g, generateRelatedTools(tool));
+  html = html.replace(/{{relatedWorkflows}}/g, generateRelatedWorkflows(tool));
 
   let faqsHtml = '';
   let faqMainEntity = [];
@@ -828,6 +961,15 @@ toolsData.forEach(tool => {
       "operatingSystem": "All",
       "url": `https://100toolcrate.com/tools/${tool.id}`,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://100toolcrate.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://100toolcrate.com/tools" },
+        { "@type": "ListItem", "position": 3, "name": tool.title, "item": `https://100toolcrate.com/tools/${tool.id}` }
+      ]
     }
   ];
   if (faqMainEntity.length) {
@@ -844,15 +986,20 @@ toolsData.forEach(tool => {
 });
 
 // Generate Static Pages
-function writePage(filename, title, content) {
+function writePage(filename, title, content, options = {}) {
   const cleanPath = filename.replace('.html', '');
+  const description = options.description || `${title} from 100ToolCrate: practical browser tools, transparent limitations and privacy-first defaults.`;
   const html = `<!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
   ${head}
-  <title>${escapeHtml(title)} - 100ToolCrate</title>
-  <meta name="description" content="${escapeHtml(title)} for 100ToolCrate - 100% Free, Private, Client-Side Web Utilities.">
-  <link rel="canonical" href="https://100toolcrate.com/${cleanPath}">
+  <title>${escapeHtml(options.seoTitle || `${title} - 100ToolCrate`)}</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  <meta property="og:title" content="${escapeHtml(options.seoTitle || title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://100toolcrate.com/${cleanPath}">${options.noindex ? '\n  <meta name="robots" content="noindex,follow">' : ''}
+  ${options.extraHead || ''}
 </head>
 <body>
   ${header}
@@ -872,6 +1019,7 @@ function writePage(filename, title, content) {
   </main>
   ${footer}
 ${filename === 'contact.html' ? `<script src="/assets/js/contact.js?v=${ASSET_VERSION}" defer></script>` : ''}
+${options.scripts || ''}
 </body>
 </html>`;
   fs.writeFileSync(path.join(process.cwd(), filename), stripLineEndWhitespace(html));
@@ -886,7 +1034,7 @@ const aboutContent = `
 
   <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">Our Mission: Privacy-First Digital Tools</h2>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
-    In an era dominated by invasive tracking, server-side data harvesting, and hidden subscription paywalls, 100ToolCrate was built to pioneer a completely private, client-side web utility ecosystem. We believe that daily tasks—like compressing an image, formatting JSON, calculating financial metrics, or merging PDF documents—should never require uploading your sensitive files or personal documents to remote third-party servers.
+    100ToolCrate provides local-first browser utilities for tasks such as image compression, JSON formatting, calculations and PDF assembly. Supported browser tools avoid sending selected files to our server. A separate, clearly documented execution API handles selected text/data requests transiently, while forms and paid-service transfers use third-party or agreed delivery channels.
   </p>
 
   <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">How Our Client-Side Architecture Works</h2>
@@ -926,16 +1074,16 @@ const aboutContent = `
     </div>
   </div>
 
-  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">Our Core Guarantees</h2>
+  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">Our Core Operating Principles</h2>
   <ol style="padding-left: 1.5rem; margin-bottom: 2rem; color: var(--text-muted); line-height: 1.8;">
-    <li style="margin-bottom: 0.5rem;"><strong>Always 100% Free:</strong> All features are unlocked without account registration, subscriptions, or hidden caps.</li>
-    <li style="margin-bottom: 0.5rem;"><strong>No Account Required:</strong> Jump straight into work without registering an email address or creating logins.</li>
-    <li style="margin-bottom: 0.5rem;"><strong>Security & Transparency:</strong> Independent browser execution sandbox guarantees complete data isolation.</li>
+    <li style="margin-bottom: 0.5rem;"><strong>Free core tools:</strong> Browser utilities do not require an account or subscription. Practical device, browser and file-format limits still apply.</li>
+    <li style="margin-bottom: 0.5rem;"><strong>No tool account required:</strong> Start work without registering an email address. Paid service inquiries are handled separately.</li>
+    <li style="margin-bottom: 0.5rem;"><strong>Transparent data paths:</strong> Local browser processing, transient server execution, forms and paid-service transfers are distinguished in our <a href="/editorial-policy" style="color: var(--primary);">editorial policy</a>. Local processing reduces uploads but is not a promise of complete isolation.</li>
   </ol>
 
   <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">Get In Touch</h2>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
-    We continuously audit and expand our software suite. If you have feature requests, suggestions, or bug reports, feel free to visit our <a href="/contact" style="color: var(--primary); font-weight: 600;">Contact Page</a> or send an email to <a href="mailto:support@100toolcrate.com" style="color: var(--primary); font-weight: 600;">support@100toolcrate.com</a>.
+    We review bug reports and update tools when issues are reproduced or requirements change. For feature requests, corrections or security reports, use our <a href="/contact" style="color: var(--primary); font-weight: 600;">Contact Page</a> or email <a href="mailto:support@100toolcrate.com" style="color: var(--primary); font-weight: 600;">support@100toolcrate.com</a>.
   </p>
 </div>
 `;
@@ -943,18 +1091,18 @@ const aboutContent = `
 // 2. Privacy Policy Content
 const privacyContent = `
 <div class="static-page-content" style="max-width: 900px; margin: 0 auto;">
-  <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;"><em>Last Updated: June 2026</em></p>
+  <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;"><em>Last Updated: 2026-11-10</em></p>
 
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
     At <strong>100ToolCrate</strong> (accessible from <a href="https://100toolcrate.com" style="color: var(--primary);">https://100toolcrate.com</a>), the privacy of our visitors is one of our highest priorities. This Privacy Policy document outlines the types of information collected and recorded by 100ToolCrate and how we protect your personal data.
   </p>
 
-  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">1. Client-Side Data Guarantee (Zero File Storage)</h2>
+  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">1. Browser Processing, Public Execution and Service Data</h2>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
-    Unlike traditional online tool websites, 100ToolCrate operates entirely via <strong>client-side processing</strong>. All image compression, PDF merging, text manipulations, code minification, and cryptographic calculations occur directly within your web browser using HTML5 JavaScript, WebAssembly, and Canvas APIs.
+    Supported browser tools process selected files, images, text and documents locally using browser APIs and client-side libraries. Library code may be downloaded from listed CDNs, but the selected tool input is not sent to our application server by those browser tools. The separate public REST/MCP execution API processes only the selected text, JSON, time or calculation inputs listed in its catalog; execution inputs and outputs are transient and are not persisted by that endpoint. Standard hosting logs and rate-limit infrastructure still apply.
   </p>
   <div style="background: rgba(6, 182, 212, 0.08); border-left: 4px solid #06B6D4; padding: 1.25rem; margin-bottom: 1.75rem; border-radius: 0 0.5rem 0.5rem 0;">
-    <strong style="color: var(--text-color); display: block; margin-bottom: 0.35rem;">Your Data Privacy Protection:</strong> We do NOT upload, receive, inspect, or store any of your files, images, code inputs, documents, or data on our servers. When you close or refresh your browser tab, your processed data is permanently purged from browser memory.
+    <strong style="color: var(--text-color); display: block; margin-bottom: 0.35rem;">Choose the appropriate data path:</strong> Use browser tools when you need local file processing. Do not send secrets or unnecessary personal data to the execution API. Contact, sponsorship and service forms use FormSubmit. Paid-service files are not local-only and are transferred only after a written scope and approved channel are agreed.
   </div>
 
   <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">2. Log Files & Server Metrics</h2>
@@ -967,9 +1115,12 @@ const privacyContent = `
     Like any other website, 100ToolCrate uses "cookies". These cookies are used to store information including visitors' preferences (such as Light Mode / Dark Mode state) and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information.
   </p>
 
-  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">4. Google DoubleClick DART Cookie & Third-Party Advertising</h2>
+  <h2 id="advertising" style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">4. Google AdSense & Third-Party Advertising</h2>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
-    Google is a third-party vendor on our site. It also uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to 100toolcrate.com and other sites on the internet. However, visitors may choose to decline the use of DART cookies by visiting the Google ad and content network Privacy Policy at the following URL: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">https://policies.google.com/technologies/ads</a>.
+    On the production site, optional advertising is provided by Google AdSense. The Google advertising script is not loaded on preview hosts and is not loaded until you choose <strong>Allow ads</strong>. Choosing <strong>Essential only</strong> keeps the tools available without loading AdSense. Your choice is stored in local browser storage under <code>tc-ad-consent-v1</code>; workflow checklist progress is stored separately under <code>tc-workflow-progress-v1</code>. You can revisit this choice using <button type="button" data-ad-choices style="color: var(--primary); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline;">Ad choices</button> in the footer or here.
+  </p>
+  <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
+    When enabled, Google and its partners may use cookies or similar technologies to serve and measure ads, including personalized ads where permitted. Google's advertising privacy information is available at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">https://policies.google.com/technologies/ads</a>. Availability of ads depends on account approval, regional rules, browser settings and Google policies.
   </p>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
     Third-party ad servers or ad networks use technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on 100ToolCrate, which are sent directly to users' browsers. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.
@@ -985,7 +1136,7 @@ const privacyContent = `
     <li style="margin-bottom: 0.4rem;"><strong>Right to Opt-Out:</strong> Request that a business does not sell or share the consumer's personal data.</li>
   </ul>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
-    Because 100ToolCrate does not request user registration, collect personal identifiers, or store user files, we maintain zero personal database archives. To exercise any data privacy inquiry, please contact us at <a href="mailto:privacy@100toolcrate.com" style="color: var(--primary);">privacy@100toolcrate.com</a>.
+    100ToolCrate does not require tool user accounts or maintain a database of browser-tool file contents. SQLite stores anonymous aggregate tool counters, not visitor identifiers. Contact and service messages are delivered through FormSubmit and may exist in the operator's email. For a privacy inquiry, contact <a href="mailto:privacy@100toolcrate.com" style="color: var(--primary);">privacy@100toolcrate.com</a>.
   </p>
 
   <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">6. Children's Information (COPPA Compliance)</h2>
@@ -994,7 +1145,7 @@ const privacyContent = `
   </p>
   <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">7. Contact Form Processing</h2>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
-    When you submit the contact form, the details you enter (name, email address, subject and message) are transmitted to FormSubmit (formsubmit.co), a third-party form delivery service, which forwards your message to <a href="mailto:support@100toolcrate.com" style="color: var(--primary);">support@100toolcrate.com</a>. We do not store, sell, or share these submissions. If you prefer not to use the form, you can email us directly instead.
+    When you submit a contact, advertising or service form, the details you enter are transmitted to FormSubmit (formsubmit.co), a third-party form delivery service, and forwarded to <a href="mailto:support@100toolcrate.com" style="color: var(--primary);">support@100toolcrate.com</a>. The operator may retain correspondence in email and service records for response, delivery, accounting and abuse-prevention purposes. We do not sell these submissions. Do not include secrets or unnecessary personal data; you can email directly instead.
   </p>
 </div>
 `;
@@ -1002,7 +1153,7 @@ const privacyContent = `
 // 3. Terms of Service Content
 const termsContent = `
 <div class="static-page-content" style="max-width: 900px; margin: 0 auto;">
-  <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;"><em>Last Updated: June 2026</em></p>
+  <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;"><em>Last Updated: 2026-11-10</em></p>
 
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
     Welcome to <strong>100ToolCrate</strong>. By accessing or using our website located at <a href="https://100toolcrate.com" style="color: var(--primary);">https://100toolcrate.com</a> and its suite of browser utilities, you agree to be bound by these Terms of Service. If you do not agree to all terms, please refrain from using our platform.
@@ -1025,15 +1176,20 @@ const termsContent = `
 
   <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">3. Client Execution & User Responsibilities</h2>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
-    All calculations, file conversions, code formatting, and transformations run locally in your browser workspace. You maintain full responsibility for backing up your original source files and verifying the output generated by our converters and tools prior to production deployment.
+    Supported browser tools process inputs locally in your browser workspace. The public REST/MCP execution API instead processes selected text/data/calculation inputs transiently on the server, subject to published schemas and limits. You are responsible for choosing the appropriate path, avoiding secrets in API calls, backing up original source files and verifying output before production use.
   </p>
 
   <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">4. Limitation of Liability</h2>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
-    In no event shall 100ToolCrate or its operators be liable for any direct, indirect, incidental, consequential, or special damages arising out of the use of or inability to use the utilities on this website.
+    To the maximum extent permitted by applicable law, 100ToolCrate and its operators are not liable for indirect, incidental, consequential or special damages arising from use of or inability to use the utilities. Nothing in these terms excludes liability that cannot lawfully be excluded or limited. Paid-service liability, if any, is addressed in the applicable written quote.
   </p>
 
-  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">5. Changes to Terms</h2>
+  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">5. Paid Services, Quotes and Sponsorships</h2>
+  <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
+    Website estimates and inquiries do not charge a card, reserve capacity or create a service engagement. A paid engagement begins only when both parties accept a written scope covering deliverables, price, payment schedule, delivery target, data handling, revisions, cancellation and refunds. Delivery dates are targets unless the quote explicitly makes them binding. Customers must have authority to share supplied files and access, and must not send credentials through public forms. Rankings, traffic, revenue, agent recommendations, official acceptance and compliance outcomes are not guaranteed. Sponsorship does not purchase followed links, search rankings or favorable editorial treatment.
+  </p>
+
+  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">6. Changes to Terms</h2>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
     We reserve the right to revise or modify these Terms of Service at any time without prior notice. Continued use of 100ToolCrate following updates constitutes full acceptance of the updated terms.
   </p>
@@ -1045,14 +1201,14 @@ const disclaimerContent = `
 <div class="static-page-content" style="max-width: 900px; margin: 0 auto;">
   <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem;"><em>Last Updated: June 2026</em></p>
 
-  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">1. "As-Is" Service Guarantee</h2>
+  <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">1. "As-Is" Service Basis</h2>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
     All online tools, calculators, file converters, code formatters, and utilities hosted on <strong>100ToolCrate</strong> are provided on an "as is" and "as available" basis without warranties of any kind, either express or implied, including but not limited to fitness for a particular purpose or accuracy of results.
   </p>
 
   <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">2. Calculation & Conversion Accuracy</h2>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
-    While we strive for 100% precision across all our algorithms (such as financial calculators, unit converters, regex checkers, and image optimization modules), 100ToolCrate does not guarantee that output data is free from technical errors or mathematical rounding variances. Users are encouraged to independently verify critical output before relying on it for official, legal, or financial applications.
+    We aim for reliable calculations, conversions and formatting, but output can contain implementation errors, rounding differences or browser/library-specific behavior. Independently verify critical output before relying on it for official, legal, financial, medical or other high-impact applications.
   </p>
 
   <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">3. No Professional Advice</h2>
@@ -1115,7 +1271,7 @@ const contactContent = `
 
       <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); padding: 1.5rem; border-radius: 0.75rem;">
         <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-color); margin-bottom: 0.5rem;">⏱️ Response Expectations</h3>
-        <p style="font-size: 0.9rem; color: var(--text-muted);">We respond to technical issues, tool feedback, and partnership inquiries within 24 to 48 business hours.</p>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">We aim to review messages within 2–5 business days. This is a target, not a guaranteed response time; reproducible security issues are prioritized.</p>
       </div>
 
       <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); padding: 1.5rem; border-radius: 0.75rem;">
@@ -1127,7 +1283,123 @@ const contactContent = `
 </div>
 `;
 
+const advertiseContent = `
+<div class="static-page-content" style="max-width: 960px; margin: 0 auto;">
+  <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.8;">Reach people while they complete a specific task—not while they scroll past another generic banner. 100ToolCrate offers a small number of clearly labeled workflow sponsorships alongside optional AdSense advertising.</p>
+  <div class="workflow-two-col" style="margin-top: 2rem;">
+    <section class="workflow-info-card"><span class="workflow-eyebrow">30-day pilot · from $99</span><h2 style="margin-top: .6rem;">Workflow sponsor</h2><p style="color: var(--text-muted); line-height: 1.7;">One labeled card on a relevant workflow page. Suitable for a focused product, service, event, or educational resource. Placement is configured only after a written agreement.</p></section>
+    <section class="workflow-info-card"><span class="workflow-eyebrow">30-day pilot · from $249</span><h2 style="margin-top: .6rem;">Workflow hub sponsor</h2><p style="color: var(--text-muted); line-height: 1.7;">One labeled card on the workflow directory. Best for a broader developer, design, document, or small-business offer. Limited to one hub sponsor at a time.</p></section>
+  </div>
+  <section style="margin: 2rem 0;">
+    <h2 style="color: var(--text-color);">What is included</h2>
+    <ul style="color: var(--text-muted); line-height: 1.9; padding-left: 1.3rem;">
+      <li>A visible <strong>Sponsored</strong> label and a link with <code>rel="sponsored"</code>.</li>
+      <li>A fixed 30-day pilot; no invented impression, click, lead, or conversion guarantees.</li>
+      <li>Current privacy-friendly traffic evidence available on request before purchase.</li>
+      <li>Editorial review for relevance, clarity, security, and accessibility.</li>
+    </ul>
+    <p style="color: var(--text-muted); line-height: 1.75;">Sponsorship does not buy search rankings, tool rankings, editorial reviews, user data, or followed links. Malware, deceptive claims, prohibited ad categories, and disguised advertising are not accepted. Rates are starting quotes, finalized in an insertion order; submitting this form does not charge you.</p>
+  </section>
+  <section class="workflow-info-card" id="inquiry">
+    <span class="workflow-eyebrow">Sponsorship inquiry</span>
+    <h2 style="margin: .6rem 0 1rem;">Tell us what you want to promote</h2>
+    <form action="https://formsubmit.co/support@100toolcrate.com" method="POST" style="display: grid; gap: 1rem;">
+      <input type="hidden" name="_subject" value="100ToolCrate sponsorship inquiry">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <label style="display:grid;gap:.4rem;color:var(--text-color);font-weight:650;">Name or company<input required name="company" autocomplete="organization" style="min-height:44px;padding:.75rem;border:1px solid var(--border-light);border-radius:.65rem;background:var(--bg-subtle);color:var(--text-color);"></label>
+      <label style="display:grid;gap:.4rem;color:var(--text-color);font-weight:650;">Work email<input required type="email" name="email" autocomplete="email" style="min-height:44px;padding:.75rem;border:1px solid var(--border-light);border-radius:.65rem;background:var(--bg-subtle);color:var(--text-color);"></label>
+      <label style="display:grid;gap:.4rem;color:var(--text-color);font-weight:650;">Website<input required type="url" name="website" inputmode="url" placeholder="https://" style="min-height:44px;padding:.75rem;border:1px solid var(--border-light);border-radius:.65rem;background:var(--bg-subtle);color:var(--text-color);"></label>
+      <label style="display:grid;gap:.4rem;color:var(--text-color);font-weight:650;">Placement<select name="placement" style="min-height:44px;padding:.75rem;border:1px solid var(--border-light);border-radius:.65rem;background:var(--bg-subtle);color:var(--text-color);"><option>Relevant workflow — 30-day pilot</option><option>Workflow hub — 30-day pilot</option><option>Not sure; recommend a fit</option></select></label>
+      <label style="display:grid;gap:.4rem;color:var(--text-color);font-weight:650;">Budget range<select name="budget" style="min-height:44px;padding:.75rem;border:1px solid var(--border-light);border-radius:.65rem;background:var(--bg-subtle);color:var(--text-color);"><option>$99–$248</option><option>$249–$499</option><option>$500+</option></select></label>
+      <label style="display:grid;gap:.4rem;color:var(--text-color);font-weight:650;">Offer and target workflow<textarea required name="message" rows="5" minlength="30" placeholder="What is the offer, who is it for, and which workflow or audience should it reach?" style="padding:.75rem;border:1px solid var(--border-light);border-radius:.65rem;background:var(--bg-subtle);color:var(--text-color);resize:vertical;"></textarea></label>
+      <button class="workflow-primary-link" type="submit" style="border:0;cursor:pointer;justify-self:start;">Send sponsorship inquiry</button>
+      <p style="margin:0;color:var(--text-muted);font-size:.78rem;line-height:1.6;">This form is delivered by FormSubmit to support@100toolcrate.com. Prefer email? <a href="mailto:support@100toolcrate.com?subject=Sponsorship%20inquiry" style="color:var(--primary);">Write directly</a>.</p>
+    </form>
+  </section>
+</div>`;
+
+const agentsContent = `
+<div class="static-page-content" style="max-width: 1050px; margin: 0 auto;">
+  <section class="workflow-hero">
+    <div><span class="workflow-eyebrow">REST + Model Context Protocol</span><h2 style="font-size: clamp(1.8rem,4vw,3rem); line-height: 1.1; margin: .6rem 0; color: var(--text-color);">Discoverable tools that agents can actually execute.</h2><p>${agentToolIds.size} deterministic text, JSON, time and calculation tools are available through a real server API. The other ${TOTAL_TOOL_COUNT - agentToolIds.size} file, canvas, camera and document tools remain browser-only because they need local user input and browser APIs.</p></div>
+    <div class="workflow-hero-meta"><div class="workflow-meta-item"><small>Discovery</small><strong>GET /api/v1/tools</strong></div><div class="workflow-meta-item"><small>MCP endpoint</small><strong>POST /api/mcp · 2025-06-18</strong></div></div>
+  </section>
+  <div class="workflow-two-col">
+    <section class="workflow-info-card"><h2>REST quick start</h2><p>List executable tools and their schemas:</p><pre class="agent-code">curl https://100toolcrate.com/api/v1/tools</pre><p>Format JSON with a real execution call:</p><pre class="agent-code">curl -X POST https://100toolcrate.com/api/v1/tools/json-formatter/execute \\
+  -H 'Content-Type: application/json' \\
+  -d '{"json":"{\\"ok\\":true}","indent":2}'</pre></section>
+    <section class="workflow-info-card"><h2>MCP quick start</h2><p>Connect a client to <code>https://100toolcrate.com/api/mcp</code>. The server supports initialize, ping, tools/list and tools/call over Streamable HTTP JSON responses.</p><pre class="agent-code">{"jsonrpc":"2.0","id":1,"method":"tools/call",
+ "params":{"name":"word-counter",
+ "arguments":{"text":"one two three"}}}</pre><p><a href="/.well-known/mcp/server-card.json" style="color:var(--primary);">Machine-readable server card</a> · <a href="/api/openapi.json" style="color:var(--primary);">OpenAPI specification</a></p></section>
+  </div>
+  <section class="workflow-info-card" style="margin: 1.5rem 0;"><h2>Data handling and limits</h2><p>Execution inputs and outputs are processed transiently and are not persisted by the execution endpoint. Do not send secrets, personal data, access tokens or regulated datasets. Requests are limited to 16 KB, results to 256 KB, and calls are rate limited. This is different from free browser tools, where supported file processing stays on your device, and from paid services, where files are transferred only through an agreed channel.</p></section>
+  <section data-agent-playground aria-labelledby="agent-playground-title">
+    <div class="section-header"><h2 id="agent-playground-title">Live API playground</h2><span class="workflow-save-status" id="agent-tool-status" role="status">Loading the real tool catalog…</span></div>
+    <div class="workflow-two-col">
+      <div class="workflow-info-card"><label style="display:grid;gap:.5rem;color:var(--text-color);font-weight:700;">Executable tool<select id="agent-tool-select" class="workflow-search" style="width:100%;"></select></label><p id="agent-tool-description" style="margin-top:1rem;"></p><label style="display:grid;gap:.5rem;color:var(--text-color);font-weight:700;">JSON arguments<textarea id="agent-tool-input" class="agent-input" rows="12" spellcheck="false">{}</textarea></label><button id="agent-tool-execute" type="button" class="workflow-primary-link" style="border:0;cursor:pointer;margin-top:1rem;">Execute on server</button></div>
+      <div class="workflow-info-card"><h3 style="margin-top:0;">Response</h3><pre id="agent-tool-output" class="agent-output" aria-live="polite">Waiting for the catalog.</pre><details><summary>Input schema</summary><pre id="agent-tool-schema" class="agent-output"></pre></details></div>
+    </div>
+  </section>
+  <section class="workflow-info-card" style="margin-top:1.5rem;"><h2>Need an integration delivered?</h2><p>The Agent Tool Integration service can wire up to three of these tools into one existing agent workflow, including validation, error handling and repeatable tests. It does not buy placement in ChatGPT, Claude, Gemini or any other agent's recommendations.</p><a class="workflow-primary-link" href="/services?service=agent-tool-integration">View integration scope — from $399</a></section>
+</div>`;
+
+const servicesContent = `
+<div data-services-catalog style="max-width: 1100px; margin: 0 auto;">
+  <script type="application/json" id="services-data">${JSON.stringify(servicesData).replace(/</g, '\\u003c')}</script>
+  <p style="font-size:1.05rem;line-height:1.8;">Productized, manually delivered work for people who would rather delegate than operate the tools themselves. Every engagement starts with scope approval. The estimate below is not a charge, a booking, or a guarantee of availability.</p>
+  <div class="workflow-grid" style="margin:2rem 0;">
+    ${servicesData.map(service => `<article class="workflow-info-card" id="${escapeHtml(service.slug)}"><span class="workflow-card-icon" aria-hidden="true"><span class="material-symbols-outlined">${escapeHtml(service.icon)}</span></span><span class="workflow-eyebrow">From $${service.price} USD</span><h2 style="margin:.6rem 0;">${escapeHtml(service.name)}</h2><p>${escapeHtml(service.summary)}</p><h3>Included</h3><ul class="workflow-settings">${service.deliverables.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul><p><strong>${escapeHtml(service.delivery)}</strong></p><details style="margin:1rem 0;"><summary>Requirements and exclusions</summary><p><strong>What we need:</strong> ${escapeHtml(service.requirements)}</p><p><strong>Not included:</strong> ${escapeHtml(service.notIncluded)}</p></details><button type="button" class="workflow-primary-link" style="border:0;cursor:pointer;" data-select-service="${escapeHtml(service.slug)}">Configure this service</button></article>`).join('\n')}
+  </div>
+  <section class="workflow-info-card" id="service-inquiry">
+    <span class="workflow-eyebrow">Scope estimator + inquiry</span><h2 style="margin:.6rem 0;">Build a written starting brief</h2>
+    <form action="https://formsubmit.co/support@100toolcrate.com" method="POST" style="display:grid;gap:1rem;">
+      <input type="hidden" name="_subject" value="100ToolCrate service inquiry"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <input type="hidden" name="selected_service"><input type="hidden" name="scope_estimate"><input type="hidden" name="selected_addons">
+      <label style="display:grid;gap:.45rem;font-weight:700;color:var(--text-color);">Service<select id="service-select" name="service" class="workflow-search" style="width:100%;"></select></label>
+      <div id="service-addons" style="display:grid;gap:.65rem;"></div>
+      <div class="workflow-progress-panel" style="margin:0;"><strong id="service-estimate" style="font-size:1.15rem;color:var(--text-color);"></strong><p id="service-summary" style="margin:.5rem 0 0;"></p></div>
+      <div class="workflow-two-col" style="margin:0;"><label style="display:grid;gap:.45rem;font-weight:700;color:var(--text-color);">Name<input required name="name" autocomplete="name" class="workflow-search" style="width:100%;"></label><label style="display:grid;gap:.45rem;font-weight:700;color:var(--text-color);">Work email<input required type="email" name="email" autocomplete="email" class="workflow-search" style="width:100%;"></label></div>
+      <label style="display:grid;gap:.45rem;font-weight:700;color:var(--text-color);">Website or project URL (optional)<input type="url" name="project_url" inputmode="url" placeholder="https://" class="workflow-search" style="width:100%;"></label>
+      <label style="display:grid;gap:.45rem;font-weight:700;color:var(--text-color);">What outcome do you need?<textarea required name="brief" rows="6" minlength="40" placeholder="Describe the current state, desired deliverable, constraints, and any deadline. Do not include passwords, secret keys or unnecessary personal data." class="agent-input"></textarea></label>
+      <label class="service-addon"><input required type="checkbox" name="terms_acknowledged" value="yes"><span>I understand this sends an inquiry through FormSubmit, does not take payment, and requires written scope confirmation before work or file transfer.</span></label>
+      <button type="submit" class="workflow-primary-link" style="border:0;cursor:pointer;justify-self:start;">Send inquiry for a written quote</button>
+    </form>
+  </section>
+  <section style="margin:2rem 0;"><h2>How engagement works</h2><ol style="line-height:1.9;padding-left:1.3rem;"><li>You send the brief; no card is charged.</li><li>We confirm fit, scope, price, delivery target and an approved data-transfer channel in writing.</li><li>Only after agreement do you provide access or files. Remove secrets and unnecessary personal data first.</li><li>You review the deliverables listed for the selected service. Ongoing work, refunds and change requests are governed by the written quote.</li></ol><p>Free browser tools remain free. Paid work is separate, and no ranking, agent-recommendation, revenue, acceptance or compliance outcome is guaranteed.</p></section>
+</div>`;
+
+const editorialContent = `
+<div class="static-page-content" style="max-width: 900px; margin: 0 auto;">
+  <p style="font-size:1.05rem;">This policy explains how 100ToolCrate handles accuracy, tool lifecycle, comparisons, authors, testing, monetization and corrections. It exists to make limitations visible rather than to imply certification.</p>
+  <h2>What we test</h2><p>The build validates every tool's registered handler, generated metadata, canonical URL, sitemap coverage and internal references. Backend tests exercise the real REST/MCP protocol, security boundaries, SQLite counters and deterministic execution functions. Production route tests check canonical URLs.</p><p>These checks do not prove that every file, browser, device, camera, PDF feature or third-party CDN response works. File-format support and practical size limits depend on the implementation and device. A page must not claim universal compatibility, lossless compression, guaranteed acceptance or “100% accuracy.”</p>
+  <h2>Who writes and reviews</h2><p>Existing blog bylines identify <strong>Max, site maintainer</strong>, based on the repository's authorship data; no academic, medical, legal, tax or other professional credential is implied. Generated layout and validation scripts assist publication, but a large number of pages is not treated as evidence of quality. We do not use fabricated reviewer names, credentials, testimonials, user counts or traffic figures.</p>
+  <h2>Tool lifecycle</h2><p>All ${TOTAL_TOOL_COUNT} current tools have registered browser handlers and recorded activity in the legacy aggregate counters. That small dataset is not enough to declare low-use tools unwanted. Tools are retired for verified obsolescence, unfixable security risk, or replacement by a maintained equivalent—not simply to make the catalog look smaller. Homepage placement is editorial and usage-informed; the full directory remains searchable.</p>
+  <h2>Comparison pages</h2><p>The previous five competitor-alternative pages measured approximately 83–84% similarity and included unverified pricing, limit and superiority claims. They are marked <code>noindex,follow</code>, removed from the sitemap and unlinked from primary navigation until each can be rewritten with dated primary-source research. They are not presented as independent reviews.</p>
+  <h2>Privacy distinctions</h2><ul><li><strong>Free browser tools:</strong> supported file/text transformations run locally; third-party library files may still be downloaded from CDNs.</li><li><strong>Public execution API/MCP:</strong> the selected text/data/calculation inputs are processed transiently on the server and are not persisted by that endpoint. Network infrastructure may keep standard logs.</li><li><strong>Contact, service and sponsor forms:</strong> submissions go to FormSubmit for delivery to the site operator.</li><li><strong>Paid service files:</strong> are not local-only. Transfer happens only after a written scope and approved channel are agreed.</li></ul>
+  <h2>Money and independence</h2><p>Revenue options include consent-gated AdSense, labeled sponsorships, productized services and future paid products. Advertising does not buy followed links, tool rankings, editorial reviews or search rankings. Prices and scopes are published where practical; no invented conversion, revenue or client results are displayed.</p>
+  <h2>Corrections</h2><p>Report a broken tool or incorrect claim through the <a href="/contact" style="color:var(--primary);">contact page</a>. Include the tool URL, browser, input type (not the sensitive file itself), expected behavior and observed error. Security reports should omit secrets and use the security-disclosure subject.</p>
+  <p><strong>Last policy review:</strong> 2026-11-10. This date reflects an actual editorial change, not an automatically refreshed “updated” label.</p>
+</div>`;
+
+writePage('agents.html', 'For AI Agents & Developers', agentsContent, {
+  seoTitle: 'AI Agent Tools API & MCP Server | 100ToolCrate',
+  description: `Discover and execute ${agentToolIds.size} real text, JSON, time and calculation tools through REST or MCP. Includes schemas, live playground, limits and data handling.`,
+  extraHead: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebAPI', name: '100ToolCrate Public Tool API', description: 'Deterministic public text, JSON, time and calculator execution tools.', documentation: 'https://100toolcrate.com/agents', endpointDescription: 'https://100toolcrate.com/api/openapi.json', termsOfService: 'https://100toolcrate.com/terms', provider: { '@type': 'Organization', name: '100ToolCrate', url: 'https://100toolcrate.com/' } }).replace(/</g, '\\u003c')}</script>`,
+  scripts: `<script src="/assets/js/agent-playground.js?v=${ASSET_VERSION}" defer></script>`
+});
+writePage('services.html', 'Done-for-You Digital Services', servicesContent, {
+  seoTitle: 'Agent Integration, Technical SEO, Image & Data Services | 100ToolCrate',
+  description: 'Scoped done-for-you services: AI agent integration, private VPS deployment, technical SEO, website image optimization and JSON/CSV cleanup. Request a written quote.',
+  extraHead: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: '100ToolCrate digital services', itemListElement: servicesData.map((service, index) => ({ '@type': 'ListItem', position: index + 1, item: { '@type': 'Service', name: service.name, description: service.summary, provider: { '@type': 'Organization', name: '100ToolCrate' }, offers: { '@type': 'Offer', priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: service.price, priceCurrency: 'USD' }, url: `https://100toolcrate.com/services?service=${service.slug}` } } })) }).replace(/</g, '\\u003c')}</script>`,
+  scripts: `<script src="/assets/js/services.js?v=${ASSET_VERSION}" defer></script>`
+});
+writePage('editorial-policy.html', 'Editorial, Testing & Monetization Policy', editorialContent, {
+  seoTitle: 'Editorial, Tool Testing & Monetization Policy | 100ToolCrate',
+  description: 'How 100ToolCrate handles accuracy, tool testing and retirement, authors, comparisons, privacy distinctions, monetization and corrections.'
+});
 writePage('about.html', 'About Us', aboutContent);
+writePage('advertise.html', 'Advertise', advertiseContent);
 writePage('privacy-policy.html', 'Privacy Policy', privacyContent);
 writePage('terms.html', 'Terms of Service', termsContent);
 writePage('disclaimer.html', 'Disclaimer', disclaimerContent);
@@ -1138,9 +1410,20 @@ const homeHtml = `<!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
   ${head}
-  <title>100ToolCrate - The Ultimate Free Online Tools App</title>
-  <meta name="description" content="100+ Free Online Tools in One Place - 100ToolCrate. Image edits, PDFs, Generators, Minifiers, and Calculators working locally in your browser.">
+  <title>Free Online Tools: PDF, Image, JSON & SEO | 100ToolCrate</title>
+  <meta name="description" content="Use 122 free, private browser tools for PDFs, images, text, JSON, SEO and QR codes. No uploads or sign-up, plus practical step-by-step workflows.">
+  <meta property="og:title" content="Free Online Tools & Practical Workflows | 100ToolCrate">
+  <meta property="og:description" content="Private, browser-based PDF, image, developer, SEO and QR tools—plus step-by-step workflows for real tasks.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://100toolcrate.com/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://100toolcrate.com/">
+  <script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Organization', '@id': 'https://100toolcrate.com/#organization', name: '100ToolCrate', url: 'https://100toolcrate.com/', logo: 'https://100toolcrate.com/assets/icon-512.png', email: 'support@100toolcrate.com', contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@100toolcrate.com', url: 'https://100toolcrate.com/contact' } },
+      { '@type': 'WebSite', '@id': 'https://100toolcrate.com/#website', name: '100ToolCrate', url: 'https://100toolcrate.com/', publisher: { '@id': 'https://100toolcrate.com/#organization' }, potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: 'https://100toolcrate.com/tools?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } }
+    ]
+  }).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
   ${header}
@@ -1152,7 +1435,7 @@ const homeHtml = `<!DOCTYPE html>
         The Utility Crate for Modern Creators
       </h1>
       <p class="hero-subtitle">
-        100+ free online tools for developers, designers, and students. No bloat, no ads, just precision engineering.
+        ${TOTAL_TOOL_COUNT} free online tools for developers, designers, and students. No uploads, no sign-up, just practical workflows and precise browser-based utilities.
       </p>
 
       <!-- Search Box -->
@@ -1178,26 +1461,30 @@ const homeHtml = `<!DOCTYPE html>
           View All <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
         </a>
       </div>
+      <p style="margin: -0.5rem 0 1.25rem; color: var(--text-muted); font-size: 0.88rem;">Ranked by the site's anonymous aggregate tool counters, not by estimated global traffic.</p>
       <div class="featured-bento-grid">
-        <!-- Featured Card 1 -->
-        <a href="/tools/image-compressor" class="bento-card">
-          <span class="card-category-badge" data-cat="image">IMAGE</span>
-          <div class="icon-box" style="color: #60A5FA; background-color: rgba(96, 165, 250, 0.12);">
-            <span class="material-symbols-outlined" style="font-size: 30px;">compress</span>
-          </div>
-          <h3>Image Compressor</h3>
-          <p>Lossless & lossy compression for PNG, JPEG, and WebP. Drastically reduce file size without losing quality.</p>
-        </a>
-        <!-- Featured Card 2 -->
-        <a href="/tools/json-formatter" class="bento-card">
-          <span class="card-category-badge" data-cat="dev">DEVELOPER</span>
-          <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
-            <span class="material-symbols-outlined" style="font-size: 30px;">data_object</span>
-          </div>
-          <h3>JSON Formatter</h3>
-          <p>Validate, format, and beautify your JSON data. Instantly spot errors and copy formatted output.</p>
-        </a>
+        ${popularTools.map(tool => getToolHtml(tool)).join('\n        ')}
       </div>
+    </section>
+
+    <!-- High-intent task workflows -->
+    <section class="most-used-section" style="margin-bottom: 3.5rem;" aria-labelledby="home-workflows-title">
+      <div class="section-header">
+        <div>
+          <span class="tool-section-kicker">Finish the whole task</span>
+          <h2 class="section-title" id="home-workflows-title">Step-by-step workflows</h2>
+        </div>
+        <a class="section-link" href="/workflows">Explore all ${workflowsData.length} <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span></a>
+      </div>
+      <p style="max-width: 720px; margin: -0.5rem 0 1.25rem; color: var(--text-muted); line-height: 1.7;">Follow a practical sequence instead of guessing which tool comes next. Progress stays on your device.</p>
+      <div class="workflow-home-grid">
+        ${workflowsData.slice(0, 4).map(workflow => workflowCard(workflow, 'h3')).join('')}
+      </div>
+    </section>
+
+    <section class="workflow-info-card" style="margin-bottom: 3.5rem; display: flex; gap: 1.25rem; align-items: center; justify-content: space-between; flex-wrap: wrap;" aria-labelledby="home-services-title">
+      <div style="max-width: 760px;"><span class="workflow-eyebrow">Prefer a done-for-you result?</span><h2 id="home-services-title" style="margin: .55rem 0; color: var(--text-color);">Delegate the workflow, not just the tool.</h2><p style="margin: 0; color: var(--text-muted); line-height: 1.7;">Scoped agent integrations, technical SEO remediation, image optimization and data cleanup—with explicit deliverables and no ranking or revenue promises. AI agents can also execute ${agentToolIds.size} tools through the public REST and MCP interfaces.</p></div>
+      <div style="display:flex;gap:.65rem;flex-wrap:wrap;"><a class="workflow-primary-link" href="/services">View services</a><a class="workflow-share" style="margin:0;" href="/agents">For AI agents</a></div>
     </section>
 
     <!-- Utility Grid -->
@@ -1205,11 +1492,15 @@ const homeHtml = `<!DOCTYPE html>
       <div class="section-header">
         <h2 class="section-title">Utility Grid</h2>
       </div>
+      <div class="section-header" style="margin-top: -1rem; margin-bottom: 1rem;">
+        <p style="color: var(--text-muted); margin: 0;">A focused starting set. The full directory and search include all ${TOTAL_TOOL_COUNT} tools.</p>
+        <a class="section-link" href="/tools">All ${TOTAL_TOOL_COUNT} tools <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span></a>
+      </div>
       <div class="tools-grid" id="featured-tools">
-        ${mixedToolsData.map((t, i) => getToolHtml(t, i)).join('')}
+        ${homepageTools.map((t, i) => getToolHtml(t, i)).join('')}
       </div>
       <div id="search-no-results" style="display:none; text-align: center; padding: 3rem; color: var(--text-muted);">
-        No tools found matching your search.
+        No featured tool matches. <a href="/tools" style="color: var(--primary);">Search the full directory</a>.
       </div>
     </section>
   </main>
@@ -1467,7 +1758,7 @@ const searchJsCode = `document.addEventListener('DOMContentLoaded', () => {
         const q = searchInput ? searchInput.value.trim() : '';
         if (!q) return;
 
-        if (toolsGrid) {
+        if (toolsGrid && toolsGrid.id !== 'featured-tools') {
             currentQuery = q.toLowerCase();
             showAllTools = true;
             currentFilter = 'all';
@@ -1570,6 +1861,195 @@ const searchJsCode = `document.addEventListener('DOMContentLoaded', () => {
 
 fs.writeFileSync(path.join(process.cwd(), 'assets/js/search.js'), searchJsCode);
 
+// Generate search-intent workflow pages from the individually authored dataset.
+function generateWorkflowPages() {
+  const outDir = path.join(process.cwd(), 'workflows');
+  fs.mkdirSync(outDir, { recursive: true });
+  const categories = [...new Set(workflowsData.map(workflow => workflow.category))];
+  const workflowScript = `<script src="/assets/js/workflows.js?v=${ASSET_VERSION}" defer></script>`;
+
+  const indexSchemas = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '100ToolCrate step-by-step workflows',
+    numberOfItems: workflowsData.length,
+    itemListElement: workflowsData.map((workflow, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: workflow.title,
+      url: `https://100toolcrate.com/workflows/${workflow.slug}`
+    }))
+  };
+
+  const indexHtml = `<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  ${head}
+  <title>Free Step-by-Step Online Tool Workflows | 100ToolCrate</title>
+  <meta name="description" content="Complete real tasks with free, private browser tools: prepare email PDFs, optimize product images, debug JSON, check SEO and build trackable QR campaigns.">
+  <meta property="og:title" content="Step-by-Step Online Tool Workflows">
+  <meta property="og:description" content="Practical, privacy-first workflows that connect the right free tools in the right order.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://100toolcrate.com/workflows">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://100toolcrate.com/workflows">
+  <script type="application/ld+json">${JSON.stringify(indexSchemas).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+  ${header}
+  <main class="main-content" id="main-content" tabindex="-1">
+    <section class="workflow-hero">
+      <div>
+        <span class="workflow-eyebrow">Task playbooks · ${workflowsData.length} guides</span>
+        <h1>Finish the task, not just one step.</h1>
+        <p>Each workflow connects proven browser tools in a deliberate order, with concrete settings, quality checks and common mistakes. No account, no uploads, and no artificial progress tracking—your checklist stays on this device.</p>
+      </div>
+      <div class="workflow-hero-meta">
+        <div class="workflow-meta-item"><small>Best for</small><strong>Recurring document, web, marketing and developer tasks</strong></div>
+        <div class="workflow-meta-item"><small>Privacy</small><strong>Files are processed locally; progress uses local browser storage</strong></div>
+      </div>
+    </section>
+    <div class="workflow-toolbar">
+      <input class="workflow-search" id="workflow-search" type="search" placeholder="Search workflows, outcomes or tools" aria-label="Search workflows">
+      <span class="workflow-result-count" id="workflow-result-count" role="status">${workflowsData.length} workflows</span>
+    </div>
+    <div class="workflow-filter-row" style="margin-bottom: 1.5rem;" aria-label="Filter workflows">
+      <button type="button" class="filter-btn active" data-workflow-filter="all" aria-pressed="true">All workflows</button>
+      ${categories.map(category => `<button type="button" class="filter-btn" data-workflow-filter="${escapeHtml(category)}" aria-pressed="false">${escapeHtml(category)}</button>`).join('\n      ')}
+    </div>
+    <div class="workflow-grid" data-workflow-grid>
+      ${workflowsData.map(workflow => workflowCard(workflow)).join('\n      ')}
+    </div>
+    <div class="workflow-info-card" id="workflow-no-results" hidden style="margin-top: 1rem; text-align: center; color: var(--text-muted);">No workflow matches those filters. Try a broader task or choose All workflows.</div>
+    ${renderSponsor('hub')}
+  </main>
+  ${footer}
+  ${workflowScript}
+</body>
+</html>`;
+  fs.writeFileSync(path.join(outDir, 'index.html'), stripLineEndWhitespace(indexHtml));
+
+  workflowsData.forEach(workflow => {
+    const canonical = `https://100toolcrate.com/workflows/${workflow.slug}`;
+    const related = (workflow.related || []).map(slug => workflowBySlug.get(slug)).filter(Boolean);
+    const stepsHtml = workflow.steps.map((step, index) => {
+      const tool = toolById.get(step.tool);
+      return `
+        <article class="workflow-step-card" id="step-${index + 1}">
+          <div class="workflow-step-head">
+            <span class="workflow-step-number" aria-hidden="true">${index + 1}</span>
+            <h2>${escapeHtml(step.title)}</h2>
+            <label class="workflow-check"><input type="checkbox" data-workflow-step="${index}" aria-label="Mark step ${index + 1} complete"><span>Done</span></label>
+          </div>
+          <div class="workflow-step-body">
+            <p>${escapeHtml(step.body)}</p>
+            <ul class="workflow-settings">${step.settings.map(setting => `<li>${escapeHtml(setting)}</li>`).join('')}</ul>
+            <a class="workflow-tool-link" href="/tools/${escapeHtml(step.tool)}" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>${escapeHtml(step.action)}<span class="sr-only"> using ${escapeHtml(tool.title)} (opens in a new tab)</span></a>
+            <div style="margin-top: 0.55rem; color: var(--text-muted); font-size: 0.78rem;">Tool: ${escapeHtml(tool.title)} · ${escapeHtml(tool.desc)}</div>
+          </div>
+        </article>`;
+    }).join('\n');
+
+    const faqsHtml = workflow.faqs.map(faq => `<details class="tool-faq-item"><summary class="tool-faq-question"><span>${escapeHtml(faq.q)}</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">${escapeHtml(faq.a)}</p></details>`).join('\n');
+    const schemas = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': canonical,
+          url: canonical,
+          name: workflow.seoTitle,
+          description: workflow.description,
+          isPartOf: { '@type': 'WebSite', name: '100ToolCrate', url: 'https://100toolcrate.com/' }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://100toolcrate.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Workflows', item: 'https://100toolcrate.com/workflows' },
+            { '@type': 'ListItem', position: 3, name: workflow.shortTitle, item: canonical }
+          ]
+        },
+        {
+          '@type': 'HowTo',
+          name: workflow.title,
+          description: workflow.description,
+          step: workflow.steps.map((step, index) => ({
+            '@type': 'HowToStep',
+            position: index + 1,
+            name: step.title,
+            text: `${step.body} ${step.settings.join('. ')}`,
+            url: `https://100toolcrate.com/tools/${step.tool}`
+          })),
+          tool: workflow.steps.map(step => ({ '@type': 'HowToTool', name: toolById.get(step.tool).title }))
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: workflow.faqs.map(faq => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: { '@type': 'Answer', text: faq.a }
+          }))
+        }
+      ]
+    };
+
+    const detailHtml = `<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  ${head}
+  <title>${escapeHtml(workflow.seoTitle)}</title>
+  <meta name="description" content="${escapeHtml(workflow.description)}">
+  <meta property="og:title" content="${escapeHtml(workflow.seoTitle)}">
+  <meta property="og:description" content="${escapeHtml(workflow.description)}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:site_name" content="100ToolCrate">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="${canonical}">
+  <script type="application/ld+json">${JSON.stringify(schemas, null, 2).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+  ${header}
+  <main class="main-content" id="main-content" tabindex="-1" data-workflow-slug="${escapeHtml(workflow.slug)}">
+    <nav class="breadcrumb-nav tool-breadcrumb" aria-label="Breadcrumb" style="margin-bottom: 1.25rem;"><a href="/">Home</a><span class="breadcrumb-sep" aria-hidden="true">/</span><a href="/workflows">Workflows</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span class="breadcrumb-current" aria-current="page">${escapeHtml(workflow.shortTitle)}</span></nav>
+    <header class="workflow-hero">
+      <div>
+        <span class="workflow-eyebrow">${escapeHtml(workflow.category)} workflow · ${workflow.steps.length} checked steps</span>
+        <h1>${escapeHtml(workflow.title)}</h1>
+        <p>${escapeHtml(workflow.description)}</p>
+      </div>
+      <div class="workflow-hero-meta">
+        <div class="workflow-meta-item"><small>Time needed</small><strong>${escapeHtml(workflow.duration)}</strong></div>
+        <div class="workflow-meta-item"><small>Useful for</small><strong>${escapeHtml(workflow.audience)}</strong></div>
+      </div>
+    </header>
+    <section class="workflow-progress-panel" aria-label="Workflow progress">
+      <div class="workflow-progress-top"><strong id="workflow-progress-text">0 of ${workflow.steps.length} steps complete</strong><span class="workflow-save-status" id="workflow-save-status" role="status">Saved only on this device</span></div>
+      <div class="workflow-progress-track" role="progressbar" aria-label="Completed steps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="workflow-progress-bar" id="workflow-progress-bar"></div></div>
+      <div class="workflow-progress-actions"><span class="workflow-save-status">Open each tool in a new tab, then mark the step done when the output is checked.</span><button class="workflow-reset" id="workflow-reset" type="button"><span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>Reset progress</button></div>
+    </section>
+    <div class="workflow-intro">${workflow.intro.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('\n')}</div>
+    ${renderSponsor(`workflow:${workflow.slug}`)}
+    <section class="workflow-step-list" aria-label="Workflow steps">${stepsHtml}</section>
+    <button class="workflow-share" type="button" data-share-workflow><span class="material-symbols-outlined" aria-hidden="true">share</span><span data-share-label>Share workflow</span></button>
+    <div class="workflow-two-col">
+      <section class="workflow-info-card"><h2>Mistakes to avoid</h2>${workflow.mistakes.map(mistake => `<div class="workflow-mistake"><strong>${escapeHtml(mistake.title)}</strong><p>${escapeHtml(mistake.body)}</p></div>`).join('')}</section>
+      <section class="workflow-info-card"><h2>Frequently asked questions</h2><div class="tool-faq-list">${faqsHtml}</div></section>
+    </div>
+    <section class="workflow-related-section"><div class="section-header"><h2>Related workflows</h2><a class="section-link" href="/workflows">View all</a></div><div class="workflow-home-grid">${related.map(item => workflowCard(item, 'h3')).join('')}</div></section>
+  </main>
+  ${footer}
+  ${workflowScript}
+</body>
+</html>`;
+    fs.writeFileSync(path.join(outDir, `${workflow.slug}.html`), stripLineEndWhitespace(detailHtml));
+  });
+  console.log(`Generated: workflows/index.html and ${workflowsData.length} workflow guides`);
+}
+
+generateWorkflowPages();
+
 // Generate sitemap.xml with extensionless canonical URLs (server 301s any stray .html)
 function generateSitemap() {
   const currentDate = SITE_LAST_UPDATED;
@@ -1578,23 +2058,24 @@ function generateSitemap() {
   sitemap += `  <url><loc>https://100toolcrate.com/tools</loc><changefreq>weekly</changefreq><priority>0.9</priority><lastmod>${currentDate}</lastmod></url>\n`;
   sitemap += `  <url><loc>https://100toolcrate.com/about</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${currentDate}</lastmod></url>\n`;
   sitemap += `  <url><loc>https://100toolcrate.com/contact</loc><changefreq>monthly</changefreq><priority>0.5</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/advertise</loc><changefreq>monthly</changefreq><priority>0.4</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/services</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/agents</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  sitemap += `  <url><loc>https://100toolcrate.com/editorial-policy</loc><changefreq>monthly</changefreq><priority>0.4</priority><lastmod>${currentDate}</lastmod></url>\n`;
   sitemap += `  <url><loc>https://100toolcrate.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${currentDate}</lastmod></url>\n`;
   sitemap += `  <url><loc>https://100toolcrate.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${currentDate}</lastmod></url>\n`;
   sitemap += `  <url><loc>https://100toolcrate.com/disclaimer</loc><changefreq>yearly</changefreq><priority>0.3</priority><lastmod>${currentDate}</lastmod></url>\n`;
 
-  const alternatives = [
-    'smallseotools-alternative',
-    'ilovepdf-alternative',
-    '10015-io-alternative',
-    'tinywow-alternative',
-    'duplichecker-alternative'
-  ];
-  alternatives.forEach(alt => {
-    sitemap += `  <url><loc>https://100toolcrate.com/alternatives/${alt}</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${currentDate}</lastmod></url>\n`;
-  });
+  // Duplicate competitor-alternative pages are noindex and deliberately excluded
+  // until they are individually researched and rewritten. See tool-strategy.json.
 
   toolsData.forEach(tool => {
     sitemap += `  <url><loc>https://100toolcrate.com/tools/${tool.id}</loc><changefreq>monthly</changefreq><priority>0.7</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  });
+
+  sitemap += `  <url><loc>https://100toolcrate.com/workflows</loc><changefreq>weekly</changefreq><priority>0.9</priority><lastmod>${currentDate}</lastmod></url>\n`;
+  workflowsData.forEach(workflow => {
+    sitemap += `  <url><loc>https://100toolcrate.com/workflows/${workflow.slug}</loc><changefreq>monthly</changefreq><priority>0.8</priority><lastmod>${currentDate}</lastmod></url>\n`;
   });
 
   sitemap += `  <url><loc>https://100toolcrate.com/blog</loc><changefreq>weekly</changefreq><priority>0.9</priority><lastmod>${currentDate}</lastmod></url>\n`;

@@ -18,8 +18,10 @@
     "express": "^4.21.2",
     "express-rate-limit": "^8.5.2",
     "front-matter": "^4.0.2",
-    "googleapis": "^173.0.0",
     "helmet": "^8.2.0",
     "marked": "^18.0.5"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^12.11.1"
   }
 }

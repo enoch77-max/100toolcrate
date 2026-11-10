@@ -20,16 +20,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-10-v87-pwa">
-
-<script src="/assets/js/theme.js?v=2026-11-10-v87-pwa"></script>
-<script src="/assets/js/pwa.js?v=2026-11-10-v87-pwa" defer></script>
-<script src="/assets/js/webmcp.js?v=2026-11-10-v87-pwa" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-10-v88-agent-growth">
+<script>window.TC_ADSENSE_CLIENT="ca-pub-5986395187107423";</script>
+<script src="/assets/js/monetization.js?v=2026-11-10-v88-agent-growth" defer></script>
+<script src="/assets/js/theme.js?v=2026-11-10-v88-agent-growth"></script>
+<script src="/assets/js/pwa.js?v=2026-11-10-v88-agent-growth" defer></script>
+<script src="/assets/js/webmcp.js?v=2026-11-10-v88-agent-growth" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>All Tools - 100ToolCrate</title>
   <meta name="description" content="Browse 120+ free, private, browser-based tools - image, PDF, text, SEO, QR, calculators, productivity timers and developer utilities. No sign-up, 100% client-side.">
   <link rel="canonical" href="https://100toolcrate.com/tools">
+<link rel="alternate" type="application/rss+xml" title="100ToolCrate Blog" href="/feed.xml" data-growth-rss>
+<meta property="og:image" content="https://100toolcrate.com/assets/pwa/screenshot-wide.png">
+<meta name="twitter:image" content="https://100toolcrate.com/assets/pwa/screenshot-wide.png">
 </head>
 <body>
 
@@ -60,6 +64,8 @@
           <a href="/tools?cat=personality">Personality Tests</a>
         </div>
       </div>
+      <a href="/workflows">Workflows</a>
+      <a href="/services">Services</a>
       <a href="/blog">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
@@ -97,6 +103,10 @@
       <a href="/tools" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">star</span>
         Popular
+      </a>
+      <a href="/workflows" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">checklist</span>
+        Workflows
       </a>
       <a href="/blog" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">article</span>
@@ -216,14 +226,14 @@
         <span class="material-symbols-outlined" style="font-size: 26px;">compress</span>
       </div>
       <h3>Image Compressor</h3>
-      <p>Compress JPG, PNG, and WebP images locally in your browser.</p>
+      <p>Compress one image at a time in your browser with adjustable quality and a local before/after preview.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-merger" data-category="pdf" data-tool-id="pdf-merger">
       <span class="card-category-badge" data-cat="pdf">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
         <span class="material-symbols-outlined" style="font-size: 26px;">merge_type</span>
       </div>
       <h3>PDF Merger</h3>
-      <p>Combine multiple PDF files into one A4-sized PDF.</p>
+      <p>Combine selected PDF files into one document in your browser, with a visible merge queue and no account required.</p>
     </a><a class="tool-card bento-card" href="/tools/paragraph-counter" data-category="text" data-tool-id="paragraph-counter">
       <span class="card-category-badge" data-cat="text">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
@@ -342,14 +352,14 @@
         <span class="material-symbols-outlined" style="font-size: 26px;">transform</span>
       </div>
       <h3>JPG to PNG Converter</h3>
-      <p>Convert JPG files to PNG format with transparency support.</p>
+      <p>Convert JPG to PNG locally for workflows that need PNG output; conversion does not create transparency or restore lost detail.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-compressor" data-category="pdf" data-tool-id="pdf-compressor">
       <span class="card-category-badge" data-cat="pdf">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
         <span class="material-symbols-outlined" style="font-size: 26px;">picture_in_picture</span>
       </div>
       <h3>PDF Compressor</h3>
-      <p>Reduce the file size of your PDF documents.</p>
+      <p>Reduce PDF file size locally, then inspect text, signatures, images and page integrity before sharing the output.</p>
     </a><a class="tool-card bento-card" href="/tools/character-counter" data-category="text" data-tool-id="character-counter">
       <span class="card-category-badge" data-cat="text">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
@@ -468,7 +478,7 @@
         <span class="material-symbols-outlined" style="font-size: 26px;">preview</span>
       </div>
       <h3>Open Graph Previewer</h3>
-      <p>Preview how your website looks on social media.</p>
+      <p>Inspect social metadata through a bounded server fetcher, with explicit network, privacy and platform-rendering limitations.</p>
     </a><a class="tool-card bento-card" href="/tools/whatsapp-link" data-category="qr" data-tool-id="whatsapp-link">
       <span class="card-category-badge" data-cat="qr">QR</span>
       <div class="icon-box" style="color: #818CF8; background-color: rgba(129, 140, 248, 0.12);">
@@ -614,8 +624,8 @@
       <div class="icon-box" style="color: #818CF8; background-color: rgba(129, 140, 248, 0.12);">
         <span class="material-symbols-outlined" style="font-size: 26px;">link_sharp</span>
       </div>
-      <h3>Short Clean Link Display Tool</h3>
-      <p>Format and display long links cleanly.</p>
+      <h3>Clean Link Display</h3>
+      <p>Format a readable link label from a valid URL without creating a redirect or sending it to a shortening service.</p>
     </a><a class="tool-card bento-card" href="/tools/html-beautifier" data-category="dev" data-tool-id="html-beautifier">
       <span class="card-category-badge" data-cat="dev">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
@@ -635,8 +645,8 @@
       <div class="icon-box" style="color: #60A5FA; background-color: rgba(96, 165, 250, 0.12);">
         <span class="material-symbols-outlined" style="font-size: 26px;">badge</span>
       </div>
-      <h3>Passport Photo Size Maker</h3>
-      <p>Resize images to standard passport photo sizes.</p>
+      <h3>2×2 Passport Photo Cropper</h3>
+      <p>Create a centered 600×600 square JPEG for applications that specifically request a 2×2-inch photo at 300 DPI.</p>
     </a><a class="tool-card bento-card" href="/tools/pdf-reorder" data-category="pdf" data-tool-id="pdf-reorder">
       <span class="card-category-badge" data-cat="pdf">PDF</span>
       <div class="icon-box" style="color: #FB7185; background-color: rgba(251, 113, 133, 0.12);">
@@ -720,7 +730,7 @@
         <span class="material-symbols-outlined" style="font-size: 26px;">format_list_numbered</span>
       </div>
       <h3>PDF Page Counter</h3>
-      <p>Count the total number of pages in a PDF file.</p>
+      <p>Read the page count from a supported PDF in your browser and get a clear error when the document cannot be parsed.</p>
     </a><a class="tool-card bento-card" href="/tools/text-diff" data-category="text" data-tool-id="text-diff">
       <span class="card-category-badge" data-cat="text">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
@@ -853,7 +863,7 @@
         <span class="material-symbols-outlined" style="font-size: 26px;">lock</span>
       </div>
       <h3>PDF Lock Tool</h3>
-      <p>Secure your PDF with a password.</p>
+      <p>Add password-based PDF encryption locally, then verify viewer compatibility and store the password through a separate secure channel.</p>
     </a><a class="tool-card bento-card" href="/tools/base64-encoder" data-category="text" data-tool-id="base64-encoder">
       <span class="card-category-badge" data-cat="text">TEXT</span>
       <div class="icon-box" style="color: #EAB308; background-color: rgba(234, 179, 8, 0.12);">
@@ -1014,7 +1024,7 @@
         <span class="material-symbols-outlined" style="font-size: 26px;">add_to_photos</span>
       </div>
       <h3>Image to URL</h3>
-      <p>Create temporary browser image URLs and data URLs with automatic 2 MB compression.</p>
+      <p>Generate local blob and data URLs for development and embedding; no image hosting or public share link is created.</p>
     </a><a class="tool-card bento-card" href="/tools/sql-formatter" data-category="dev" data-tool-id="sql-formatter">
       <span class="card-category-badge" data-cat="dev">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
@@ -1049,7 +1059,7 @@
         <span class="material-symbols-outlined" style="font-size: 26px;">token</span>
       </div>
       <h3>LLM Token Counter &amp; Cost Estimator</h3>
-      <p>Estimate tokens for GPT, Claude, Gemini and DeepSeek prompts, and calculate input/output API cost before you hit send.</p>
+      <p>Estimate text token usage and cost for planning; verify exact billing with the target model tokenizer and current provider pricing.</p>
     </a><a class="tool-card bento-card" href="/tools/jwt-decoder" data-category="dev" data-tool-id="jwt-decoder">
       <span class="card-category-badge" data-cat="dev">DEV</span>
       <div class="icon-box" style="color: #06B6D4; background-color: rgba(6, 182, 212, 0.12);">
@@ -1078,15 +1088,15 @@
         <div class="feature-icon" style="color: #8B5CF6;">
           <span class="material-symbols-outlined">auto_fix_high</span>
         </div>
-        <div class="feature-title">100% Free</div>
-        <div class="feature-sub">No hidden fees ever.</div>
+        <div class="feature-title">Free Core Tools</div>
+        <div class="feature-sub">No fee for core tool use.</div>
       </div>
       <div class="footer-feature-item">
         <div class="feature-icon" style="color: #06B6D4;">
           <span class="material-symbols-outlined">shield_lock</span>
         </div>
         <div class="feature-title">Privacy First</div>
-        <div class="feature-sub">Files deleted locally.</div>
+        <div class="feature-sub">Files stay on your device.</div>
       </div>
       <div class="footer-feature-item">
         <div class="feature-icon" style="color: #F43F5E;">
@@ -1111,7 +1121,7 @@
         <h3 class="footer-brand-name">100ToolCrate</h3>
         <p class="footer-brand-desc">
           Precision built utilities for the modern web.<br>
-          Always free, always private.
+          Free core tools. Local-first processing.
         </p>
         <div class="footer-brand-copyright">
           © 2026 100ToolCrate.
@@ -1123,22 +1133,28 @@
           <span class="footer-col-heading">NAVIGATION</span>
           <a href="/">Home</a>
           <a href="/tools">All Tools</a>
+          <a href="/workflows">Workflows</a>
           <a href="/blog">Blog</a>
           <a href="/about">About Us</a>
           <a href="/contact">Contact Us</a>
+          <a href="/advertise">Advertise</a>
         </div>
         <div class="footer-nav-col">
-          <span class="footer-col-heading">ALTERNATIVES</span>
-          <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
-          <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
-          <a href="/alternatives/10015-io-alternative">10015.io</a>
-          <a href="/alternatives/tinywow-alternative">TinyWow</a>
+          <span class="footer-col-heading">FOR BUILDERS</span>
+          <a href="/agents">AI agent API & MCP</a>
+          <a href="/services">Done-for-you services</a>
+          <a href="/advertise">Sponsorships</a>
+          <a href="/editorial-policy">Editorial policy</a>
         </div>
         <div class="footer-nav-col">
           <span class="footer-col-heading">PLATFORM</span>
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms">Terms of Service</a>
           <a href="/disclaimer">Disclaimer</a>
+          <button type="button" class="pwa-install-link" data-ad-choices>
+            <span class="material-symbols-outlined" aria-hidden="true">ad_group</span>
+            Ad choices
+          </button>
           <button type="button" class="pwa-install-link" data-pwa-install>
             <span class="material-symbols-outlined" aria-hidden="true">install_mobile</span>
             Install app
@@ -1148,8 +1164,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-11-10-v87-pwa" defer></script>
+<script src="/assets/js/main.js?v=2026-11-10-v88-agent-growth" defer></script>
 
-  <script src="/assets/js/search.js?v=2026-11-10-v87-pwa" defer></script>
+  <script src="/assets/js/search.js?v=2026-11-10-v88-agent-growth" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ const postsDir = path.resolve(__dirname, '../content/posts');
 const outDir = path.resolve(__dirname, '../blog');
 const templatePath = path.resolve(__dirname, '../content/templates/post.html');
 const indexTemplatePath = path.resolve(__dirname, '../content/templates/index.html');
-const ASSET_VERSION = '2026-11-10-v87-pwa';
+const ASSET_VERSION = '2026-11-10-v88-agent-growth';
 const SITE_LAST_UPDATED = '2026-11-10';
 
 // Ensure directories exist
@@ -89,6 +89,17 @@ fs.readdirSync(postsDir).forEach(file => {
       .replace(/{{URL}}/g, escapeHtml(postUrl))
       .replace(/2026-07-22-v73-blog-redesign|2026-11-03-v79-qa-overhaul/g, ASSET_VERSION);
 
+    const articleSchema = {
+      '@context': 'https://schema.org', '@type': 'Article', headline: title,
+      description, datePublished: String(date), dateModified: String(date),
+      author: { '@type': 'Person', name: parsed.attributes.author || 'Max' },
+      publisher: { '@type': 'Organization', name: '100ToolCrate', url: 'https://100toolcrate.com/' },
+      mainEntityOfPage: postUrl
+    };
+    if (image) articleSchema.image = new URL(image, 'https://100toolcrate.com/').href;
+    const articleHead = `<meta property="article:published_time" content="${escapeHtml(String(date))}">\n<script type="application/ld+json">${JSON.stringify(articleSchema).replace(/</g, '\\u003c')}</script>`;
+    finalHtml = finalHtml.replace(/<\/head>/i, `${articleHead}\n</head>`);
+
     fs.writeFileSync(outPath, finalHtml);
     console.log(`Generated: blog/${slug}.html`);
 
@@ -106,6 +117,32 @@ fs.readdirSync(postsDir).forEach(file => {
 
 // Sort posts by date descending
 posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+// A real RSS feed gives feed readers and discovery services a canonical update
+// source. Dates come from post front matter, never from an artificial build time.
+function escapeXml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+const latestPostDate = posts.length && !Number.isNaN(Date.parse(posts[0].date))
+  ? new Date(posts[0].date).toUTCString()
+  : new Date(`${SITE_LAST_UPDATED}T00:00:00Z`).toUTCString();
+const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>100ToolCrate Blog</title>
+<link>https://100toolcrate.com/blog</link>
+<description>Practical guides for private, browser-based PDF, image, developer and SEO workflows.</description>
+<language>en</language><lastBuildDate>${latestPostDate}</lastBuildDate>
+<atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://100toolcrate.com/feed.xml" rel="self" type="application/rss+xml"/>
+${posts.map(post => {
+  const url = `https://100toolcrate.com/blog/${post.slug}`;
+  const date = Number.isNaN(Date.parse(post.date)) ? new Date(`${SITE_LAST_UPDATED}T00:00:00Z`) : new Date(post.date);
+  return `<item><title>${escapeXml(post.title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><pubDate>${date.toUTCString()}</pubDate><description>${escapeXml(post.description)}</description><category>${escapeXml(post.category)}</category></item>`;
+}).join('\n')}
+</channel></rss>`;
+fs.writeFileSync(path.resolve(__dirname, '../feed.xml'), feed);
+console.log(`Generated: feed.xml (${posts.length} posts)`);
 
 // Build Featured Hero (Most Recent Post)
 let featuredHeroHtml = '';
@@ -191,3 +228,10 @@ let finalIndexHtml = indexTemplate
 fs.writeFileSync(path.join(outDir, 'index.html'), finalIndexHtml);
 console.log('Generated: blog/index.html');
 // Note: sitemap.xml is generated exclusively by generator.js (single source of truth).
+
+// Final build steps: synchronize acquisition/monetization metadata, emit a
+// preview-safe self-contained dist/ bundle, then prepare Cloudflare Pages
+// routing, discovery documents and an automatically regenerated sitemap.
+await import('./growth-build.mjs');
+await import('./inline-assets.mjs');
+await import('./cloudflare-pages.mjs');

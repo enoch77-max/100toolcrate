@@ -21,11 +21,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-10-v87-pwa">
-
-<script src="/assets/js/theme.js?v=2026-11-10-v87-pwa"></script>
-<script src="/assets/js/pwa.js?v=2026-11-10-v87-pwa" defer></script>
-<script src="/assets/js/webmcp.js?v=2026-11-10-v87-pwa" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-10-v88-agent-growth">
+<script>window.TC_ADSENSE_CLIENT="ca-pub-5986395187107423";</script>
+<script src="/assets/js/monetization.js?v=2026-11-10-v88-agent-growth" defer></script>
+<script src="/assets/js/theme.js?v=2026-11-10-v88-agent-growth"></script>
+<script src="/assets/js/pwa.js?v=2026-11-10-v88-agent-growth" defer></script>
+<script src="/assets/js/webmcp.js?v=2026-11-10-v88-agent-growth" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Free URL Encoder/Decoder Online Tool</title>
@@ -57,6 +58,30 @@
   },
   {
     "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://100toolcrate.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://100toolcrate.com/tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "URL Encoder/Decoder",
+        "item": "https://100toolcrate.com/tools/url-encoder"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
       {
@@ -72,7 +97,7 @@
         "name": "Is this URL Encoder/Decoder tool free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, our online URL Encoder/Decoder tool is completely free to use. You can encode and decode as many URL strings as you need without any cost or subscription. There are no hidden fees or limitations on usage."
+          "text": "Yes, our online URL Encoder/Decoder tool is completely free to use. You can encode and decode as many URL strings as you need without any cost or subscription. There are no subscription required or limitations on usage."
         }
       },
       {
@@ -87,6 +112,9 @@
   }
 ]
   </script>
+<link rel="alternate" type="application/rss+xml" title="100ToolCrate Blog" href="/feed.xml" data-growth-rss>
+<meta property="og:image" content="https://100toolcrate.com/assets/pwa/screenshot-wide.png">
+<meta name="twitter:image" content="https://100toolcrate.com/assets/pwa/screenshot-wide.png">
 </head>
 <body>
 
@@ -117,6 +145,8 @@
           <a href="/tools?cat=personality">Personality Tests</a>
         </div>
       </div>
+      <a href="/workflows">Workflows</a>
+      <a href="/services">Services</a>
       <a href="/blog">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
@@ -154,6 +184,10 @@
       <a href="/tools" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">star</span>
         Popular
+      </a>
+      <a href="/workflows" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">checklist</span>
+        Workflows
       </a>
       <a href="/blog" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">article</span>
@@ -305,37 +339,13 @@
 
     <section class="tool-info-card" aria-label="About this tool">
 
-    <div class="tool-section-head">
-      <span class="tool-section-kicker">Guide</span>
-      <h2>About URL Encoder/Decoder</h2>
-    </div>
-    <p class="tool-about-text">Safely encode and decode URL strings. Everything runs directly inside your browser, so no files or text are sent to an external server. That keeps your content private and makes the tool respond instantly.</p>
-    <div class="tool-howto">
-      <h3>How to use it</h3>
-      <ol class="tool-steps">
-        <li>
-          <span class="tool-step-num" aria-hidden="true">1</span>
-          <div class="tool-step-copy">
-            <strong>Add your input</strong>
-            <p>Paste or type your text directly into the editor.</p>
-          </div>
-        </li>
-        <li>
-          <span class="tool-step-num" aria-hidden="true">2</span>
-          <div class="tool-step-copy">
-            <strong>Adjust the settings</strong>
-            <p>Fine-tune the options until the live preview matches what you need.</p>
-          </div>
-        </li>
-        <li>
-          <span class="tool-step-num" aria-hidden="true">3</span>
-          <div class="tool-step-copy">
-            <strong>Copy or download the result</strong>
-            <p>Use the actions in the workspace to copy the output or save it to your device.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
+      <div class="tool-section-head">
+        <span class="tool-section-kicker">In-depth guide</span>
+        <h2>About URL Encoder/Decoder</h2>
+      </div>
+      <div class="tool-authored-content"><h2>What is URL Encoding and Decoding?</h2><p>URL encoding, also known as Percent-encoding, is a mechanism for encoding information in a Uniform Resource Identifier (URI) under certain circumstances. It's a vital process in web development and data transmission to ensure that URLs remain valid and correctly interpreted by web servers and browsers. This process involves replacing unsafe ASCII characters with a "%" followed by two hexadecimal digits. Characters like spaces, question marks, ampersands, and slashes often need to be encoded as they have special meanings within a URL structure.</p><h3>Why is URL Encoding Essential?</h3><p>The primary reason for URL encoding is to prevent misinterpretation of special characters. For instance, a space character in a URL would typically terminate the URL string prematurely or cause an error. Encoding transforms it into "%20". Similarly, characters such as `&amp;` (ampersand), `=` (equals sign), `?` (question mark), and `/` (forward slash) have reserved meanings in URLs. If they appear in a query parameter or path segment as data rather than separators, they must be encoded to preserve the URL's integrity and ensure accurate data transmission. Our free online URL Encoder/Decoder simplifies this complex process, allowing you to safely prepare or interpret URL components.</p><h2>How to Use Our Free URL Encoder/Decoder Tool</h2><p>Our online URL Encoder/Decoder tool is designed for simplicity and efficiency. Follow these easy steps to encode or decode your URL strings:</p><ul><li><strong>Step 1: Input Your String:</strong> Paste the URL string, query parameter, or any text you wish to process into the designated input box.</li><li><strong>Step 2: Choose Your Operation:</strong> Click the "Encode" button if you need to convert plain text or a raw URL into its percent-encoded format. Click "Decode" if you have an encoded string and want to revert it to its original, human-readable form.</li><li><strong>Step 3: Copy Your Result:</strong> The processed output will instantly appear in the results area. You can then easily copy it to your clipboard for immediate use.</li></ul><h2>Why Choose Our URL Encoder/Decoder?</h2><p>When it comes to handling URL strings, accuracy and speed are paramount. Our tool stands out as a practical option for several reasons:</p><ul><li><strong>Completely Free:</strong> Access all features without any cost or subscription.</li><li><strong>User-Friendly Interface:</strong> Designed for ease of use, even for beginners.</li><li><strong>Instant Results:</strong> Get your encoded or decoded strings in a blink, saving you valuable time.</li><li><strong>No Installation Required:</strong> As an online tool, there's nothing to download or install. Use it directly from your web browser.</li><li><strong>Secure &amp; Private:</strong> We process your data locally where possible or ensure secure transmission. We do not store any of your input data.</li><li><strong>Cross-Platform Compatibility:</strong> Works seamlessly on any operating system or device with a web browser.</li></ul><h2>Key Features of Our Online Tool</h2><p>Our URL Encoder/Decoder is packed with features designed to make your web development tasks easier:</p><ul><li><strong>Dual Functionality:</strong> Effortlessly switch between encoding and decoding URL components.</li><li><strong>Broad Character Support:</strong> Handles a wide range of characters, ensuring proper encoding for various languages and symbols.</li><li><strong>Clipboard Integration:</strong> Quick copy-to-clipboard functionality for convenient workflow.</li><li><strong>Real-time Processing:</strong> See results instantly as you type or paste.</li><li><strong>Clean &amp; Minimalist Design:</strong> Focus on your task without distractions.</li></ul><p>Whether you're a web developer troubleshooting URLs, an SEO specialist analyzing web queries, or simply someone who needs to safely handle web addresses, our URL Encoder/Decoder tool is your reliable partner. Bookmark it today for all your URL string manipulation needs!</p></div>
+
+      <p style="margin-top:1rem;"><a class="workflow-share" style="margin:0;" href="/agents#url-encoder"><span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>Run through the agent API</a></p>
 
     </section>
 
@@ -345,7 +355,7 @@
         <h2>Frequently asked questions</h2>
       </div>
       <div class="tool-faq-list">
-        <details class="tool-faq-item"><summary class="tool-faq-question"><span>Why do I need to encode URLs?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">URL encoding is crucial to ensure that special characters (like spaces, `&amp;amp;`, `?`, `/`) within a URL are correctly interpreted by web servers and browsers. It prevents these characters, which have reserved meanings, from breaking the URL structure or causing data misinterpretation. Encoding makes URLs safe for transmission.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>Is this URL Encoder/Decoder tool free?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Yes, our online URL Encoder/Decoder tool is completely free to use. You can encode and decode as many URL strings as you need without any cost or subscription. There are no hidden fees or limitations on usage.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>Is my data safe when using this tool?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Absolutely. Our tool processes your input locally in your browser where possible or through secure connections. We prioritize user privacy and do not store any of the URL strings or data you enter into the tool. Your information remains private.</p></details>
+        <details class="tool-faq-item"><summary class="tool-faq-question"><span>Why do I need to encode URLs?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">URL encoding is crucial to ensure that special characters (like spaces, `&amp;amp;`, `?`, `/`) within a URL are correctly interpreted by web servers and browsers. It prevents these characters, which have reserved meanings, from breaking the URL structure or causing data misinterpretation. Encoding makes URLs safe for transmission.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>Is this URL Encoder/Decoder tool free?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Yes, our online URL Encoder/Decoder tool is completely free to use. You can encode and decode as many URL strings as you need without any cost or subscription. There are no subscription required or limitations on usage.</p></details><details class="tool-faq-item"><summary class="tool-faq-question"><span>Is my data safe when using this tool?</span><span class="material-symbols-outlined tool-faq-icon" aria-hidden="true">add</span></summary><p class="tool-faq-answer">Absolutely. Our tool processes your input locally in your browser where possible or through secure connections. We prioritize user privacy and do not store any of the URL strings or data you enter into the tool. Your information remains private.</p></details>
       </div>
     </section>
 
@@ -413,6 +423,7 @@
     </section>
 
     </div>
+
   </main>
 
 <footer class="site-footer">
@@ -422,15 +433,15 @@
         <div class="feature-icon" style="color: #8B5CF6;">
           <span class="material-symbols-outlined">auto_fix_high</span>
         </div>
-        <div class="feature-title">100% Free</div>
-        <div class="feature-sub">No hidden fees ever.</div>
+        <div class="feature-title">Free Core Tools</div>
+        <div class="feature-sub">No fee for core tool use.</div>
       </div>
       <div class="footer-feature-item">
         <div class="feature-icon" style="color: #06B6D4;">
           <span class="material-symbols-outlined">shield_lock</span>
         </div>
         <div class="feature-title">Privacy First</div>
-        <div class="feature-sub">Files deleted locally.</div>
+        <div class="feature-sub">Files stay on your device.</div>
       </div>
       <div class="footer-feature-item">
         <div class="feature-icon" style="color: #F43F5E;">
@@ -455,7 +466,7 @@
         <h3 class="footer-brand-name">100ToolCrate</h3>
         <p class="footer-brand-desc">
           Precision built utilities for the modern web.<br>
-          Always free, always private.
+          Free core tools. Local-first processing.
         </p>
         <div class="footer-brand-copyright">
           © 2026 100ToolCrate.
@@ -467,22 +478,28 @@
           <span class="footer-col-heading">NAVIGATION</span>
           <a href="/">Home</a>
           <a href="/tools">All Tools</a>
+          <a href="/workflows">Workflows</a>
           <a href="/blog">Blog</a>
           <a href="/about">About Us</a>
           <a href="/contact">Contact Us</a>
+          <a href="/advertise">Advertise</a>
         </div>
         <div class="footer-nav-col">
-          <span class="footer-col-heading">ALTERNATIVES</span>
-          <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
-          <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
-          <a href="/alternatives/10015-io-alternative">10015.io</a>
-          <a href="/alternatives/tinywow-alternative">TinyWow</a>
+          <span class="footer-col-heading">FOR BUILDERS</span>
+          <a href="/agents">AI agent API & MCP</a>
+          <a href="/services">Done-for-you services</a>
+          <a href="/advertise">Sponsorships</a>
+          <a href="/editorial-policy">Editorial policy</a>
         </div>
         <div class="footer-nav-col">
           <span class="footer-col-heading">PLATFORM</span>
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms">Terms of Service</a>
           <a href="/disclaimer">Disclaimer</a>
+          <button type="button" class="pwa-install-link" data-ad-choices>
+            <span class="material-symbols-outlined" aria-hidden="true">ad_group</span>
+            Ad choices
+          </button>
           <button type="button" class="pwa-install-link" data-pwa-install>
             <span class="material-symbols-outlined" aria-hidden="true">install_mobile</span>
             Install app
@@ -492,8 +509,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-11-10-v87-pwa" defer></script>
+<script src="/assets/js/main.js?v=2026-11-10-v88-agent-growth" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-11-10-v87-pwa" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-11-10-v88-agent-growth" defer></script>
 </body>
 </html>

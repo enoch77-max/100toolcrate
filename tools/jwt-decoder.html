@@ -21,11 +21,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-10-v87-pwa">
-
-<script src="/assets/js/theme.js?v=2026-11-10-v87-pwa"></script>
-<script src="/assets/js/pwa.js?v=2026-11-10-v87-pwa" defer></script>
-<script src="/assets/js/webmcp.js?v=2026-11-10-v87-pwa" defer></script>
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-10-v88-agent-growth">
+<script>window.TC_ADSENSE_CLIENT="ca-pub-5986395187107423";</script>
+<script src="/assets/js/monetization.js?v=2026-11-10-v88-agent-growth" defer></script>
+<script src="/assets/js/theme.js?v=2026-11-10-v88-agent-growth"></script>
+<script src="/assets/js/pwa.js?v=2026-11-10-v88-agent-growth" defer></script>
+<script src="/assets/js/webmcp.js?v=2026-11-10-v88-agent-growth" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>JWT Decoder: Inspect Header, Payload &amp; Verify HS256</title>
@@ -54,6 +55,30 @@
       "price": "0",
       "priceCurrency": "USD"
     }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://100toolcrate.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://100toolcrate.com/tools"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "JWT Decoder",
+        "item": "https://100toolcrate.com/tools/jwt-decoder"
+      }
+    ]
   },
   {
     "@context": "https://schema.org",
@@ -95,6 +120,9 @@
   }
 ]
   </script>
+<link rel="alternate" type="application/rss+xml" title="100ToolCrate Blog" href="/feed.xml" data-growth-rss>
+<meta property="og:image" content="https://100toolcrate.com/assets/pwa/screenshot-wide.png">
+<meta name="twitter:image" content="https://100toolcrate.com/assets/pwa/screenshot-wide.png">
 </head>
 <body>
 
@@ -125,6 +153,8 @@
           <a href="/tools?cat=personality">Personality Tests</a>
         </div>
       </div>
+      <a href="/workflows">Workflows</a>
+      <a href="/services">Services</a>
       <a href="/blog">Blog</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
@@ -162,6 +192,10 @@
       <a href="/tools" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">star</span>
         Popular
+      </a>
+      <a href="/workflows" class="sidebar-link">
+        <span class="material-symbols-outlined" style="font-size: 20px;">checklist</span>
+        Workflows
       </a>
       <a href="/blog" class="sidebar-link">
         <span class="material-symbols-outlined" style="font-size: 20px;">article</span>
@@ -313,37 +347,13 @@
 
     <section class="tool-info-card" aria-label="About this tool">
 
-    <div class="tool-section-head">
-      <span class="tool-section-kicker">Guide</span>
-      <h2>About JWT Decoder</h2>
-    </div>
-    <p class="tool-about-text">Decode JWT header and payload claims, check expiry and verify HS256 signatures. Everything runs directly inside your browser, so no files or text are sent to an external server. That keeps your content private and makes the tool respond instantly.</p>
-    <div class="tool-howto">
-      <h3>How to use it</h3>
-      <ol class="tool-steps">
-        <li>
-          <span class="tool-step-num" aria-hidden="true">1</span>
-          <div class="tool-step-copy">
-            <strong>Add your input</strong>
-            <p>Paste your code, JSON or data into the workspace.</p>
-          </div>
-        </li>
-        <li>
-          <span class="tool-step-num" aria-hidden="true">2</span>
-          <div class="tool-step-copy">
-            <strong>Adjust the settings</strong>
-            <p>Fine-tune the options until the live preview matches what you need.</p>
-          </div>
-        </li>
-        <li>
-          <span class="tool-step-num" aria-hidden="true">3</span>
-          <div class="tool-step-copy">
-            <strong>Copy or download the result</strong>
-            <p>Use the actions in the workspace to copy the output or save it to your device.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
+      <div class="tool-section-head">
+        <span class="tool-section-kicker">In-depth guide</span>
+        <h2>About JWT Decoder</h2>
+      </div>
+      <div class="tool-authored-content"><h2>JWT Decoder: Inspect a JSON Web Token Safely</h2><p>A JSON Web Token is three Base64URL-encoded parts separated by dots: a header, a payload and a signature. Paste a token to decode the header and payload as readable JSON, inspect registered claims such as exp, iat, nbf, iss, aud, sub and jti, and see when the token expires relative to now.</p><p>Decoding is not verification. A readable token can still be forged or altered. For HMAC-signed tokens, enter the shared secret and choose HS256, HS384 or HS512 to verify the signature with the browser’s Web Crypto API. RS256 and ES256 tokens can be decoded here but require a public key or JWKS endpoint for proper verification.</p><h2>Privacy and Security</h2><p>Everything happens in this browser tab; the token and secret are never sent to a server. Avoid pasting production tokens into any page you do not trust, and never treat decoded claims as trusted identity until the signature, issuer, audience and expiry have all been validated by your application.</p></div>
+      <aside class="workflow-info-card" style="margin-top:1.25rem;border-left:3px solid var(--primary);"><h3 style="margin-top:0;">Accuracy &amp; limitations</h3><p style="margin-bottom:0;color:var(--text-muted);line-height:1.75;">Decoding a JWT does not verify its signature, issuer, audience, expiry or authorization. Payloads are readable, not encrypted; use short-lived test tokens and revoke exposed credentials.</p></aside>
+
 
     </section>
 
@@ -421,6 +431,23 @@
     </section>
 
     </div>
+
+    <section class="workflow-related-section" aria-labelledby="tool-workflows-title">
+      <div class="section-header">
+        <h2 id="tool-workflows-title">Use JWT Decoder in a complete workflow</h2>
+        <a class="section-link" href="/workflows">All workflows <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div class="workflow-home-grid">
+    <a class="workflow-card" href="/workflows/debug-json-api-response" data-workflow-card="debug-json-api-response" data-category="Dev" data-step-count="4">
+      <span class="workflow-card-icon" aria-hidden="true"><span class="material-symbols-outlined">data_object</span></span>
+      <span class="workflow-card-category">Dev workflow</span>
+      <h3>JSON API debugging</h3>
+      <p>Isolate malformed JSON, locate syntax errors, inspect token claims safely, and turn nested response data into a reviewable CSV.</p>
+      <span class="workflow-card-footer"><span>4 steps · About 10 minutes</span><span class="workflow-card-progress" data-card-progress>Open workflow →</span></span>
+    </a>
+  </div>
+    </section>
+
   </main>
 
 <footer class="site-footer">
@@ -430,15 +457,15 @@
         <div class="feature-icon" style="color: #8B5CF6;">
           <span class="material-symbols-outlined">auto_fix_high</span>
         </div>
-        <div class="feature-title">100% Free</div>
-        <div class="feature-sub">No hidden fees ever.</div>
+        <div class="feature-title">Free Core Tools</div>
+        <div class="feature-sub">No fee for core tool use.</div>
       </div>
       <div class="footer-feature-item">
         <div class="feature-icon" style="color: #06B6D4;">
           <span class="material-symbols-outlined">shield_lock</span>
         </div>
         <div class="feature-title">Privacy First</div>
-        <div class="feature-sub">Files deleted locally.</div>
+        <div class="feature-sub">Files stay on your device.</div>
       </div>
       <div class="footer-feature-item">
         <div class="feature-icon" style="color: #F43F5E;">
@@ -463,7 +490,7 @@
         <h3 class="footer-brand-name">100ToolCrate</h3>
         <p class="footer-brand-desc">
           Precision built utilities for the modern web.<br>
-          Always free, always private.
+          Free core tools. Local-first processing.
         </p>
         <div class="footer-brand-copyright">
           © 2026 100ToolCrate.
@@ -475,22 +502,28 @@
           <span class="footer-col-heading">NAVIGATION</span>
           <a href="/">Home</a>
           <a href="/tools">All Tools</a>
+          <a href="/workflows">Workflows</a>
           <a href="/blog">Blog</a>
           <a href="/about">About Us</a>
           <a href="/contact">Contact Us</a>
+          <a href="/advertise">Advertise</a>
         </div>
         <div class="footer-nav-col">
-          <span class="footer-col-heading">ALTERNATIVES</span>
-          <a href="/alternatives/smallseotools-alternative">SmallSEOTools</a>
-          <a href="/alternatives/ilovepdf-alternative">iLovePDF</a>
-          <a href="/alternatives/10015-io-alternative">10015.io</a>
-          <a href="/alternatives/tinywow-alternative">TinyWow</a>
+          <span class="footer-col-heading">FOR BUILDERS</span>
+          <a href="/agents">AI agent API & MCP</a>
+          <a href="/services">Done-for-you services</a>
+          <a href="/advertise">Sponsorships</a>
+          <a href="/editorial-policy">Editorial policy</a>
         </div>
         <div class="footer-nav-col">
           <span class="footer-col-heading">PLATFORM</span>
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms">Terms of Service</a>
           <a href="/disclaimer">Disclaimer</a>
+          <button type="button" class="pwa-install-link" data-ad-choices>
+            <span class="material-symbols-outlined" aria-hidden="true">ad_group</span>
+            Ad choices
+          </button>
           <button type="button" class="pwa-install-link" data-pwa-install>
             <span class="material-symbols-outlined" aria-hidden="true">install_mobile</span>
             Install app
@@ -500,8 +533,8 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-11-10-v87-pwa" defer></script>
+<script src="/assets/js/main.js?v=2026-11-10-v88-agent-growth" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-11-10-v87-pwa" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-11-10-v88-agent-growth" defer></script>
 </body>
 </html>

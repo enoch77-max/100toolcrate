@@ -1,82 +1,52 @@
-# 100ToolCrate Developer & Agent API Documentation
+# 100ToolCrate Public API and MCP
 
-Welcome to the **100ToolCrate API Documentation**. 100ToolCrate provides 100+ free web and developer utility tools.
+The public API exposes service metadata, anonymous counters and **18 real deterministic execution tools**. File/image/PDF tools that need local browser APIs remain browser-only. See `/agents` for a live playground.
 
----
+## Discovery and operations
 
-## Agent Discovery & Protocol Endpoints
+- `GET /api/v1/tools` — executable tools, JSON schemas and browser-only exclusions.
+- `GET /api/v1/tools/{toolId}` — one tool's input/output schema and execution contract.
+- `POST /api/v1/tools/{toolId}/execute` — real transient execution.
+- `POST /api/mcp` — MCP Streamable HTTP JSON-RPC.
+- `GET /api/og-preview?url=https://...` — bounded public metadata fetching with private-network, redirect, time and size protections.
+- `GET /.well-known/mcp/server-card.json` — MCP endpoint and capabilities.
+- `GET /.well-known/agent-skills/index.json` — all tools with execution mode and actual page hashes.
+- `GET /api/openapi.json` — specification generated from the execution registry.
+- `GET /api/status` — service/database status and execution counts.
+- `GET /healthz` and `/readyz` — process and deployment checks.
 
-1. **API Catalog (RFC 9727)**: `/.well-known/api-catalog`
-2. **MCP Server Card (SEP-1649)**: `/.well-known/mcp/server-card.json`
-3. **Agent Skills Discovery Index**: `/.well-known/agent-skills/index.json`
-4. **OAuth 2.0 Authorization Server**: `/.well-known/oauth-authorization-server`
-5. **OAuth Protected Resource Metadata**: `/.well-known/oauth-protected-resource`
-6. **Agent Auth Instructions**: `/auth.md`
-7. **OpenAPI 3.1 Specification**: `/api/openapi.json`
-8. **Health Status**: `/api/status`
+Public execution requires no token. OAuth token issuance is not enabled. Do not send secrets, personal data or regulated datasets.
 
----
+## REST execution example
 
-## Core Endpoints
+```bash
+curl -X POST https://100toolcrate.com/api/v1/tools/json-formatter/execute \
+  -H 'Content-Type: application/json' \
+  -d '{"json":"{\"ok\":true}","indent":2}'
+```
 
-### GET `/api/status`
-Returns server operational health status.
+Response:
 
-**Response**:
 ```json
-{
-  "status": "ok",
-  "version": "1.0.0",
-  "tools_count": 111,
-  "mcp_enabled": true,
-  "timestamp": "2026-07-21T13:13:00Z"
-}
+{"tool":"json-formatter","result":{"json":"{\n  \"ok\": true\n}"},"dataHandling":"not_persisted"}
 ```
 
----
+Inputs must match the tool's published `inputSchema`; unexpected properties are rejected. Requests are limited to 16 KB, results to 256 KB, and calls to 60 per minute per client. Execution inputs and outputs are not persisted by this endpoint. Standard infrastructure logs still apply.
 
-### GET `/api/top-tools`
-Returns a list of popular tools sorted by usage volume.
+## MCP
 
-**Response**:
+Endpoint: `https://100toolcrate.com/api/mcp`. Protocol versions `2025-03-26` and `2025-06-18` are supported. Clients must send an `Accept` header containing both `application/json` and `text/event-stream`; the stateless server returns JSON. Origin headers are validated to reduce DNS-rebinding risk.
+
+Supported methods: `initialize`, `ping`, `tools/list`, `tools/call`, and notifications such as `notifications/initialized`. GET SSE listening and session deletion return 405.
+
 ```json
-{
-  "topTools": [
-    "word-counter",
-    "image-compressor",
-    "pdf-merger",
-    "json-formatter"
-  ]
-}
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"word-counter","arguments":{"text":"one two three"}}}
 ```
 
----
+A successful call includes text content and `structuredContent`. Invalid tool input returns `isError: true`; malformed protocol messages use JSON-RPC errors.
 
-### POST `/api/track`
-Increments tool execution metrics.
+## Other endpoints
 
-**Request Body**:
-```json
-{
-  "id": "word-counter"
-}
-```
+`GET /api/top-tools` returns an array of IDs ordered by aggregate use. `POST /api/track` accepts only `{"id":"existing-tool-id"}` and increments an aggregate SQLite counter without storing an IP or user identifier in that record.
 
----
-
-### POST `/api/mcp`
-Model Context Protocol (MCP) HTTP transport endpoint for invoking agent tools.
-
----
-
-## Markdown Support for Agents
-
-100ToolCrate supports `Accept: text/markdown` content negotiation. When AI agents send:
-
-```http
-GET / HTTP/1.1
-Host: 100toolcrate.com
-Accept: text/markdown
-```
-
-The server responds with clean Markdown content (`Content-Type: text/markdown`) along with the `x-markdown-tokens` header.
+HTML pages support `Accept: text/markdown` or `?format=markdown`. This converts the public page representation; it does not execute browser-only tools.

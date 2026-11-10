@@ -1,4 +1,4 @@
-const CACHE_NAME = '100toolcrate-v87-2026-11-10';
+const CACHE_NAME = '100toolcrate-v88-agent-growth-2026-11-10';
 const OFFLINE_URL = '/offline';
 const PRECACHE_URLS = [
   '/',
