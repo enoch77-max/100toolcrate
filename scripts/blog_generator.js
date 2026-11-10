@@ -11,8 +11,8 @@ const postsDir = path.resolve(__dirname, '../content/posts');
 const outDir = path.resolve(__dirname, '../blog');
 const templatePath = path.resolve(__dirname, '../content/templates/post.html');
 const indexTemplatePath = path.resolve(__dirname, '../content/templates/index.html');
-const ASSET_VERSION = '2026-11-03-v79-qa-overhaul';
-const SITE_LAST_UPDATED = '2026-11-03';
+const ASSET_VERSION = '2026-11-10-v87-pwa';
+const SITE_LAST_UPDATED = '2026-11-10';
 
 // Ensure directories exist
 if (!fs.existsSync(postsDir)) fs.mkdirSync(postsDir, { recursive: true });
@@ -87,7 +87,7 @@ fs.readdirSync(postsDir).forEach(file => {
       .replace(/{{DATE}}/g, escapeHtml(String(date)))
       .replace(/{{CONTENT}}/g, htmlContent)
       .replace(/{{URL}}/g, escapeHtml(postUrl))
-      .replace(/2026-07-22-v73-blog-redesign/g, ASSET_VERSION);
+      .replace(/2026-07-22-v73-blog-redesign|2026-11-03-v79-qa-overhaul/g, ASSET_VERSION);
 
     fs.writeFileSync(outPath, finalHtml);
     console.log(`Generated: blog/${slug}.html`);
@@ -186,7 +186,7 @@ let finalIndexHtml = indexTemplate
   .replace(/{{FEATURED_POST_HERO}}/g, featuredHeroHtml)
   .replace(/{{CATEGORY_PILLS}}/g, categoryPillsHtml)
   .replace(/{{POSTS_LIST}}/g, postsGridHtml || '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No articles published yet.</p>')
-  .replace(/2026-07-22-v73-blog-redesign/g, ASSET_VERSION);
+  .replace(/2026-07-22-v73-blog-redesign|2026-11-03-v79-qa-overhaul/g, ASSET_VERSION);
 
 fs.writeFileSync(path.join(outDir, 'index.html'), finalIndexHtml);
 console.log('Generated: blog/index.html');

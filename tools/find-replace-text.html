@@ -4,22 +4,28 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
 <link rel="api-catalog" href="/.well-known/api-catalog">
 <link rel="service-doc" href="/docs/api">
 <meta name="theme-color" content="#0B0E14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="100ToolCrate">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-10-v86-trending-tools">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-10-v87-pwa">
 
-<script src="/assets/js/theme.js?v=2026-11-10-v86-trending-tools"></script>
-<script src="/assets/js/webmcp.js?v=2026-11-10-v86-trending-tools" defer></script>
+<script src="/assets/js/theme.js?v=2026-11-10-v87-pwa"></script>
+<script src="/assets/js/pwa.js?v=2026-11-10-v87-pwa" defer></script>
+<script src="/assets/js/webmcp.js?v=2026-11-10-v87-pwa" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 
   <title>Fast Find &amp; Replace Text Online Tool - Free &amp; Easy</title>
@@ -477,13 +483,17 @@
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms">Terms of Service</a>
           <a href="/disclaimer">Disclaimer</a>
+          <button type="button" class="pwa-install-link" data-pwa-install>
+            <span class="material-symbols-outlined" aria-hidden="true">install_mobile</span>
+            Install app
+          </button>
         </div>
       </div>
     </div>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=2026-11-10-v86-trending-tools" defer></script>
+<script src="/assets/js/main.js?v=2026-11-10-v87-pwa" defer></script>
 
-  <script src="/assets/js/tools-logic.js?v=2026-11-10-v86-trending-tools" defer></script>
+  <script src="/assets/js/tools-logic.js?v=2026-11-10-v87-pwa" defer></script>
 </body>
 </html>

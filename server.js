@@ -15,7 +15,7 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const isProduction = process.env.NODE_ENV === 'production';
-const ASSET_VERSION = '2026-11-10-v86-trending-tools';
+const ASSET_VERSION = '2026-11-10-v87-pwa';
 const ADSENSE_CLIENT_ID = /^[a-z0-9-]+$/i.test(process.env.ADSENSE_CLIENT_ID || '') ? process.env.ADSENSE_CLIENT_ID : '';
 
 const logger = {
@@ -466,8 +466,22 @@ app.get('/.well-known/jwks.json', (req, res) => {
     res.json({ keys: [] });
 });
 
+// Serve the PWA manifest and service worker with the headers browsers expect.
+app.get('/manifest.json', (req, res) => {
+    res.type('application/manifest+json');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.sendFile(path.join(__dirname, 'manifest.json'));
+});
+
+app.get('/sw.js', (req, res) => {
+    res.type('application/javascript');
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Service-Worker-Allowed', '/');
+    res.sendFile(path.join(__dirname, 'sw.js'));
+});
+
 // Serve root-level static files
-const rootFiles = ['robots.txt', 'sitemap.xml', 'manifest.json', 'sw.js', 'ads.txt', 'llms.txt', 'auth.md'];
+const rootFiles = ['robots.txt', 'sitemap.xml', 'ads.txt', 'llms.txt', 'auth.md'];
 rootFiles.forEach(f => {
     app.get(`/${f}`, (req, res) => {
         res.sendFile(path.join(__dirname, f));
@@ -483,6 +497,7 @@ const pagesMap = {
     '/disclaimer': 'disclaimer.html',
     '/privacy-policy': 'privacy-policy.html',
     '/terms': 'terms.html',
+    '/offline': 'offline.html',
     '/blog': 'blog/index.html'
 };
 

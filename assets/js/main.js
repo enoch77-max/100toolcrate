@@ -194,6 +194,10 @@ document.addEventListener('DOMContentLoaded', () => {
       themeToggle.innerHTML = moonIcon;
       themeToggle.setAttribute('aria-label', 'Toggle Dark Mode');
     }
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isDark ? '#0B0E14' : '#F6F7F9');
+    }
   }
 
   function persistTheme(theme) {
@@ -276,13 +280,5 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     }
-  }
-
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch((err) => {
-        console.warn('Service worker registration failed:', err);
-      });
-    });
   }
 });

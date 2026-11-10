@@ -34,7 +34,7 @@ const mixedToolsData = getMixedToolsData(toolsData);
 // Fixed date reflecting when site content last changed; used for sitemap lastmod
 // so builds don't churn every lastmod to today's date.
 const SITE_LAST_UPDATED = '2026-11-05';
-const ASSET_VERSION = '2026-11-10-v86-trending-tools';
+const ASSET_VERSION = '2026-11-10-v87-pwa';
 const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-11-10-trending';
 
 // Single source of truth for category metadata: colors, filter slugs and labels.
@@ -335,13 +335,18 @@ const CAT_COLOR_FALLBACK = { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', 
 // Head partial (No external JS tailwind compiler dependencies)
 const head = `
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><rect x='43' y='10' width='14' height='40' rx='2' fill='%2306b6d4'/><polygon points='50,95 5,70 5,35 50,60' fill='%230a2a5e'/><polygon points='50,95 95,70 95,35 50,60' fill='%230a2a5e'/></svg>">
 <link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
 <link rel="api-catalog" href="/.well-known/api-catalog">
 <link rel="service-doc" href="/docs/api">
 <meta name="theme-color" content="#0B0E14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="100ToolCrate">
 <meta name="msvalidate.01" content="ABE9D58FD670A809B29645CC7CCA575E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,6 +355,7 @@ const head = `
 <link rel="stylesheet" href="/assets/css/style.css?v=${ASSET_VERSION}">
 ${adsenseScript}
 <script src="/assets/js/theme.js?v=${ASSET_VERSION}"></script>
+<script src="/assets/js/pwa.js?v=${ASSET_VERSION}" defer></script>
 <script src="/assets/js/webmcp.js?v=${ASSET_VERSION}" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6aa3328b8b2c4002bbcc18d0f5215960"}'></script><!-- End Cloudflare Web Analytics -->
 `;
@@ -520,6 +526,10 @@ const footer = `
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms">Terms of Service</a>
           <a href="/disclaimer">Disclaimer</a>
+          <button type="button" class="pwa-install-link" data-pwa-install>
+            <span class="material-symbols-outlined" aria-hidden="true">install_mobile</span>
+            Install app
+          </button>
         </div>
       </div>
     </div>

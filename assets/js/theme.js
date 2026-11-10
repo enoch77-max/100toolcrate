@@ -17,6 +17,11 @@
     document.documentElement.setAttribute('data-theme', 'dark');
   }
 
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute('content', savedTheme === 'light' ? '#F6F7F9' : '#0B0E14');
+  }
+
   window.requestAnimationFrame(() => {
     setTimeout(() => {
       document.documentElement.classList.remove('disable-transitions');

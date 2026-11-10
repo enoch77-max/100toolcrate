@@ -1,12 +1,29 @@
-const CACHE_NAME = '100toolcrate-v86-2026-11-10';
-const PRECACHE_URLS = ['/', '/assets/css/style.css', '/assets/js/theme.js', '/assets/js/main.js'];
+const CACHE_NAME = '100toolcrate-v87-2026-11-10';
+const OFFLINE_URL = '/offline';
+const PRECACHE_URLS = [
+  '/',
+  OFFLINE_URL,
+  '/manifest.json',
+  '/assets/css/style.css',
+  '/assets/js/theme.js',
+  '/assets/js/main.js',
+  '/assets/js/pwa.js',
+  '/assets/pwa/icon-192.png',
+  '/assets/pwa/apple-touch-icon.png',
+  '/assets/favicon.png'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) =>
+        // Cache each entry independently: one optional asset failing must not
+        // block the app shell or the offline page from being cached.
+        Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(url)))
+      )
       .catch(() => {
-        // A missing optional asset must not block service worker installation.
+        // Storage can be unavailable in private modes; the runtime cache still
+        // fills as the user browses.
       })
       .then(() => self.skipWaiting())
   );
@@ -20,61 +37,77 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
 function putInCache(request, response) {
-  if (response.ok && response.type === 'basic') {
-    const clone = response.clone();
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.put(request, clone))
-      .catch(() => {});
-  }
+  if (!response || !response.ok || response.type !== 'basic') return;
+  const clone = response.clone();
+  caches.open(CACHE_NAME)
+    .then((cache) => cache.put(request, clone))
+    .catch(() => {});
+}
+
+function offlineResponse() {
+  return caches.match(OFFLINE_URL, { ignoreSearch: true }).then((cached) => {
+    if (cached) return cached;
+    return new Response(
+      '<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline - 100ToolCrate</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0E14;color:#E8EDF6;font-family:system-ui,sans-serif;text-align:center;padding:1.5rem"><main><h1>You are offline</h1><p style="color:#96A2B8">Reconnect and try again.</p><p><a href="/" style="color:#3B82F6">Reload 100ToolCrate</a></p></main></body></html>',
+      { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+    );
+  });
 }
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const request = event.request;
+  if (request.method !== 'GET') return;
 
-  const url = new URL(event.request.url);
+  const url = new URL(request.url);
 
-  // Never cache API traffic or non-http(s) requests.
-  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
+  // Never cache API traffic, cross-origin requests, media range requests or
+  // extension protocols. The browser handles those normally.
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;
+  if (request.headers.has('range')) return;
 
-  // Network first for navigations and code/style assets so deploys land instantly.
-  if (event.request.mode === 'navigate' || url.pathname.endsWith('.css') || url.pathname.endsWith('.js') || url.pathname.endsWith('.html')) {
+  // Navigations and code/style documents: network first so deployments land
+  // immediately, cache second so the installed app opens without a connection.
+  if (
+    request.mode === 'navigate' ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.html') ||
+    url.pathname === '/manifest.json'
+  ) {
     event.respondWith(
-      fetch(event.request)
+      fetch(request)
         .then((response) => {
-          putInCache(event.request, response);
+          putInCache(request, response);
           return response;
         })
-        .catch(() => caches.match(event.request).then((cached) => {
-          if (cached) return cached;
-          if (event.request.mode === 'navigate') {
-            return caches.match('/').then((shell) => shell || new Response('Offline', {
-              status: 503,
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-            }));
-          }
-          return new Response('Offline', {
-            status: 503,
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-          });
-        }))
+        .catch(() =>
+          caches.match(request, { ignoreSearch: true })
+            .then((cached) => {
+              if (cached) return cached;
+              if (request.mode === 'navigate') return offlineResponse();
+              return new Response('', { status: 504, statusText: 'Offline' });
+            })
+        )
     );
     return;
   }
 
   // Cache first with network fallback for images, fonts and other static assets.
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(request, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
-      return fetch(event.request)
+      return fetch(request)
         .then((response) => {
-          putInCache(event.request, response);
+          putInCache(request, response);
           return response;
         })
-        .catch(() => new Response('Offline', {
-          status: 504,
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-        }));
+        .catch(() => new Response('', { status: 504, statusText: 'Offline' }));
     })
   );
 });

@@ -8,7 +8,9 @@
     "build": "node scripts/fix-escapes.js && node generator.js && node scripts/blog_generator.js",
     "preview": "node server.js",
     "start": "node server.js",
-    "admin": "node scripts/admin/server.js"
+    "admin": "node scripts/admin/server.js",
+    "qa:pwa": "node scripts/qa-pwa.mjs",
+    "qa:pwa:runtime": "node scripts/qa-pwa-browser.mjs"
   },
   "dependencies": {
     "compression": "^1.8.1",

@@ -1,44 +1,98 @@
 {
-  "name": "100ToolCrate - Free Online Tools",
+  "name": "100ToolCrate - 120+ Free Online Tools",
   "short_name": "100ToolCrate",
-  "description": "Free browser-based utility tools - image editors, PDF utilities, text formatters, developer helpers, SEO tools, calculators and personality tests. Everything runs locally in your browser.",
+  "description": "Free private utilities for images, PDFs, text, developers, SEO, calculators and productivity. Every tool runs in your browser, and the app keeps working offline.",
   "id": "/",
-  "start_url": "/",
+  "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
   "lang": "en",
+  "dir": "ltr",
   "categories": ["utilities", "productivity"],
   "background_color": "#0B0E14",
   "theme_color": "#0B0E14",
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
   "icons": [
     {
-      "src": "/assets/icon-192.png",
+      "src": "/assets/pwa/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/icon-512.png",
+      "src": "/assets/pwa/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/pwa/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/pwa/monochrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "monochrome"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/pwa/screenshot-narrow.png",
+      "sizes": "1170x2532",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Browse every tool from the app"
+    },
+    {
+      "src": "/assets/pwa/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "All 122 tools in one workspace"
     }
   ],
   "shortcuts": [
     {
       "name": "Image Compressor",
       "short_name": "Compress Image",
-      "url": "/tools/image-compressor"
+      "description": "Compress JPG, PNG and WebP images offline.",
+      "url": "/tools/image-compressor",
+      "icons": [{ "src": "/assets/pwa/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "PDF Merger",
       "short_name": "Merge PDFs",
-      "url": "/tools/pdf-merger"
+      "description": "Combine PDF files without uploading them.",
+      "url": "/tools/pdf-merger",
+      "icons": [{ "src": "/assets/pwa/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Pomodoro Timer",
+      "short_name": "Focus Timer",
+      "description": "Start a 25 minute focus session.",
+      "url": "/tools/pomodoro-timer",
+      "icons": [{ "src": "/assets/pwa/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Word Counter",
       "short_name": "Word Count",
-      "url": "/tools/word-counter"
+      "description": "Count words and characters instantly.",
+      "url": "/tools/word-counter",
+      "icons": [{ "src": "/assets/pwa/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }
