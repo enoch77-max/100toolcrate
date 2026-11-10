@@ -3061,5 +3061,324 @@
     ],
     "slug": "ai-crawler-robots-generator",
     "url": "/tools/ai-crawler-robots-generator"
+  },
+  {
+    "id": "bmi-calculator",
+    "title": "BMI Calculator",
+    "cat": "Calc",
+    "desc": "Calculate BMI and your healthy weight range in metric or imperial units.",
+    "slug": "bmi-calculator",
+    "url": "/tools/bmi-calculator",
+    "seoTitle": "BMI Calculator: Free Body Mass Index & Healthy Weight Check",
+    "seoDesc": "Calculate BMI in metric or imperial units. See your category, healthy weight range and BMI prime instantly. Free, private and browser-based.",
+    "content": "<h2>BMI Calculator: Understand Your Body Mass Index</h2><p>Body mass index (BMI) is a quick screening measure that compares your weight with your height. This calculator shows your BMI, the standard adult category, a healthy weight range for your height and your BMI prime. Switch between metric and imperial units at any time; the result updates as you type.</p><p>BMI is useful for spotting broad weight trends across populations, but it is not a diagnosis. Muscle mass, body composition, pregnancy, age and ethnicity can all affect how a result should be interpreted. Use the number as a starting point for a conversation with a qualified clinician rather than as a target on its own.</p><h2>How the Result Is Calculated</h2><p>The calculator divides your weight in kilograms by the square of your height in metres. Adult categories are under 18.5 (underweight), 18.5 to 24.9 (normal weight), 25 to 29.9 (overweight) and 30 or above (obesity). Everything runs in your browser, so your measurements are never uploaded.</p>",
+    "faqs": [
+      {
+        "q": "Is BMI accurate for everyone?",
+        "a": "No. BMI is a population-level screening tool, not a direct measure of body fat or health. Athletes with high muscle mass can score as overweight, while older adults or people with low muscle mass can score as normal despite excess body fat. Pregnancy, children and some ethnic groups need different assessment methods."
+      },
+      {
+        "q": "What is a healthy BMI range for adults?",
+        "a": "The World Health Organization uses 18.5 to 24.9 as the normal-weight range for adults. A result outside that range is not automatically a health problem, but it is a signal to look at the wider picture with a clinician."
+      },
+      {
+        "q": "Does this BMI calculator work in imperial units?",
+        "a": "Yes. Switch to Imperial to enter height in feet and inches and weight in pounds. The calculator converts the values internally and shows the healthy weight range in pounds."
+      },
+      {
+        "q": "Are BMI thresholds the same for men and women?",
+        "a": "The standard adult thresholds are the same, but body composition differs between men and women. BMI should therefore be interpreted alongside waist circumference, medical history and other health measures."
+      }
+    ]
+  },
+  {
+    "id": "calorie-macro-calculator",
+    "title": "Calorie & Macro Calculator",
+    "cat": "Calc",
+    "desc": "Estimate daily calories and protein, carb and fat targets from your goals.",
+    "slug": "calorie-macro-calculator",
+    "url": "/tools/calorie-macro-calculator",
+    "seoTitle": "Calorie & Macro Calculator: TDEE, BMR & Daily Targets",
+    "seoDesc": "Estimate BMR, maintenance calories, a goal-adjusted daily target and protein, carb and fat macros with the Mifflin-St Jeor equation.",
+    "content": "<h2>Calorie & Macro Calculator: Build a Daily Target</h2><p>This calculator estimates your basal metabolic rate (BMR), maintenance calories (TDEE) and a goal-adjusted daily calorie target. It then splits that target into protein, carbohydrate and fat grams using a macro ratio you choose. Enter your sex, age, height, weight, activity level and goal in metric or imperial units.</p><p>The estimate uses the Mifflin-St Jeor equation, one of the most widely used BMR formulas, multiplied by an activity factor. Real energy needs vary with genetics, training history, sleep, medication and how accurately portions are measured, so treat the result as a starting point and adjust based on two to four weeks of real-world results.</p><h2>Safety and Accuracy</h2><p>Very low calorie targets can be unsafe without supervision. The tool warns when a target falls below common minimums, but it cannot account for medical conditions, pregnancy or eating disorders. Speak to a registered dietitian or clinician before making large dietary changes.</p>",
+    "faqs": [
+      {
+        "q": "How are daily calories calculated?",
+        "a": "The tool uses the Mifflin-St Jeor equation to estimate BMR, multiplies it by an activity factor to estimate maintenance calories, then applies the surplus or deficit for your selected goal. One kilogram of body weight is roughly equivalent to 7,700 kcal, so a 0.5 kg weekly loss implies about a 500 kcal daily deficit."
+      },
+      {
+        "q": "Which macro split should I choose?",
+        "a": "Balanced (30% protein, 40% carbs, 30% fat) is a reasonable default for most people. High protein can help with satiety and muscle retention during a deficit, lower carb can suit preference or blood-sugar management, and lower fat can help with high-volume eating. The best split is one you can sustain."
+      },
+      {
+        "q": "Is this calculator medical advice?",
+        "a": "No. It is an educational estimate, not a prescription. Medical conditions, medication, pregnancy and a history of disordered eating all change what is appropriate. Consult a qualified professional for personalised advice."
+      },
+      {
+        "q": "Why is my calorie target below 1,200 or 1,500 kcal?",
+        "a": "That usually happens with a small body size, a low activity level or an aggressive deficit. The tool shows a warning because very low intakes can make it hard to meet nutrient needs. Choose a smaller deficit or seek professional guidance."
+      }
+    ]
+  },
+  {
+    "id": "tip-calculator",
+    "title": "Tip Calculator",
+    "cat": "Calc",
+    "desc": "Split a bill, choose a tip percentage and see the total per person.",
+    "slug": "tip-calculator",
+    "url": "/tools/tip-calculator",
+    "seoTitle": "Tip Calculator: Split Bills & Calculate Gratuity",
+    "seoDesc": "Work out the tip, total and amount per person for any bill. Use quick presets or a custom percentage, split the bill and round up.",
+    "content": "<h2>Tip Calculator: Split Any Bill in Seconds</h2><p>Enter the bill amount, choose a tip percentage and say how many people are sharing the cost. The calculator shows the tip, the final total and the amount each person owes, with an optional round-up so the total lands on a whole currency unit. Presets cover 10%, 15%, 18%, 20% and 25%, and you can type any custom percentage.</p><p>Seven currencies are supported, including USD, EUR, GBP, CAD, AUD, INR and JPY. The tool uses your browser’s locale formatting and runs entirely on your device, so bill amounts are never sent anywhere. Tipping customs vary widely, so use the percentage that matches the country and service you received.</p><h2>Equal vs Itemised Splits</h2><p>The calculator assumes an equal split. If one person ordered more than the others, calculate that person’s share separately or adjust the bill amount before splitting. For large groups, check whether the restaurant already added a service charge to avoid tipping twice.</p>",
+    "faqs": [
+      {
+        "q": "Should I tip on the pre-tax or post-tax amount?",
+        "a": "Customs vary. Many people tip on the pre-tax subtotal, while others use the final total for simplicity. The calculator applies the percentage to whatever bill amount you enter, so you can choose either approach."
+      },
+      {
+        "q": "How do I split a bill unevenly?",
+        "a": "This tool performs an equal split. For uneven shares, calculate each person’s itemised subtotal and tip separately, or run the tool once per group with the relevant bill amount."
+      },
+      {
+        "q": "Can I use the calculator for currencies other than the US dollar?",
+        "a": "Yes. Choose EUR, GBP, CAD, AUD, INR or JPY from the currency menu. The result updates instantly and uses the correct decimal conventions for each currency."
+      },
+      {
+        "q": "What does the round-up option do?",
+        "a": "It increases the total to the next whole currency unit and recalculates the tip from that total. This is handy when paying cash or when you want a simple amount per person."
+      }
+    ]
+  },
+  {
+    "id": "jwt-decoder",
+    "title": "JWT Decoder",
+    "cat": "Dev",
+    "desc": "Decode JWT header and payload claims, check expiry and verify HS256 signatures.",
+    "slug": "jwt-decoder",
+    "url": "/tools/jwt-decoder",
+    "seoTitle": "JWT Decoder: Inspect Header, Payload & Verify HS256",
+    "seoDesc": "Decode JWT header and payload claims, check exp, iat and nbf times, and verify HS256, HS384 or HS512 signatures locally in your browser.",
+    "content": "<h2>JWT Decoder: Inspect a JSON Web Token Safely</h2><p>A JSON Web Token is three Base64URL-encoded parts separated by dots: a header, a payload and a signature. Paste a token to decode the header and payload as readable JSON, inspect registered claims such as exp, iat, nbf, iss, aud, sub and jti, and see when the token expires relative to now.</p><p>Decoding is not verification. A readable token can still be forged or altered. For HMAC-signed tokens, enter the shared secret and choose HS256, HS384 or HS512 to verify the signature with the browser’s Web Crypto API. RS256 and ES256 tokens can be decoded here but require a public key or JWKS endpoint for proper verification.</p><h2>Privacy and Security</h2><p>Everything happens in this browser tab; the token and secret are never sent to a server. Avoid pasting production tokens into any page you do not trust, and never treat decoded claims as trusted identity until the signature, issuer, audience and expiry have all been validated by your application.</p>",
+    "faqs": [
+      {
+        "q": "Does decoding a JWT prove it is valid?",
+        "a": "No. Decoding only converts Base64URL text into JSON. A token could be expired, forged or signed with a different key and still decode perfectly. You must verify the signature and validate the issuer, audience, expiry and not-before claims before trusting it."
+      },
+      {
+        "q": "Is it safe to paste a JWT into this tool?",
+        "a": "The token is decoded locally with JavaScript and is not uploaded. That said, JWTs can contain sensitive claims, so use a test token when possible and avoid pasting long-lived production credentials into any browser tool."
+      },
+      {
+        "q": "Why can I not verify RS256 or ES256 tokens here?",
+        "a": "Asymmetric verification needs the issuer’s public key or a JWKS document plus algorithm-specific handling. This tool focuses on HMAC verification, which only needs a shared secret. Use your identity provider or a JWKS-aware verifier for RS256 and ES256."
+      },
+      {
+        "q": "What do exp, iat and nbf mean?",
+        "a": "exp is the expiry time, iat is when the token was issued and nbf is the earliest time it may be accepted. All three are Unix timestamps in seconds. The claims table converts them to local dates and shows whether they are in the past or future."
+      }
+    ]
+  },
+  {
+    "id": "unix-timestamp-converter",
+    "title": "Unix Timestamp Converter",
+    "cat": "Dev",
+    "desc": "Convert Unix timestamps to dates and dates to seconds or milliseconds.",
+    "slug": "unix-timestamp-converter",
+    "url": "/tools/unix-timestamp-converter",
+    "seoTitle": "Unix Timestamp Converter: Epoch to Date & Back",
+    "seoDesc": "Convert Unix epoch timestamps to readable dates and dates back to seconds or milliseconds. Shows local time, UTC, ISO 8601 and relative time.",
+    "content": "<h2>Unix Timestamp Converter: Epoch to Date and Back</h2><p>Unix time counts the seconds elapsed since 1 January 1970 at 00:00:00 UTC, excluding leap seconds. This converter turns an epoch value into local time, UTC, ISO 8601 and a relative phrase such as “3 hours ago”, and it converts a local date and time back into seconds and milliseconds.</p><p>Automatic unit detection treats values with 13 or more digits as milliseconds, which covers current dates. You can also force seconds or milliseconds when working with older or synthetic data. A live clock at the top always shows the current epoch second, and one click copies it to the clipboard.</p><h2>Why Timestamps Matter</h2><p>Epoch values are compact, timezone-independent and easy to store in databases and APIs. They appear in JWT claims, logs, cache headers, cron schedules and event streams. Converting them correctly avoids off-by-a-thousand errors when a system expects milliseconds instead of seconds. All conversion happens locally in your browser.</p>",
+    "faqs": [
+      {
+        "q": "What is Unix time?",
+        "a": "Unix time, also called epoch time, is the number of seconds since 1 January 1970 at 00:00:00 UTC. It is timezone-independent, which makes it convenient for databases, APIs and logs. The same instant displays differently depending on the viewer’s local timezone."
+      },
+      {
+        "q": "How do I tell seconds from milliseconds?",
+        "a": "Current Unix timestamps in seconds have 10 digits, while millisecond timestamps have 13. Automatic detection in this tool uses that pattern. Values around 1.7 billion are seconds; values around 1.7 trillion are milliseconds."
+      },
+      {
+        "q": "Does the converter handle dates before 1970?",
+        "a": "Yes. Negative timestamps represent dates before the Unix epoch. Enter a negative value and the converter will show the corresponding local, UTC and ISO date."
+      },
+      {
+        "q": "Which timezone is used for the output?",
+        "a": "The timestamp is an absolute instant, so the tool shows it in both your browser’s local timezone and UTC. The date-to-timestamp input is interpreted in your local timezone, which is the same behaviour as JavaScript’s Date parsing."
+      }
+    ]
+  },
+  {
+    "id": "readability-checker",
+    "title": "Readability Checker",
+    "cat": "Text",
+    "desc": "Score your text with Flesch-Kincaid, Gunning Fog, SMOG and more.",
+    "slug": "readability-checker",
+    "url": "/tools/readability-checker",
+    "seoTitle": "Readability Checker: Flesch-Kincaid, Fog & SMOG",
+    "seoDesc": "Paste English text to get Flesch Reading Ease, Flesch-Kincaid grade, Gunning Fog, SMOG, Coleman-Liau and reading time. Runs locally.",
+    "content": "<h2>Readability Checker: Make Your Writing Easier to Read</h2><p>Paste an article, email, essay or landing page and this tool calculates six established readability formulas: Flesch Reading Ease, Flesch-Kincaid Grade, Gunning Fog, SMOG, Coleman-Liau and the Automated Readability Index, plus average sentence length, syllables per word and estimated reading time.</p><p>Readability scores are guides, not grades. A technical document for specialists can legitimately score as difficult, while a children’s story should usually score as very easy. Use the scores to spot long sentences, dense vocabulary and paragraphs that ask too much of the reader, then revise with your actual audience in mind.</p><h2>How to Improve a Score</h2><p>Shorten sentences, replace rare words with common alternatives, break long paragraphs and use active voice. Keep necessary technical terms but define them on first use. The tool works on English prose because the underlying formulas rely on English syllable and sentence patterns; results for other languages are not meaningful.</p>",
+    "faqs": [
+      {
+        "q": "What is a good Flesch Reading Ease score?",
+        "a": "For general web content, 60 to 70 is a practical target. Scores of 80 or above are very easy, 50 to 59 is fairly difficult and below 30 is very difficult. The right target depends on the audience and subject matter."
+      },
+      {
+        "q": "Which readability formula should I use?",
+        "a": "Flesch Reading Ease is intuitive for general audiences, Flesch-Kincaid Grade maps roughly to US school grades, Gunning Fog highlights complex words, and SMOG is often used for health communication. Looking at several scores together is more useful than optimising one number."
+      },
+      {
+        "q": "Does the checker work for languages other than English?",
+        "a": "The formulas are designed for English. Syllable counting and sentence segmentation behave differently in other languages, so the scores would be unreliable. Use a language-specific readability tool instead."
+      },
+      {
+        "q": "Why do names and technical terms skew the result?",
+        "a": "The syllable counter uses a heuristic that does not know every proper noun or abbreviation. Long names, acronyms and hyphenated technical terms can inflate the syllable count. Treat the result as an estimate and review passages in context."
+      }
+    ]
+  },
+  {
+    "id": "text-to-speech",
+    "title": "Text to Speech",
+    "cat": "Text",
+    "desc": "Read text aloud with adjustable voice, speed, pitch and volume.",
+    "slug": "text-to-speech",
+    "url": "/tools/text-to-speech",
+    "seoTitle": "Text to Speech Online: Natural Voice Reader",
+    "seoDesc": "Read any text aloud with browser voices. Adjust speed, pitch and volume, then play, pause or stop. No signup and no text uploads.",
+    "content": "<h2>Text to Speech: Listen to Any Text in Your Browser</h2><p>Paste an article, study note, script or document and let your browser read it aloud. Choose from the voices installed on your device, then adjust speed, pitch and volume to suit the content. Playback can be paused, resumed and stopped at any time.</p><p>The tool uses the Web Speech API, so the text is processed by your browser’s speech engine rather than uploaded to a server. Voice quality and availability depend on the operating system and browser; some voices are generated locally, while others may use a cloud service provided by the browser or OS vendor.</p><h2>Practical Uses</h2><p>Text to speech is useful for proofreading, accessibility, language practice, hands-free reading and turning short scripts into rough audio drafts. It is not a replacement for professional narration, and the tool does not record or export audio files. For long documents, split the text into sections so you can pause and resume more easily.</p>",
+    "faqs": [
+      {
+        "q": "Is my text uploaded to a server?",
+        "a": "The page passes your text to the browser’s speech synthesis engine and does not send it to 100ToolCrate. Depending on the voice selected, the browser or operating system may use a cloud voice service under its own privacy policy. Local voices keep everything on your device."
+      },
+      {
+        "q": "Can I download the generated audio?",
+        "a": "This tool does not record or export audio. It plays speech through your device’s audio output. If you need a downloadable file, use a dedicated recorder or a text-to-speech service that supports audio export."
+      },
+      {
+        "q": "Why do I see different voices on another device?",
+        "a": "Voices are supplied by the operating system and browser, not by this website. A Windows laptop, an iPhone and a Linux desktop will usually expose different voice lists and languages."
+      },
+      {
+        "q": "Does text to speech work offline?",
+        "a": "It can, if your browser and operating system provide local voices. Some voices require an internet connection because they are generated by a cloud service. Test the selected voice before relying on it offline."
+      }
+    ]
+  },
+  {
+    "id": "color-palette-generator",
+    "title": "Color Palette Generator",
+    "cat": "Image",
+    "desc": "Generate harmonious color palettes and copy HEX, CSS or JSON values.",
+    "slug": "color-palette-generator",
+    "url": "/tools/color-palette-generator",
+    "seoTitle": "Color Palette Generator: Harmonious HEX Palettes",
+    "seoDesc": "Create analogous, complementary, triadic, tetradic and monochromatic palettes from any base colour. Copy HEX values, CSS variables or JSON.",
+    "content": "<h2>Color Palette Generator: Build a Coherent Palette</h2><p>Start with a brand colour, a colour from a photograph or a random hue, then choose a harmony rule. The generator produces five coordinated swatches using analogous, complementary, triadic, tetradic, split-complementary, monochromatic or shade relationships. Click any swatch to copy its HEX value, or copy the whole set as CSS custom properties or JSON.</p><p>Palettes are generated mathematically in HSL colour space, which makes the relationships predictable and easy to adjust. That is different from the Image Palette Generator, which extracts the dominant colours from an uploaded photo. Use this tool when you already have a base colour and need a matching set for a website, slide deck or brand exploration.</p><h2>From Palette to Interface</h2><p>Test the colours against real text and backgrounds before committing. A palette can look balanced as swatches but fail contrast requirements in buttons, links or small labels. Pair the generator with a contrast checker and define semantic roles such as primary, surface, muted and danger instead of using colours arbitrarily.</p>",
+    "faqs": [
+      {
+        "q": "Are the generated palettes accessible?",
+        "a": "Not automatically. The tool creates harmonious colour relationships, but accessibility depends on how the colours are paired and on contrast ratios. Check text and background combinations with a WCAG contrast checker before shipping an interface."
+      },
+      {
+        "q": "Can I export a palette?",
+        "a": "Yes. Copy the five HEX values as CSS custom properties or as JSON. Individual swatches can also be clicked to copy a single HEX code."
+      },
+      {
+        "q": "Which colour harmonies are included?",
+        "a": "Analogous, complementary, triadic, tetradic, split-complementary, monochromatic and shades. Each produces five swatches from the same base colour."
+      },
+      {
+        "q": "Can I extract colours from an image?",
+        "a": "Use the separate Image Palette Generator for that. This tool starts from a HEX colour and generates harmony-based palettes mathematically."
+      }
+    ]
+  },
+  {
+    "id": "pomodoro-timer",
+    "title": "Pomodoro Timer",
+    "cat": "Productivity",
+    "desc": "Focus in custom sessions with short and long breaks built in.",
+    "slug": "pomodoro-timer",
+    "url": "/tools/pomodoro-timer",
+    "seoTitle": "Pomodoro Timer Online: 25/5 Focus Sessions",
+    "seoDesc": "A free online Pomodoro timer with custom focus and break lengths, automatic cycles, session counts and a completion chime.",
+    "content": "<h2>Pomodoro Timer: Focus in Short, Repeatable Blocks</h2><p>The Pomodoro technique breaks work into focused intervals, traditionally 25 minutes, separated by short breaks. After four focus sessions you take a longer break. This timer implements that cycle with adjustable focus, short-break and long-break lengths, a session counter and an optional automatic start for the next interval.</p><p>The countdown is based on an end timestamp rather than a simple tick counter, so it catches up correctly if the tab is backgrounded or the device briefly sleeps. A chime plays when each interval ends. Everything runs in the browser; no account, timer server or notification permission is required.</p><h2>Getting the Most From It</h2><p>Decide on one task before starting a session, close unrelated tabs and keep the timer visible if you find that helpful. Use the break to stand up, look away from the screen and reset your attention. If 25 minutes feels too long, start with 15 or 20 and increase gradually.</p>",
+    "faqs": [
+      {
+        "q": "What is the Pomodoro technique?",
+        "a": "It is a time-management method created by Francesco Cirillo. You work on one task for a fixed interval (usually 25 minutes), take a short break, and repeat. After four focus sessions, you take a longer break. The rhythm makes sustained focus easier to start and easier to measure."
+      },
+      {
+        "q": "Does the timer keep running in the background?",
+        "a": "The timer stores an end timestamp, so it calculates the correct remaining time when the tab becomes active again. Browsers may throttle background timers, which can delay the chime, so keeping the tab open and audible gives the most reliable experience."
+      },
+      {
+        "q": "Can I customise the focus and break lengths?",
+        "a": "Yes. Change the focus, short-break and long-break minutes, and choose how many focus sessions trigger a long break. The new values apply to the next interval and to the current interval when it is not running."
+      },
+      {
+        "q": "Does it send notifications?",
+        "a": "No. It plays a short chime through the Web Audio API when an interval ends. The tool does not request system notification permission."
+      }
+    ]
+  },
+  {
+    "id": "typing-speed-test",
+    "title": "Typing Speed Test",
+    "cat": "Productivity",
+    "desc": "Measure your WPM and accuracy in a timed typing test.",
+    "slug": "typing-speed-test",
+    "url": "/tools/typing-speed-test",
+    "seoTitle": "Typing Speed Test: Check WPM & Accuracy Online",
+    "seoDesc": "Take a 15, 30, 60 or 120-second typing test. See live WPM, accuracy and errors, then review your final score. No signup required.",
+    "content": "<h2>Typing Speed Test: Measure WPM and Accuracy</h2><p>Choose a 15, 30, 60 or 120-second test and start typing the passage. The timer begins with your first keystroke, and live statistics show net words per minute, accuracy and the number of incorrect characters. When the time runs out, you get a final result with net WPM, raw WPM, accuracy and characters typed.</p><p>Net WPM is calculated as correct characters divided by five, divided by elapsed minutes. Accuracy is the share of typed characters that match the target passage. Paste and drop are disabled so the result reflects actual typing rather than copied text. The test uses a randomised set of common English words and runs entirely in your browser.</p><h2>What Is a Good Typing Speed?</h2><p>Around 40 WPM is a common working speed, 60 WPM is comfortable for most professional roles and 80 WPM or more is fast. Accuracy matters as much as raw speed: a fast result with many errors creates more correction work. Practise with relaxed hands, look at the screen rather than the keyboard and aim for steady rhythm.</p>",
+    "faqs": [
+      {
+        "q": "How is WPM calculated?",
+        "a": "Net WPM uses correct characters only: correct characters divided by five, then divided by the elapsed time in minutes. Raw WPM uses every typed character. This is why accuracy has a direct effect on your net score."
+      },
+      {
+        "q": "Why is paste disabled?",
+        "a": "Pasting would bypass typing and make the result meaningless. The test blocks paste and drag-and-drop so the score reflects your actual keystrokes."
+      },
+      {
+        "q": "What is a good typing speed?",
+        "a": "About 40 WPM is a typical working speed, 60 WPM is comfortable for most office roles and 80 WPM or above is fast. Accuracy above 95% is usually more valuable than a small gain in raw speed."
+      },
+      {
+        "q": "Does the test work on phones and tablets?",
+        "a": "Yes, but an on-screen keyboard behaves differently from a physical keyboard and usually produces lower scores. For a comparable result, use a desktop or laptop with a physical keyboard."
+      }
+    ]
+  },
+  {
+    "id": "online-notepad",
+    "title": "Online Notepad",
+    "cat": "Productivity",
+    "desc": "A distraction-free notepad that autosaves in your browser.",
+    "slug": "online-notepad",
+    "url": "/tools/online-notepad",
+    "seoTitle": "Online Notepad: Autosaving, Private Text Editor",
+    "seoDesc": "Write notes in a distraction-free browser editor with autosave, word count, copy and .txt download. Your text stays on your device.",
+    "content": "<h2>Online Notepad: A Clean Place to Write</h2><p>This notepad opens with a single editor, a file name and a few essential actions. There is no account, toolbar clutter or formatting to manage. Text autosaves to your browser’s local storage after you stop typing, and the status line shows when the note was last saved. Word, character and line counts update as you write.</p><p>Use the copy button to move text into another app, or download the note as a plain .txt file for a portable backup. The clear action removes the note from the editor and from local storage. Everything stays on this device; no text is sent to a server.</p><h2>Privacy and Backups</h2><p>Local storage is convenient but not permanent. Clearing browser data, using private browsing or switching devices will make the note unavailable. Download important notes regularly, and do not use a browser notepad for passwords, recovery codes or other secrets you would not store on the device.</p>",
+    "faqs": [
+      {
+        "q": "Where are my notes saved?",
+        "a": "Notes are stored in your browser’s local storage on this device. They are not uploaded to 100ToolCrate or synced between devices. Clearing site data or using private browsing will remove or hide the saved note."
+      },
+      {
+        "q": "Is the notepad private?",
+        "a": "Your text is not transmitted to a server, but it is readable by anyone who can access this browser profile and device. Do not use it for passwords, recovery codes, financial details or other sensitive secrets."
+      },
+      {
+        "q": "How do I back up a note?",
+        "a": "Use the Download .txt button to save a plain-text copy to your device. You can also copy the text into another editor or cloud document that you control."
+      },
+      {
+        "q": "Why did my note disappear?",
+        "a": "Local storage can be cleared by browser settings, privacy tools, private browsing or a different browser profile. Download important notes and keep your own backup."
+      }
+    ]
   }
 ]

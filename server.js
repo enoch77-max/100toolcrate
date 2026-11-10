@@ -15,7 +15,7 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const isProduction = process.env.NODE_ENV === 'production';
-const ASSET_VERSION = '2026-11-03-v79-qa-overhaul';
+const ASSET_VERSION = '2026-11-10-v86-trending-tools';
 const ADSENSE_CLIENT_ID = /^[a-z0-9-]+$/i.test(process.env.ADSENSE_CLIENT_ID || '') ? process.env.ADSENSE_CLIENT_ID : '';
 
 const logger = {

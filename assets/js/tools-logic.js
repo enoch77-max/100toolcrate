@@ -339,7 +339,18 @@ document.addEventListener('DOMContentLoaded', () => {
         'enneagram-personality-test': renderEnneagramPersonalityTest,
         'llm-token-counter': renderLlmTokenCounter,
         'llms-txt-generator': renderLlmsTxtGenerator,
-        'ai-crawler-robots-generator': renderAiCrawlerRobotsGenerator
+        'ai-crawler-robots-generator': renderAiCrawlerRobotsGenerator,
+        'bmi-calculator': renderBmiCalculator,
+        'calorie-macro-calculator': renderCalorieMacroCalculator,
+        'tip-calculator': renderTipCalculator,
+        'jwt-decoder': renderJwtDecoder,
+        'unix-timestamp-converter': renderUnixTimestampConverter,
+        'readability-checker': renderReadabilityChecker,
+        'text-to-speech': renderTextToSpeech,
+        'color-palette-generator': renderColorPaletteGenerator,
+        'pomodoro-timer': renderPomodoroTimer,
+        'typing-speed-test': renderTypingSpeedTest,
+        'online-notepad': renderOnlineNotepad
     };
 
     // Drag-and-drop enhancer for file inputs
@@ -9938,6 +9949,2007 @@ document.addEventListener('DOMContentLoaded', () => {
             container.insertBefore(errBox, container.firstChild);
             errBox.querySelector('.error-alert-close')?.addEventListener('click', () => errBox.remove());
             errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    /* ---------------------------------------------------------------------
+       2026 tool set: calculators
+       --------------------------------------------------------------------- */
+
+    function renderBmiCalculator(el) {
+        el.innerHTML = `
+            <div class="tool-ui tool-form" style="max-width:760px;margin:0 auto;">
+                <div class="tool-tabs" id="bmiUnits" role="group" aria-label="Unit system">
+                    <button type="button" class="tool-tab active" data-unit="metric">Metric (cm / kg)</button>
+                    <button type="button" class="tool-tab" data-unit="imperial">Imperial (ft / lb)</button>
+                </div>
+                <div class="tool-form-grid" id="bmiFields"></div>
+                <div class="tool-box" style="text-align:center;">
+                    <div class="tool-label">Your body mass index</div>
+                    <div id="bmiValue" class="tool-result-number" aria-live="polite">--</div>
+                    <div id="bmiCategory" style="margin-top:0.45rem;font-size:1rem;font-weight:750;color:var(--text-muted);">Enter your height and weight</div>
+                    <div class="tool-meter" style="margin-top:1.1rem;" aria-hidden="true"><span id="bmiBar" style="width:0%;"></span></div>
+                    <div style="display:flex;justify-content:space-between;gap:0.35rem;margin-top:0.4rem;color:var(--text-muted);font-size:0.64rem;font-weight:650;">
+                        <span>Under 18.5</span><span>18.5–24.9</span><span>25–29.9</span><span>30+</span>
+                    </div>
+                </div>
+                <div class="tool-stat-grid">
+                    <div class="tool-stat">
+                        <div class="tool-stat-label">Healthy weight range</div>
+                        <div class="tool-stat-value" id="bmiRange" style="font-size:0.98rem;">--</div>
+                    </div>
+                    <div class="tool-stat">
+                        <div class="tool-stat-label">BMI prime</div>
+                        <div class="tool-stat-value" id="bmiPrime">--</div>
+                    </div>
+                    <div class="tool-stat">
+                        <div class="tool-stat-label">Height used</div>
+                        <div class="tool-stat-value" id="bmiHeight" style="font-size:0.98rem;">--</div>
+                    </div>
+                </div>
+                <p class="tool-hint">BMI is a screening estimate for adults. It does not measure body fat, muscle mass or health directly, and it is not designed for pregnancy or children. Speak to a clinician for personal advice.</p>
+            </div>
+        `;
+
+        let unit = 'metric';
+
+        function fieldsHtml() {
+            if (unit === 'metric') {
+                return `
+                    <div class="tool-field">
+                        <label for="bmiHeightCm">Height (cm)</label>
+                        <input type="number" id="bmiHeightCm" min="50" max="260" step="0.1" value="175" inputmode="decimal">
+                    </div>
+                    <div class="tool-field">
+                        <label for="bmiWeightKg">Weight (kg)</label>
+                        <input type="number" id="bmiWeightKg" min="10" max="400" step="0.1" value="70" inputmode="decimal">
+                    </div>
+                `;
+            }
+            return `
+                <div class="tool-field">
+                    <label for="bmiHeightFt">Height (ft)</label>
+                    <input type="number" id="bmiHeightFt" min="1" max="8" step="1" value="5" inputmode="numeric">
+                </div>
+                <div class="tool-field">
+                    <label for="bmiHeightIn">Height (in)</label>
+                    <input type="number" id="bmiHeightIn" min="0" max="11.9" step="0.1" value="9" inputmode="decimal">
+                </div>
+                <div class="tool-field">
+                    <label for="bmiWeightLb">Weight (lb)</label>
+                    <input type="number" id="bmiWeightLb" min="20" max="900" step="0.1" value="154" inputmode="decimal">
+                </div>
+            `;
+        }
+
+        function renderFields() {
+            document.getElementById('bmiFields').innerHTML = fieldsHtml();
+            document.querySelectorAll('#bmiUnits .tool-tab').forEach((btn) => {
+                btn.classList.toggle('active', btn.getAttribute('data-unit') === unit);
+            });
+            document.querySelectorAll('#bmiFields input').forEach((input) => {
+                input.addEventListener('input', calculate);
+            });
+            calculate();
+        }
+
+        function calculate() {
+            let metres = 0;
+            let kg = 0;
+            let heightLabel = '--';
+            let inRange = true;
+
+            if (unit === 'metric') {
+                const cm = parseFloat(document.getElementById('bmiHeightCm').value);
+                kg = parseFloat(document.getElementById('bmiWeightKg').value);
+                metres = cm / 100;
+                inRange = isFinite(cm) && cm >= 50 && cm <= 260 && isFinite(kg) && kg >= 10 && kg <= 400;
+                if (inRange) heightLabel = `${parseFloat(cm.toFixed(1))} cm`;
+            } else {
+                const ft = parseFloat(document.getElementById('bmiHeightFt').value) || 0;
+                const inches = parseFloat(document.getElementById('bmiHeightIn').value) || 0;
+                const lb = parseFloat(document.getElementById('bmiWeightLb').value);
+                metres = ((ft * 12) + inches) * 0.0254;
+                kg = lb * 0.45359237;
+                inRange = ft >= 1 && ft <= 8 && inches >= 0 && inches <= 11.9 && isFinite(lb) && lb >= 20 && lb <= 900;
+                if (inRange) heightLabel = `${ft} ft ${parseFloat(inches.toFixed(1))} in`;
+            }
+
+            const valueEl = document.getElementById('bmiValue');
+            const categoryEl = document.getElementById('bmiCategory');
+            const barEl = document.getElementById('bmiBar');
+            const rangeEl = document.getElementById('bmiRange');
+            const primeEl = document.getElementById('bmiPrime');
+            const heightEl = document.getElementById('bmiHeight');
+
+            if (!inRange || !isFinite(metres) || metres <= 0 || !isFinite(kg) || kg <= 0) {
+                valueEl.textContent = '--';
+                valueEl.style.color = 'var(--primary)';
+                categoryEl.textContent = 'Enter height and weight within the supported ranges';
+                categoryEl.style.color = 'var(--text-muted)';
+                barEl.style.width = '0%';
+                rangeEl.textContent = '--';
+                primeEl.textContent = '--';
+                heightEl.textContent = '--';
+                return;
+            }
+
+            const bmi = kg / (metres * metres);
+            let label = 'Normal weight';
+            let color = 'var(--tool-success)';
+            if (bmi < 18.5) { label = 'Underweight'; color = '#60A5FA'; }
+            else if (bmi < 25) { label = 'Normal weight'; color = 'var(--tool-success)'; }
+            else if (bmi < 30) { label = 'Overweight'; color = '#FBBF24'; }
+            else { label = 'Obesity'; color = 'var(--tool-danger)'; }
+
+            const minKg = 18.5 * metres * metres;
+            const maxKg = 24.9 * metres * metres;
+            const rangeText = unit === 'metric'
+                ? `${minKg.toFixed(1)}–${maxKg.toFixed(1)} kg`
+                : `${(minKg / 0.45359237).toFixed(1)}–${(maxKg / 0.45359237).toFixed(1)} lb`;
+
+            valueEl.textContent = bmi.toFixed(1);
+            valueEl.style.color = color;
+            categoryEl.textContent = label;
+            categoryEl.style.color = color;
+            rangeEl.textContent = rangeText;
+            primeEl.textContent = (bmi / 25).toFixed(2);
+            heightEl.textContent = heightLabel;
+
+            const pct = Math.max(0, Math.min(100, ((bmi - 15) / 25) * 100));
+            barEl.style.width = pct.toFixed(1) + '%';
+            barEl.style.background = color;
+        }
+
+        document.querySelectorAll('#bmiUnits .tool-tab').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                unit = btn.getAttribute('data-unit');
+                renderFields();
+            });
+        });
+
+        renderFields();
+    }
+
+    function renderCalorieMacroCalculator(el) {
+        el.innerHTML = `
+            <div class="tool-ui tool-form" style="max-width:820px;margin:0 auto;">
+                <div class="tool-tabs" id="calUnits" role="group" aria-label="Unit system">
+                    <button type="button" class="tool-tab active" data-unit="metric">Metric</button>
+                    <button type="button" class="tool-tab" data-unit="imperial">Imperial</button>
+                </div>
+                <div class="tool-form-grid" id="calFields"></div>
+                <div class="tool-box" style="text-align:center;">
+                    <div class="tool-label">Daily calorie target</div>
+                    <div id="calTarget" class="tool-result-number">--</div>
+                    <div class="tool-hint" id="calGoalNote" style="margin-top:0.45rem;">kcal per day</div>
+                </div>
+                <div class="tool-stat-grid">
+                    <div class="tool-stat"><div class="tool-stat-label">BMR</div><div class="tool-stat-value" id="calBmr">--</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Maintenance (TDEE)</div><div class="tool-stat-value" id="calTdee">--</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Protein</div><div class="tool-stat-value" id="calProtein">--</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Carbs</div><div class="tool-stat-value" id="calCarbs">--</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Fat</div><div class="tool-stat-value" id="calFat">--</div></div>
+                </div>
+                <p class="tool-hint" id="calWarning" role="status"></p>
+                <p class="tool-hint">Estimates use the Mifflin–St Jeor equation and an activity multiplier. They are a starting point, not medical or dietetic advice. Do not routinely eat below 1,200 kcal (women) or 1,500 kcal (men) per day without professional guidance.</p>
+            </div>
+        `;
+
+        let unit = 'metric';
+
+        function fieldsHtml() {
+            const heightFields = unit === 'metric'
+                ? `<div class="tool-field"><label for="calHeightCm">Height (cm)</label><input type="number" id="calHeightCm" min="120" max="230" step="0.1" value="175" inputmode="decimal"></div>`
+                : `<div class="tool-field"><label for="calHeightFt">Height (ft)</label><input type="number" id="calHeightFt" min="3" max="8" step="1" value="5" inputmode="numeric"></div>
+                   <div class="tool-field"><label for="calHeightIn">Height (in)</label><input type="number" id="calHeightIn" min="0" max="11.9" step="0.1" value="9" inputmode="decimal"></div>`;
+            const weightField = unit === 'metric'
+                ? `<div class="tool-field"><label for="calWeight">Weight (kg)</label><input type="number" id="calWeight" min="30" max="350" step="0.1" value="70" inputmode="decimal"></div>`
+                : `<div class="tool-field"><label for="calWeight">Weight (lb)</label><input type="number" id="calWeight" min="60" max="800" step="0.1" value="154" inputmode="decimal"></div>`;
+
+            return `
+                <div class="tool-field"><label for="calSex">Sex at birth</label>
+                    <select id="calSex"><option value="male">Male</option><option value="female">Female</option></select>
+                </div>
+                <div class="tool-field"><label for="calAge">Age (years)</label><input type="number" id="calAge" min="14" max="100" step="1" value="30" inputmode="numeric"></div>
+                ${heightFields}
+                ${weightField}
+                <div class="tool-field"><label for="calActivity">Activity level</label>
+                    <select id="calActivity">
+                        <option value="1.2">Sedentary — little exercise</option>
+                        <option value="1.375">Light — 1–3 days/week</option>
+                        <option value="1.55" selected>Moderate — 3–5 days/week</option>
+                        <option value="1.725">Very active — 6–7 days/week</option>
+                        <option value="1.9">Athlete — hard daily training</option>
+                    </select>
+                </div>
+                <div class="tool-field"><label for="calGoal">Goal</label>
+                    <select id="calGoal">
+                        <option value="-500">Lose 0.5 kg / week</option>
+                        <option value="-250">Lose 0.25 kg / week</option>
+                        <option value="0" selected>Maintain weight</option>
+                        <option value="250">Gain 0.25 kg / week</option>
+                        <option value="500">Gain 0.5 kg / week</option>
+                    </select>
+                </div>
+                <div class="tool-field"><label for="calSplit">Macro split</label>
+                    <select id="calSplit">
+                        <option value="balanced" selected>Balanced (30P / 40C / 30F)</option>
+                        <option value="high-protein">High protein (40P / 30C / 30F)</option>
+                        <option value="low-carb">Lower carb (30P / 25C / 45F)</option>
+                        <option value="lower-fat">Lower fat (25P / 55C / 20F)</option>
+                    </select>
+                </div>
+            `;
+        }
+
+        function renderFields() {
+            document.getElementById('calFields').innerHTML = fieldsHtml();
+            document.querySelectorAll('#calUnits .tool-tab').forEach((btn) => {
+                btn.classList.toggle('active', btn.getAttribute('data-unit') === unit);
+            });
+            document.querySelectorAll('#calFields input, #calFields select').forEach((input) => {
+                input.addEventListener('input', calculate);
+                input.addEventListener('change', calculate);
+            });
+            calculate();
+        }
+
+        function calculate() {
+            const sex = document.getElementById('calSex').value;
+            const age = parseFloat(document.getElementById('calAge').value);
+            const activity = parseFloat(document.getElementById('calActivity').value);
+            const goal = parseFloat(document.getElementById('calGoal').value);
+            const split = document.getElementById('calSplit').value;
+
+            let cm = 0;
+            let kg = 0;
+            if (unit === 'metric') {
+                cm = parseFloat(document.getElementById('calHeightCm').value);
+                kg = parseFloat(document.getElementById('calWeight').value);
+            } else {
+                const ft = parseFloat(document.getElementById('calHeightFt').value) || 0;
+                const inches = parseFloat(document.getElementById('calHeightIn').value) || 0;
+                cm = ((ft * 12) + inches) * 2.54;
+                kg = parseFloat(document.getElementById('calWeight').value) * 0.45359237;
+            }
+
+            const targetEl = document.getElementById('calTarget');
+            const warningEl = document.getElementById('calWarning');
+            const outputs = ['calBmr', 'calTdee', 'calProtein', 'calCarbs', 'calFat'];
+            if (!isFinite(age) || age < 14 || age > 100 || !isFinite(cm) || cm < 120 || cm > 230 || !isFinite(kg) || kg < 30 || kg > 350) {
+                targetEl.textContent = '--';
+                outputs.forEach((id) => { document.getElementById(id).textContent = '--'; });
+                warningEl.textContent = 'Enter an age, height and weight within the supported ranges.';
+                return;
+            }
+
+            const bmr = (10 * kg) + (6.25 * cm) - (5 * age) + (sex === 'male' ? 5 : -161);
+            const tdee = bmr * activity;
+            const target = Math.max(0, tdee + goal);
+            const splits = {
+                balanced: { p: 0.30, c: 0.40, f: 0.30 },
+                'high-protein': { p: 0.40, c: 0.30, f: 0.30 },
+                'low-carb': { p: 0.30, c: 0.25, f: 0.45 },
+                'lower-fat': { p: 0.25, c: 0.55, f: 0.20 }
+            };
+            const macro = splits[split] || splits.balanced;
+
+            targetEl.textContent = Math.round(target).toLocaleString();
+            document.getElementById('calBmr').textContent = Math.round(bmr).toLocaleString() + ' kcal';
+            document.getElementById('calTdee').textContent = Math.round(tdee).toLocaleString() + ' kcal';
+            document.getElementById('calProtein').textContent = Math.round((target * macro.p) / 4) + ' g';
+            document.getElementById('calCarbs').textContent = Math.round((target * macro.c) / 4) + ' g';
+            document.getElementById('calFat').textContent = Math.round((target * macro.f) / 9) + ' g';
+
+            const floor = sex === 'female' ? 1200 : 1500;
+            warningEl.textContent = target < floor
+                ? `This target is below the common ${floor.toLocaleString()} kcal safety floor. Consider a smaller deficit or professional guidance.`
+                : '';
+        }
+
+        document.querySelectorAll('#calUnits .tool-tab').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                unit = btn.getAttribute('data-unit');
+                renderFields();
+            });
+        });
+
+        renderFields();
+    }
+
+    function renderTipCalculator(el) {
+        el.innerHTML = `
+            <div class="tool-ui tool-form" style="max-width:680px;margin:0 auto;">
+                <div class="tool-form-grid">
+                    <div class="tool-field">
+                        <label for="tipBill">Bill amount</label>
+                        <input type="number" id="tipBill" min="0" step="0.01" value="100" inputmode="decimal">
+                    </div>
+                    <div class="tool-field">
+                        <label for="tipCurrency">Currency</label>
+                        <select id="tipCurrency">
+                            <option value="USD" selected>USD — US dollar</option>
+                            <option value="EUR">EUR — Euro</option>
+                            <option value="GBP">GBP — British pound</option>
+                            <option value="CAD">CAD — Canadian dollar</option>
+                            <option value="AUD">AUD — Australian dollar</option>
+                            <option value="INR">INR — Indian rupee</option>
+                            <option value="JPY">JPY — Japanese yen</option>
+                        </select>
+                    </div>
+                    <div class="tool-field">
+                        <label for="tipPeople">Split between</label>
+                        <input type="number" id="tipPeople" min="1" max="100" step="1" value="1" inputmode="numeric">
+                    </div>
+                </div>
+                <div class="tool-field">
+                    <span class="tool-label">Tip percentage</span>
+                    <div class="tool-tabs" id="tipPresets" role="group" aria-label="Tip percentage presets">
+                        <button type="button" class="tool-tab" data-tip="10">10%</button>
+                        <button type="button" class="tool-tab" data-tip="15">15%</button>
+                        <button type="button" class="tool-tab active" data-tip="18">18%</button>
+                        <button type="button" class="tool-tab" data-tip="20">20%</button>
+                        <button type="button" class="tool-tab" data-tip="25">25%</button>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.55rem;">
+                        <input type="number" id="tipPct" min="0" max="100" step="0.5" value="18" style="max-width:7rem;" inputmode="decimal" aria-label="Custom tip percentage">
+                        <span class="tool-hint">% custom tip</span>
+                    </div>
+                </div>
+                <label class="tool-checkbox-row">
+                    <input type="checkbox" id="tipRound">
+                    Round the total up to the nearest whole unit
+                </label>
+                <div class="tool-box">
+                    <div class="tool-stat-grid">
+                        <div class="tool-stat"><div class="tool-stat-label">Tip</div><div class="tool-stat-value" id="tipAmount">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Total</div><div class="tool-stat-value" id="tipTotal">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Per person</div><div class="tool-stat-value" id="tipPerPerson">--</div></div>
+                    </div>
+                    <p class="tool-hint" id="tipDetail" style="margin-top:0.75rem;"></p>
+                </div>
+            </div>
+        `;
+
+        const billInput = document.getElementById('tipBill');
+        const pctInput = document.getElementById('tipPct');
+        const peopleInput = document.getElementById('tipPeople');
+        const currencyInput = document.getElementById('tipCurrency');
+        const roundInput = document.getElementById('tipRound');
+        const presets = Array.from(document.querySelectorAll('#tipPresets .tool-tab'));
+
+        function money(value) {
+            try {
+                return new Intl.NumberFormat(undefined, {
+                    style: 'currency',
+                    currency: currencyInput.value,
+                    maximumFractionDigits: currencyInput.value === 'JPY' ? 0 : 2
+                }).format(value);
+            } catch (err) {
+                return value.toFixed(2);
+            }
+        }
+
+        function calculate() {
+            const bill = Math.max(0, parseFloat(billInput.value) || 0);
+            const pct = Math.max(0, Math.min(100, parseFloat(pctInput.value) || 0));
+            const people = Math.max(1, Math.floor(parseFloat(peopleInput.value) || 1));
+
+            let tip = bill * (pct / 100);
+            let total = bill + tip;
+            if (roundInput.checked) {
+                total = Math.ceil(total);
+                tip = Math.max(0, total - bill);
+            }
+            const perPerson = total / people;
+            const tipPerPerson = tip / people;
+
+            document.getElementById('tipAmount').textContent = money(tip);
+            document.getElementById('tipTotal').textContent = money(total);
+            document.getElementById('tipPerPerson').textContent = money(perPerson);
+            document.getElementById('tipDetail').textContent = people > 1
+                ? `${money(tipPerPerson)} tip per person · ${money(bill / people)} bill per person`
+                : `${pct.toFixed(pct % 1 === 0 ? 0 : 1)}% tip applied`;
+
+            presets.forEach((btn) => {
+                btn.classList.toggle('active', parseFloat(btn.getAttribute('data-tip')) === pct);
+            });
+        }
+
+        presets.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                pctInput.value = btn.getAttribute('data-tip');
+                calculate();
+            });
+        });
+
+        [billInput, pctInput, peopleInput, currencyInput, roundInput].forEach((input) => {
+            input.addEventListener('input', calculate);
+            input.addEventListener('change', calculate);
+        });
+
+        calculate();
+    }
+
+    /* ---------------------------------------------------------------------
+       2026 tool set: developer utilities
+       --------------------------------------------------------------------- */
+
+    function renderJwtDecoder(el) {
+        el.innerHTML = `
+            <div class="tool-ui tool-form" style="max-width:920px;margin:0 auto;">
+                <div class="tool-field">
+                    <label for="jwtInput">Paste a JSON Web Token</label>
+                    <textarea id="jwtInput" rows="5" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signature" spellcheck="false" autocapitalize="off" autocomplete="off" style="min-height:7rem;"></textarea>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                    <button type="button" class="btn" id="jwtDecode">Decode token</button>
+                    <button type="button" class="btn tool-btn-secondary" id="jwtSample">Load sample</button>
+                    <button type="button" class="btn tool-btn-secondary" id="jwtClear">Clear</button>
+                </div>
+                <div class="tool-hint" id="jwtStatus" role="status">Tokens are decoded locally. Decoding does not prove a token is valid or trustworthy.</div>
+                <div id="jwtResults" style="display:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;">
+                    <div class="tool-box">
+                        <div class="tool-label">Header</div>
+                        <pre class="tool-output" id="jwtHeader" style="margin-top:0.5rem;"></pre>
+                    </div>
+                    <div class="tool-box">
+                        <div class="tool-label">Payload</div>
+                        <pre class="tool-output" id="jwtPayload" style="margin-top:0.5rem;"></pre>
+                    </div>
+                </div>
+                <div class="tool-box" id="jwtClaimsBox" style="display:none;">
+                    <div class="tool-label">Registered claims</div>
+                    <div style="overflow-x:auto;margin-top:0.5rem;">
+                        <table class="tool-table" id="jwtClaims"></table>
+                    </div>
+                </div>
+                <div class="tool-box">
+                    <div class="tool-label">Verify an HMAC signature (optional)</div>
+                    <div class="tool-form-grid" style="margin-top:0.6rem;">
+                        <div class="tool-field">
+                            <label for="jwtAlg">Algorithm</label>
+                            <select id="jwtAlg">
+                                <option value="HS256">HS256</option>
+                                <option value="HS384">HS384</option>
+                                <option value="HS512">HS512</option>
+                            </select>
+                        </div>
+                        <div class="tool-field">
+                            <label for="jwtSecret">Secret</label>
+                            <input type="password" id="jwtSecret" placeholder="Shared HMAC secret" autocomplete="off">
+                        </div>
+                    </div>
+                    <div style="margin-top:0.75rem;">
+                        <button type="button" class="btn" id="jwtVerify">Verify signature</button>
+                    </div>
+                    <div class="tool-hint" id="jwtVerifyResult" role="status" style="margin-top:0.6rem;">Only HS256, HS384 and HS512 verification is supported here. RS256 and ES256 tokens can be decoded but not verified.</div>
+                </div>
+            </div>
+        `;
+
+        const input = document.getElementById('jwtInput');
+        const statusEl = document.getElementById('jwtStatus');
+        const resultsEl = document.getElementById('jwtResults');
+        const claimsBox = document.getElementById('jwtClaimsBox');
+        const claimsEl = document.getElementById('jwtClaims');
+        const headerEl = document.getElementById('jwtHeader');
+        const payloadEl = document.getElementById('jwtPayload');
+        const verifyResult = document.getElementById('jwtVerifyResult');
+        const algSelect = document.getElementById('jwtAlg');
+        const secretInput = document.getElementById('jwtSecret');
+        let decodedParts = null;
+
+        function setStatus(message, state) {
+            statusEl.textContent = message;
+            statusEl.style.color = state === 'error' ? 'var(--tool-danger)' : state === 'success' ? 'var(--tool-success)' : 'var(--text-muted)';
+        }
+
+        function base64UrlToBytes(value) {
+            const normalised = value.replace(/-/g, '+').replace(/_/g, '/');
+            const padded = normalised + '='.repeat((4 - (normalised.length % 4)) % 4);
+            const binary = atob(padded);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+            return bytes;
+        }
+
+        function base64UrlToText(value) {
+            return new TextDecoder().decode(base64UrlToBytes(value));
+        }
+
+        function bytesToBase64Url(bytes) {
+            let binary = '';
+            bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+        }
+
+        function relativeTime(seconds) {
+            const diff = seconds - Math.floor(Date.now() / 1000);
+            const abs = Math.abs(diff);
+            if (abs < 1) return 'now';
+            const units = [
+                ['year', 31536000], ['month', 2592000], ['day', 86400],
+                ['hour', 3600], ['minute', 60], ['second', 1]
+            ];
+            for (const [name, size] of units) {
+                if (abs >= size || name === 'second') {
+                    const value = Math.round(abs / size);
+                    const text = `${value} ${name}${value === 1 ? '' : 's'}`;
+                    return diff >= 0 ? `in ${text}` : `${text} ago`;
+                }
+            }
+            return 'now';
+        }
+
+        function claimRow(label, value, state) {
+            const color = state === 'bad' ? 'var(--tool-danger)' : state === 'good' ? 'var(--tool-success)' : 'var(--text-color)';
+            return `<tr><th scope="row" style="width:28%;">${escapeHtml(label)}</th><td style="color:${color};">${escapeHtml(value)}</td></tr>`;
+        }
+
+        function decodeToken() {
+            const token = input.value.trim().replace(/\s+/g, '');
+            if (!token) {
+                setStatus('Paste a JWT or load the sample token first.', 'error');
+                return;
+            }
+
+            const parts = token.split('.');
+            if (parts.length !== 3) {
+                setStatus('A JWT must contain three dot-separated parts: header.payload.signature.', 'error');
+                resultsEl.style.display = 'none';
+                claimsBox.style.display = 'none';
+                return;
+            }
+
+            let header;
+            let payload;
+            try {
+                header = JSON.parse(base64UrlToText(parts[0]));
+                payload = JSON.parse(base64UrlToText(parts[1]));
+            } catch (err) {
+                setStatus('Could not decode the token. Check that the header and payload are valid Base64URL JSON.', 'error');
+                resultsEl.style.display = 'none';
+                claimsBox.style.display = 'none';
+                return;
+            }
+
+            decodedParts = { token, parts, header, payload };
+            headerEl.textContent = JSON.stringify(header, null, 2);
+            payloadEl.textContent = JSON.stringify(payload, null, 2);
+            resultsEl.style.display = 'grid';
+
+            const rows = [];
+            const now = Math.floor(Date.now() / 1000);
+            const dateLabel = (value) => new Date(value * 1000).toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'medium' });
+
+            if (typeof payload.exp === 'number') {
+                rows.push(claimRow('exp', `${dateLabel(payload.exp)} (${relativeTime(payload.exp)})`, payload.exp <= now ? 'bad' : 'good'));
+            }
+            if (typeof payload.nbf === 'number') {
+                rows.push(claimRow('nbf', `${dateLabel(payload.nbf)} (${relativeTime(payload.nbf)})`, payload.nbf > now ? 'bad' : 'good'));
+            }
+            if (typeof payload.iat === 'number') {
+                rows.push(claimRow('iat', `${dateLabel(payload.iat)} (${relativeTime(payload.iat)})`));
+            }
+            ['iss', 'aud', 'sub', 'jti'].forEach((key) => {
+                if (payload[key] !== undefined) {
+                    const value = Array.isArray(payload[key]) ? payload[key].join(', ') : String(payload[key]);
+                    rows.push(claimRow(key, value));
+                }
+            });
+
+            claimsEl.innerHTML = rows.length
+                ? rows.join('')
+                : '<tr><td style="color:var(--text-muted);">No registered claims found. Custom claims are shown in the payload above.</td></tr>';
+            claimsBox.style.display = 'block';
+
+            const alg = String(header.alg || '').toUpperCase();
+            if (['HS256', 'HS384', 'HS512'].includes(alg)) {
+                algSelect.value = alg;
+                setStatus(`Decoded ${alg} token locally. Signature not verified yet.`, 'success');
+            } else {
+                setStatus(`Decoded locally. Algorithm ${alg || 'unknown'} cannot be verified in this tool.`, 'success');
+            }
+        }
+
+        async function loadSample() {
+            try {
+                if (!window.crypto || !window.crypto.subtle) throw new Error('Web Crypto is unavailable in this browser context.');
+                const encoder = new TextEncoder();
+                const now = Math.floor(Date.now() / 1000);
+                const header = { alg: 'HS256', typ: 'JWT' };
+                const payload = {
+                    sub: '1234567890',
+                    name: 'Ada Lovelace',
+                    role: 'admin',
+                    iat: now,
+                    exp: now + 3600
+                };
+                const signingInput = `${bytesToBase64Url(encoder.encode(JSON.stringify(header)))}.${bytesToBase64Url(encoder.encode(JSON.stringify(payload)))}`;
+                const key = await crypto.subtle.importKey('raw', encoder.encode('demo-secret'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+                const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(signingInput));
+                input.value = `${signingInput}.${bytesToBase64Url(new Uint8Array(signature))}`;
+                algSelect.value = 'HS256';
+                secretInput.value = 'demo-secret';
+                decodeToken();
+                verifyResult.textContent = 'Sample token loaded. Click "Verify signature" to check it with the demo secret.';
+                verifyResult.style.color = 'var(--text-muted)';
+            } catch (err) {
+                setStatus('Could not create the sample token: ' + err.message, 'error');
+            }
+        }
+
+        async function verifySignature() {
+            if (!decodedParts) {
+                verifyResult.textContent = 'Decode a token before verifying its signature.';
+                verifyResult.style.color = 'var(--tool-danger)';
+                return;
+            }
+            if (!window.crypto || !window.crypto.subtle) {
+                verifyResult.textContent = 'Web Crypto is unavailable. Use HTTPS or localhost to verify signatures.';
+                verifyResult.style.color = 'var(--tool-danger)';
+                return;
+            }
+
+            const alg = algSelect.value;
+            const secret = secretInput.value;
+            if (!secret) {
+                verifyResult.textContent = 'Enter the shared secret used to sign the token.';
+                verifyResult.style.color = 'var(--tool-danger)';
+                return;
+            }
+
+            try {
+                const hashes = { HS256: 'SHA-256', HS384: 'SHA-384', HS512: 'SHA-512' };
+                const encoder = new TextEncoder();
+                const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: hashes[alg] }, false, ['verify']);
+                const signature = base64UrlToBytes(decodedParts.parts[2]);
+                const valid = await crypto.subtle.verify('HMAC', key, signature, encoder.encode(`${decodedParts.parts[0]}.${decodedParts.parts[1]}`));
+                if (valid) {
+                    verifyResult.textContent = `Signature is valid for ${alg}. The token was signed with this secret.`;
+                    verifyResult.style.color = 'var(--tool-success)';
+                    setStatus(`Decoded and verified ${alg} token locally.`, 'success');
+                } else {
+                    verifyResult.textContent = `Signature does not match for ${alg}. The token may be altered, or the secret may be wrong.`;
+                    verifyResult.style.color = 'var(--tool-danger)';
+                }
+            } catch (err) {
+                verifyResult.textContent = 'Verification failed: ' + err.message;
+                verifyResult.style.color = 'var(--tool-danger)';
+            }
+        }
+
+        document.getElementById('jwtDecode').addEventListener('click', decodeToken);
+        document.getElementById('jwtSample').addEventListener('click', loadSample);
+        document.getElementById('jwtClear').addEventListener('click', () => {
+            input.value = '';
+            secretInput.value = '';
+            decodedParts = null;
+            resultsEl.style.display = 'none';
+            claimsBox.style.display = 'none';
+            setStatus('Cleared. Paste a token to decode it.', 'idle');
+            verifyResult.textContent = 'Only HS256, HS384 and HS512 verification is supported here.';
+            verifyResult.style.color = 'var(--text-muted)';
+        });
+        document.getElementById('jwtVerify').addEventListener('click', verifySignature);
+        input.addEventListener('input', () => {
+            if (decodedParts) {
+                decodedParts = null;
+                resultsEl.style.display = 'none';
+                claimsBox.style.display = 'none';
+                setStatus('Token changed. Decode again to inspect the new value.', 'idle');
+            }
+        });
+    }
+
+    function renderUnixTimestampConverter(el) {
+        el.innerHTML = `
+            <div class="tool-ui tool-form" style="max-width:820px;margin:0 auto;">
+                <div class="tool-box" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                    <div>
+                        <div class="tool-label">Current Unix time</div>
+                        <div id="tsNow" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.35rem;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums;">--</div>
+                    </div>
+                    <button type="button" class="btn tool-btn-secondary" id="tsCopyNow">Copy timestamp</button>
+                </div>
+
+                <div class="tool-box">
+                    <div class="tool-label">Timestamp → date</div>
+                    <div class="tool-form-grid" style="margin-top:0.6rem;">
+                        <div class="tool-field">
+                            <label for="tsInput">Timestamp</label>
+                            <input type="text" id="tsInput" inputmode="numeric" placeholder="e.g. 1767225600" autocomplete="off">
+                        </div>
+                        <div class="tool-field">
+                            <label for="tsUnit">Unit</label>
+                            <select id="tsUnit">
+                                <option value="auto">Detect automatically</option>
+                                <option value="s">Seconds</option>
+                                <option value="ms">Milliseconds</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="tool-stat-grid" style="margin-top:0.8rem;">
+                        <div class="tool-stat"><div class="tool-stat-label">Local time</div><div class="tool-stat-value" id="tsLocal" style="font-size:0.92rem;">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">UTC</div><div class="tool-stat-value" id="tsUtc" style="font-size:0.92rem;">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">ISO 8601</div><div class="tool-stat-value" id="tsIso" style="font-size:0.92rem;">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Relative</div><div class="tool-stat-value" id="tsRelative" style="font-size:0.92rem;">--</div></div>
+                    </div>
+                    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
+                        <button type="button" class="btn tool-btn-secondary" id="tsUseNow">Use current time</button>
+                    </div>
+                </div>
+
+                <div class="tool-box">
+                    <div class="tool-label">Date → timestamp</div>
+                    <div class="tool-form-grid" style="margin-top:0.6rem;">
+                        <div class="tool-field">
+                            <label for="tsDate">Local date and time</label>
+                            <input type="datetime-local" id="tsDate" step="1">
+                        </div>
+                        <div class="tool-field">
+                            <label for="tsDateUnit">Output unit</label>
+                            <select id="tsDateUnit">
+                                <option value="s">Seconds</option>
+                                <option value="ms">Milliseconds</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="tool-stat-grid" style="margin-top:0.8rem;">
+                        <div class="tool-stat"><div class="tool-stat-label">Seconds</div><div class="tool-stat-value" id="tsSeconds">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Milliseconds</div><div class="tool-stat-value" id="tsMillis">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">ISO 8601</div><div class="tool-stat-value" id="tsDateIso" style="font-size:0.92rem;">--</div></div>
+                    </div>
+                </div>
+                <p class="tool-hint">Unix time counts seconds since 1 January 1970 at 00:00:00 UTC. Values with 13 or more digits are treated as milliseconds when automatic detection is on.</p>
+            </div>
+        `;
+
+        const nowEl = document.getElementById('tsNow');
+        const tsInput = document.getElementById('tsInput');
+        const unitSelect = document.getElementById('tsUnit');
+        const dateInput = document.getElementById('tsDate');
+
+        if (window.__tsClockInterval) clearInterval(window.__tsClockInterval);
+
+        function toLocalInputValue(date) {
+            const pad = (value) => String(value).padStart(2, '0');
+            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+        }
+
+        function relativeFromNow(date) {
+            const diff = Math.round((date.getTime() - Date.now()) / 1000);
+            const abs = Math.abs(diff);
+            if (abs < 1) return 'now';
+            const units = [
+                ['year', 31536000], ['month', 2592000], ['day', 86400],
+                ['hour', 3600], ['minute', 60], ['second', 1]
+            ];
+            for (const [name, size] of units) {
+                if (abs >= size || name === 'second') {
+                    const value = Math.round(abs / size);
+                    const text = `${value} ${name}${value === 1 ? '' : 's'}`;
+                    return diff >= 0 ? `in ${text}` : `${text} ago`;
+                }
+            }
+            return 'now';
+        }
+
+        function updateNow() {
+            const seconds = Math.floor(Date.now() / 1000);
+            nowEl.textContent = String(seconds);
+        }
+
+        function convertTimestamp() {
+            const raw = tsInput.value.trim();
+            const targets = {
+                local: document.getElementById('tsLocal'),
+                utc: document.getElementById('tsUtc'),
+                iso: document.getElementById('tsIso'),
+                relative: document.getElementById('tsRelative')
+            };
+            if (!raw) {
+                Object.values(targets).forEach((node) => { node.textContent = '--'; });
+                return;
+            }
+            if (!/^-?\d+(\.\d+)?$/.test(raw)) {
+                Object.values(targets).forEach((node) => { node.textContent = 'Invalid timestamp'; });
+                return;
+            }
+            let value = Number(raw);
+            let unit = unitSelect.value;
+            if (unit === 'auto') unit = Math.abs(value) >= 1e12 || String(raw).replace(/[^0-9]/g, '').length >= 13 ? 'ms' : 's';
+            if (unit === 's') value *= 1000;
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) {
+                Object.values(targets).forEach((node) => { node.textContent = 'Invalid timestamp'; });
+                return;
+            }
+            targets.local.textContent = date.toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'medium' });
+            targets.utc.textContent = date.toUTCString();
+            targets.iso.textContent = date.toISOString();
+            targets.relative.textContent = relativeFromNow(date);
+        }
+
+        function convertDate() {
+            const secondsEl = document.getElementById('tsSeconds');
+            const millisEl = document.getElementById('tsMillis');
+            const isoEl = document.getElementById('tsDateIso');
+            if (!dateInput.value) {
+                secondsEl.textContent = '--';
+                millisEl.textContent = '--';
+                isoEl.textContent = '--';
+                return;
+            }
+            const date = new Date(dateInput.value);
+            if (Number.isNaN(date.getTime())) {
+                secondsEl.textContent = 'Invalid date';
+                millisEl.textContent = 'Invalid date';
+                isoEl.textContent = 'Invalid date';
+                return;
+            }
+            const ms = date.getTime();
+            secondsEl.textContent = String(Math.floor(ms / 1000));
+            millisEl.textContent = String(ms);
+            isoEl.textContent = date.toISOString();
+        }
+
+        function fillNow() {
+            const now = new Date();
+            tsInput.value = String(Math.floor(now.getTime() / 1000));
+            dateInput.value = toLocalInputValue(now);
+            unitSelect.value = 'auto';
+            convertTimestamp();
+            convertDate();
+        }
+
+        tsInput.addEventListener('input', convertTimestamp);
+        unitSelect.addEventListener('change', convertTimestamp);
+        dateInput.addEventListener('input', convertDate);
+        document.getElementById('tsUseNow').addEventListener('click', fillNow);
+        document.getElementById('tsCopyNow').addEventListener('click', () => {
+            const seconds = String(Math.floor(Date.now() / 1000));
+            navigator.clipboard.writeText(seconds).then(() => {
+                showToast('Current Unix timestamp copied.', 'success');
+            }).catch(() => {
+                showToast('Could not copy the timestamp.', 'warning');
+            });
+        });
+
+        updateNow();
+        fillNow();
+        window.__tsClockInterval = setInterval(updateNow, 1000);
+    }
+
+    function renderReadabilityChecker(el) {
+        el.innerHTML = `
+            <div class="tool-ui tool-form" style="max-width:900px;margin:0 auto;">
+                <div class="tool-field">
+                    <label for="readText">English text to analyse</label>
+                    <textarea id="readText" rows="10" placeholder="Paste an article, essay, email or any English text. Scores update as you type." style="min-height:11rem;"></textarea>
+                </div>
+                <div class="tool-hint" id="readEmpty">Paste at least a few sentences to calculate readability scores. Formulas are designed for English prose.</div>
+                <div id="readResults" style="display:none;flex-direction:column;gap:1rem;">
+                    <div class="tool-stat-grid">
+                        <div class="tool-stat"><div class="tool-stat-label">Flesch Reading Ease</div><div class="tool-stat-value" id="readFlesch">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Flesch–Kincaid Grade</div><div class="tool-stat-value" id="readFk">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Gunning Fog</div><div class="tool-stat-value" id="readFog">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">SMOG Index</div><div class="tool-stat-value" id="readSmog">--</div></div>
+                    </div>
+                    <div class="tool-box">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+                            <span class="tool-label" style="margin:0;">Readability level</span>
+                            <strong id="readLabel" style="font-size:0.95rem;"></strong>
+                        </div>
+                        <div class="tool-meter" style="margin-top:0.6rem;"><span id="readBar" style="width:0%;"></span></div>
+                        <p class="tool-hint" id="readAdvice" style="margin-top:0.65rem;"></p>
+                    </div>
+                    <div class="tool-stat-grid">
+                        <div class="tool-stat"><div class="tool-stat-label">Words</div><div class="tool-stat-value" id="readWords">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Sentences</div><div class="tool-stat-value" id="readSentences">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Words / sentence</div><div class="tool-stat-value" id="readAvgSentence">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Syllables / word</div><div class="tool-stat-value" id="readAvgSyllable">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Reading time</div><div class="tool-stat-value" id="readTime">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Coleman–Liau</div><div class="tool-stat-value" id="readColeman">--</div></div>
+                    </div>
+                    <p class="tool-hint">Scores are estimates based on syllable and sentence heuristics. Names, technical terms and abbreviations can skew results.</p>
+                </div>
+            </div>
+        `;
+
+        const textInput = document.getElementById('readText');
+        const results = document.getElementById('readResults');
+        const empty = document.getElementById('readEmpty');
+
+        function countSyllables(word) {
+            let cleaned = word.toLowerCase().replace(/[^a-z]/g, '');
+            if (!cleaned) return 0;
+            if (cleaned.length <= 3) return 1;
+            cleaned = cleaned.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '');
+            cleaned = cleaned.replace(/^y/, '');
+            const groups = cleaned.match(/[aeiouy]{1,2}/g);
+            return groups ? groups.length : 1;
+        }
+
+        function analyse() {
+            const text = textInput.value.trim();
+            const words = text.match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*/g) || [];
+            if (words.length < 5) {
+                results.style.display = 'none';
+                empty.style.display = 'block';
+                return;
+            }
+
+            const sentenceCandidates = text.split(/[.!?]+(?:["'”’)\]]*)(?:\s+|$)/).filter((sentence) => /[A-Za-z]/.test(sentence));
+            const sentences = Math.max(1, sentenceCandidates.length);
+            const syllables = words.reduce((total, word) => total + Math.max(1, countSyllables(word)), 0);
+            const complexWords = words.filter((word) => countSyllables(word) >= 3).length;
+            const letters = (text.match(/[A-Za-z]/g) || []).length;
+            const averageSentence = words.length / sentences;
+            const averageSyllable = syllables / words.length;
+            const flesch = 206.835 - (1.015 * averageSentence) - (84.6 * averageSyllable);
+            const fk = (0.39 * averageSentence) + (11.8 * averageSyllable) - 15.59;
+            const fog = 0.4 * (averageSentence + (100 * (complexWords / words.length)));
+            const smog = 1.043 * Math.sqrt((complexWords * 30) / sentences) + 3.1291;
+            const coleman = (0.0588 * ((letters / words.length) * 100)) - (0.296 * ((sentences / words.length) * 100)) - 15.8;
+            const readingMinutes = words.length / 200;
+
+            document.getElementById('readFlesch').textContent = flesch.toFixed(1);
+            document.getElementById('readFk').textContent = fk.toFixed(1);
+            document.getElementById('readFog').textContent = fog.toFixed(1);
+            document.getElementById('readSmog').textContent = smog.toFixed(1);
+            document.getElementById('readColeman').textContent = coleman.toFixed(1);
+            document.getElementById('readWords').textContent = words.length.toLocaleString();
+            document.getElementById('readSentences').textContent = sentences.toLocaleString();
+            document.getElementById('readAvgSentence').textContent = averageSentence.toFixed(1);
+            document.getElementById('readAvgSyllable').textContent = averageSyllable.toFixed(2);
+            document.getElementById('readTime').textContent = readingMinutes < 1
+                ? `${Math.max(1, Math.round(readingMinutes * 60))} sec`
+                : `${readingMinutes.toFixed(1)} min`;
+
+            let label = 'Very difficult';
+            let advice = 'Aim for shorter sentences and simpler words if this text is for a general audience.';
+            let color = 'var(--tool-danger)';
+            if (flesch >= 90) { label = 'Very easy'; advice = 'Very approachable for almost any reader. Check that the text is not too simplistic for its purpose.'; color = 'var(--tool-success)'; }
+            else if (flesch >= 80) { label = 'Easy'; advice = 'Comfortable for most readers, including casual web audiences.'; color = 'var(--tool-success)'; }
+            else if (flesch >= 70) { label = 'Fairly easy'; advice = 'A good target for consumer-facing writing and general articles.'; color = '#34D399'; }
+            else if (flesch >= 60) { label = 'Plain English'; advice = 'Clear for most adults. This range is a safe default for web copy.'; color = '#FBBF24'; }
+            else if (flesch >= 50) { label = 'Fairly difficult'; advice = 'Some sentences are long or dense. Consider splitting them and replacing jargon.'; color = '#FBBF24'; }
+            else if (flesch >= 30) { label = 'Difficult'; advice = 'Assumes a well-educated audience. Simplify wording if the text is meant for a wide readership.'; color = '#FB923C'; }
+
+            document.getElementById('readLabel').textContent = label;
+            document.getElementById('readLabel').style.color = color;
+            document.getElementById('readAdvice').textContent = advice;
+            document.getElementById('readBar').style.width = Math.max(0, Math.min(100, flesch)).toFixed(1) + '%';
+            document.getElementById('readBar').style.background = color;
+
+            empty.style.display = 'none';
+            results.style.display = 'flex';
+        }
+
+        if (window.__readDebounce) clearTimeout(window.__readDebounce);
+        textInput.addEventListener('input', () => {
+            if (window.__readDebounce) clearTimeout(window.__readDebounce);
+            window.__readDebounce = setTimeout(analyse, 180);
+        });
+    }
+
+    /* ---------------------------------------------------------------------
+       2026 tool set: text, colour and productivity
+       --------------------------------------------------------------------- */
+
+    function renderTextToSpeech(el) {
+        el.innerHTML = `
+            <div class="tool-ui tool-form" style="max-width:780px;margin:0 auto;">
+                <div class="tool-field">
+                    <label for="ttsText">Text to read aloud</label>
+                    <textarea id="ttsText" rows="8" placeholder="Type or paste the text you want to hear. Everything stays in this tab." style="min-height:10rem;"></textarea>
+                </div>
+                <div class="tool-form-grid">
+                    <div class="tool-field">
+                        <label for="ttsVoice">Voice</label>
+                        <select id="ttsVoice"><option value="">System default</option></select>
+                    </div>
+                    <div class="tool-field">
+                        <label for="ttsRate">Speed <span id="ttsRateVal" style="color:var(--primary);">1.0×</span></label>
+                        <input type="range" id="ttsRate" min="0.5" max="2" step="0.05" value="1">
+                    </div>
+                    <div class="tool-field">
+                        <label for="ttsPitch">Pitch <span id="ttsPitchVal" style="color:var(--primary);">1.0</span></label>
+                        <input type="range" id="ttsPitch" min="0" max="2" step="0.05" value="1">
+                    </div>
+                    <div class="tool-field">
+                        <label for="ttsVolume">Volume <span id="ttsVolumeVal" style="color:var(--primary);">100%</span></label>
+                        <input type="range" id="ttsVolume" min="0" max="1" step="0.05" value="1">
+                    </div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                    <button type="button" class="btn" id="ttsSpeak">Speak</button>
+                    <button type="button" class="btn tool-btn-secondary" id="ttsPause" disabled>Pause</button>
+                    <button type="button" class="btn tool-btn-secondary" id="ttsStop" disabled>Stop</button>
+                </div>
+                <div class="tool-hint" id="ttsStatus" role="status">Choose a voice and press Speak. Browser voices vary by device.</div>
+                <div class="tool-stat-grid">
+                    <div class="tool-stat"><div class="tool-stat-label">Words</div><div class="tool-stat-value" id="ttsWords">0</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Characters</div><div class="tool-stat-value" id="ttsChars">0</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Estimated length</div><div class="tool-stat-value" id="ttsEstimate" style="font-size:1rem;">0 sec</div></div>
+                </div>
+                <p class="tool-hint">Uses the browser's built-in speech synthesis. No audio is generated on a server and no text leaves your device.</p>
+            </div>
+        `;
+
+        const synth = window.speechSynthesis;
+        const textInput = document.getElementById('ttsText');
+        const voiceSelect = document.getElementById('ttsVoice');
+        const rateInput = document.getElementById('ttsRate');
+        const pitchInput = document.getElementById('ttsPitch');
+        const volumeInput = document.getElementById('ttsVolume');
+        const speakBtn = document.getElementById('ttsSpeak');
+        const pauseBtn = document.getElementById('ttsPause');
+        const stopBtn = document.getElementById('ttsStop');
+        const statusEl = document.getElementById('ttsStatus');
+        const rateVal = document.getElementById('ttsRateVal');
+        const pitchVal = document.getElementById('ttsPitchVal');
+        const volumeVal = document.getElementById('ttsVolumeVal');
+
+        if (!synth || typeof window.SpeechSynthesisUtterance === 'undefined') {
+            statusEl.textContent = 'Speech synthesis is not supported in this browser. Try a recent version of Chrome, Edge, Safari or Firefox.';
+            statusEl.style.color = 'var(--tool-danger)';
+            speakBtn.disabled = true;
+            rateInput.disabled = true;
+            pitchInput.disabled = true;
+            volumeInput.disabled = true;
+            return;
+        }
+
+        synth.cancel();
+        let currentUtterance = null;
+
+        function updateCounts() {
+            const text = textInput.value.trim();
+            const words = text ? (text.match(/\S+/g) || []).length : 0;
+            const rate = parseFloat(rateInput.value) || 1;
+            const seconds = words ? Math.round((words / (180 * rate)) * 60) : 0;
+            document.getElementById('ttsWords').textContent = words.toLocaleString();
+            document.getElementById('ttsChars').textContent = text.length.toLocaleString();
+            document.getElementById('ttsEstimate').textContent = seconds < 60
+                ? `${seconds} sec`
+                : `${(seconds / 60).toFixed(1)} min`;
+        }
+
+        function populateVoices() {
+            const previous = voiceSelect.value;
+            const voices = synth.getVoices() || [];
+            voiceSelect.innerHTML = '<option value="">System default</option>';
+            voices.forEach((voice) => {
+                const option = document.createElement('option');
+                option.value = voice.voiceURI;
+                option.textContent = `${voice.name} (${voice.lang})${voice.default ? ' — default' : ''}`;
+                voiceSelect.appendChild(option);
+            });
+            if (previous && voices.some((voice) => voice.voiceURI === previous)) {
+                voiceSelect.value = previous;
+            }
+        }
+
+        function setSpeakingState(active, paused) {
+            pauseBtn.disabled = !active;
+            stopBtn.disabled = !active;
+            pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+            speakBtn.textContent = active ? 'Restart' : 'Speak';
+        }
+
+        function speak() {
+            const text = textInput.value.trim();
+            if (!text) {
+                showToast('Enter some text to read aloud first.', 'warning');
+                textInput.focus();
+                return;
+            }
+            synth.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            const voice = (synth.getVoices() || []).find((item) => item.voiceURI === voiceSelect.value);
+            if (voice) utterance.voice = voice;
+            utterance.rate = parseFloat(rateInput.value) || 1;
+            utterance.pitch = parseFloat(pitchInput.value) || 1;
+            utterance.volume = parseFloat(volumeInput.value);
+            if (!isFinite(utterance.volume)) utterance.volume = 1;
+            currentUtterance = utterance;
+            utterance.onstart = () => {
+                statusEl.textContent = 'Speaking…';
+                statusEl.style.color = 'var(--tool-success)';
+                setSpeakingState(true, false);
+            };
+            utterance.onend = () => {
+                currentUtterance = null;
+                statusEl.textContent = 'Finished. Press Speak to replay the text.';
+                statusEl.style.color = 'var(--text-muted)';
+                setSpeakingState(false, false);
+            };
+            utterance.onerror = (event) => {
+                currentUtterance = null;
+                setSpeakingState(false, false);
+                if (event.error === 'interrupted' || event.error === 'canceled') return;
+                statusEl.textContent = 'Speech could not play: ' + (event.error || 'unknown error') + '.';
+                statusEl.style.color = 'var(--tool-danger)';
+            };
+            statusEl.textContent = 'Starting speech…';
+            statusEl.style.color = 'var(--text-muted)';
+            synth.speak(utterance);
+        }
+
+        function togglePause() {
+            if (!synth.speaking && !synth.paused) return;
+            if (synth.paused) {
+                synth.resume();
+                statusEl.textContent = 'Speaking…';
+                pauseBtn.textContent = 'Pause';
+            } else {
+                synth.pause();
+                statusEl.textContent = 'Paused. Press Resume to continue.';
+                pauseBtn.textContent = 'Resume';
+            }
+        }
+
+        function stop() {
+            synth.cancel();
+            currentUtterance = null;
+            setSpeakingState(false, false);
+            statusEl.textContent = 'Stopped.';
+            statusEl.style.color = 'var(--text-muted)';
+        }
+
+        rateInput.addEventListener('input', () => {
+            rateVal.textContent = parseFloat(rateInput.value).toFixed(2).replace(/0$/, '') + '×';
+            updateCounts();
+        });
+        pitchInput.addEventListener('input', () => {
+            pitchVal.textContent = parseFloat(pitchInput.value).toFixed(2);
+        });
+        volumeInput.addEventListener('input', () => {
+            volumeVal.textContent = Math.round(parseFloat(volumeInput.value) * 100) + '%';
+        });
+        textInput.addEventListener('input', updateCounts);
+        speakBtn.addEventListener('click', speak);
+        pauseBtn.addEventListener('click', togglePause);
+        stopBtn.addEventListener('click', stop);
+        synth.onvoiceschanged = populateVoices;
+
+        populateVoices();
+        updateCounts();
+    }
+
+    function renderColorPaletteGenerator(el) {
+        el.innerHTML = `
+            <div class="tool-ui tool-form" style="max-width:900px;margin:0 auto;">
+                <div class="tool-form-grid">
+                    <div class="tool-field">
+                        <label for="paletteColor">Base colour</label>
+                        <div style="display:flex;gap:0.5rem;align-items:center;">
+                            <input type="color" id="paletteColor" value="#3B82F6" aria-label="Pick a base colour" style="width:3.2rem;height:2.75rem;padding:0.15rem;flex-shrink:0;">
+                            <input type="text" id="paletteHex" value="#3B82F6" maxlength="7" spellcheck="false" autocomplete="off" style="flex:1;">
+                        </div>
+                    </div>
+                    <div class="tool-field">
+                        <label for="paletteHarmony">Colour harmony</label>
+                        <select id="paletteHarmony">
+                            <option value="analogous" selected>Analogous</option>
+                            <option value="complementary">Complementary</option>
+                            <option value="triadic">Triadic</option>
+                            <option value="tetradic">Tetradic</option>
+                            <option value="split">Split complementary</option>
+                            <option value="mono">Monochromatic</option>
+                            <option value="shades">Shades</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                    <button type="button" class="btn" id="paletteGenerate">Generate palette</button>
+                    <button type="button" class="btn tool-btn-secondary" id="paletteRandom">Random base</button>
+                </div>
+                <div class="palette-grid" id="paletteGrid"></div>
+                <div class="tool-box">
+                    <div class="tool-label">CSS variables</div>
+                    <pre class="tool-output" id="paletteCss" style="margin-top:0.5rem;"></pre>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;">
+                        <button type="button" class="btn tool-btn-secondary" id="paletteCopyCss">Copy CSS</button>
+                        <button type="button" class="btn tool-btn-secondary" id="paletteCopyJson">Copy JSON</button>
+                    </div>
+                </div>
+                <p class="tool-hint">Click a swatch to copy its HEX value. Palettes are generated mathematically from the base colour, so they are a starting point rather than a final brand system.</p>
+            </div>
+        `;
+
+        const colorInput = document.getElementById('paletteColor');
+        const hexInput = document.getElementById('paletteHex');
+        const harmonySelect = document.getElementById('paletteHarmony');
+        const grid = document.getElementById('paletteGrid');
+        const cssOutput = document.getElementById('paletteCss');
+        let currentPalette = [];
+
+        function clamp(value, min, max) {
+            return Math.min(max, Math.max(min, value));
+        }
+
+        function normaliseHex(value) {
+            let hex = String(value || '').trim().replace(/^#/, '');
+            if (/^[0-9a-f]{3}$/i.test(hex)) hex = hex.split('').map((char) => char + char).join('');
+            if (!/^[0-9a-f]{6}$/i.test(hex)) return null;
+            return '#' + hex.toUpperCase();
+        }
+
+        function hexToRgb(hex) {
+            const clean = hex.replace('#', '');
+            return {
+                r: parseInt(clean.slice(0, 2), 16),
+                g: parseInt(clean.slice(2, 4), 16),
+                b: parseInt(clean.slice(4, 6), 16)
+            };
+        }
+
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            const delta = max - min;
+            let h = 0;
+            if (delta !== 0) {
+                if (max === r) h = ((g - b) / delta) % 6;
+                else if (max === g) h = ((b - r) / delta) + 2;
+                else h = ((r - g) / delta) + 4;
+            }
+            h = Math.round(h * 60);
+            if (h < 0) h += 360;
+            const l = (max + min) / 2;
+            const s = delta === 0 ? 0 : delta / (1 - Math.abs((2 * l) - 1));
+            return { h, s: s * 100, l: l * 100 };
+        }
+
+        function hslToHex(h, s, l) {
+            h = ((h % 360) + 360) % 360;
+            s = clamp(s, 0, 100) / 100;
+            l = clamp(l, 0, 100) / 100;
+            const c = (1 - Math.abs((2 * l) - 1)) * s;
+            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+            const m = l - (c / 2);
+            let r = 0, g = 0, b = 0;
+            if (h < 60) { r = c; g = x; }
+            else if (h < 120) { r = x; g = c; }
+            else if (h < 180) { g = c; b = x; }
+            else if (h < 240) { g = x; b = c; }
+            else if (h < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            const toHex = (value) => Math.round((value + m) * 255).toString(16).padStart(2, '0');
+            return '#' + toHex(r) + toHex(g) + toHex(b);
+        }
+
+        function contrastText(hex) {
+            const { r, g, b } = hexToRgb(hex);
+            const channel = (value) => {
+                const normalised = value / 255;
+                return normalised <= 0.03928 ? normalised / 12.92 : Math.pow((normalised + 0.055) / 1.055, 2.4);
+            };
+            const luminance = (0.2126 * channel(r)) + (0.7152 * channel(g)) + (0.0722 * channel(b));
+            const contrastWhite = 1.05 / (luminance + 0.05);
+            const contrastBlack = (luminance + 0.05) / 0.05;
+            return contrastBlack >= contrastWhite ? '#000000' : '#FFFFFF';
+        }
+
+        function buildPalette(baseHex, harmony) {
+            const base = rgbToHsl(hexToRgb(baseHex).r, hexToRgb(baseHex).g, hexToRgb(baseHex).b);
+            const configs = {
+                analogous: { hues: [-40, -20, 0, 20, 40], lights: [-12, -6, 0, 6, 12], sats: [0, 0, 0, 0, 0] },
+                complementary: { hues: [0, 30, 180, 210, 330], lights: [-8, 6, 0, 10, -4], sats: [0, 0, 0, 0, 0] },
+                triadic: { hues: [0, 120, 240, 60, 300], lights: [0, 8, -6, 12, 4], sats: [0, 0, 0, 0, 0] },
+                tetradic: { hues: [0, 90, 180, 270, 45], lights: [0, 6, -6, 10, 4], sats: [0, 0, 0, 0, 0] },
+                split: { hues: [0, 150, 210, 30, 330], lights: [0, 6, -4, 10, 4], sats: [0, 0, 0, 0, 0] },
+                mono: { hues: [0, 0, 0, 0, 0], lights: [-24, -12, 0, 12, 24], sats: [5, 0, 0, -5, -10] },
+                shades: { hues: [0, 0, 0, 0, 0], lights: [-30, -15, 0, 15, 30], sats: [-25, -10, 0, -10, -20] }
+            };
+            const config = configs[harmony] || configs.analogous;
+            return config.hues.map((hueOffset, index) => hslToHex(
+                base.h + hueOffset,
+                clamp(base.s + config.sats[index], 0, 100),
+                clamp(base.l + config.lights[index], 8, 94)
+            ));
+        }
+
+        function renderPalette() {
+            const baseHex = normaliseHex(hexInput.value);
+            if (!baseHex) {
+                showToast('Enter a valid HEX colour, for example #3B82F6.', 'warning');
+                hexInput.focus();
+                return;
+            }
+            colorInput.value = baseHex;
+            hexInput.value = baseHex;
+            currentPalette = buildPalette(baseHex, harmonySelect.value);
+
+            grid.innerHTML = currentPalette.map((hex) => {
+                const rgb = hexToRgb(hex);
+                const textColor = contrastText(hex);
+                const copyLabel = `${hex.replace('#', '')} ${hex} rgb(${rgb.r}, ${rgb.g}, ${rgb.b}) - copy colour`;
+                return `
+                    <button type="button" class="palette-swatch" data-hex="${hex}" aria-label="${copyLabel}">
+                        <span class="palette-chip" style="background:${hex};color:${textColor};">${hex.replace('#', '')}</span>
+                        <span class="palette-meta">
+                            <span class="palette-hex">${hex}</span>
+                            <span class="palette-rgb">rgb(${rgb.r}, ${rgb.g}, ${rgb.b})</span>
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            cssOutput.textContent = `:root {\n${currentPalette.map((hex, index) => `  --palette-${index + 1}: ${hex};`).join('\n')}\n}`;
+        }
+
+        function copyText(text, message) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(message, 'success');
+            }).catch(() => {
+                showToast('Could not copy to the clipboard.', 'warning');
+            });
+        }
+
+        grid.addEventListener('click', (event) => {
+            const swatch = event.target.closest('.palette-swatch');
+            if (!swatch) return;
+            copyText(swatch.getAttribute('data-hex'), swatch.getAttribute('data-hex') + ' copied.');
+        });
+
+        colorInput.addEventListener('input', () => {
+            hexInput.value = colorInput.value.toUpperCase();
+            renderPalette();
+        });
+        hexInput.addEventListener('input', () => {
+            const normalised = normaliseHex(hexInput.value);
+            if (normalised) {
+                colorInput.value = normalised;
+                renderPalette();
+            }
+        });
+        harmonySelect.addEventListener('change', renderPalette);
+        document.getElementById('paletteGenerate').addEventListener('click', renderPalette);
+        document.getElementById('paletteRandom').addEventListener('click', () => {
+            const hue = Math.floor(Math.random() * 360);
+            const sat = 55 + Math.floor(Math.random() * 31);
+            const light = 40 + Math.floor(Math.random() * 26);
+            hexInput.value = hslToHex(hue, sat, light).toUpperCase();
+            renderPalette();
+        });
+        document.getElementById('paletteCopyCss').addEventListener('click', () => {
+            copyText(cssOutput.textContent, 'CSS variables copied.');
+        });
+        document.getElementById('paletteCopyJson').addEventListener('click', () => {
+            copyText(JSON.stringify({
+                base: normaliseHex(hexInput.value),
+                harmony: harmonySelect.value,
+                colors: currentPalette
+            }, null, 2), 'Palette JSON copied.');
+        });
+
+        renderPalette();
+    }
+
+    function renderPomodoroTimer(el) {
+        el.innerHTML = `
+            <div class="tool-ui tool-form" style="max-width:640px;margin:0 auto;">
+                <div class="tool-tabs" id="pomoModes" role="group" aria-label="Timer mode" style="justify-content:center;">
+                    <button type="button" class="tool-tab active" data-mode="focus">Focus</button>
+                    <button type="button" class="tool-tab" data-mode="short">Short break</button>
+                    <button type="button" class="tool-tab" data-mode="long">Long break</button>
+                </div>
+                <div class="tool-box" style="text-align:center;padding:1.6rem 1rem;">
+                    <div class="tool-label" id="pomoLabel">Focus session</div>
+                    <div id="pomoTime" style="margin-top:0.35rem;font-size:clamp(3.4rem,13vw,5.4rem);font-weight:800;line-height:1;color:var(--primary);font-variant-numeric:tabular-nums;" aria-live="off">25:00</div>
+                    <div class="tool-meter" style="margin-top:1.2rem;" aria-hidden="true"><span id="pomoBar" style="width:0%;"></span></div>
+                    <div class="tool-hint" id="pomoStatus" role="status" style="margin-top:0.65rem;">Press Start to begin a focus session.</div>
+                    <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;">
+                        <button type="button" class="btn" id="pomoStart">Start</button>
+                        <button type="button" class="btn tool-btn-secondary" id="pomoReset">Reset</button>
+                        <button type="button" class="btn tool-btn-secondary" id="pomoSkip">Skip</button>
+                    </div>
+                </div>
+                <div class="tool-box">
+                    <div class="tool-label">Session settings</div>
+                    <div class="tool-form-grid" style="margin-top:0.6rem;">
+                        <div class="tool-field"><label for="pomoFocus">Focus (min)</label><input type="number" id="pomoFocus" min="1" max="120" step="1" value="25"></div>
+                        <div class="tool-field"><label for="pomoShort">Short break (min)</label><input type="number" id="pomoShort" min="1" max="60" step="1" value="5"></div>
+                        <div class="tool-field"><label for="pomoLong">Long break (min)</label><input type="number" id="pomoLong" min="1" max="90" step="1" value="15"></div>
+                        <div class="tool-field"><label for="pomoEvery">Long break every</label><input type="number" id="pomoEvery" min="1" max="12" step="1" value="4"></div>
+                    </div>
+                    <label class="tool-checkbox-row" style="margin-top:0.75rem;">
+                        <input type="checkbox" id="pomoAuto">
+                        Start the next session automatically
+                    </label>
+                </div>
+                <div class="tool-stat-grid">
+                    <div class="tool-stat"><div class="tool-stat-label">Focus sessions completed</div><div class="tool-stat-value" id="pomoCount">0</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Next long break</div><div class="tool-stat-value" id="pomoCycle" style="font-size:1rem;">4 sessions</div></div>
+                </div>
+                <p class="tool-hint">The timer uses an end timestamp rather than counting interval ticks, so it stays accurate if the tab is briefly backgrounded. Keep this tab open while a session runs.</p>
+            </div>
+        `;
+
+        const modeButtons = Array.from(document.querySelectorAll('#pomoModes .tool-tab'));
+        const timeEl = document.getElementById('pomoTime');
+        const labelEl = document.getElementById('pomoLabel');
+        const barEl = document.getElementById('pomoBar');
+        const statusEl = document.getElementById('pomoStatus');
+        const startBtn = document.getElementById('pomoStart');
+        const countEl = document.getElementById('pomoCount');
+        const cycleEl = document.getElementById('pomoCycle');
+        const autoInput = document.getElementById('pomoAuto');
+
+        if (window.__pomodoroInterval) clearInterval(window.__pomodoroInterval);
+
+        const settings = { focus: 25, short: 5, long: 15, every: 4 };
+        let mode = 'focus';
+        let remaining = settings.focus * 60;
+        let running = false;
+        let endAt = 0;
+        let completed = 0;
+
+        function durationFor(currentMode) {
+            return settings[currentMode] * 60;
+        }
+
+        function modeLabel(currentMode) {
+            return currentMode === 'focus' ? 'Focus session' : currentMode === 'short' ? 'Short break' : 'Long break';
+        }
+
+        function formatTime(totalSeconds) {
+            const safe = Math.max(0, Math.ceil(totalSeconds));
+            return `${String(Math.floor(safe / 60)).padStart(2, '0')}:${String(safe % 60).padStart(2, '0')}`;
+        }
+
+        function updateDisplay() {
+            const total = Math.max(1, durationFor(mode));
+            timeEl.textContent = formatTime(remaining);
+            labelEl.textContent = modeLabel(mode);
+            barEl.style.width = Math.max(0, Math.min(100, ((total - remaining) / total) * 100)).toFixed(1) + '%';
+            modeButtons.forEach((btn) => {
+                btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
+            });
+            countEl.textContent = String(completed);
+            const untilLong = settings.every - (completed % settings.every);
+            cycleEl.textContent = `${untilLong} session${untilLong === 1 ? '' : 's'}`;
+            startBtn.textContent = running ? 'Pause' : (remaining < durationFor(mode) ? 'Resume' : 'Start');
+        }
+
+        function beep() {
+            try {
+                const AudioCtor = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtor) return;
+                if (!window.__pomoAudio) window.__pomoAudio = new AudioCtor();
+                const context = window.__pomoAudio;
+                if (context.state === 'suspended') context.resume();
+                const playTone = (start) => {
+                    const oscillator = context.createOscillator();
+                    const gain = context.createGain();
+                    oscillator.type = 'sine';
+                    oscillator.frequency.value = 880;
+                    gain.gain.setValueAtTime(0.0001, start);
+                    gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
+                    oscillator.connect(gain).connect(context.destination);
+                    oscillator.start(start);
+                    oscillator.stop(start + 0.24);
+                };
+                playTone(context.currentTime);
+                playTone(context.currentTime + 0.32);
+            } catch (err) {
+                console.warn('Pomodoro chime unavailable:', err);
+            }
+        }
+
+        function stopTicker() {
+            if (window.__pomodoroInterval) {
+                clearInterval(window.__pomodoroInterval);
+                window.__pomodoroInterval = null;
+            }
+        }
+
+        function setMode(nextMode, message) {
+            stopTicker();
+            running = false;
+            mode = nextMode;
+            remaining = durationFor(mode);
+            if (message) {
+                statusEl.textContent = message;
+                statusEl.style.color = 'var(--text-muted)';
+            }
+            updateDisplay();
+        }
+
+        function start() {
+            if (running) {
+                pause();
+                return;
+            }
+            if (remaining <= 0) remaining = durationFor(mode);
+            endAt = Date.now() + (remaining * 1000);
+            running = true;
+            statusEl.textContent = mode === 'focus' ? 'Focus in progress. Stay with one task.' : 'Break in progress. Step away from the screen.';
+            statusEl.style.color = 'var(--text-muted)';
+            stopTicker();
+            window.__pomodoroInterval = setInterval(tick, 250);
+            updateDisplay();
+        }
+
+        function pause() {
+            if (!running) return;
+            remaining = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+            running = false;
+            stopTicker();
+            statusEl.textContent = 'Paused. Press Resume when you are ready.';
+            updateDisplay();
+        }
+
+        function advance(autoStart) {
+            stopTicker();
+            running = false;
+            if (mode === 'focus') {
+                completed += 1;
+                const nextMode = completed % settings.every === 0 ? 'long' : 'short';
+                mode = nextMode;
+                remaining = durationFor(mode);
+                statusEl.textContent = nextMode === 'long'
+                    ? 'Focus block complete. Take a longer break.'
+                    : 'Focus session complete. Take a short break.';
+            } else {
+                mode = 'focus';
+                remaining = durationFor(mode);
+                statusEl.textContent = 'Break complete. Ready for the next focus session.';
+            }
+            statusEl.style.color = 'var(--text-muted)';
+            updateDisplay();
+            if (autoStart) start();
+        }
+
+        function tick() {
+            if (!running) return;
+            remaining = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+            if (remaining <= 0) {
+                beep();
+                advance(autoInput.checked);
+                return;
+            }
+            updateDisplay();
+        }
+
+        function readSettings() {
+            const read = (id, min, max, fallback) => {
+                const value = Math.round(parseFloat(document.getElementById(id).value));
+                return isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback;
+            };
+            settings.focus = read('pomoFocus', 1, 120, 25);
+            settings.short = read('pomoShort', 1, 60, 5);
+            settings.long = read('pomoLong', 1, 90, 15);
+            settings.every = read('pomoEvery', 1, 12, 4);
+            document.getElementById('pomoFocus').value = settings.focus;
+            document.getElementById('pomoShort').value = settings.short;
+            document.getElementById('pomoLong').value = settings.long;
+            document.getElementById('pomoEvery').value = settings.every;
+            if (!running) {
+                remaining = durationFor(mode);
+                updateDisplay();
+            }
+        }
+
+        startBtn.addEventListener('click', start);
+        document.getElementById('pomoReset').addEventListener('click', () => {
+            running = false;
+            stopTicker();
+            remaining = durationFor(mode);
+            statusEl.textContent = 'Timer reset.';
+            updateDisplay();
+        });
+        document.getElementById('pomoSkip').addEventListener('click', () => {
+            const wasFocus = mode === 'focus';
+            stopTicker();
+            running = false;
+            if (wasFocus) {
+                completed += 1;
+                mode = completed % settings.every === 0 ? 'long' : 'short';
+            } else {
+                mode = 'focus';
+            }
+            remaining = durationFor(mode);
+            statusEl.textContent = 'Skipped to ' + modeLabel(mode).toLowerCase() + '.';
+            updateDisplay();
+        });
+        modeButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                setMode(btn.getAttribute('data-mode'), 'Mode changed. Press Start when ready.');
+            });
+        });
+        ['pomoFocus', 'pomoShort', 'pomoLong', 'pomoEvery'].forEach((id) => {
+            document.getElementById(id).addEventListener('change', readSettings);
+        });
+
+        updateDisplay();
+    }
+
+    function renderTypingSpeedTest(el) {
+        el.innerHTML = `
+            <div class="tool-ui tool-form" style="max-width:880px;margin:0 auto;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+                    <div class="tool-tabs" id="typeDurations" role="group" aria-label="Test duration">
+                        <button type="button" class="tool-tab" data-sec="15">15s</button>
+                        <button type="button" class="tool-tab" data-sec="30">30s</button>
+                        <button type="button" class="tool-tab active" data-sec="60">60s</button>
+                        <button type="button" class="tool-tab" data-sec="120">120s</button>
+                    </div>
+                    <button type="button" class="btn tool-btn-secondary" id="typeRestart">New test</button>
+                </div>
+                <div class="tool-stat-grid">
+                    <div class="tool-stat"><div class="tool-stat-label">Time left</div><div class="tool-stat-value" id="typeTime">60s</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Net WPM</div><div class="tool-stat-value" id="typeWpm">0</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Accuracy</div><div class="tool-stat-value" id="typeAcc">100%</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Errors</div><div class="tool-stat-value" id="typeErrors">0</div></div>
+                </div>
+                <div class="type-stage" id="typeStage" aria-label="Typing passage"></div>
+                <div class="tool-field">
+                    <label for="typeInput">Type the passage here</label>
+                    <textarea id="typeInput" rows="4" placeholder="Start typing - the timer begins with your first keystroke." spellcheck="false" autocomplete="off" autocapitalize="off" style="min-height:6.5rem;"></textarea>
+                </div>
+                <div class="tool-box" id="typeResult" style="display:none;">
+                    <div class="tool-label">Your result</div>
+                    <div class="tool-stat-grid" style="margin-top:0.6rem;">
+                        <div class="tool-stat"><div class="tool-stat-label">Net WPM</div><div class="tool-stat-value" id="typeFinalWpm">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Raw WPM</div><div class="tool-stat-value" id="typeRawWpm">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Accuracy</div><div class="tool-stat-value" id="typeFinalAcc">--</div></div>
+                        <div class="tool-stat"><div class="tool-stat-label">Characters</div><div class="tool-stat-value" id="typeChars">--</div></div>
+                    </div>
+                    <p class="tool-hint" id="typeVerdict" style="margin-top:0.65rem;"></p>
+                </div>
+                <p class="tool-hint">Net WPM = correct characters ÷ 5 ÷ elapsed minutes. Paste is disabled so the score reflects typing. Use a physical keyboard for the most realistic result.</p>
+            </div>
+        `;
+
+        const WORDS = [
+            'the', 'and', 'that', 'have', 'for', 'not', 'with', 'you', 'this', 'but', 'his', 'from', 'they', 'say', 'her', 'she', 'will', 'one', 'all', 'would',
+            'there', 'their', 'what', 'out', 'about', 'who', 'get', 'which', 'when', 'make', 'can', 'like', 'time', 'just', 'him', 'know', 'take', 'people', 'into', 'year',
+            'your', 'good', 'some', 'could', 'them', 'see', 'other', 'than', 'then', 'now', 'look', 'only', 'come', 'its', 'over', 'think', 'also', 'back', 'after', 'use',
+            'two', 'how', 'our', 'work', 'first', 'well', 'way', 'even', 'new', 'want', 'because', 'any', 'these', 'give', 'day', 'most', 'us', 'great', 'between', 'need',
+            'large', 'often', 'hand', 'high', 'place', 'hold', 'turn', 'help', 'small', 'number', 'point', 'home', 'water', 'room', 'mother', 'area', 'money', 'story', 'fact', 'month',
+            'right', 'study', 'book', 'eye', 'job', 'word', 'business', 'issue', 'side', 'kind', 'head', 'house', 'service', 'friend', 'father', 'power', 'hour', 'game', 'line', 'end',
+            'member', 'law', 'car', 'city', 'community', 'name', 'team', 'minute', 'idea', 'kid', 'body', 'information', 'parent', 'face', 'level', 'office', 'door', 'health', 'person', 'art',
+            'war', 'history', 'party', 'result', 'change', 'morning', 'reason', 'research', 'girl', 'guy', 'moment', 'air', 'teacher', 'force', 'education', 'foot', 'boy', 'age', 'policy', 'process'
+        ];
+
+        const stage = document.getElementById('typeStage');
+        const input = document.getElementById('typeInput');
+        const timeEl = document.getElementById('typeTime');
+        const wpmEl = document.getElementById('typeWpm');
+        const accEl = document.getElementById('typeAcc');
+        const errorsEl = document.getElementById('typeErrors');
+        const resultBox = document.getElementById('typeResult');
+        const durationButtons = Array.from(document.querySelectorAll('#typeDurations .tool-tab'));
+
+        let duration = 60;
+        let targetText = '';
+        let charSpans = [];
+        let started = false;
+        let finished = false;
+        let startAt = 0;
+
+        if (window.__typingTimer) clearInterval(window.__typingTimer);
+
+        function randomWords(count) {
+            const output = [];
+            let previous = '';
+            for (let index = 0; index < count; index += 1) {
+                let word = WORDS[Math.floor(Math.random() * WORDS.length)];
+                if (word === previous) {
+                    word = WORDS[(WORDS.indexOf(word) + 1) % WORDS.length];
+                }
+                output.push(word);
+                previous = word;
+            }
+            return output;
+        }
+
+        function buildTest() {
+            if (window.__typingTimer) {
+                clearInterval(window.__typingTimer);
+                window.__typingTimer = null;
+            }
+            started = false;
+            finished = false;
+            startAt = 0;
+            input.value = '';
+            input.disabled = false;
+            resultBox.style.display = 'none';
+            timeEl.textContent = duration + 's';
+            wpmEl.textContent = '0';
+            accEl.textContent = '100%';
+            errorsEl.textContent = '0';
+            stage.scrollTop = 0;
+
+            const words = randomWords(Math.ceil(duration * 2.5) + 20);
+            targetText = words.join(' ');
+            charSpans = new Array(targetText.length).fill(null);
+            stage.innerHTML = '';
+
+            let flatIndex = 0;
+            words.forEach((word) => {
+                const wordEl = document.createElement('span');
+                wordEl.className = 'type-word';
+                Array.from(word).forEach((character) => {
+                    const span = document.createElement('span');
+                    span.className = 'type-char pending';
+                    span.textContent = character;
+                    span.setAttribute('data-index', String(flatIndex));
+                    charSpans[flatIndex] = span;
+                    wordEl.appendChild(span);
+                    flatIndex += 1;
+                });
+                stage.appendChild(wordEl);
+                flatIndex += 1;
+            });
+
+            durationButtons.forEach((btn) => {
+                btn.classList.toggle('active', Number(btn.getAttribute('data-sec')) === duration);
+            });
+        }
+
+        function counts() {
+            const typed = input.value;
+            let correct = 0;
+            for (let index = 0; index < typed.length; index += 1) {
+                if (typed[index] === targetText[index]) correct += 1;
+            }
+            return { typed, correct, errors: Math.max(0, typed.length - correct) };
+        }
+
+        function liveStats() {
+            if (!started || finished) return;
+            const elapsed = Math.max(0.25, (Date.now() - startAt) / 1000);
+            const { typed, correct, errors } = counts();
+            const minutes = elapsed / 60;
+            wpmEl.textContent = String(Math.max(0, Math.round((correct / 5) / minutes)));
+            accEl.textContent = typed.length ? Math.round((correct / typed.length) * 100) + '%' : '100%';
+            errorsEl.textContent = String(errors);
+        }
+
+        function paint(typed) {
+            for (let index = 0; index < charSpans.length; index += 1) {
+                const span = charSpans[index];
+                if (!span) continue;
+                if (index < typed.length) {
+                    span.className = 'type-char ' + (typed[index] === targetText[index] ? 'correct' : 'wrong');
+                } else if (index === typed.length) {
+                    span.className = 'type-char current';
+                } else {
+                    span.className = 'type-char pending';
+                }
+            }
+        }
+
+        function finish() {
+            if (finished) return;
+            finished = true;
+            if (window.__typingTimer) {
+                clearInterval(window.__typingTimer);
+                window.__typingTimer = null;
+            }
+            input.disabled = true;
+            const elapsed = Math.max(1, Math.min(duration, (Date.now() - startAt) / 1000));
+            const { typed, correct, errors } = counts();
+            const minutes = elapsed / 60;
+            const netWpm = Math.max(0, Math.round((correct / 5) / minutes));
+            const rawWpm = Math.max(0, Math.round((typed.length / 5) / minutes));
+            const accuracy = typed.length ? Math.round((correct / typed.length) * 100) : 0;
+
+            wpmEl.textContent = String(netWpm);
+            accEl.textContent = accuracy + '%';
+            errorsEl.textContent = String(errors);
+            timeEl.textContent = '0s';
+            document.getElementById('typeFinalWpm').textContent = String(netWpm);
+            document.getElementById('typeRawWpm').textContent = String(rawWpm);
+            document.getElementById('typeFinalAcc').textContent = accuracy + '%';
+            document.getElementById('typeChars').textContent = typed.length.toLocaleString();
+
+            let verdict = 'Keep practising - consistency matters more than short bursts of speed.';
+            if (netWpm >= 80) verdict = 'Excellent speed. Focus on keeping accuracy above 97% at this pace.';
+            else if (netWpm >= 60) verdict = 'Fast and comfortable - a strong result for everyday professional typing.';
+            else if (netWpm >= 40) verdict = 'Solid working speed. Accuracy first, then small speed gains.';
+            else if (netWpm >= 20) verdict = 'Developing speed. Keep your hands relaxed and avoid looking down.';
+            document.getElementById('typeVerdict').textContent = verdict;
+            resultBox.style.display = 'block';
+        }
+
+        function tick() {
+            if (!started || finished) return;
+            const elapsed = (Date.now() - startAt) / 1000;
+            const remaining = Math.max(0, duration - elapsed);
+            timeEl.textContent = Math.ceil(remaining) + 's';
+            liveStats();
+            if (remaining <= 0) finish();
+        }
+
+        function handleInput() {
+            if (finished) return;
+            const typed = input.value;
+            if (!started && typed.length > 0) {
+                started = true;
+                startAt = Date.now();
+                window.__typingTimer = setInterval(tick, 200);
+            }
+            paint(typed);
+            if (typed.length >= targetText.length) {
+                finish();
+                return;
+            }
+            liveStats();
+        }
+
+        input.addEventListener('input', handleInput);
+        input.addEventListener('paste', () => {
+            showToast('Paste is disabled during the typing test. The test has restarted.', 'warning');
+            setTimeout(buildTest, 0);
+        });
+        input.addEventListener('drop', (event) => {
+            event.preventDefault();
+            showToast('Drop is disabled during the typing test.', 'warning');
+        });
+        input.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') event.preventDefault();
+        });
+        document.getElementById('typeRestart').addEventListener('click', buildTest);
+        durationButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                duration = Number(btn.getAttribute('data-sec')) || 60;
+                buildTest();
+            });
+        });
+
+        buildTest();
+    }
+
+    function renderOnlineNotepad(el) {
+        el.innerHTML = `
+            <div class="tool-ui tool-form" style="max-width:920px;margin:0 auto;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+                    <div class="tool-hint" id="noteStatus" role="status" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                        <span class="material-symbols-outlined" style="font-size:1rem;color:var(--tool-success);">cloud_done</span>
+                        <span>Saved locally</span>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                        <button type="button" class="btn tool-btn-secondary" id="noteCopy">Copy</button>
+                        <button type="button" class="btn tool-btn-secondary" id="noteDownload">Download .txt</button>
+                        <button type="button" class="btn tool-btn-secondary" id="noteClear">Clear</button>
+                    </div>
+                </div>
+                <div class="tool-field">
+                    <label for="noteFilename">File name</label>
+                    <input type="text" id="noteFilename" value="note.txt" maxlength="80" autocomplete="off">
+                </div>
+                <textarea id="noteText" class="notepad-area" placeholder="Start writing. Your note autosaves in this browser and stays on this device." spellcheck="true"></textarea>
+                <div class="tool-stat-grid">
+                    <div class="tool-stat"><div class="tool-stat-label">Words</div><div class="tool-stat-value" id="noteWords">0</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Characters</div><div class="tool-stat-value" id="noteChars">0</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Lines</div><div class="tool-stat-value" id="noteLines">1</div></div>
+                    <div class="tool-stat"><div class="tool-stat-label">Last saved</div><div class="tool-stat-value" id="noteSavedAt" style="font-size:0.9rem;">--</div></div>
+                </div>
+                <p class="tool-hint">Autosave uses this browser's local storage. Clearing site data or switching devices will not carry the note across, and nothing is uploaded to a server.</p>
+            </div>
+        `;
+
+        const STORAGE_KEY = '100toolcrate-notepad-v1';
+        const textarea = document.getElementById('noteText');
+        const filenameInput = document.getElementById('noteFilename');
+        const statusEl = document.getElementById('noteStatus');
+        const savedAtEl = document.getElementById('noteSavedAt');
+        let saveTimer = null;
+
+        function updateCounts() {
+            const text = textarea.value;
+            const words = text.trim() ? (text.trim().match(/\S+/g) || []).length : 0;
+            document.getElementById('noteWords').textContent = words.toLocaleString();
+            document.getElementById('noteChars').textContent = text.length.toLocaleString();
+            document.getElementById('noteLines').textContent = (text ? text.split(/\r\n|\r|\n/).length : 1).toLocaleString();
+        }
+
+        function setStatus(message, saved) {
+            statusEl.innerHTML = `<span class="material-symbols-outlined" style="font-size:1rem;color:${saved ? 'var(--tool-success)' : 'var(--text-muted)'};">${saved ? 'cloud_done' : 'edit_note'}</span><span>${escapeHtml(message)}</span>`;
+        }
+
+        function save() {
+            saveTimer = null;
+            const payload = JSON.stringify({ text: textarea.value, filename: filenameInput.value });
+            try {
+                localStorage.setItem(STORAGE_KEY, payload);
+                const time = new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+                savedAtEl.textContent = time;
+                setStatus('Saved locally at ' + time, true);
+            } catch (err) {
+                setStatus('Autosave is unavailable in this browser.', false);
+            }
+        }
+
+        function scheduleSave() {
+            updateCounts();
+            setStatus('Saving…', false);
+            if (saveTimer) clearTimeout(saveTimer);
+            saveTimer = setTimeout(save, 350);
+        }
+
+        function loadSaved() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (saved && typeof saved.text === 'string') textarea.value = saved.text;
+                if (saved && typeof saved.filename === 'string' && saved.filename.trim()) filenameInput.value = saved.filename;
+                savedAtEl.textContent = 'Restored';
+            } catch (err) {
+                setStatus('Saved note could not be restored.', false);
+            }
+        }
+
+        function safeFilename() {
+            let name = filenameInput.value.trim().replace(/[\\/:*?"<>|]/g, '-');
+            if (!name) name = 'note.txt';
+            if (!/\.txt$/i.test(name)) name += '.txt';
+            return name;
+        }
+
+        textarea.addEventListener('input', scheduleSave);
+        filenameInput.addEventListener('input', scheduleSave);
+        document.getElementById('noteCopy').addEventListener('click', () => {
+            if (!textarea.value) {
+                showToast('The notepad is empty.', 'warning');
+                return;
+            }
+            navigator.clipboard.writeText(textarea.value).then(() => {
+                showToast('Note copied to the clipboard.', 'success');
+            }).catch(() => {
+                showToast('Could not copy the note.', 'warning');
+            });
+        });
+        document.getElementById('noteDownload').addEventListener('click', () => {
+            if (!textarea.value) {
+                showToast('The notepad is empty.', 'warning');
+                return;
+            }
+            const blob = new Blob([textarea.value], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = safeFilename();
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('Text file downloaded.', 'success');
+        });
+        document.getElementById('noteClear').addEventListener('click', () => {
+            if (textarea.value.trim() && !window.confirm('Clear this note? This cannot be undone.')) return;
+            textarea.value = '';
+            try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* storage may be blocked */ }
+            savedAtEl.textContent = '--';
+            updateCounts();
+            setStatus('Note cleared.', false);
+            textarea.focus();
+        });
+        window.addEventListener('beforeunload', () => {
+            if (saveTimer) {
+                clearTimeout(saveTimer);
+                save();
+            }
+        });
+
+        loadSaved();
+        updateCounts();
+        if (textarea.value) {
+            setStatus('Saved note restored from this browser.', true);
+        } else {
+            setStatus('Saved locally', true);
         }
     }
 

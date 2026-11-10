@@ -34,8 +34,8 @@ const mixedToolsData = getMixedToolsData(toolsData);
 // Fixed date reflecting when site content last changed; used for sitemap lastmod
 // so builds don't churn every lastmod to today's date.
 const SITE_LAST_UPDATED = '2026-11-05';
-const ASSET_VERSION = '2026-11-05-v84-flat-tool-ui';
-const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-11-05-flat';
+const ASSET_VERSION = '2026-11-10-v86-trending-tools';
+const TOOL_UI_TEMPLATE_VERSION = 'tool-ui-2026-11-10-trending';
 
 // Single source of truth for category metadata: colors, filter slugs and labels.
 // Sidebar counts, dropdown links and filter pills are all generated from this.
@@ -45,6 +45,7 @@ const CATEGORY_META = [
   { cat: 'PDF', label: 'PDF Utilities', color: '#FB7185', filter: 'pdf' },
   { cat: 'Text', label: 'Text Tools', color: '#EAB308', filter: 'text' },
   { cat: 'Calc', label: 'Calculators', color: '#FBBF24', filter: 'calc' },
+  { cat: 'Productivity', label: 'Productivity', color: '#FB923C', filter: 'productivity' },
   { cat: 'QR', label: 'QR Tools', color: '#818CF8', filter: 'qr' },
   { cat: 'SEO', label: 'SEO Tools', color: '#34D399', filter: 'seo' },
   { cat: 'Personality', label: 'Personality Tests', color: '#F472B6', filter: 'personality' },
@@ -80,6 +81,11 @@ const CATEGORY_TIPS = {
     'Results recalculate instantly as you change any value.',
     'Use the reset action to start a fresh calculation.',
     'Check the units and currency before relying on a result.'
+  ],
+  Productivity: [
+    'Everything runs in this tab - no account, timer server or uploads.',
+    'Keep this tab open while a timer or typing test is running.',
+    'Notes and settings that use browser storage stay on this device.'
   ],
   QR: [
     'Test the generated QR code with your phone camera before printing.',
@@ -162,6 +168,7 @@ const TOOL_ICON_MAP = {
   'bg-color-changer': 'format_color_fill',
   'image-to-url': 'add_to_photos',
   'image-to-base64': 'raw_on',
+  'color-palette-generator': 'palette',
 
   // PDF Tools (Rose)
   'pdf-merger': 'merge_type',
@@ -204,6 +211,8 @@ const TOOL_ICON_MAP = {
   'slug-generator': 'link',
   'read-time-calculator': 'timer',
   'lorem-ipsum': 'format_quote',
+  'readability-checker': 'menu_book',
+  'text-to-speech': 'record_voice_over',
 
   // SEO Tools (Green)
   'meta-title-checker': 'title',
@@ -249,6 +258,8 @@ const TOOL_ICON_MAP = {
   'llm-token-counter': 'token',
   'llms-txt-generator': 'smart_toy',
   'ai-crawler-robots-generator': 'robot_2',
+  'jwt-decoder': 'key',
+  'unix-timestamp-converter': 'schedule',
 
   // Personality Tests (Pink)
   'big-five-personality-test': 'psychology',
@@ -264,7 +275,15 @@ const TOOL_ICON_MAP = {
   'age-calculator': 'cake',
   'time-duration': 'schedule',
   'unit-converter': 'square_foot',
-  'invoice-generator': 'receipt'
+  'invoice-generator': 'receipt',
+  'bmi-calculator': 'monitor_weight',
+  'calorie-macro-calculator': 'local_fire_department',
+  'tip-calculator': 'restaurant',
+
+  // Productivity Tools (Orange)
+  'pomodoro-timer': 'timer',
+  'typing-speed-test': 'keyboard',
+  'online-notepad': 'edit_note'
 };
 
 // Map tool to Material Symbol Icon Name
@@ -293,6 +312,7 @@ function getMaterialIconName(title, cat, id) {
   if (cat === 'Dev') return 'code';
   if (cat === 'SEO') return 'search';
   if (cat === 'Calc') return 'calculate';
+  if (cat === 'Productivity') return 'task_alt';
   if (cat === 'Personality') return 'psychology';
   if (cat === 'QR') return 'qr_code_2';
   return 'build';
@@ -307,6 +327,7 @@ const CAT_COLOR_MAP = {
   'SEO': { text: '#34D399', border: 'rgba(52, 211, 153, 0.3)', bg: 'rgba(52, 211, 153, 0.12)' },
   'QR': { text: '#818CF8', border: 'rgba(129, 140, 248, 0.3)', bg: 'rgba(129, 140, 248, 0.12)' },
   'Calc': { text: '#FBBF24', border: 'rgba(251, 191, 36, 0.3)', bg: 'rgba(251, 191, 36, 0.12)' },
+  'Productivity': { text: '#FB923C', border: 'rgba(251, 146, 60, 0.3)', bg: 'rgba(251, 146, 60, 0.12)' },
   'Personality': { text: '#F472B6', border: 'rgba(244, 114, 182, 0.35)', bg: 'rgba(244, 114, 182, 0.12)' },
 };
 const CAT_COLOR_FALLBACK = { text: '#06B6D4', border: 'rgba(6, 182, 212, 0.3)', bg: 'rgba(6, 182, 212, 0.12)' };
@@ -656,6 +677,7 @@ const STEP_INPUT_TEXT = {
   Text: 'Paste or type your text directly into the editor.',
   Dev: 'Paste your code, JSON or data into the workspace.',
   Calc: 'Enter your values into the fields above.',
+  Productivity: 'Start the timer, open the notepad or begin typing when you are ready.',
   QR: 'Enter the text, URL or details you want to encode.',
   SEO: 'Paste your content or enter your page details.',
   Personality: 'Work through the questions at your own pace.'
@@ -869,7 +891,7 @@ const aboutContent = `
 
   <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-color); margin-top: 2rem; margin-bottom: 1rem;">Comprehensive Tool Suite</h2>
   <p style="margin-bottom: 1.25rem; color: var(--text-muted); line-height: 1.75;">
-    Our platform offers 7 distinct utility categories designed to cover every technical need:
+    Our platform offers 9 distinct utility categories designed to cover every technical need:
   </p>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2.25rem;">
     <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); padding: 1.25rem; border-radius: 0.75rem;">
@@ -886,7 +908,11 @@ const aboutContent = `
     </div>
     <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); padding: 1.25rem; border-radius: 0.75rem;">
       <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-color); margin-bottom: 0.5rem;">📝 Text & Content</h3>
-      <p style="font-size: 0.85rem; color: var(--text-muted);">Word counts, diff checker, case converters, slug generation, and lorem ipsum generators.</p>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Word counts, diff checker, case converters, readability scores, text-to-speech, and lorem ipsum generators.</p>
+    </div>
+    <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); padding: 1.25rem; border-radius: 0.75rem;">
+      <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-color); margin-bottom: 0.5rem;">⏱️ Productivity</h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Pomodoro focus sessions, typing speed tests, and an autosaving browser notepad.</p>
     </div>
   </div>
 
@@ -1190,7 +1216,7 @@ const toolsHtml = `<!DOCTYPE html>
 <head>
   ${head}
   <title>All Tools - 100ToolCrate</title>
-  <meta name="description" content="Browse 110+ free, private, browser-based tools - image, PDF, text, SEO, QR, calculators and developer utilities. No sign-up, 100% client-side.">
+  <meta name="description" content="Browse 120+ free, private, browser-based tools - image, PDF, text, SEO, QR, calculators, productivity timers and developer utilities. No sign-up, 100% client-side.">
   <link rel="canonical" href="https://100toolcrate.com/tools">
 </head>
 <body>
@@ -1252,6 +1278,7 @@ const searchJsCode = `document.addEventListener('DOMContentLoaded', () => {
         'seo': { text: '#34D399', border: 'rgba(52, 211, 153, 0.3)', bg: 'rgba(52, 211, 153, 0.12)' },
         'qr': { text: '#818CF8', border: 'rgba(129, 140, 248, 0.3)', bg: 'rgba(129, 140, 248, 0.12)' },
         'calc': { text: '#FBBF24', border: 'rgba(251, 191, 36, 0.3)', bg: 'rgba(251, 191, 36, 0.12)' },
+        'productivity': { text: '#FB923C', border: 'rgba(251, 146, 60, 0.3)', bg: 'rgba(251, 146, 60, 0.12)' },
         'personality': { text: '#F472B6', border: 'rgba(244, 114, 182, 0.35)', bg: 'rgba(244, 114, 182, 0.12)' }
     };
 
@@ -1513,7 +1540,7 @@ const searchJsCode = `document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Deep-linking: /tools?cat=image (used by the Categories nav dropdown and sidebar)
-    const validFilters = ['image', 'dev', 'pdf', 'text', 'seo', 'qr', 'calc', 'personality'];
+    const validFilters = ['image', 'dev', 'pdf', 'text', 'seo', 'qr', 'calc', 'productivity', 'personality'];
     const catParam = (urlParams.get('cat') || '').toLowerCase().trim();
     if (toolsGrid && catParam) {
         if (catParam === 'all') {
